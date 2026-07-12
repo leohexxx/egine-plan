@@ -131,9 +131,10 @@ class StepSchedule:
 class BottleneckReport:
     """瓶颈分析报告"""
     trades: list = field(default_factory=list)          # list[TradeAnalysis]
-    theoretical_makespan: float = 0.0
+    theoretical_makespan: float = 0.0      # 资源下界（工种串行时间）
+    dag_lower_bound: float = 0.0           # 🆕 V6.1: DAG拓扑下界
     actual_makespan: float = 0.0
-    efficiency: float = 0.0                              # 🆕 V6: ≤1.0
+    efficiency: float = 0.0               # 🆕 V6: ≤1.0（基于 max(资源下界, DAG下界) / 实际）
     primary_bottleneck: str = ""
 
 
