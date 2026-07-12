@@ -147,10 +147,12 @@ def solve_min_people(
 
     current_counts: dict[str, int] = {}
     for trade, demand in trade_demand.items():
-        # 初始公式：需求人时 / (可用工作小时)
-        available_per_person = deadline_hours * (daily_work_hours / 24.0)
+        # 修正: deadline_hours 已经是工作小时(8h/天)，
+        # 每个人员在 deadline 期间可用的工时 = deadline_hours
+        # (原公式 deadline_hours * (daily_work_hours/24) 错误地将工作小时再除以24h制)
+        available_per_person = deadline_hours
         if available_per_person <= 0:
-            available_per_person = deadline_hours
+            available_per_person = 1.0
         # 给 10% 缓冲（因为 DAG 依赖和并发峰值）
         estimated = max(1, int(math.ceil(demand / available_per_person * 1.10)))
         current_counts[trade] = estimated
@@ -182,6 +184,10 @@ def solve_min_people(
     best_counts = None
     best_makespan = float('inf')
     best_total_workers = float('inf')
+    # Fallback: 当无法满足工期时，记录最接近目标的方案
+    fallback_schedule = None
+    fallback_counts = None
+    fallback_makespan = float('inf')
 
     # 迭代方向: "add"(工期超了加人) / "reduce"(工期有余减人)
     phase = "add"
@@ -256,6 +262,14 @@ def solve_min_people(
             if verbose:
                 logger.info(f"  [BEST] 新最优: {total_virtual}人 → {actual_makespan:.1f}h")
 
+        # Fallback: 当工期未满足时，记录 makespan 最小的方案
+        if not within_deadline and actual_makespan < fallback_makespan:
+            fallback_makespan = actual_makespan
+            fallback_schedule = schedule
+            fallback_counts = dict(current_counts)
+            if verbose:
+                logger.info(f"  [FALLBACK] 记录最接近方案: {total_virtual}人 → {actual_makespan:.1f}h")
+
         # 3e. 判断收敛
         gap_ratio = actual_makespan / deadline_hours if deadline_hours > 0 else 1.0
         # 收敛条件: 工期在目标容差内 [0.95*target, 1.05*target]
@@ -276,6 +290,15 @@ def solve_min_people(
                 logger.info(f"  [CONVERGED] 工期满足目标且无进一步精简空间")
             result.converged = True
             break
+
+        # 停滞检测: 连续3次迭代 makespan 未改善 → 结构性瓶颈，停止迭代
+        if len(result.history) >= 3:
+            recent = [h["makespan"] for h in result.history[-3:]]
+            if all(abs(m - recent[0]) < 0.01 for m in recent):
+                if verbose:
+                    logger.info(f"  [STOP] 工期连续3次迭代未改善 ({recent[0]:.1f}h)，"
+                          f"检测到结构性瓶颈（DAG依赖限制），停止迭代")
+                break
 
         # 3f. 调整人数
         adjusted = False
@@ -343,16 +366,27 @@ def solve_min_people(
             break
 
         if not adjusted:
-            if verbose:
-                logger.info(f"  [STOP] 无法进一步调整，停止迭代")
-            break
-
-        if not adjusted:
-            if verbose:
-                logger.info(f"  [STOP] 无法进一步调整，停止迭代")
+            # 如果工期已满足目标但无法进一步精简，标记为收敛
+            if within_deadline:
+                result.converged = True
+                if verbose:
+                    logger.info(f"  [CONVERGED] 工期 {actual_makespan:.1f}h 满足目标，"
+                          f"且无法进一步精简人员")
+            else:
+                if verbose:
+                    logger.info(f"  [STOP] 无法进一步调整，停止迭代")
             break
 
     # ---- 步骤4: 组装结果 ----
+    # 如果未找到满足工期的方案，使用最接近的方案作为 fallback
+    if best_schedule is None and fallback_schedule is not None:
+        best_schedule = fallback_schedule
+        best_counts = fallback_counts
+        best_makespan = fallback_makespan
+        if verbose:
+            logger.info(f"\n  [INFO] 未找到满足工期({deadline_hours:.0f}h)的方案，"
+                  f"使用最接近方案: {best_makespan:.1f}h")
+
     result.iterations = len(result.history)
     result.trade_worker_counts = best_counts if best_counts else current_counts
     result.schedule = best_schedule
@@ -541,12 +575,7 @@ def _aggressive_reduce_counts(
             adjusted = True
 
     if adjusted and verbose:
-        total_old = sum(current_counts.values()) + sum(
-            old - current_counts.get(t, old) for t, old in
-            [(t, current_counts.get(t, 0)) for t in current_counts]
-        )
-        # 简化输出
-        logger.info(f"    [大步缩减] ratio={ratio:.1f}x, 人数 {sum(current_counts.values())}")
+        logger.info(f"    [大步缩减] ratio={ratio:.1f}x, 当前总人数 {sum(current_counts.values())}")
 
     return adjusted
 

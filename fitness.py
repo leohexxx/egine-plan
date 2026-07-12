@@ -78,14 +78,20 @@ def count_zone_switches(schedule: ScheduleResult) -> int:
     对每名工人，按时间顺序追踪其被分配的作业区序列。
     每次作业区变化（如从炼铁厂切换到冷轧厂），计数器+1。
     这惩罚了跨区域的无效移动时间。
+
+    修正版：使用 StepSchedule.zone 字段追踪所有工人的作业区，
+    而非仅追踪 zone_penalties 中熟悉度<100%的工人。
     """
     # 按人员收集 (start_time, zone) 序列
     person_zones: dict[str, list[tuple[float, str]]] = {}
     for s in schedule.step_schedules.values():
-        # 从 zone_penalties 提取该工序的作业区
-        if not s.zone_penalties:
-            continue
-        zone = s.zone_penalties[0][1]  # 所有人员同一作业区
+        zone = s.zone or ""
+        if not zone:
+            # 回退：从 zone_penalties 提取（兼容旧数据）
+            if s.zone_penalties:
+                zone = s.zone_penalties[0][1]
+            else:
+                continue
         for name in s.assigned_names:
             if name not in person_zones:
                 person_zones[name] = []
@@ -145,25 +151,43 @@ def calc_idle_time(schedule: ScheduleResult, total_workers: int = 30) -> float:
     """
     计算排程期间的总人员空闲时间(人时)。
 
-    空闲时间 = makespan × 总人数 - 实际工作人时
-    实际工作人时 = sum(step_duration × workers_per_step)
+    修正版：按工种分别计算空闲时间，避免跨工种误判。
+    每个工种的空闲 = makespan × 该工种人数 - 该工种实际工作人时
+    总空闲 = sum(各工种空闲)
 
-    高空闲时间意味着人员大量闲置，排程不够紧凑。
+    原版用 total_workers 全局计算，导致焊工没活干时也算电工的空闲，
+    使GA错误地偏好让所有工种都忙碌的方案，而非整体最优方案。
     """
     if not schedule.step_schedules:
         return 0.0
 
     makespan = schedule.makespan
-    total_capacity = makespan * total_workers
+    if makespan <= 0:
+        return 0.0
 
-    actual_work = 0.0
+    # 按工种累加实际工作人时
+    trade_actual_work: dict[str, float] = {}
     for s in schedule.step_schedules.values():
-        # step_duration 是原始工序工时(工作小时)
-        n_workers = sum(s.workers_used.values())
-        actual_work += s.step_duration * n_workers
+        for trade, count in s.workers_used.items():
+            if trade == "ANY":
+                continue
+            trade_actual_work[trade] = trade_actual_work.get(trade, 0.0) + s.step_duration * count
 
-    idle = total_capacity - actual_work
-    return max(0.0, idle)
+    # 按工种计算空闲时间
+    total_idle = 0.0
+    for trade, actual_h in trade_actual_work.items():
+        # 使用排程中该工种的峰值人数（而非全局 total_workers）
+        worker_count = 0
+        for s in schedule.step_schedules.values():
+            wc = s.workers_used.get(trade, 0)
+            worker_count = max(worker_count, wc)
+        if worker_count == 0:
+            continue
+        trade_capacity = makespan * worker_count
+        trade_idle = trade_capacity - actual_h
+        total_idle += max(0.0, trade_idle)
+
+    return total_idle
 
 
 # ============================================================

@@ -340,6 +340,9 @@ def parallel_sgs(
     calendar: WorkingCalendar = None,
 ) -> ScheduleResult:
     """全局并行 SGS 解码器 V6（双轨 makespan + splittable 驱动 + occupied_intervals）"""
+    # 修正: 每次调用时清空工种缓存，避免跨调用（如 min_people 迭代）的缓存污染
+    _trade_cache.clear()
+
     proj_map = {p.id: p for p in projects}
     priority_map = {pid: i for i, pid in enumerate(priority_list)}
 
@@ -417,6 +420,8 @@ def parallel_sgs(
     deadlock_threshold = total_steps * 5
     # 已强制排程（死锁打破）的工序集合，不再重复检查依赖
     force_scheduled: set[tuple[str, int]] = set()
+    # 已警告过的死锁对，避免重复刷屏
+    deadlock_warned: set[tuple[str, int, str, int]] = set()
 
     while len(scheduled) < total_steps and iteration < max_iterations:
         iteration += 1
@@ -494,12 +499,16 @@ def parallel_sgs(
                     # 死锁打破：推迟次数过多，可能卡在循环依赖中
                     # 强制排程，忽略跨项目依赖
                     force_scheduled.add(step_key)
-                    import warnings
-                    warnings.warn(
-                        f"Deadlock broken: {proj_id}[{step.end_node}] "
-                        f"depended on {step.dep_proj}[{step.dep_step}] "
-                        f"but dependency unscheduled after {defer_count[step_key]} deferrals."
-                    )
+                    # 同一死锁对只警告一次，避免刷屏
+                    warn_key = (proj_id, step.end_node, step.dep_proj, step.dep_step)
+                    if warn_key not in deadlock_warned:
+                        deadlock_warned.add(warn_key)
+                        import warnings
+                        warnings.warn(
+                            f"Deadlock broken: {proj_id}[{step.end_node}] "
+                            f"depended on {step.dep_proj}[{step.dep_step}] "
+                            f"but dependency unscheduled after {defer_count[step_key]} deferrals."
+                        )
                     # 继续往下排程，不等待依赖
                 else:
                     # 推迟此工序，等待依赖完成
@@ -682,6 +691,7 @@ def parallel_sgs(
             calendar_start=calendar.get_date_from_timestamp(t_start) if calendar else "",
             calendar_end=calendar.get_date_from_timestamp(t_end) if calendar else "",
             splittable=step.splittable,
+            zone=target_zone,
         )
 
         # 后继工序入队

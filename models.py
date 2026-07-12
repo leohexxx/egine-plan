@@ -132,6 +132,7 @@ class StepSchedule:
     calendar_start: str = ""
     calendar_end: str = ""
     splittable: bool = True               # 🆕 V6: 从 Excel 读取
+    zone: str = ""                         # 🆕 工序所属作业区（用于跨区切换统计）
 
 
 @dataclass

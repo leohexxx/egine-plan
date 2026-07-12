@@ -667,16 +667,36 @@ const app = createApp({
 
     // ============ Auto-load ============
     function tryAutoLoad() {
+      // 修正: 去除重复路径，优先当前目录
       const paths = [
-        '../甘特图数据_V6.json',
+        './甘特图数据_V6.json',
+        '甘特图数据_V6.json',
+        './甘特图数据_V5.json',
+        '甘特图数据_V5.json',
+        './甘特图数据.json',
+        '甘特图数据.json',
         '../甘特图数据_V6.json',
         '../甘特图数据.json',
-        './甘特图数据_V6.json',
-        './甘特图数据_V6.json',
-        '甘特图数据_V6.json',
-        '甘特图数据_V6.json',
-        '甘特图数据.json',
       ]
+
+      // 检测 file:// 协议 — ES Modules 在 file:// 下无法加载
+      if (location.protocol === 'file:') {
+        const fallback = document.getElementById('loading-fallback')
+        if (fallback) {
+          fallback.innerHTML = `
+            <div style="color:#e94560;font-size:18px;font-weight:bold;margin-bottom:12px;">⚠ 需要启动 HTTP 服务器</div>
+            <div style="color:#e0e0e0;font-size:14px;margin-bottom:8px;">ES Modules 无法通过 file:// 协议加载</div>
+            <div style="color:#8899aa;font-size:13px;margin-bottom:16px;">请在终端运行以下命令:</div>
+            <div style="background:#0f3460;padding:10px 16px;border-radius:6px;font-family:monospace;color:#e0e0e0;font-size:13px;margin-bottom:16px;">
+              cd "${location.pathname.replace(/gantt_jordium\.html$/, '')}"<br>
+              python serve.py
+            </div>
+            <div style="color:#8899aa;font-size:12px;">然后访问: <span style="color:#e94560;">http://localhost:8765/gantt_jordium.html</span></div>
+          `
+        }
+        console.error('file:// protocol detected. ES Modules require HTTP. Run: python serve.py')
+        return
+      }
 
       async function tryPath(index) {
         if (index >= paths.length) {
