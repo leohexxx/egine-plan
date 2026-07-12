@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.调度缓存/
+*.xlsx
+*.json
+*.pkl
+.workbuddy/
+.env
+*.log
+.DS_Store
