@@ -72,21 +72,12 @@ class Project:
     critical_path_hours: float = 0.0
     total_hours: float = 0.0              # sum(工序时间×作业人数)
     excel_total_hours: float = 0.0        # Excel原始值（对照用）
-    excel_deadline: float = 0.0           # Excel原始值（对照用，保留旧名称）
+    excel_deadline: float = 0.0           # Excel原始值（对照用）
     fire_level: str = ""
     fire_equipment: str = ""
     steps: list[Step] = field(default_factory=list)
     job_inputs: dict[str, int] = field(default_factory=dict)
     backbone_team: str = ""
-
-    @property
-    def deadline(self) -> float:
-        """向后兼容：deadline → critical_path_hours"""
-        return self.critical_path_hours
-
-    @deadline.setter
-    def deadline(self, value: float):
-        self.critical_path_hours = value
 
 
 # ============================================================
@@ -127,7 +118,8 @@ class StepSchedule:
     workers_used: dict[str, int] = field(default_factory=dict)
     assigned_names: list[str] = field(default_factory=list)
     zone_penalties: list[tuple[str, str, float]] = field(default_factory=list)
-    is_overtime: bool = False             # 🆕 V6: splittable=False 的工序
+    penetrates_off_hours: bool = False     # 🆕 V6.1: splittable=False 的工序穿透非工作时段
+    is_overtime: bool = False              # 兼容旧字段（同 penetrates_off_hours）
     work_slots: list = field(default_factory=list)
     calendar_start: str = ""
     calendar_end: str = ""

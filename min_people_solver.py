@@ -28,12 +28,17 @@ from typing import Optional
 
 from 调度引擎V6.models import Project, Worker, StepSchedule, ScheduleResult
 from 调度引擎V6.reader import build_worker_trade_index
-from 调度引擎V6.decoder import parallel_sgs
+from 调度引擎V6.decoder import parallel_sgs, normalize_trade, _build_trade_code_map, reset_trade_cache
 from 调度引擎V6.ga import run_ga, GAConfig
 from 调度引擎V6.bottleneck import BottleneckAnalyzer
 from 调度引擎V6.working_calendar import WorkingCalendar
 from 调度引擎V6.fitness import fitness_mode2_fixed_people
 from 调度引擎V6.log_utils import get_logger
+from 调度引擎V6.config import (
+    MP_MAX_ITERATIONS, MP_CONVERGENCE_TOL, MP_INITIAL_BUFFER,
+    MP_STAGNATION_LIMIT, MP_REDUCE_RATIO, MP_REDUCE_DAMPING,
+    MP_VIRTUAL_FAMILIARITY,
+)
 
 logger = get_logger(__name__)
 
@@ -84,8 +89,8 @@ def solve_min_people(
     target_deadline: float,                # 目标工期（小时）
     ga_config: GAConfig = None,
     calendar: WorkingCalendar = None,
-    max_iterations: int = 10,
-    convergence_tolerance: float = 0.05,   # 5% 容差
+    max_iterations: int = MP_MAX_ITERATIONS,
+    convergence_tolerance: float = MP_CONVERGENCE_TOL,   # 5% 容差
     verbose: bool = True,
 ) -> MinPeopleResult:
     """
@@ -107,6 +112,14 @@ def solve_min_people(
     if ga_config is None:
         ga_config = GAConfig(pop_size=50, max_gens=50)
 
+    # V6.1: 构建工种代码映射（用于 normalize_trade）
+    code_map = _build_trade_code_map(trade_index)
+    reset_trade_cache()
+
+    # 统一的工种标准化函数
+    def norm_trade(t: str) -> str:
+        return normalize_trade(t, code_map, trade_index)
+
     result = MinPeopleResult()
     result.target_deadline = target_deadline
 
@@ -122,7 +135,7 @@ def solve_min_people(
         for step in proj.steps:
             duration = step.duration
             for wa in step.workers:
-                trade = _normalize_trade_name(wa.trade, trade_index)
+                trade = norm_trade(wa.trade, trade_index)
                 if trade == "ANY":
                     continue
                 count = max(1, wa.count)
@@ -132,7 +145,7 @@ def solve_min_people(
                 n_trades = len(proj.job_inputs) or 1
                 per_trade_count = max(1, step.worker_count // n_trades)
                 for t in proj.job_inputs:
-                    trade = _normalize_trade_name(t, trade_index)
+                    trade = norm_trade(t, trade_index)
                     trade_demand[trade] = trade_demand.get(trade, 0.0) + duration * per_trade_count
 
     if verbose:
@@ -154,7 +167,7 @@ def solve_min_people(
         if available_per_person <= 0:
             available_per_person = 1.0
         # 给 10% 缓冲（因为 DAG 依赖和并发峰值）
-        estimated = max(1, int(math.ceil(demand / available_per_person * 1.10)))
+        estimated = max(1, int(math.ceil(demand / available_per_person * MP_INITIAL_BUFFER)))
         current_counts[trade] = estimated
 
     # 确保所有工种至少1人（有些工种可能需求量很小但必须有）
@@ -163,11 +176,11 @@ def solve_min_people(
         all_trades_in_projects.update(p.job_inputs.keys())
         for s in p.steps:
             for wa in s.workers:
-                t = _normalize_trade_name(wa.trade, trade_index)
+                t = norm_trade(wa.trade, trade_index)
                 if t != "ANY":
                     all_trades_in_projects.add(t)
     for t in all_trades_in_projects:
-        t_norm = _normalize_trade_name(t, trade_index)
+        t_norm = norm_trade(t, trade_index)
         if t_norm not in current_counts:
             current_counts[t_norm] = 1
 
@@ -292,8 +305,8 @@ def solve_min_people(
             break
 
         # 停滞检测: 连续3次迭代 makespan 未改善 → 结构性瓶颈，停止迭代
-        if len(result.history) >= 3:
-            recent = [h["makespan"] for h in result.history[-3:]]
+        if len(result.history) >= MP_STAGNATION_LIMIT:
+            recent = [h["makespan"] for h in result.history[-MP_STAGNATION_LIMIT:]]
             if all(abs(m - recent[0]) < 0.01 for m in recent):
                 if verbose:
                     logger.info(f"  [STOP] 工期连续3次迭代未改善 ({recent[0]:.1f}h)，"
@@ -443,16 +456,9 @@ def solve_min_people(
 # 辅助函数
 # ============================================================
 
-def _normalize_trade_name(trade: str, trade_index: dict[str, list[Worker]]) -> str:
-    """将工种名标准化为 trade_index 中的 key"""
-    if trade in trade_index:
-        return trade
-    upper = trade.upper()
-    for key in trade_index:
-        if upper in key.upper() or key.upper() in upper:
-            return key
-    return trade
-
+# norm_trade 已移除，统一使用 decoder.normalize_trade
+# 调用方式: code_map = _build_trade_code_map(trade_index)
+#           norm = normalize_trade(trade, code_map, trade_index)
 
 def _estimate_daily_work_hours(calendar: WorkingCalendar, deadline_hours: float) -> float:
     """估算每天平均工作小时数"""
@@ -510,9 +516,9 @@ def _generate_virtual_workers(
             workers.append(Worker(
                 name=virt_name,
                 trades={trade},
-                familiar_zones=all_zones if all_zones else {"默认"},
-                total_jobs=100,
-                zone_job_counts={z: 10 for z in (all_zones or {"默认"})},
+                familiar_zones=set(),
+                total_jobs=0,
+                zone_job_counts={},
             ))
             used_names.add(virt_name)
 
@@ -559,8 +565,8 @@ def _aggressive_reduce_counts(
 
     返回 True 表示进行了调整。
     """
-    ratio = deadline_hours / actual_makespan  # >1 表示目标比实际宽松
-    if ratio <= 1.3:
+    ratio = deadline_hours / actual_makespan
+    if ratio <= MP_REDUCE_RATIO:
         return False  # 差距不大，用常规微调
 
     adjusted = False
@@ -569,7 +575,7 @@ def _aggressive_reduce_counts(
         if old_count <= 1:
             continue
         # 按比例缩减，但保留一点缓冲（乘0.9让利用率回升）
-        new_count = max(1, int(math.ceil(old_count / ratio * 0.9)))
+        new_count = max(1, int(math.ceil(old_count / ratio * MP_REDUCE_DAMPING)))
         if new_count < old_count:
             current_counts[trade] = new_count
             adjusted = True

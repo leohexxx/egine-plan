@@ -16,7 +16,7 @@ from collections import defaultdict
 
 from 调度引擎V6.models import Project, Worker
 from 调度引擎V6.decoder import ScheduleResult, parallel_sgs
-from 调度引擎V6.ga import run_ga, GAConfig
+from 调度引擎V6.ga import run_ga, GAConfig, swap_mutate as _swap_mutate
 from 调度引擎V6.cache import InspectorCache
 from 调度引擎V6.bottleneck import BottleneckAnalyzer
 from 调度引擎V6.working_calendar import WorkingCalendar
@@ -170,7 +170,7 @@ def _run_min_time(
     if event_id and best_arrangement:
         arrangements = [best_arrangement]
         for _ in range(2):
-            variant = swap_mutate(best_arrangement, projects, mutation_rate=0.3)
+            variant = _swap_mutate(best_arrangement, projects, mutation_rate=0.3)
             if variant != best_arrangement:
                 arrangements.append(variant)
         cache.save_best_arrangements(
@@ -260,9 +260,3 @@ def _build_workers_from_counts(
     """根据工种→人数生成 Worker 列表（用于瓶颈分析）"""
     from 调度引擎V6.min_people_solver import _generate_virtual_workers
     return _generate_virtual_workers(trade_counts, trade_index, projects)
-
-
-def swap_mutate(individual, projects, mutation_rate=0.1):
-    """避免循环导入"""
-    from 调度引擎V6.ga import swap_mutate as _swap
-    return _swap(individual, projects, mutation_rate)

@@ -1,6 +1,5 @@
 """V6 QA Batch Test — 5 runs with analysis"""
 import sys, io, time, os, json
-sys.path.insert(0, r'D:\code\code1')
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
 
 
@@ -10,9 +9,9 @@ def main():
     from 调度引擎V6.orchestrator import two_level_schedule
     from 调度引擎V6.ga import GAConfig
 
-    v6_dir = r'D:\code\code1\调度引擎V6'
-    projects = read_excel(v6_dir + r'\测试数据_项目_v2.xlsx')
-    workers = read_workers(v6_dir + r'\测试数据_人员.xlsx')
+    v6_dir = os.path.dirname(os.path.abspath(__file__))
+    projects = read_excel(os.path.join(v6_dir, '测试数据_项目_v2.xlsx'))
+    workers = read_workers(os.path.join(v6_dir, '测试数据_人员.xlsx'))
     trade_index = build_worker_trade_index(workers)
 
     config = {'default': {'Monday': [['08:00','12:00'],['14:00','18:00']],

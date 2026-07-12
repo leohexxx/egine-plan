@@ -1,5 +1,5 @@
 """
-适应度函数 V4.1 — 双模式清晰分离
+适应度函数 V6.1 — 双模式清晰分离 + 配置化惩罚系数
 
   fitness_min_time:    定人员 → 最短工期（逻辑一）
                        目标: 最小化 makespan
@@ -10,21 +10,16 @@
                        惩罚: 超工期重罚
                        注: 逻辑二的实际求解在 min_people_solver.py，
                            此函数保留用于 GA 内评估（如有需要）
+
+V6.1: 惩罚系数迁移到 config.py，过载惩罚改为阶梯式
 """
 from bisect import bisect_left
 from 调度引擎V6.decoder import ScheduleResult
-
-
-# ============================================================
-# 惩罚系数
-# ============================================================
-P_OVERDUE        = 10000.0   # 超工期惩罚（min_people 用）
-P_CROSS_DAY      = 4.0       # 跨天惩罚 (每道跨天工序)
-P_TEAM_SWITCH    = 0.0       # 班组切换惩罚 (切换项目是正常操作,不罚)
-P_ZONE_UNFAMILIAR = 4.0      # 作业区不熟悉惩罚 (每单位不熟悉度)
-P_PROJECT_GAP    = 4.0       # 项目插空惩罚 (每次被插入)
-P_IDLE_TIME      = 2.0       # 人员空闲时间惩罚 (每小时)
-P_ZONE_SWITCH    = 4.0       # 跨作业区切换惩罚 (每次)
+from 调度引擎V6.config import (
+    P_OVERDUE, P_CROSS_DAY, P_TEAM_SWITCH, P_ZONE_UNFAMILIAR,
+    P_PROJECT_GAP, P_IDLE_TIME, P_ZONE_SWITCH,
+    P_OVERLOAD_MILD, P_OVERLOAD_MODERATE, P_OVERLOAD_SEVERE,
+)
 
 
 # ============================================================
@@ -209,12 +204,19 @@ def fitness_min_time(
     """
     makespan = schedule.makespan
 
-    # V5: 工种利用率过载惩罚 (利用率 ≤ 100% 硬约束)
+    # V6.1: 阶梯式过载惩罚（替代 V5 的单一重罚）
     overload_penalty = 0.0
     if schedule.trade_utilization:
         for trade, util in schedule.trade_utilization.items():
-            if util > 1.0:
-                overload_penalty += (util - 1.0) * 50000.0  # 重罚
+            excess = (util - 1.0) * 100  # 转为百分比
+            if excess <= 0:
+                continue
+            elif excess <= 10:
+                overload_penalty += excess * P_OVERLOAD_MILD
+            elif excess <= 20:
+                overload_penalty += 10 * P_OVERLOAD_MILD + (excess - 10) * P_OVERLOAD_MODERATE
+            else:
+                overload_penalty += 10 * P_OVERLOAD_MILD + 10 * P_OVERLOAD_MODERATE + (excess - 20) * P_OVERLOAD_SEVERE
 
     # 空闲时间惩罚: 激励GA寻找紧凑排程，减少人员闲置
     idle_penalty = P_IDLE_TIME * calc_idle_time(schedule, total_workers)

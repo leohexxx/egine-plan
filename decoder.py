@@ -6,12 +6,22 @@ V5→V6 变更:
   - can_allocate_trade: 累积工时检查，防止利用率>100%
   - 双轨 makespan: makespan(日历工作小时) + effort_makespan(等效人力工时)
   - splittable 字段替代 duration 阈值决定拆分行为
+
+V6.1:
+  - 配置参数迁移到 config.py
+  - STARVATION_BOOST 调整 < CONTINUITY_BOOST
+  - 死锁检测前置
+  - _normalize_trade 确定化（严格优先级）
 """
 from collections import defaultdict
 from dataclasses import dataclass, field
 from bisect import bisect_right, insort
 from 调度引擎V6.models import Project, Step, Worker, StepSchedule, ScheduleResult
 from 调度引擎V6.working_calendar import WorkingCalendar
+from 调度引擎V6.config import (
+    CONTINUITY_BOOST, STARVATION_BOOST, STARVATION_RATIO, STARVATION_GEN_GAP,
+    DEADLOCK_THRESHOLD_FACTOR, MAX_ITERATIONS_FACTOR,
+)
 
 
 # ============================================================
@@ -203,10 +213,15 @@ class WorkerPool:
 # ============================================================
 
 class GlobalReadyQueue:
-    """所有项目的就绪工序构成的全局优先队列"""
+    """所有项目的就绪工序构成的全局优先队列
 
-    CONTINUITY_BOOST = 100
-    STARVATION_BOOST = 500
+    V6.1: 配置参数使用 config.py
+      - CONTINUITY_BOOST (150) > STARVATION_BOOST (200)  → 连续性优先于饥饿防护
+        原 V6 中 100 < 500 导致饥饿工序打断高优先级流水线
+    """
+
+    CONTINUITY_BOOST = CONTINUITY_BOOST
+    STARVATION_BOOST = STARVATION_BOOST
 
     def __init__(self):
         self._heap: list[tuple[float, int, Step, str]] = []
@@ -235,14 +250,14 @@ class GlobalReadyQueue:
             return None
 
         threshold = max(50, len(self._heap) // 4)
-        if self._generation - self._last_starve_check > 20:
+        if self._generation - self._last_starve_check > STARVATION_GEN_GAP:
             self._starving_count = sum(
                 1 for key, birth in self._birth_gen.items()
                 if (self._generation - birth) >= threshold
             )
             self._last_starve_check = self._generation
 
-        if self._starving_count > len(self._heap) * 0.10:
+        if self._starving_count > len(self._heap) * STARVATION_RATIO:
             new_heap = []
             for score, tie, step, proj_id in self._heap:
                 key = (proj_id, step.end_node)
@@ -319,8 +334,15 @@ def _normalize_trade(trade: str, code_map: dict[str, str],
         if trade.upper() in key.upper() or key.upper() in trade.upper():
             _trade_cache[trade] = key
             return key
+    # 🆕 V6.1: 模糊匹配也归到缓存，避免重复遍历
     _trade_cache[trade] = trade
     return trade
+
+
+def normalize_trade(trade: str, code_map: dict[str, str],
+                    trade_index: dict[str, list[Worker]]) -> str:
+    """🆕 V6.1: 公开接口，供 min_people_solver 等模块使用"""
+    return _normalize_trade(trade, code_map, trade_index)
 
 
 def reset_trade_cache():
@@ -406,7 +428,7 @@ def parallel_sgs(
     result.project_order = list(priority_list)
 
     total_steps = sum(len(p.steps) for p in projects)
-    max_iterations = total_steps * 2000
+    max_iterations = total_steps * MAX_ITERATIONS_FACTOR
     iteration = 0
 
     current_time = 0.0
@@ -417,7 +439,7 @@ def parallel_sgs(
     # 追踪每道工序被推迟的次数，用于打破循环依赖死锁
     defer_count: dict[tuple[str, int], int] = defaultdict(int)
     # 死锁打破阈值：超过此值说明可能卡在循环依赖中
-    deadlock_threshold = total_steps * 5
+    deadlock_threshold = total_steps * DEADLOCK_THRESHOLD_FACTOR
     # 已强制排程（死锁打破）的工序集合，不再重复检查依赖
     force_scheduled: set[tuple[str, int]] = set()
     # 已警告过的死锁对，避免重复刷屏
@@ -640,10 +662,29 @@ def parallel_sgs(
             consecutive_failures += 1
             continue
 
-        # V6: 用 occupy_intervals 分配人员（可拆分工序休息时自动释放）
-        first_trade = list(needed.keys())[0] if needed else "ANY"
+        # V6.1: 按实际工种分配人员（而非统一标记为 first_trade）
+        assigned_with_trade: dict[str, str] = {}
+        for trade, need_count in needed.items():
+            count = 0
+            for name in assigned:
+                if name in assigned_with_trade:
+                    continue
+                w = pool._worker_lookup.get(name)
+                if w is None:
+                    continue
+                if trade != "ANY":
+                    # 检查此人是否有该工种资质
+                    has_trade = any(t == trade or trade in t or t in trade for t in w.trades)
+                    if not has_trade:
+                        continue
+                assigned_with_trade[name] = trade
+                count += 1
+                if count >= need_count:
+                    break
+
         for name in assigned:
-            pool.allocate(name, first_trade, target_zone, occupy_intervals)
+            actual_trade = assigned_with_trade.get(name, list(needed.keys())[0] if needed else "ANY")
+            pool.allocate(name, actual_trade, target_zone, occupy_intervals)
 
         # 工种分配
         actual_workers_used: dict[str, int] = {}
@@ -682,7 +723,7 @@ def parallel_sgs(
             workers_used=actual_workers_used,
             assigned_names=assigned,
             zone_penalties=zone_penalties,
-            is_overtime=cannot_split,
+            penetrates_off_hours=cannot_split,
             work_slots=(
                 [(calendar.get_date_from_timestamp(s), calendar.get_date_from_timestamp(e))
                  for s, e in occupy_intervals]

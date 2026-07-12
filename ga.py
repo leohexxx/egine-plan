@@ -1,8 +1,9 @@
-"""遗传算法引擎 V6 — 启发式种子 + 并行评估"""
+"""遗传算法引擎 V6.1 — 启发式种子 + 并行评估 + LRU缓存 + 移民策略"""
 import random
 import copy
 import math
 import time
+from collections import OrderedDict
 from dataclasses import dataclass
 from typing import Callable, Optional
 from 调度引擎V6.models import Project, Worker
@@ -11,6 +12,13 @@ from 调度引擎V6.fitness import (
     fitness_min_time, fitness_min_people, build_resource_profile,
 )
 from 调度引擎V6.working_calendar import WorkingCalendar
+from 调度引擎V6.config import (
+    GA_POP_SIZE, GA_MAX_GENS, GA_CROSSOVER_RATE, GA_MUTATION_RATE,
+    GA_ELITE_RATIO, GA_EARLY_STOP_GENS, GA_SEED_RATIO,
+    GA_PARALLEL_MIN_POP, GA_PARALLEL_MAX_WORKERS,
+    GA_DECODE_CACHE_MAX, GA_DECODE_CACHE_EVICT,
+    GA_IMMIGRATION_RATIO, GA_IMMIGRATION_TRIGGER,
+)
 
 
 def build_dependency_map(projects: list[Project]) -> dict[str, set[str]]:
@@ -261,22 +269,71 @@ def swap_mutate(individual, projects, mutation_rate=0.1):
 
 @dataclass
 class GAConfig:
-    pop_size: int = 80       # 🆕 V6: 配合启发式种子
-    max_gens: int = 100      # 🆕 V6: 大搜索空间(96项目)
-    crossover_rate: float = 0.8
-    mutation_rate: float = 0.1
-    elite_ratio: float = 0.1
-    early_stop_gens: int = 40
+    pop_size: int = GA_POP_SIZE
+    max_gens: int = GA_MAX_GENS
+    crossover_rate: float = GA_CROSSOVER_RATE
+    mutation_rate: float = GA_MUTATION_RATE
+    elite_ratio: float = GA_ELITE_RATIO
+    early_stop_gens: int = GA_EARLY_STOP_GENS
     seed: int | None = None
     # 🆕 UX优化: 进度回调
     progress_callback: Optional[Callable[[int, int, float, float], None]] = None
     # callback(generation, max_gens, best_fitness, elapsed_seconds)
 
 
+# ============================================================
+# LRU 解码缓存（替代简单 dict + 大小限制）
+# ============================================================
+
+class LruDecodeCache:
+    """LRU 解码缓存：缓存 parallel_sgs 结果，避免重复计算
+
+    V6.1: 替代原来的简单 dict + len < 5000 限制，提供 LRU 淘汰
+    """
+
+    def __init__(self, max_size: int = GA_DECODE_CACHE_MAX):
+        self._cache: OrderedDict[tuple, tuple[float, any]] = OrderedDict()
+        self._max_size = max_size
+        self._hits = 0
+        self._misses = 0
+
+    def get(self, key: tuple) -> tuple[float, any] | None:
+        if key in self._cache:
+            self._cache.move_to_end(key)
+            self._hits += 1
+            return self._cache[key]
+        self._misses += 1
+        return None
+
+    def put(self, key: tuple, value: tuple[float, any]):
+        if key in self._cache:
+            self._cache.move_to_end(key)
+        else:
+            if len(self._cache) >= self._max_size:
+                # 淘汰最旧的 25%
+                evict_count = int(self._max_size * GA_DECODE_CACHE_EVICT)
+                for _ in range(evict_count):
+                    self._cache.popitem(last=False)
+            self._cache[key] = value
+
+    def __contains__(self, key):
+        return key in self._cache
+
+    @property
+    def hit_rate(self) -> float:
+        total = self._hits + self._misses
+        return self._hits / total if total > 0 else 0.0
+
+    def clear(self):
+        self._cache.clear()
+        self._hits = 0
+        self._misses = 0
+
+
 def run_ga(projects, workers, trade_index, mode,
-           target_deadline=None, config=None, seeds=None, seed_ratio=0.3,
+           target_deadline=None, config=None, seeds=None, seed_ratio=GA_SEED_RATIO,
            calendar=None):
-    """V4: 新增 calendar 参数传递给 parallel_sgs"""
+    """V6.1: 新增 LRU 缓存 + 移民策略"""
     if config is None:
         config = GAConfig()
     if config.seed is not None:
@@ -297,8 +354,8 @@ def run_ga(projects, workers, trade_index, mode,
         for d in dep_set:
             rev_deps.setdefault(d, []).append(pid)
 
-    # Decoder result cache: individual tuple -> (fitness, result)
-    _decode_cache: dict[tuple, tuple[float, any]] = {}
+    # V6.1: LRU 解码缓存（替代简单 dict + 大小限制）
+    _decode_cache = LruDecodeCache()
 
     # 并行评估：Windows 用 spawn，需传配置字典重建 calendar
     _use_parallel = (config.pop_size >= 16 and calendar is not None)
@@ -333,8 +390,9 @@ def run_ga(projects, workers, trade_index, mode,
             for i in range(len(pop)):
                 if gen_results[i] is None:
                     ind_key = tuple(pop[i])
-                    if ind_key in _decode_cache:
-                        gen_results[i] = _decode_cache[ind_key]
+                    cached = _decode_cache.get(ind_key)
+                    if cached is not None:
+                        gen_results[i] = cached
                     else:
                         result = parallel_sgs(projects, pop[i], workers, trade_index, calendar)
                         if mode == "min_people":
@@ -350,8 +408,9 @@ def run_ga(projects, workers, trade_index, mode,
         else:
             for ind in pop:
                 ind_key = tuple(ind)
-                if ind_key in _decode_cache:
-                    fit, result = _decode_cache[ind_key]
+                cached = _decode_cache.get(ind_key)
+                if cached is not None:
+                    fit, result = cached
                 else:
                     result = parallel_sgs(projects, ind, workers, trade_index, calendar)
                     if mode == "min_people":
@@ -364,8 +423,7 @@ def run_ga(projects, workers, trade_index, mode,
                             fit = result.makespan * 100
                         else:
                             fit = fitness_min_time(result, len(workers))
-                    if len(_decode_cache) < 5000:
-                        _decode_cache[ind_key] = (fit, result)
+                    _decode_cache.put(ind_key, (fit, result))
                 fitnesses.append(fit)
                 results.append(result)
 
@@ -378,6 +436,15 @@ def run_ga(projects, workers, trade_index, mode,
         else:
             no_improve_gens += 1
         history.append(best_fitness)
+
+        # V6.1: 早熟检测 + 移民策略
+        immigration_trigger = int(config.early_stop_gens * GA_IMMIGRATION_TRIGGER)
+        if no_improve_gens >= immigration_trigger and no_improve_gens < config.early_stop_gens - 3:
+            n_immigrants = max(1, int(config.pop_size * GA_IMMIGRATION_RATIO))
+            if no_improve_gens % 3 == 0:  # 每3代注入一次
+                for i in range(n_immigrants):
+                    immigrant = _make_random_individual(proj_ids, deps, rev_deps)
+                    pop[i] = immigrant
 
         # 🆕 UX优化: 进度回调
         if config.progress_callback:
