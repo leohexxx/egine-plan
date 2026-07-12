@@ -19,12 +19,12 @@ from 调度引擎V6.decoder import ScheduleResult
 # 惩罚系数
 # ============================================================
 P_OVERDUE        = 10000.0   # 超工期惩罚（min_people 用）
-P_CROSS_DAY      = 10.0      # 跨天惩罚
-P_TEAM_SWITCH    = 5.0       # 班组切换惩罚
-P_ZONE_UNFAMILIAR = 20.0     # 作业区不熟悉惩罚
-P_PROJECT_GAP    = 15.0      # 项目插空惩罚
+P_CROSS_DAY      = 4.0       # 跨天惩罚 (每道跨天工序)
+P_TEAM_SWITCH    = 0.0       # 班组切换惩罚 (切换项目是正常操作,不罚)
+P_ZONE_UNFAMILIAR = 4.0      # 作业区不熟悉惩罚 (每单位不熟悉度)
+P_PROJECT_GAP    = 4.0       # 项目插空惩罚 (每次被插入)
 P_IDLE_TIME      = 2.0       # 人员空闲时间惩罚 (每小时)
-P_ZONE_SWITCH    = 8.0       # 跨作业区切换惩罚 (每次)
+P_ZONE_SWITCH    = 4.0       # 跨作业区切换惩罚 (每次)
 
 
 # ============================================================
