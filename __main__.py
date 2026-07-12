@@ -307,7 +307,8 @@ def main():
         # ---- 瓶颈报告 ----
         if result.bottleneck and result.bottleneck.trades:
             print(f"\n--- 瓶颈分析 ---")
-            print(f"   理论最优: {result.bottleneck.theoretical_makespan:.1f}h | "
+            print(f"   资源下界: {result.bottleneck.theoretical_makespan:.1f}h | "
+                  f"DAG下界: {result.bottleneck.dag_lower_bound:.1f}h | "
                   f"实际: {result.bottleneck.actual_makespan:.1f}h | "
                   f"效率: {result.bottleneck.efficiency:.1%}")
             print(f"   首要瓶颈: {result.bottleneck.primary_bottleneck}")
