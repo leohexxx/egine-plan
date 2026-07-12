@@ -1,4 +1,4 @@
-1"""命令行入口 V6: python -m 调度引擎V6"""
+"""命令行入口 V6: python -m 调度引擎V6"""
 import argparse
 import sys
 import os
@@ -178,6 +178,26 @@ def main():
         seed=args.seed,
     )
 
+    # 🆕 UX优化: 非交互模式也显示进度
+    if args.mode != "interactive":
+        import time as _time
+        _last = [0.0]
+        def _cli_progress(gen, max_gens, best_fit, elapsed):
+            if elapsed - _last[0] >= 1.0 or gen >= max_gens:
+                _last[0] = elapsed
+                pct = gen / max_gens if max_gens > 0 else 1
+                bar_w = 25
+                filled = int(bar_w * pct)
+                bar = "█" * filled + "░" * (bar_w - filled)
+                fit_str = f"{best_fit:.1f}h" if best_fit < float('inf') else "—"
+                eta = ""
+                if pct > 0.01 and pct < 1.0:
+                    eta_s = elapsed / pct - elapsed
+                    eta = f" 剩余≈{eta_s:.0f}s"
+                sys.stdout.write(f"\r  [{bar}] {gen}/{max_gens}代  最优:{fit_str}  耗时:{elapsed:.0f}s{eta}   ")
+                sys.stdout.flush()
+        ga_config.progress_callback = _cli_progress
+
     # ================================================================
     # 运行
     # ================================================================
@@ -210,14 +230,16 @@ def main():
             print(f"调度失败 ({mode})")
             continue
 
+        sys.stdout.write("\n")  # 进度条后换行
         print(f"\n{'='*60}")
-        print(f"调度完成 ({mode})")
+        print(f"排程完成 ({mode})")
+        print(f"{'='*60}")
         print(f"   模式: {mode}")
         print(f"   总工期: {result.makespan:.1f}h ({result.makespan/8:.1f}工作天)")
         print(f"   自然天数: {result.total_calendar_days:.1f}天")
         print(f"   工序数: {len(result.step_schedules)}")
         if result.calendar_makespan_end:
-            print(f"   结束时间: {result.calendar_makespan_end}")
+            print(f"   📅 预计完成: {result.calendar_makespan_end}")
 
         # 利用率
         if result.trade_utilization:

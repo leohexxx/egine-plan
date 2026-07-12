@@ -2,7 +2,9 @@
 import random
 import copy
 import math
+import time
 from dataclasses import dataclass
+from typing import Callable, Optional
 from 调度引擎V6.models import Project, Worker
 from 调度引擎V6.decoder import parallel_sgs, ScheduleResult
 from 调度引擎V6.fitness import (
@@ -266,6 +268,9 @@ class GAConfig:
     elite_ratio: float = 0.1
     early_stop_gens: int = 40
     seed: int | None = None
+    # 🆕 UX优化: 进度回调
+    progress_callback: Optional[Callable[[int, int, float, float], None]] = None
+    # callback(generation, max_gens, best_fitness, elapsed_seconds)
 
 
 def run_ga(projects, workers, trade_index, mode,
@@ -299,6 +304,8 @@ def run_ga(projects, workers, trade_index, mode,
     _use_parallel = (config.pop_size >= 16 and calendar is not None)
     _cal_config = (calendar.config if calendar else None)
     _base_date = (calendar.base_date.strftime('%Y-%m-%d') if calendar else None)
+
+    t_start = time.time()
 
     for gen in range(config.max_gens):
         fitnesses = []
@@ -371,6 +378,11 @@ def run_ga(projects, workers, trade_index, mode,
         else:
             no_improve_gens += 1
         history.append(best_fitness)
+
+        # 🆕 UX优化: 进度回调
+        if config.progress_callback:
+            config.progress_callback(gen + 1, config.max_gens, best_fitness,
+                                     time.time() - t_start)
 
         if no_improve_gens >= config.early_stop_gens:
             break

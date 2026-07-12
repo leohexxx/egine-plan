@@ -69,7 +69,13 @@ def read_excel(filepath: str) -> list[Project]:
 
     # V6 输入校验: 至少需要基本信息 Sheet
     if not wb.sheetnames:
-        raise ValueError(f"Excel 文件无 Sheet: {filepath}")
+        raise ValueError(
+            f"Excel 文件为空（无任何 Sheet）: {filepath}\n"
+            f"请使用标准模板准备数据。模板应包含以下 Sheet:\n"
+            f"  Sheet1: 基本信息\n"
+            f"  Sheet2: 工种投入\n"
+            f"  Sheet3: 工时工序 (V6格式需20列，含'是否可打断*')"
+        )
 
     projects: dict[str, Project] = {}
 
@@ -110,6 +116,22 @@ def read_excel(filepath: str) -> list[Project]:
     # Sheet 3: 工时工序
     if len(wb.sheetnames) >= 4:
         ws_steps = wb[wb.sheetnames[3]]
+
+        # 🆕 V6→V7 UX: 版本检测——V5格式(19列) vs V6格式(20列)
+        step_cols = ws_steps.max_column
+        if step_cols < 19:
+            logger.warning(
+                f"工时工序Sheet仅{step_cols}列，可能为旧版格式。"
+                f"V6需要至少19列(V5兼容)或20列(含'是否可打断*')。"
+            )
+        elif step_cols == 19:
+            logger.warning(
+                "检测到V5格式(19列)——缺少第10列'是否可打断*'。\n"
+                "  所有工序将默认设为'可打断'(True)。\n"
+                "  如需精确控制，请在Col10添加'是否可打断*'列升级为V6格式(20列)。"
+            )
+        elif step_cols >= 20:
+            logger.info(f"检测到V6格式({step_cols}列)，将读取'是否可打断*'字段。")
         step_id_counter = 0
         for row_idx in range(2, ws_steps.max_row + 1):
             proj_id = clean_value(ws_steps.cell(row=row_idx, column=1).value, str)
