@@ -3,7 +3,7 @@
 
 V5→V6 变更:
   - Step 新增 splittable 字段（从 Excel "是否可打断*" 读取）
-  - Project.deadline → Project.critical_path_hours（命名修正，保留 deadline property 兼容）
+  - Project.deadline → Project.critical_path_hours（V6.1 已移除向下兼容 property）
   - ScheduleResult 新增 effort_makespan（双轨 makespan）
   - WorkerState.free_from → occupied_intervals: list[(start, end)]
 """

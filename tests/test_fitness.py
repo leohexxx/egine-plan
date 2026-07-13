@@ -108,5 +108,6 @@ class TestFitnessMinTime:
         result.trade_utilization = {"QG-钳工": 1.5}  # 150% 过载
         result.step_schedules[("P1", 1)] = make_schedule_entry("P1", 1, 8.0, 10.0)
         fit = fitness_min_time(result)
-        # 过载惩罚 = (1.5 - 1.0) * 50000 = 25000
-        assert fit >= 100.0 + 25000.0
+        # V6.1: 阶梯式过载惩罚 (1.5-1.0=50% excess)
+        #   10%*500 + 10%*5000 + 30%*50000 = 1,555,000
+        assert fit >= 100.0 + 100000.0  # 保守下界

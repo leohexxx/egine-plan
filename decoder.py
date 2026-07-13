@@ -724,6 +724,7 @@ def parallel_sgs(
             assigned_names=assigned,
             zone_penalties=zone_penalties,
             penetrates_off_hours=cannot_split,
+            is_overtime=cannot_split,       # 兼容旧字段，与 penetrates_off_hours 保持同步
             work_slots=(
                 [(calendar.get_date_from_timestamp(s), calendar.get_date_from_timestamp(e))
                  for s, e in occupy_intervals]
