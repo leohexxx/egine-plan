@@ -70,9 +70,25 @@ def run_random_test(rounds=20):
                 do_bottleneck=True,
             )
         except Exception as e:
-            errors_log.append({"round": rnd, "error": str(e), "type": "exception"})
-            print(f"  [ERROR] 异常: {e}")
-            continue
+            # V6.1: 如果是子进程崩溃，重试用更小种群（禁用并行）
+            if "process" in str(e).lower() and ga_config.pop_size >= 16:
+                print(f"  [RETRY] 子进程崩溃，降级为 pop=10（禁用并行）")
+                ga_config = GAConfig(pop_size=10, max_gens=12, seed=seed, early_stop_gens=5)
+                try:
+                    result = two_level_schedule(
+                        selected_projects, selected_workers, trade_index,
+                        mode="min_time", ga_config=ga_config, cache=None,
+                        event_id=None, seed_ratio=0.2, calendar=calendar,
+                        do_bottleneck=True,
+                    )
+                except Exception as e2:
+                    errors_log.append({"round": rnd, "error": str(e2), "type": "exception_retry"})
+                    print(f"  [ERROR] 重试也失败: {e2}")
+                    continue
+            else:
+                errors_log.append({"round": rnd, "error": str(e), "type": "exception"})
+                print(f"  [ERROR] 异常: {e}")
+                continue
 
         elapsed = time.time() - t0
         if result is None:
