@@ -46,15 +46,38 @@ def run_random_test(rounds=20):
         n_projects = random.randint(30, 50)
         n_workers = random.randint(15, 25)
 
-        selected_projects = random.sample(all_projects, min(n_projects, len(all_projects)))
-        selected_workers = random.sample(all_workers, min(n_workers, len(all_workers)))
+        # 🆕 V6.1: 保证人员工种至少覆盖项目所需工种的 80%
+        max_retries = 10
+        for retry in range(max_retries):
+            selected_projects = random.sample(all_projects, min(n_projects, len(all_projects)))
+            selected_workers = random.sample(all_workers, min(n_workers, len(all_workers)))
+
+            # 收集项目所需的所有工种
+            needed_trades: set[str] = set()
+            for p in selected_projects:
+                for s in p.steps:
+                    for wa in s.workers:
+                        needed_trades.add(wa.trade)
+            # 收集人员所覆盖的工种
+            worker_trades: set[str] = set()
+            for w in selected_workers:
+                worker_trades.update(w.trades)
+            # 检查覆盖率
+            if needed_trades:
+                covered = needed_trades & worker_trades
+                coverage = len(covered) / len(needed_trades)
+                if coverage >= 0.8 or retry == max_retries - 1:
+                    break
+            else:
+                break
 
         trade_index = build_worker_trade_index(selected_workers)
         selected_steps = sum(len(p.steps) for p in selected_projects)
 
         print(f"\n--- Round {rnd}/{rounds} ---")
         print(f"  项目: {len(selected_projects)}个, 工序: {selected_steps}道, "
-              f"人员: {len(selected_workers)}人, 工种: {len(trade_index)}")
+              f"人员: {len(selected_workers)}人, 工种: {len(trade_index)}, "
+              f"工种覆盖: {len(covered)}/{len(needed_trades)}")
 
         calendar = WorkingCalendar(CALENDAR_DEFAULT_CONFIG, base_date="2026-06-19")
         ga_config = GAConfig(pop_size=15, max_gens=15, seed=seed, early_stop_gens=8)
@@ -102,8 +125,9 @@ def run_random_test(rounds=20):
             if s.start >= s.end:
                 violations.append(f"{key}: start({s.start:.1f})>=end({s.end:.1f})")
 
-        # 检查工序完整性
+        # 工序完整性检查
         sched_steps = len(result.step_schedules)
+        completion = sched_steps / selected_steps if selected_steps > 0 else 1.0
 
         # 检查 makespan 合理性
         min_duration = min(s.duration for p in selected_projects for s in p.steps) if selected_steps > 0 else 1
@@ -113,9 +137,15 @@ def run_random_test(rounds=20):
         eff = result.bottleneck.efficiency if result.bottleneck else 0
         eff_ok = 0 < eff <= 1.0
 
-        status = "OK" if len(violations) == 0 and makespan_ok and eff_ok else "WARN"
+        # 状态分级
         if len(violations) > 0:
             status = "FAIL"
+        elif completion < 0.85:
+            status = "WARN"  # 工序缺漏 > 15%，可能工种覆盖不足
+        elif not makespan_ok or not eff_ok:
+            status = "WARN"
+        else:
+            status = "OK"
 
         log_entry = {
             "round": rnd, "seed": seed,
