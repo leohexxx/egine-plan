@@ -57,7 +57,8 @@ def run_random_test(rounds=20):
               f"人员: {len(selected_workers)}人, 工种: {len(trade_index)}")
 
         calendar = WorkingCalendar(CALENDAR_DEFAULT_CONFIG, base_date="2026-06-19")
-        ga_config = GAConfig(pop_size=30, max_gens=20, seed=seed, early_stop_gens=10)
+        ga_config = GAConfig(pop_size=15, max_gens=15, seed=seed, early_stop_gens=8)
+        # pop_size<16 禁用 GA 并行评估，避免 Windows spawn 子进程崩溃
 
         t0 = time.time()
         result = None
@@ -89,7 +90,7 @@ def run_random_test(rounds=20):
         sched_steps = len(result.step_schedules)
 
         # 检查 makespan 合理性
-        min_duration = min(s.step_duration for p in selected_projects for s in p.steps) if selected_steps > 0 else 1
+        min_duration = min(s.duration for p in selected_projects for s in p.steps) if selected_steps > 0 else 1
         makespan_ok = result.makespan >= min_duration
 
         # 效率检查

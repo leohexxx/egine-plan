@@ -369,42 +369,49 @@ def run_ga(projects, workers, trade_index, mode,
         results = []
 
         if _use_parallel:
-            from concurrent.futures import ProcessPoolExecutor, as_completed
-            # 打包参数（模块级函数 + 可序列化参数）
-            mp_args = [
-                (ind, projects, workers, trade_index, _cal_config, _base_date,
-                 mode, target_deadline, best_fitness)
-                for ind in pop
-            ]
-            with ProcessPoolExecutor(max_workers=min(8, config.pop_size)) as executor:
-                futures = {executor.submit(_eval_individual, a): i
-                          for i, a in enumerate(mp_args)}
-                gen_results = [None] * len(pop)
-                for future in as_completed(futures):
-                    i = futures[future]
-                    try:
-                        gen_results[i] = future.result(timeout=60)
-                    except Exception:
-                        gen_results[i] = None
-            # 串行回填失败项
-            for i in range(len(pop)):
-                if gen_results[i] is None:
-                    ind_key = tuple(pop[i])
-                    cached = _decode_cache.get(ind_key)
-                    if cached is not None:
-                        gen_results[i] = cached
-                    else:
-                        result = parallel_sgs(projects, pop[i], workers, trade_index, calendar)
-                        if mode == "min_people":
-                            p = build_resource_profile(result)
-                            fit = fitness_min_people(
-                                result, target_deadline or result.makespan, len(workers))
+            try:
+                from concurrent.futures import ProcessPoolExecutor, as_completed
+                mp_args = [
+                    (ind, projects, workers, trade_index, _cal_config, _base_date,
+                     mode, target_deadline, best_fitness)
+                    for ind in pop
+                ]
+                with ProcessPoolExecutor(max_workers=min(GA_PARALLEL_MAX_WORKERS, config.pop_size)) as executor:
+                    futures = {executor.submit(_eval_individual, a): i
+                              for i, a in enumerate(mp_args)}
+                    gen_results = [None] * len(pop)
+                    for future in as_completed(futures):
+                        i = futures[future]
+                        try:
+                            gen_results[i] = future.result(timeout=60)
+                        except Exception:
+                            gen_results[i] = None
+                # 串行回填失败项
+                for i in range(len(pop)):
+                    if gen_results[i] is None:
+                        ind_key = tuple(pop[i])
+                        cached = _decode_cache.get(ind_key)
+                        if cached is not None:
+                            gen_results[i] = cached
                         else:
-                            fit = fitness_min_time(result, len(workers))
-                        gen_results[i] = (fit, result)
-            for fit, r in gen_results:
-                fitnesses.append(fit)
-                results.append(r)
+                            result = parallel_sgs(projects, pop[i], workers, trade_index, calendar)
+                            if mode == "min_people":
+                                p = build_resource_profile(result)
+                                fit = fitness_min_people(
+                                    result, target_deadline or result.makespan, len(workers))
+                            else:
+                                fit = fitness_min_time(result, len(workers))
+                            gen_results[i] = (fit, result)
+                for fit, r in gen_results:
+                    fitnesses.append(fit)
+                    results.append(r)
+            except Exception:
+                # Windows spawn 子进程崩溃时回退到串行评估
+                _use_parallel = False
+                # 继续执行下面的 else 分支（串行评估）
+            else:
+                # 并行成功，跳过串行评估
+                continue
         else:
             for ind in pop:
                 ind_key = tuple(ind)
