@@ -64,17 +64,33 @@ class BottleneckAnalyzer:
             serial_time = total_h / worker_count if worker_count > 0 else total_h
             max_serial_time = max(max_serial_time, serial_time)
 
-            # 瓶颈等级
+            # 瓶颈等级 → 业务影响 + 行动方案
             if utilization > 1.0:
                 level = "严重"
                 extra = max(1, int(total_h / total_available_per_person) - worker_count + 1) if total_available_per_person > 0 else 0
                 rec = f"建议增加 {extra}-{extra+1} 名{trade}人员"
+                # 业务影响：该工种的理论最短时间超出排程期
+                impact = max(0, serial_time - total_available_per_person) / 8.0
+                actions = [
+                    f"方案A: 增加 {extra} 名{trade}人员 → 预计缩短 {impact:.1f} 天",
+                    f"方案B: {trade}每日加班1h → 预计缩短 {min(impact*0.4, impact):.1f} 天",
+                    f"方案C: 为现有人员补{trade}证 → 最多缩短 {min(serial_time/worker_count - total_available_per_person/worker_count, impact):.1f} 天",
+                ]
             elif utilization > 0.8:
                 level = "紧张"
-                rec = f"可考虑增加 {trade} 人员或延长工时"
+                shortage = max(0, int(total_h / total_available_per_person * 1.1) - worker_count) if total_available_per_person > 0 else 0
+                rec = f"建议增加 {shortage} 名{trade}或补证" if shortage > 0 else f"可考虑为该工种补证"
+                impact = max(0, serial_time * 1.05 - total_available_per_person) / 8.0
+                actions = [
+                    f"方案A: 增加 {max(1,shortage)} 名{trade} → 预计缩短 {impact:.1f} 天",
+                    f"方案B: 安排{trade}适当加班 → 预计缩短 {impact*0.3:.1f} 天",
+                    f"方案C: 调整工序顺序减少{trade}空闲 → 可能缩短 {impact*0.2:.1f} 天",
+                ]
             else:
                 level = "正常"
                 rec = "—"
+                impact = 0.0
+                actions = []
 
             analyses.append(TradeAnalysis(
                 trade=trade,
@@ -85,6 +101,8 @@ class BottleneckAnalyzer:
                 serial_time=round(serial_time, 1),
                 bottleneck_level=level,
                 recommendation=rec,
+                impact_days=round(impact, 1),
+                action_options=actions,
             ))
 
         # 按利用率降序

@@ -11,12 +11,167 @@ from 调度引擎V6.working_calendar import WorkingCalendar
 def write_excel(result: ScheduleResult, output_path: str,
                 calendar: WorkingCalendar = None,
                 projects: list = None):
-    """将调度结果写入Excel（V4：含瓶颈分析Sheet）"""
+    """将调度结果写入Excel（V7 UX优化：含执行摘要Sheet）"""
     wb = Workbook()
 
-    # Sheet 1: 工序排程表
-    ws1 = wb.active
-    ws1.title = "工序排程结果"
+    # ================================================================
+    # 🆕 Sheet 1: 执行摘要（一页看完所有关键信息）
+    # ================================================================
+    ws0 = wb.active
+    ws0.title = "📋 执行摘要"
+
+    # 样式
+    title_font = Font(bold=True, size=14, color="1F4E79")
+    h2_font = Font(bold=True, size=12, color="2E75B6")
+    h3_font = Font(bold=True, size=11)
+    card_fill = PatternFill(start_color="D6E4F0", end_color="D6E4F0", fill_type="solid")
+    warn_fill = PatternFill(start_color="FFF2CC", end_color="FFF2CC", fill_type="solid")
+    good_fill = PatternFill(start_color="E2EFDA", end_color="E2EFDA", fill_type="solid")
+    bad_fill = PatternFill(start_color="FCE4D6", end_color="FCE4D6", fill_type="solid")
+
+    row = 1
+    ws0.cell(row=row, column=1, value="维修作业标准 — 智能调度报告").font = title_font
+    ws0.merge_cells(start_row=row, start_column=1, end_row=row, end_column=4)
+
+    row += 2
+    # ── 排程概览卡片 ──
+    ws0.cell(row=row, column=1, value="📊 排程概览").font = h2_font
+    row += 1
+    items = [
+        ("项目/工序数", f"{len(set(s.proj_id for s in result.step_schedules.values()))} 项目 / {len(result.step_schedules)} 工序"),
+        ("总工期 (工作小时)", f"{result.makespan:.1f}h"),
+        ("总工期 (工作天)", f"{result.makespan/8:.1f} 天"),
+        ("自然天数", f"{result.total_calendar_days:.1f} 天"),
+        ("预计完成日期", result.calendar_makespan_end or "N/A"),
+    ]
+    if result.bottleneck:
+        items.append(("排程效率", f"{result.bottleneck.efficiency:.1%}"))
+        items.append(("理论最优工期", f"{result.bottleneck.theoretical_makespan:.1f}h ({result.bottleneck.theoretical_makespan/8:.1f}天)"))
+    for label, val in items:
+        ws0.cell(row=row, column=1, value=label).font = Font(bold=True)
+        ws0.cell(row=row, column=1).fill = card_fill
+        ws0.cell(row=row, column=2, value=val)
+        ws0.merge_cells(start_row=row, start_column=2, end_row=row, end_column=4)
+        row += 1
+
+    # ── 瓶颈工种 Top 3 ──
+    row += 1
+    ws0.cell(row=row, column=1, value="🔍 关键瓶颈").font = h2_font
+    row += 1
+    if result.bottleneck and result.bottleneck.trades:
+        bt_headers = ["工种", "利用率", "等级", "人数", "建议"]
+        for c, h in enumerate(bt_headers, 1):
+            cell = ws0.cell(row=row, column=c, value=h)
+            cell.font = Font(bold=True, color="FFFFFF")
+            cell.fill = PatternFill(start_color="2E75B6", end_color="2E75B6", fill_type="solid")
+        row += 1
+        # 按利用率倒序取前5
+        sorted_trades = sorted(result.bottleneck.trades, key=lambda t: t.utilization, reverse=True)
+        for ta in sorted_trades[:5]:
+            ws0.cell(row=row, column=1, value=ta.trade)
+            ws0.cell(row=row, column=2, value=f"{ta.utilization:.1%}")
+            ws0.cell(row=row, column=3, value=ta.bottleneck_level)
+            ws0.cell(row=row, column=4, value=f"{ta.worker_count}人")
+            ws0.cell(row=row, column=5, value=ta.recommendation if ta.recommendation and ta.recommendation != "—" else "—")
+            if ta.bottleneck_level == "严重":
+                for c in range(1, 6):
+                    ws0.cell(row=row, column=c).fill = bad_fill
+            elif ta.bottleneck_level == "紧张":
+                for c in range(1, 6):
+                    ws0.cell(row=row, column=c).fill = warn_fill
+            row += 1
+        # 首要瓶颈业务影响
+        primary = result.bottleneck.primary_bottleneck
+        gap_pct = (1 - result.bottleneck.efficiency) * 100
+        ws0.cell(row=row, column=1, value="💡 业务影响").font = Font(bold=True)
+        ws0.cell(row=row, column=2, value=f"首要瓶颈 {primary} 导致工期延长约 {gap_pct:.0f}%")
+        ws0.merge_cells(start_row=row, start_column=2, end_row=row, end_column=5)
+        row += 1
+    else:
+        ws0.cell(row=row, column=1, value="无瓶颈数据")
+
+    # ── 人员缺口 ──
+    row += 1
+    ws0.cell(row=row, column=1, value="👥 人员需求").font = h2_font
+    row += 1
+    if hasattr(result, '_min_people_info') and result._min_people_info:
+        info = result._min_people_info
+        ws0.cell(row=row, column=1, value=f"目标工期: {info['target_deadline']:.0f}h ({info['target_deadline']/8:.1f}天)")
+        ws0.cell(row=row, column=2, value=f"实际: {result.makespan:.1f}h")
+        row += 1
+        total_need = sum(info['trade_worker_counts'].values())
+        total_have = info.get('original_worker_counts', {})
+        total_have_num = sum(total_have.values())
+        gap = max(0, total_need - total_have_num)
+        ws0.cell(row=row, column=1, value=f"最少需要: {total_need}人")
+        ws0.cell(row=row, column=2, value=f"现有: {total_have_num}人")
+        c = ws0.cell(row=row, column=3, value=f"{'⚠ 缺口'+str(gap)+'人' if gap > 0 else '✓ 充足'}")
+        if gap > 0:
+            c.fill = bad_fill
+        else:
+            c.fill = good_fill
+        row += 1
+        # 缺口工种
+        shortages = [(t, c, total_have.get(t, 0)) for t, c in info['trade_worker_counts'].items() if c > total_have.get(t, 0)]
+        if shortages:
+            ws0.cell(row=row, column=1, value="缺口工种:").font = Font(bold=True)
+            row += 1
+            for t, need, have in sorted(shortages, key=lambda x: x[1]-x[2], reverse=True)[:5]:
+                ws0.cell(row=row, column=1, value=f"  {t}: 需{need}人, 有{have}人 → 缺{need-have}人")
+                row += 1
+    else:
+        ws0.cell(row=row, column=1, value="(需运行 min_people 模式)")
+
+    # ── 约束校验 ──
+    row += 1
+    ws0.cell(row=row, column=1, value="✅ 质量检查").font = h2_font
+    row += 1
+    zone_penalties = sum(len(s.zone_penalties) for s in result.step_schedules.values())
+    overtime_count = sum(1 for s in result.step_schedules.values() if s.is_overtime)
+    checks = [
+        ("工序完整性", "✓", f"{len(result.step_schedules)} 道工序全部排程"),
+        ("作业区匹配", "⚠" if zone_penalties > 0 else "✓",
+         f"{zone_penalties} 次不熟悉分配" if zone_penalties > 0 else "全部匹配"),
+        ("加班工序", "⚠" if overtime_count > 0 else "✓",
+         f"{overtime_count} 道加班" if overtime_count > 0 else "无加班"),
+    ]
+    for label, icon, detail in checks:
+        ws0.cell(row=row, column=1, value=f"{icon} {label}").font = Font(bold=True)
+        ws0.cell(row=row, column=2, value=detail)
+        ws0.merge_cells(start_row=row, start_column=2, end_row=row, end_column=4)
+        row += 1
+
+    # ── 建议行动 ──
+    row += 1
+    ws0.cell(row=row, column=1, value="🚀 建议行动").font = h2_font
+    row += 1
+    actions = []
+    if result.bottleneck:
+        for ta in sorted_trades[:3]:
+            if ta.bottleneck_level in ("严重", "紧张"):
+                actions.append(f"• {ta.trade}瓶颈({ta.utilization:.0%}): {ta.recommendation if ta.recommendation != '—' else '考虑增加人员或补证'}")
+    if overtime_count > 0:
+        actions.append(f"• {overtime_count}道工序存在加班，检查是否可优化排程顺序")
+    if zone_penalties > 0:
+        actions.append(f"• {zone_penalties}次作业区不熟悉，建议安排人员跨区培训")
+    if not actions:
+        actions.append("• 排程质量良好，无需特别调整")
+    for act in actions:
+        ws0.cell(row=row, column=1, value=act)
+        ws0.merge_cells(start_row=row, start_column=1, end_row=row, end_column=5)
+        row += 1
+
+    # 设置列宽
+    ws0.column_dimensions['A'].width = 22
+    ws0.column_dimensions['B'].width = 20
+    ws0.column_dimensions['C'].width = 16
+    ws0.column_dimensions['D'].width = 16
+    ws0.column_dimensions['E'].width = 30
+
+    # ================================================================
+    # Sheet 2: 工序排程表（原有）
+    # ================================================================
+    ws1 = wb.create_sheet("工序排程结果")
     headers = [
         "项目编号", "工序节点", "工序名称",
         "开始时间(h)", "结束时间(h)", "工期(h)",

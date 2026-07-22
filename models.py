@@ -149,6 +149,9 @@ class TradeAnalysis:
     serial_time: float = 0.0
     bottleneck_level: str = "正常"
     recommendation: str = ""
+    # 🆕 V7 UX: 业务影响和行动方案
+    impact_days: float = 0.0          # 该瓶颈导致的工期延长（天）
+    action_options: list[str] = field(default_factory=list)  # 可选行动方案
 
 
 @dataclass

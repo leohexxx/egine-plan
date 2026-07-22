@@ -173,9 +173,16 @@ class InteractiveSession:
         self._cert_report = None
         self._last_sim_result = None  # 缓存最近模拟结果用于对比
 
+        # 🆕 V7: 运行历史 (task #15)
+        self._run_history: list[dict] = []
+
         # 输出目录
         self.output_dir = Path(proj_file).parent / "测试文件夹"
         self.output_dir.mkdir(exist_ok=True)
+
+        # ── 新手向导 (task #12) ──
+        if not self.min_time_result:
+            self._first_run_wizard()
 
     # ═══════════════════════════════════════════════════════
     # 数据校验
@@ -225,6 +232,10 @@ class InteractiveSession:
                 self._cmd_output()
             elif choice in ("6", "+"):
                 self._cmd_increase_ga()
+            elif choice in ("7", "h"):
+                self._cmd_history()
+            elif choice in ("8", "w"):
+                self._cmd_calendar_config()
             elif choice in ("0", "q"):
                 print(f"\n  感谢使用调度引擎 V7！")
                 break
@@ -251,6 +262,8 @@ class InteractiveSession:
         print(f"  [4] {_bold('持证推荐')}       — 模拟补证 & 方案对比")
         print(f"  [5] {_bold('输出结果')}       — 导出 Excel / 甘特图 JSON")
         print(f"  [6] {_bold('加大精度重排')}   — 用更大 GA 参数重新计算")
+        print(f"  [7] {_bold('运行历史')}       — 查看/对比历史运行记录")
+        print(f"  [8] {_bold('配置工作日历')}   — 修改工作时段")
         print(f"  [0] 退出")
         print(f"{_SEP2}")
 
@@ -304,6 +317,8 @@ class InteractiveSession:
 
         # 显示结果摘要
         self._show_min_time_summary()
+        # 🆕 自动保存运行历史
+        self._save_run(f"min_time (种群{self.ga_config.pop_size})")
 
     def _show_min_time_summary(self):
         r = self.min_time_result
@@ -395,6 +410,7 @@ class InteractiveSession:
         sys.stdout.write("\n")
 
         self._show_min_people_summary()
+        self._save_run(f"min_people (目标{target_days:.0f}天)")
         self._min_people_actions()
 
     def _show_min_people_summary(self):
@@ -516,17 +532,29 @@ class InteractiveSession:
               f"({br.actual_makespan/8:.1f} 天)")
         print(f"  排程效率:     {_bold(f'{br.efficiency:.1%}')}")
         print(f"  首要瓶颈:     {_bold(br.primary_bottleneck)}")
-        print(f"\n  {'工种':12s} {'需求':>6s} {'人数':>5s} {'可用':>6s} "
-              f"{'利用率':>7s} {'等级':>4s}  建议")
-        print(f"  {'─'*60}")
+        gap_pct = (1 - br.efficiency) * 100
+        print(f"  💡 业务影响:  {_yellow(f'瓶颈导致工期延长约 {gap_pct:.0f}%')}")
+        print(f"\n  {'工种':12s} {'需求':>6s} {'人数':>5s} {'利用率':>7s} {'等级':>4s}  建议")
+        print(f"  {'─'*65}")
 
         for ta in br.trades:
             util = r.trade_utilization.get(ta.trade, ta.utilization)
             icon = _status_icon(ta.bottleneck_level)
             rec = ta.recommendation if ta.recommendation and ta.recommendation != "—" else ""
             print(f"  {icon} {ta.trade:10s} {ta.total_hours:6.0f}h "
-                  f"{ta.worker_count:5d}人 {ta.available_hours:6.0f}h "
-                  f"{util:6.1%} {ta.bottleneck_level:4s}  {rec}")
+                  f"{ta.worker_count:5d}人 {util:6.1%} {ta.bottleneck_level:4s}  {rec}")
+            # 🆕 显示行动方案
+            if ta.action_options:
+                for opt in ta.action_options[:2]:
+                    print(f"         {opt}")
+
+        # 顶部瓶颈展开
+        if br.trades:
+            top_bn = br.trades[0]
+            if top_bn.action_options:
+                print(f"\n  {_bold('🚀 推荐行动 (针对首要瓶颈 {})'.format(top_bn.trade))}")
+                for opt in top_bn.action_options:
+                    print(f"     {opt}")
 
         print(f"  {_SEP}")
 
@@ -780,6 +808,187 @@ class InteractiveSession:
         self._last_sim_result = None
         print(f"\n  {_green('✓')} 参数已更新 → 种群={self.ga_config.pop_size}, 代数={self.ga_config.max_gens}")
         print(f"  请重新运行排程分析 [1] 或人员规划 [2]")
+
+    # ═══════════════════════════════════════════════════════
+    # [7] 运行历史 (task #15)
+    # ═══════════════════════════════════════════════════════
+
+    def _save_run(self, label: str):
+        """保存当前运行结果到历史"""
+        entry = {"time": datetime.now().strftime("%H:%M:%S"), "label": label, "ga_pop": self.ga_config.pop_size, "ga_gens": self.ga_config.max_gens}
+        if self.min_time_result:
+            entry["mt_makespan"] = self.min_time_result.makespan
+            entry["mt_end"] = self.min_time_result.calendar_makespan_end
+        if self.min_people_result:
+            entry["mp_deadline"] = self.min_people_result.target_deadline
+            entry["mp_total"] = sum(self.min_people_result.trade_worker_counts.values())
+        self._run_history.append(entry)
+
+    def _cmd_history(self):
+        """查看运行历史"""
+        if not self._run_history:
+            print(f"\n  {_yellow('⚠')} 暂无运行历史。请在排程后自动保存。")
+            return
+
+        print(f"\n  {_SEP}")
+        print(f"  {_bold('📜 运行历史')} ({len(self._run_history)} 条)")
+        print(f"  {_SEP}")
+        for i, entry in enumerate(self._run_history):
+            mt_str = f"工期{entry.get('mt_makespan',0):.0f}h" if 'mt_makespan' in entry else "—"
+            end_str = entry.get('mt_end', '')
+            mp_str = f"目标{entry.get('mp_deadline',0)/8:.1f}天" if 'mp_deadline' in entry else "—"
+            print(f"  [{i+1}] {entry['time']} {entry['label']} | {mt_str} {end_str} | {mp_str} | GA({entry['ga_pop']}/{entry['ga_gens']})")
+
+        print(f"\n  [C] 对比最近两次  [D] 对比指定两次 (格式: 1 2)  [X] 返回")
+        choice = input("> ").strip().upper()
+        if choice == "C" and len(self._run_history) >= 2:
+            self._compare_runs(-2, -1)
+        elif choice == "D":
+            try:
+                parts = input("  输入序号 (如 1 2): ").strip().split()
+                a, b = int(parts[0]) - 1, int(parts[1]) - 1
+                self._compare_runs(a, b)
+            except (ValueError, IndexError):
+                print(f"  {_yellow('?')} 无效")
+
+    def _compare_runs(self, idx_a, idx_b):
+        """对比两次运行"""
+        a, b = self._run_history[idx_a], self._run_history[idx_b]
+        print(f"\n  {_SEP}")
+        print(f"  {_bold('📊 运行对比')}")
+        print(f"  {_SEP}")
+        fields = [
+            ("标签", a['label'], b['label']),
+            ("GA参数", f"种群{a['ga_pop']}/代{a['ga_gens']}", f"种群{b['ga_pop']}/代{b['ga_gens']}"),
+        ]
+        if 'mt_makespan' in a and 'mt_makespan' in b:
+            diff = a['mt_makespan'] - b['mt_makespan']
+            fields.append(("min_time工期", f"{a['mt_makespan']:.1f}h", f"{b['mt_makespan']:.1f}h (差{diff:+.1f}h)"))
+        if 'mp_total' in a and 'mp_total' in b:
+            diff = a['mp_total'] - b['mp_total']
+            fields.append(("min_people人数", f"{a['mp_total']}人", f"{b['mp_total']}人 (差{diff:+d})"))
+        for label, va, vb in fields:
+            print(f"  {label:16s} | {va:28s} | {vb}")
+
+    # ═══════════════════════════════════════════════════════
+    # [8] 工作日历配置 (task #14)
+    # ═══════════════════════════════════════════════════════
+
+    def _cmd_calendar_config(self):
+        """问答式工作日历配置"""
+        print(f"\n  {_SEP}")
+        print(f"  {_bold('📅 工作日历配置')}")
+        print(f"  {_SEP}")
+        print(f"  当前: 周一至五 08:00-12:00, 14:00-18:00, 周末休息")
+        print(f"\n  预设方案:")
+        print(f"  [1] 标准 8h (当前)")
+        print(f"  [2] 996 (09:00-21:00, 周一到周六)")
+        print(f"  [3] 弹性 8h (自由安排午休)")
+        print(f"  [4] 自定义")
+        print(f"  [X] 返回")
+
+        choice = input("> ").strip()
+        if choice == "1":
+            pass  # already default
+        elif choice == "2":
+            self._set_calendar("996")
+        elif choice == "3":
+            self._set_calendar("flex")
+        elif choice == "4":
+            self._custom_calendar()
+        elif choice in ("X", "x", ""):
+            return
+        else:
+            print(f"  {_yellow('?')} 无效")
+
+    def _set_calendar(self, preset):
+        """设置日历预设"""
+        configs = {
+            "996": {
+                "default": {
+                    "Monday": [["09:00", "12:00"], ["13:00", "18:00"], ["19:00", "21:00"]],
+                    "Tuesday": [["09:00", "12:00"], ["13:00", "18:00"], ["19:00", "21:00"]],
+                    "Wednesday": [["09:00", "12:00"], ["13:00", "18:00"], ["19:00", "21:00"]],
+                    "Thursday": [["09:00", "12:00"], ["13:00", "18:00"], ["19:00", "21:00"]],
+                    "Friday": [["09:00", "12:00"], ["13:00", "18:00"], ["19:00", "21:00"]],
+                    "Saturday": [["09:00", "12:00"], ["13:00", "18:00"], ["19:00", "21:00"]],
+                    "Sunday": [],
+                }, "overtime_threshold": 4, "overrides": {},
+            },
+            "flex": {
+                "default": {
+                    "Monday": [["08:00", "12:00"], ["14:00", "18:00"]],
+                    "Tuesday": [["08:00", "12:00"], ["14:00", "18:00"]],
+                    "Wednesday": [["08:00", "12:00"], ["14:00", "18:00"]],
+                    "Thursday": [["08:00", "12:00"], ["14:00", "18:00"]],
+                    "Friday": [["08:00", "12:00"], ["14:00", "18:00"]],
+                    "Saturday": [["08:00", "12:00"]],
+                    "Sunday": [],
+                }, "overtime_threshold": 4, "overrides": {},
+            },
+        }
+        cfg = configs.get(preset)
+        if cfg:
+            self.calendar = WorkingCalendar(cfg, base_date=self.base_date)
+            # Clear results since calendar changed
+            self.min_time_result = None
+            self.min_people_result = None
+            print(f"  {_green('✓')} 日历已更新，请重新运行排程")
+        else:
+            print(f"  {_yellow('?')} 未知预设")
+
+    def _custom_calendar(self):
+        """自定义工作时段"""
+        print(f"\n  自定义工作时段（留空使用默认）:")
+        try:
+            start = input("  上午开始 (默认08:00): ").strip() or "08:00"
+            end_am = input("  上午结束 (默认12:00): ").strip() or "12:00"
+            start_pm = input("  下午开始 (默认14:00): ").strip() or "14:00"
+            end_pm = input("  下午结束 (默认18:00): ").strip() or "18:00"
+            sat = input("  周六工作? (y/N): ").strip().lower()
+            sun = input("  周日工作? (y/N): ").strip().lower()
+
+            slots = [[start, end_am], [start_pm, end_pm]]
+            schedule = {d: slots for d in ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]}
+            if sat == "y":
+                schedule["Saturday"] = slots
+            else:
+                schedule["Saturday"] = []
+            if sun == "y":
+                schedule["Sunday"] = slots
+            else:
+                schedule["Sunday"] = []
+
+            cfg = {"default": schedule, "overtime_threshold": 4, "overrides": {}}
+            self.calendar = WorkingCalendar(cfg, base_date=self.base_date)
+            self.min_time_result = None
+            self.min_people_result = None
+            print(f"  {_green('✓')} 自定义日历已生效，请重新运行排程")
+        except Exception as e:
+            print(f"  {_red('✗')} 配置失败: {e}")
+
+    # ═══════════════════════════════════════════════════════
+    # 新手向导 (task #12)
+    # ═══════════════════════════════════════════════════════
+
+    def _first_run_wizard(self):
+        """首次运行引导"""
+        print(f"\n  {_SEP}")
+        print(f"  {_bold('👋 欢迎使用调度引擎 V7！')}")
+        print(f"  {_SEP}")
+        print(f"  数据已加载: {len(self.projects)} 项目, {len(self.workers)} 人")
+        print(f"\n  {_bold('快速开始:')}")
+        print(f"    [1] 排程分析 — 看看当前人员最快多久完成")
+        print(f"    [2] 人员规划 — 设定目标工期，计算需要多少人")
+        print(f"\n  {_bold('推荐流程:')}")
+        print(f"    ① 先运行 [1] 排程分析 (≈10秒) → 看看目前最优工期")
+        print(f"    ② 运行 [4] 持证推荐 → 知道补哪些证能缩短工期")
+        print(f"    ③ 运行 [2] 人员规划 → 输入目标工期看需要多少人")
+        print(f"    ④ [5] 输出 Excel/甘特图 → 生成报告")
+        print(f"\n  💡 提高精度: 运行 [6] 加大精度重排")
+        print(f"  {_SEP}")
+        # 🆕 提示用户一键开始
+        print(f"\n  按 [1] 直接开始排程分析，或按 [6] 切换高精度模式？")
 
     # ================================================================
     # 逻辑二 辅助方法（保留原功能）

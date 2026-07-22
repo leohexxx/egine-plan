@@ -117,7 +117,7 @@ def solve_min_people(
     reset_trade_cache()
 
     # 统一的工种标准化函数
-    def norm_trade(t: str) -> str:
+    def norm_trade(t: str, _ti=None) -> str:
         return normalize_trade(t, code_map, trade_index)
 
     result = MinPeopleResult()
