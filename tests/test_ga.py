@@ -12,14 +12,14 @@ GA 模块单元测试
 import pytest
 import concurrent.futures
 import warnings
-from 调度引擎V6.models import Project, Step, Worker
-from 调度引擎V6.ga import (
+from engine_plan.models import Project, Step, Worker
+from engine_plan.ga import (
     build_dependency_map, is_topologically_valid,
     _make_random_individual, initialize_population,
     order_crossover, swap_mutate, GAConfig, run_ga,
     generate_heuristic_seeds,
 )
-from 调度引擎V6.working_calendar import WorkingCalendar
+from engine_plan.working_calendar import WorkingCalendar
 
 
 def make_project(pid, deps=None):

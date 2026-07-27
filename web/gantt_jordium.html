@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>维修作业标准 - Jordium 甘特图 V6</title>
+<link rel="stylesheet" href="jordium-gantt-vue3.css">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif; background: #1a1a2e; color: #e0e0e0; overflow: hidden; height: 100vh; }
+[v-cloak] { display: none !important; }
+
+#app { height: 100vh; display: flex; flex-direction: column; }
+
+.header { background: #16213e; padding: 10px 20px; display: flex; align-items: center; gap: 16px; border-bottom: 1px solid #0f3460; flex-shrink: 0; }
+.header h1 { font-size: 18px; color: #e94560; }
+.header .subtitle { font-size: 12px; color: #8899aa; }
+
+.toolbar { background: #16213e; padding: 8px 20px; display: flex; gap: 8px; flex-wrap: wrap; border-bottom: 1px solid #0f3460; flex-shrink: 0; align-items: center; }
+.toolbar button { padding: 6px 14px; border: 1px solid #0f3460; border-radius: 6px; cursor: pointer; font-size: 12px; color: #e0e0e0; background: #1a1a2e; transition: all 0.2s; }
+.toolbar button:hover { background: #0f3460; border-color: #e94560; }
+.toolbar button.primary { background: #e94560; border-color: #e94560; color: white; font-weight: bold; }
+.toolbar button.primary:hover { background: #c73e54; }
+.toolbar button.active { background: #533483; border-color: #e94560; }
+.toolbar input[type=file] { display: none; }
+.toolbar .spacer { flex: 1; }
+
+.stats { display: flex; gap: 24px; padding: 6px 20px; background: #1a1a2e; font-size: 12px; border-bottom: 1px solid #0f3460; flex-shrink: 0; }
+.stat { display: flex; gap: 6px; align-items: baseline; }
+.stat-label { color: #8899aa; }
+.stat-value { color: #e94560; font-weight: 600; }
+
+.gantt-wrapper { flex: 1; overflow: hidden; position: relative; }
+
+.status-bar { background: #16213e; padding: 6px 20px; font-size: 11px; color: #8899aa; border-top: 1px solid #0f3460; flex-shrink: 0; }
+.status-bar span { color: #e94560; }
+
+/* Loading overlay */
+.loading-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.loading-overlay .loader { width: 50px; height: 50px; border: 3px solid #333; border-top-color: #e94560; border-radius: 50%; animation: spin 1s linear infinite; margin-bottom: 16px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.loading-overlay .msg { color: #e0e0e0; font-size: 14px; }
+.loading-overlay .detail { color: #8899aa; font-size: 12px; margin-top: 6px; }
+
+.gantt-wrapper .gantt-chart { background: #1a1a2e !important; }
+
+/* Error toast */
+.toast { position: fixed; top: 20px; right: 20px; padding: 12px 24px; border-radius: 8px; color: white; z-index: 9999; font-size: 14px; animation: slideIn 0.3s ease; }
+.toast.error { background: #e94560; }
+.toast.success { background: #0d9488; }
+@keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+
+/* Bottleneck Panel */
+.bottleneck-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 9999; display: flex; align-items: center; justify-content: center; }
+.bn-panel { background: #16213e; border: 1px solid #0f3460; border-radius: 12px; width: 520px; max-height: 80vh; overflow-y: auto; box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+.bn-header { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border-bottom: 1px solid #0f3460; }
+.bn-header h3 { font-size: 15px; color: #e0e0e0; margin: 0; }
+.bn-summary { padding: 10px 16px; font-size: 12px; border-bottom: 1px solid #0f3460; }
+.bn-row { padding: 8px 16px; }
+.bn-bar-wrap { background: #2a2a4e; height: 12px; border-radius: 6px; overflow: hidden; margin: 4px 0; }
+.bn-bar { height: 100%; border-radius: 6px; transition: width 0.5s ease; }
+.bn-recommend { font-size: 10px; color: #64748b; margin-top: 2px; }
+
+/* Recommend Panel */
+.rec-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 9999; display: flex; align-items: center; justify-content: center; }
+.rec-panel { background: #16213e; border: 1px solid #0f3460; border-radius: 12px; width: 560px; max-height: 85vh; overflow-y: auto; box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+.rec-header { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border-bottom: 1px solid #0f3460; }
+.rec-header h3 { font-size: 15px; color: #e0e0e0; margin: 0; }
+.rec-input-row { display: flex; gap: 8px; align-items: center; padding: 8px 16px; }
+.rec-input-row input { padding: 6px 10px; background: #1a1a2e; color: #e0e0e0; border: 1px solid #0f3460; border-radius: 4px; font-size: 13px; width: 120px; }
+.rec-input-row button { padding: 6px 14px; }
+.rec-scheme { background: #1a1a2e; border-radius: 8px; padding: 12px; margin: 8px 16px; border-left: 3px solid #e94560; }
+.rec-scheme h4 { font-size: 13px; color: #e94560; margin: 0 0 6px 0; }
+.rec-scheme p { font-size: 11px; color: #c0c0c0; margin: 2px 0; }
+
+/* Dependency Sidebar */
+.dep-sidebar { width: 300px; min-width: 300px; background: #16213e; border-left: 1px solid #0f3460; overflow-y: auto; display: flex; flex-direction: column; }
+.dep-header { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; border-bottom: 1px solid #0f3460; }
+.dep-header h3 { font-size: 13px; color: #e0e0e0; }
+.dep-legend { display: flex; gap: 8px; padding: 6px 12px; border-bottom: 1px solid #0f3460; }
+.dep-badge { font-size: 10px; padding: 1px 8px; border-radius: 3px; }
+.dep-badge.intra { background: #0d9488; color: #fff; }
+.dep-badge.schedule { background: #2563eb; color: #fff; }
+.dep-badge.manual { background: #fbbf24; color: #000; }
+.dep-list { flex: 1; overflow-y: auto; padding: 6px; }
+.dep-row { display: flex; align-items: center; gap: 6px; padding: 6px 8px; margin: 2px 0; background: #1a1a2e; border-radius: 4px; cursor: pointer; font-size: 11px; border: 1px solid transparent; }
+.dep-row:hover { background: #0f3460; }
+.dep-row.selected { border-color: #e94560; background: rgba(233,69,96,0.15); }
+.dep-type-tag { font-size: 9px; padding: 1px 5px; border-radius: 2px; white-space: nowrap; }
+.dep-type-tag.intra-project { background: #0d9488; color: #fff; }
+.dep-type-tag.schedule { background: #2563eb; color: #fff; }
+.dep-type-tag.manual { background: #fbbf24; color: #000; }
+.dep-text { flex: 1; color: #c0c0c0; font-family: monospace; font-size: 10px; word-break: break-all; }
+.dep-del { background: none; border: none; color: #dc2626; cursor: pointer; font-size: 12px; padding: 2px 4px; }
+.dep-add { padding: 6px 12px; }
+.dep-add-area { padding: 8px 12px; border-top: 1px solid #0f3460; display: flex; flex-direction: column; gap: 4px; }
+.dep-add-title { font-size: 12px; color: #e0e0e0; margin-bottom: 2px; }
+.dep-select { padding: 4px; background: #1a1a2e; color: #e0e0e0; border: 1px solid #0f3460; border-radius: 4px; font-size: 11px; max-width: 100%; }
+.dep-empty { color: #64748b; font-size: 11px; padding: 12px; text-align: center; }
+
+/* Overtime indicator */
+.overtime-icon { color: #f97316; font-weight: bold; margin-left: 4px; font-size: 10px; }
+</style>
+</head>
+<body>
+
+<!-- Static fallback: shown until Vue mounts -->
+<div id="loading-fallback" style="position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(26,26,46,0.97);z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;">
+  <div style="width:50px;height:50px;border:3px solid #333;border-top-color:#e94560;border-radius:50%;animation:spin 1s linear infinite;margin-bottom:16px;"></div>
+  <div style="color:#e0e0e0;font-size:15px;font-weight:bold;">正在初始化甘特图引擎...</div>
+  <div style="color:#8899aa;font-size:12px;margin-top:6px;">加载 Vue3 + Jordium Gantt 组件</div>
+  <div style="color:#64748b;font-size:11px;margin-top:16px;max-width:400px;">如长时间无响应:<br>1. 请用 python tools/serve.py 启动本地服务器<br>2. 访问 http://localhost:8765/gantt_jordium.html</div>
+</div>
+
+<div id="app" v-cloak>
+  <!-- Header -->
+  <div class="header">
+    <h1>📊 维修作业标准 - 交互式甘特图 V6</h1>
+    <span class="subtitle">Jordium Gantt · 拖拽编辑 · 瓶颈分析 · 依赖管理</span>
+  </div>
+
+  <!-- Toolbar -->
+  <div class="toolbar">
+    <button class="primary" @click="triggerImport">📂 导入 JSON</button>
+    <input type="file" ref="fileInput" accept=".json" @change="loadJSON">
+    <button @click="exportJSON">💾 导出 JSON</button>
+    <button @click="showBottleneckPanel=true" :disabled="!bottleneckData">📊 瓶颈</button>
+    <button @click="showRecPanel=true">💡 推荐</button>
+    <span class="spacer"></span>
+    <button @click="timeScale='hour'" :class="{active: timeScale==='hour'}">小时</button>
+    <button @click="timeScale='day'" :class="{active: timeScale==='day'}">天</button>
+    <button @click="timeScale='week'" :class="{active: timeScale==='week'}">周</button>
+    <button @click="toggleTheme">{{ theme === 'dark' ? '☀️ 亮色' : '🌙 暗色' }}</button>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stat"><span class="stat-label">总工期:</span><span class="stat-value">{{ statMakespan }}</span></div>
+    <div class="stat"><span class="stat-label">任务数:</span><span class="stat-value">{{ statTasks }}</span></div>
+    <div class="stat"><span class="stat-label">依赖数:</span><span class="stat-value">{{ statDeps }}</span></div>
+    <div class="stat"><span class="stat-label">项目数:</span><span class="stat-value">{{ statProjects }}</span></div>
+    <div class="stat" v-if="bottleneckData"><span class="stat-label">瓶颈:</span><span class="stat-value" style="color:#fbbf24;">{{ bottleneckData.primary_bottleneck }}</span></div>
+  </div>
+
+  <!-- Main area: Gantt + Sidebar -->
+  <div style="display:flex; flex:1; overflow:hidden; position:relative;">
+    <!-- Gantt -->
+    <div class="gantt-wrapper" ref="ganttContainer" style="flex:1;">
+      <gantt-chart
+        :tasks="tasks"
+        :theme="theme"
+        :locale="locale"
+        :time-scale="timeScale"
+        :view-mode="'task'"
+        :show-toolbar="true"
+        :allow-drag-and-resize="true"
+        :auto-sort-by-start-date="false"
+        :expand-all="false"
+        @task-change="onTaskChanged"
+        style="height: 100%;"
+      />
+    </div>
+
+    <!-- Right-side buttons (shown when panels are hidden) -->
+    <div v-if="!showDepPanel && !showBottleneckPanel" style="position:absolute;right:4px;top:50%;transform:translateY(-50%);z-index:10;display:flex;flex-direction:column;gap:4px;">
+      <button @click="showDepPanel=true"
+              style="background:#1e293b;border:1px solid #475569;color:#e0e0e0;padding:8px 4px;
+                     border-radius:4px 0 0 4px;cursor:pointer;writing-mode:vertical-lr;font-size:11px;">
+        📋 依赖
+      </button>
+    </div>
+
+    <!-- Dependency Sidebar -->
+    <div class="dep-sidebar" v-if="showDepPanel">
+      <div class="dep-header">
+        <h3>📋 依赖关系 ({{ depList.length }}条)</h3>
+        <button @click="showDepPanel=false" style="background:none;border:none;color:#8899aa;cursor:pointer;font-size:16px;">✕</button>
+      </div>
+      <div class="dep-legend">
+        <span class="dep-badge intra">项目内</span>
+        <span class="dep-badge schedule">排程</span>
+        <span class="dep-badge manual" v-if="hasManualDeps">手动</span>
+      </div>
+      <input v-model="depFilter" placeholder="🔍 搜索依赖..."
+             style="margin:6px 12px;padding:4px 8px;background:#1a1a2e;color:#e0e0e0;border:1px solid #0f3460;border-radius:4px;font-size:11px;width:calc(100% - 24px);">
+      <div class="dep-list">
+        <div v-for="fd in filteredDepList" :key="fd._idx" class="dep-row"
+             :class="{selected: selectedDepIdx===fd._idx}"
+             @click="selectedDepIdx = (selectedDepIdx===fd._idx ? -1 : fd._idx)">
+          <span class="dep-type-tag" :class="fd.type">{{ depTypeLabel(fd.type) }}</span>
+          <span class="dep-text">{{ fd.from }} → {{ fd.to }}</span>
+          <button class="dep-del" @click.stop="removeDep(fd._idx)" title="删除此依赖">✕</button>
+        </div>
+        <div v-if="!depList.length" class="dep-empty">暂无依赖</div>
+      </div>
+      <div class="dep-add" v-if="selectedDepIdx >= 0">
+        <button class="danger" @click="removeDep(selectedDepIdx)">🗑 删除选中依赖</button>
+      </div>
+      <div class="dep-add-area">
+        <div class="dep-add-title">➕ 添加依赖</div>
+        <select v-model="newDepFrom" class="dep-select">
+          <option value="">-- 前置任务 --</option>
+          <option v-for="t in tasks" :key="t.id" :value="t.rawId">{{ t.name.substring(0,60) }}</option>
+        </select>
+        <span style="color:#fbbf24;margin:4px 0;">↓</span>
+        <select v-model="newDepTo" class="dep-select">
+          <option value="">-- 后置任务 --</option>
+          <option v-for="t in tasks" :key="t.id" :value="t.rawId">{{ t.name.substring(0,60) }}</option>
+        </select>
+        <button class="primary" @click="addDep" :disabled="!newDepFrom || !newDepTo || newDepFrom===newDepTo">添加依赖</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Status bar -->
+  <div class="status-bar">
+    操作提示: <span>拖拽条形图</span> 修改时间 | <span>拖拽两端</span> 改工期 |
+    右侧 <span>📋 依赖面板</span> 管理前后置关系 | <span>Ctrl+滚轮</span> 缩放时间轴 |
+    <span>📊 瓶颈</span> 查看工种利用率 | <span>💡 推荐</span> 人员推荐方案
+  </div>
+
+  <!-- Vue-driven loading overlay -->
+  <div class="loading-overlay" v-if="loading" id="vue-loading">
+    <div class="loader"></div>
+    <div class="msg">{{ loadingMsg }}</div>
+    <div class="detail">{{ loadingDetail }}</div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" :class="toastType" v-if="toastMsg" @click="toastMsg=''">{{ toastMsg }}</div>
+
+  <!-- Bottleneck Panel (overlay) -->
+  <div class="bottleneck-overlay" v-if="showBottleneckPanel" @click.self="showBottleneckPanel=false">
+    <div class="bn-panel">
+      <div class="bn-header">
+        <h3>📊 瓶颈分析</h3>
+        <button @click="showBottleneckPanel=false" style="background:none;border:none;color:#8899aa;cursor:pointer;font-size:18px;">✕</button>
+      </div>
+      <div v-if="bottleneckData">
+        <div class="bn-summary">
+          <span style="color:#8899aa;">理论最优:</span> <span style="color:#e94560;">{{ bottleneckData.theoretical_min_days }}天</span>
+          <span style="color:#8899aa;margin-left:12px;">实际:</span> <span style="color:#e0e0e0;">{{ (statMakespan) }}</span>
+          <span style="color:#8899aa;margin-left:12px;">效率:</span> <span style="color:#fbbf24;">{{ (bottleneckData.efficiency*100).toFixed(1) }}%</span>
+          <br>
+          <span style="color:#8899aa;">首要瓶颈:</span> <span style="color:#fbbf24;font-weight:bold;">{{ bottleneckData.primary_bottleneck }}</span>
+        </div>
+        <div class="bn-row" v-for="t in bottleneckData.trades" :key="t.trade">
+          <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:2px;">
+            <span>{{ t.trade }} <span style="color:#8899aa;">({{ t.worker_count }}人, {{ t.total_hours }}h需求)</span></span>
+            <span :style="{color: t.utilization>1?'#e94560':t.utilization>0.8?'#fbbf24':'#0d9488',fontWeight:'bold'}">{{ (t.utilization*100).toFixed(0) }}% [{{ t.level }}]</span>
+          </div>
+          <div class="bn-bar-wrap">
+            <div class="bn-bar" :style="{width:Math.min(t.utilization*100,100)+'%',background:t.utilization>1?'#e94560':t.utilization>0.8?'#fbbf24':'#0d9488'}"></div>
+          </div>
+          <div class="bn-recommend" v-if="t.recommendation && t.recommendation!=='—'">→ {{ t.recommendation }}</div>
+        </div>
+      </div>
+      <div v-else style="padding:30px;text-align:center;color:#64748b;">
+        无瓶颈数据<br><small>请导入包含 bottleneck 字段的调度结果JSON</small>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recommend Panel (overlay) -->
+  <div class="rec-overlay" v-if="showRecPanel" @click.self="showRecPanel=false">
+    <div class="rec-panel">
+      <div class="rec-header">
+        <h3>💡 人员推荐引擎</h3>
+        <button @click="showRecPanel=false" style="background:none;border:none;color:#8899aa;cursor:pointer;font-size:18px;">✕</button>
+      </div>
+      <div style="padding:16px;">
+        <p style="font-size:12px;color:#8899aa;margin-bottom:10px;">输入期望目标工期，系统基于瓶颈数据给出三种调整方案。</p>
+
+        <div class="rec-input-row">
+          <label style="font-size:12px;color:#c0c0c0;">目标工期 (天):</label>
+          <input type="number" v-model.number="recTargetDays" min="1" max="365" placeholder="如 15">
+          <button class="primary" @click="calcRecommend">⚡ 计算方案</button>
+        </div>
+
+        <div v-if="recSchemes.length > 0" style="margin-top:12px;">
+          <div class="rec-scheme" v-for="s in recSchemes" :key="s.name">
+            <h4>{{ s.name }}</h4>
+            <p v-for="line in s.lines" :key="line">{{ line }}</p>
+          </div>
+        </div>
+
+        <div v-if="recSchemes.length === 0 && recTargetDays > 0" style="padding:12px;text-align:center;color:#64748b;">
+          <p>基于当前瓶颈数据推算...</p>
+          <p style="font-size:11px;margin-top:4px;">瓶颈工种需要增加人力或延长工时来缩短工期</p>
+        </div>
+
+        <div style="margin-top:16px;padding:8px 12px;background:#1a1a2e;border-radius:6px;font-size:11px;color:#64748b;" v-if="bottleneckData">
+          <strong>参考数据:</strong>
+          总工时 {{ recTotalHours }}h |
+          理论最短 {{ bottleneckData.theoretical_min_days }}天 |
+          当前 {{ rawData?.makespan_days || '-' }}天
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "vue": "./vue.esm-browser.prod.js",
+    "jordium-gantt-vue3": "./jordium-gantt-vue3.es.js"
+  }
+}
+</script>
+
+<script type="module">
+import { createApp, ref, computed, onMounted, nextTick } from 'vue'
+import { GanttChart } from 'jordium-gantt-vue3'
+
+const BASE_DATE = new Date()
+
+const app = createApp({
+  components: { GanttChart },
+
+  setup() {
+    // ============ State ============
+    const tasks = ref([])
+    const rawData = ref(null)
+    const loading = ref(false)
+    const loadingMsg = ref('')
+    const loadingDetail = ref('')
+    const toastMsg = ref('')
+    const toastType = ref('success')
+    const theme = ref('dark')
+    const locale = ref('zh-CN')
+    const timeScale = ref('hour')
+    const fileInput = ref(null)
+    const ganttContainer = ref(null)
+
+    // Dependency panel
+    const depList = ref([])
+    const showDepPanel = ref(false)
+    const selectedDepIdx = ref(-1)
+    const newDepFrom = ref('')
+    const newDepTo = ref('')
+    const depFilter = ref('')
+    const hasManualDeps = computed(() => depList.value.some(d => d.type === 'manual'))
+    const filteredDepList = computed(() => {
+      const q = depFilter.value.toLowerCase().trim()
+      if (!q) return depList.value.map((d, i) => ({ ...d, _idx: i }))
+      return depList.value
+        .map((d, i) => ({ ...d, _idx: i }))
+        .filter(d => d.from.toLowerCase().includes(q) || d.to.toLowerCase().includes(q))
+    })
+
+    // Bottleneck panel
+    const showBottleneckPanel = ref(false)
+    const bottleneckData = computed(() => rawData.value?.bottleneck || null)
+
+    // Recommend panel
+    const showRecPanel = ref(false)
+    const recTargetDays = ref(15)
+    const recSchemes = ref([])
+    const recTotalHours = computed(() => {
+      if (!rawData.value?.tasks) return 0
+      let total = 0
+      rawData.value.tasks.forEach(t => {
+        const wc = t.workers ? Object.values(t.workers).reduce((a,b)=>a+b,0) : (t.assigned?.length || 1)
+        total += (t.duration || 0) * wc
+      })
+      return Math.round(total)
+    })
+
+    function calcRecommend() {
+      if (!bottleneckData.value || !rawData.value) {
+        showToast('⚠️ 请先导入包含瓶颈数据的JSON', 'error')
+        return
+      }
+      const targetDays = recTargetDays.value
+      const currentDays = rawData.value.makespan_days || rawData.value.makespan / 8
+      const bn = bottleneckData.value
+      const ratio = currentDays / targetDays
+
+      const schemes = []
+
+      // Scheme A: Extend hours
+      const currentDailyH = 8
+      const neededDailyH = currentDailyH * ratio
+      if (neededDailyH <= 12) {
+        schemes.push({
+          name: '方案A: 延长工时',
+          lines: [
+            `当前每天 ${currentDailyH}h → 需延长至 ${neededDailyH.toFixed(1)}h/天`,
+            `建议: 08:00-12:00, 14:00-${(14+neededDailyH-4).toFixed(0)}:00`,
+            neededDailyH > 8 ? '⚠ 需要加班，增加人力成本' : '✅ 正常工时内可达成',
+          ]
+        })
+      } else {
+        schemes.push({
+          name: '方案A: 延长工时 (不可行)',
+          lines: [
+            `需每天 ${neededDailyH.toFixed(1)}h，超过 12h 上限`,
+            `建议改用方案B或C`,
+          ]
+        })
+      }
+
+      // Scheme B: Add workers for bottleneck trades
+      const bLines = [`当前工期 ${currentDays.toFixed(1)}天 → 目标 ${targetDays}天 (需提速 ${ratio.toFixed(1)}x)`]
+      bn.trades.forEach(t => {
+        if (t.utilization > 0.7) {
+          const needCount = Math.ceil((t.worker_count || 1) * ratio)
+          const add = Math.max(0, needCount - (t.worker_count || 1))
+          if (add > 0) bLines.push(`${t.trade}: ${t.worker_count}人 → ${needCount}人 (+${add}人)`)
+        }
+      })
+      schemes.push({ name: '方案B: 增加人力', lines: bLines })
+
+      // Scheme C: Mixed
+      const extraH = Math.min(4, neededDailyH - currentDailyH)
+      const newRatio = (currentDailyH + extraH) / currentDailyH
+      const cLines = [`延长每天工时至 ${(currentDailyH+extraH).toFixed(0)}h (+${extraH.toFixed(0)}h) 并适当增人`]
+      bn.trades.forEach(t => {
+        if (t.utilization > 0.7) {
+          const needCount = Math.ceil((t.worker_count || 1) * ratio / newRatio)
+          const add = Math.max(0, needCount - (t.worker_count || 1))
+          if (add > 0) cLines.push(`${t.trade}: +${add}人`)
+        }
+      })
+      schemes.push({ name: '方案C: 混合方案 (时间+人力)', lines: cLines })
+
+      recSchemes.value = schemes
+    }
+
+    // Stats
+    const statMakespan = computed(() => {
+      if (!rawData.value) return '-'
+      return rawData.value.makespan.toFixed(1) + 'h (' + (rawData.value.makespan/8).toFixed(1) + '天)'
+    })
+    const statTasks = computed(() => tasks.value.length || '-')
+    const statDeps = computed(() => depList.value.length || '-')
+    const statProjects = computed(() => rawData.value?.project_count || '-')
+
+    // ============ Helpers ============
+    function showLoading(msg, detail) {
+      loadingMsg.value = msg || '正在加载...'
+      loadingDetail.value = detail || ''
+      loading.value = true
+    }
+    function hideLoading() {
+      loading.value = false
+    }
+    function showToast(msg, type = 'success') {
+      toastMsg.value = msg
+      toastType.value = type
+      setTimeout(() => { toastMsg.value = '' }, 3000)
+    }
+
+    function hoursToDateStr(hours) {
+      const d = new Date(BASE_DATE.getTime() + hours * 3600000)
+      const yyyy = d.getFullYear()
+      const mm = String(d.getMonth() + 1).padStart(2, '0')
+      const dd = String(d.getDate()).padStart(2, '0')
+      const hh = String(d.getHours()).padStart(2, '0')
+      const min = String(d.getMinutes()).padStart(2, '0')
+      return `${yyyy}-${mm}-${dd} ${hh}:${min}`
+    }
+
+    function dateStrToHours(dateStr) {
+      const d = new Date(dateStr)
+      return (d - BASE_DATE) / 3600000
+    }
+
+    // ============ Data Transformation ============
+    function buildTaskIdMap(data) {
+      const map = {}
+      const reverseMap = {}
+      data.tasks.forEach((t, i) => {
+        const numId = i + 1
+        map[t.id] = numId
+        reverseMap[numId] = t.id
+      })
+      return { map, reverseMap }
+    }
+
+    function formatWorkerList(workers, assigned) {
+      if (assigned && assigned.length) {
+        return assigned.join(', ')
+      }
+      if (workers && typeof workers === 'object') {
+        return Object.entries(workers)
+          .map(([trade, count]) => trade + '×' + count)
+          .join(', ')
+      }
+      return ''
+    }
+
+    function transformData(data, idMap) {
+      const tasksOut = []
+      const deps = data.dependencies || []
+
+      data.tasks.forEach((t, i) => {
+        const numId = idMap.map[t.id]
+        const workerStr = formatWorkerList(t.workers, t.assigned)
+        const otMark = t.overtime ? ' ⚡' : ''
+        const fullName = workerStr
+          ? t.project + '[' + t.step + '] ' + t.name + otMark + '  —  ' + workerStr
+          : t.project + '[' + t.step + '] ' + t.name + otMark
+
+        const task = {
+          id: numId,
+          name: fullName,
+          startDate: hoursToDateStr(t.start),
+          endDate: hoursToDateStr(t.end),
+          progress: Math.round((t.progress || 0) * 100),
+          estimatedHours: t.duration || (t.end - t.start),
+          predecessor: [],
+          project: t.project,
+          step: t.step,
+          workers: t.workers,
+          assigned: t.assigned || [],
+          rawId: t.id,
+          isOvertime: t.overtime || false,
+        }
+        tasksOut.push(task)
+      })
+
+      depList.value = deps.map(d => ({
+        from: d.from,
+        to: d.to,
+        type: d.type || 'schedule',
+      }))
+
+      return tasksOut
+    }
+
+    // ============ Load & Build ============
+    function buildGantt(data) {
+      showLoading('正在构建甘特图...', `处理 ${data.tasks?.length || 0} 个任务, ${data.dependencies?.length || 0} 条依赖`)
+
+      nextTick(() => {
+        try {
+          const idMap = buildTaskIdMap(data)
+          const newTasks = transformData(data, idMap)
+          tasks.value = newTasks
+          rawData.value = data
+          window._idMap = idMap
+          hideLoading()
+          const otCount = data.tasks?.filter(t => t.overtime).length || 0
+          showToast(`✅ 已加载 ${newTasks.length} 个任务` + (otCount > 0 ? ` (含 ${otCount} 个超长工序)` : ''), 'success')
+          console.log(`Jordium Gantt loaded: ${newTasks.length} tasks, ${data.dependencies?.length || 0} deps, bottleneck: ${data.bottleneck ? 'yes' : 'no'}`)
+        } catch (err) {
+          hideLoading()
+          showToast('❌ 构建失败: ' + err.message, 'error')
+          console.error(err)
+        }
+      })
+    }
+
+    // ============ File I/O ============
+    function triggerImport() {
+      if (fileInput.value) fileInput.value.click()
+    }
+
+    function loadJSON(event) {
+      const file = event.target.files[0]
+      if (!file) return
+      showLoading('正在读取文件...', file.name + ' (' + (file.size/1024).toFixed(1) + ' KB)')
+      const reader = new FileReader()
+      reader.onload = function(e) {
+        try {
+          const data = JSON.parse(e.target.result)
+          buildGantt(data)
+        } catch (err) {
+          hideLoading()
+          showToast('❌ JSON 解析失败: ' + err.message, 'error')
+        }
+      }
+      reader.onerror = function() {
+        hideLoading()
+        showToast('❌ 文件读取失败', 'error')
+      }
+      reader.readAsText(file)
+      event.target.value = ''
+    }
+
+    function exportJSON() {
+      if (!rawData.value) {
+        showToast('⚠️ 请先导入数据', 'error')
+        return
+      }
+      const data = JSON.parse(JSON.stringify(rawData.value))
+      const idMap = window._idMap
+
+      if (idMap) {
+        tasks.value.forEach(t => {
+          const rawId = idMap.reverseMap[t.id]
+          if (rawId && data.tasks) {
+            const orig = data.tasks.find(x => x.id === rawId)
+            if (orig) {
+              orig.start = dateStrToHours(t.startDate)
+              orig.end = dateStrToHours(t.endDate)
+              orig.duration = orig.end - orig.start
+              orig.progress = t.progress / 100
+            }
+          }
+        })
+      }
+
+      data.dependencies = depList.value.map(d => ({
+        from: d.from,
+        to: d.to,
+        type: d.type,
+      }))
+
+      if (tasks.value.length) {
+        const maxEnd = Math.max(...tasks.value.map(t => new Date(t.endDate) - BASE_DATE))
+        data.makespan = Math.round(maxEnd / 3600000 * 100) / 100
+        data.makespan_days = Math.round(data.makespan / 8 * 10) / 10
+      }
+
+      const jsonStr = JSON.stringify(data, null, 2)
+      const blob = new Blob([jsonStr], { type: 'application/json' })
+      const url = URL.createObjectURL(blob)
+      const a = document.createElement('a')
+      a.href = url
+      a.download = '甘特图_修改结果.json'
+      a.click()
+      URL.revokeObjectURL(url)
+      showToast('💾 已导出 (' + tasks.value.length + '任务, ' + depList.value.length + '依赖)', 'success')
+    }
+
+    // ============ Dependency Management ============
+    function depTypeLabel(type) {
+      if (type === 'intra-project') return '项目内'
+      if (type === 'schedule') return '排程'
+      return '手动'
+    }
+
+    function addDep() {
+      const from = newDepFrom.value
+      const to = newDepTo.value
+      if (!from || !to || from === to) return
+      const exists = depList.value.some(d => d.from === from && d.to === to)
+      if (exists) {
+        showToast('⚠️ 该依赖已存在', 'error')
+        return
+      }
+      depList.value.push({ from, to, type: 'manual' })
+      showToast('✅ 已添加依赖: ' + from + ' → ' + to, 'success')
+      newDepFrom.value = ''
+      newDepTo.value = ''
+    }
+
+    function removeDep(idx) {
+      if (idx < 0 || idx >= depList.value.length) return
+      const d = depList.value[idx]
+      depList.value.splice(idx, 1)
+      selectedDepIdx.value = -1
+      showToast('🗑 已删除依赖: ' + d.from + ' → ' + d.to, 'success')
+    }
+
+    // ============ Event handlers ============
+    function onTaskChanged(task) {
+      console.log('Task changed:', task.id, task.name)
+    }
+
+    function toggleTheme() {
+      theme.value = theme.value === 'dark' ? 'light' : 'dark'
+    }
+
+    // ============ Auto-load ============
+    function tryAutoLoad() {
+      // 修正: 去除重复路径，优先当前目录
+      const paths = [
+        './甘特图数据_V6.json',
+        '甘特图数据_V6.json',
+        './甘特图数据_V5.json',
+        '甘特图数据_V5.json',
+        './甘特图数据.json',
+        '甘特图数据.json',
+        '../甘特图数据_V6.json',
+        '../甘特图数据.json',
+      ]
+
+      // 检测 file:// 协议 — ES Modules 在 file:// 下无法加载
+      if (location.protocol === 'file:') {
+        const fallback = document.getElementById('loading-fallback')
+        if (fallback) {
+          fallback.innerHTML = `
+            <div style="color:#e94560;font-size:18px;font-weight:bold;margin-bottom:12px;">⚠ 需要启动 HTTP 服务器</div>
+            <div style="color:#e0e0e0;font-size:14px;margin-bottom:8px;">ES Modules 无法通过 file:// 协议加载</div>
+            <div style="color:#8899aa;font-size:13px;margin-bottom:16px;">请在终端运行以下命令:</div>
+            <div style="background:#0f3460;padding:10px 16px;border-radius:6px;font-family:monospace;color:#e0e0e0;font-size:13px;margin-bottom:16px;">
+              cd "${location.pathname.replace(/gantt_jordium\.html$/, '')}"<br>
+              python serve.py
+            </div>
+            <div style="color:#8899aa;font-size:12px;">然后访问: <span style="color:#e94560;">http://localhost:8765/gantt_jordium.html</span></div>
+          `
+        }
+        console.error('file:// protocol detected. ES Modules require HTTP. Run: python serve.py')
+        return
+      }
+
+      async function tryPath(index) {
+        if (index >= paths.length) {
+          hideLoading()
+          const fallback = document.getElementById('loading-fallback')
+          if (fallback) {
+            fallback.innerHTML = '<div style="color:#e0e0e0;font-size:15px;font-weight:bold;">未找到甘特图数据文件</div>' +
+              '<div style="color:#8899aa;font-size:12px;margin-top:8px;">请手动点击 <span style="color:#e94560;">📂 导入 JSON</span> 按钮加载数据</div>' +
+              '<div style="color:#64748b;font-size:11px;margin-top:16px;">或运行: <code style="background:#333;padding:2px 6px;border-radius:3px;">python tools/serve.py</code> 后访问 http://localhost:8765/gantt_jordium.html</div>'
+          }
+          console.log('自动加载: 未找到甘特图数据文件')
+          return
+        }
+        const path = paths[index]
+        showLoading('正在自动加载甘特图数据...', '尝试: ' + path)
+        try {
+          const r = await fetch(path)
+          if (!r.ok) throw new Error('HTTP ' + r.status)
+          const data = await r.json()
+          hideLoading()
+          console.log('Auto-loaded from ' + path + ': ' + (data.tasks?.length || 0) + ' tasks')
+          buildGantt(data)
+        } catch (_err) {
+          tryPath(index + 1)
+        }
+      }
+      tryPath(0)
+    }
+
+    onMounted(() => {
+      const fallback = document.getElementById('loading-fallback')
+      if (fallback) fallback.style.display = 'none'
+      tryAutoLoad()
+    })
+
+    return {
+      tasks, loading, loadingMsg, loadingDetail,
+      toastMsg, toastType,
+      theme, locale, timeScale,
+      fileInput, ganttContainer,
+      statMakespan, statTasks, statDeps, statProjects,
+      triggerImport, loadJSON, exportJSON,
+      onTaskChanged, toggleTheme,
+      // Dependency panel
+      depList, depFilter, filteredDepList, showDepPanel, selectedDepIdx,
+      newDepFrom, newDepTo, hasManualDeps,
+      depTypeLabel, addDep, removeDep,
+      // Bottleneck panel
+      showBottleneckPanel, bottleneckData,
+      // Recommend panel
+      showRecPanel, recTargetDays, recSchemes, recTotalHours, calcRecommend,
+      // Raw data
+      rawData,
+    }
+  }
+})
+
+app.mount('#app')
+</script>
+</body>
+</html>

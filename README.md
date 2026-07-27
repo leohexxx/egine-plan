@@ -1,6 +1,6 @@
 # 智能调度引擎
 
-> 当前程序版本：**V7.0.1** · 默认分支：**`master`** · 测试状态：**77 passed / GitHub Actions 8/8**
+> 当前程序版本：**V7.0.1** · 默认分支：**`master`** · 测试状态：**79 passed / GitHub Actions 8/8**
 
 这是调度引擎的主仓库。首页只保留运行入口、版本入口和文档导航；设计文档与历史报告统一放在 [`docs/`](docs/README.md)。
 
@@ -30,19 +30,21 @@ GitHub 文件列表右侧显示的是**该文件最后一次被修改时的提�
 ```text
 egine-plan/
 ├─ README.md / VERSION / CHANGELOG.md   项目与版本入口
-├─ *.py                                 调度引擎源码
-├─ working_hours.yaml                   工作日历配置
-├─ tests/                               自动测试
+├─ engine_plan/                         可运行的调度引擎 Python 包
+├─ 调度引擎V6/                           旧中文包名兼容入口
+├─ tools/                               诊断、数据生成和本地预览工具
+├─ web/                                 甘特图页面及前端资源
+├─ config/                              工作日历等配置
+├─ tests/                               pytest 自动测试
 ├─ docs/
 │  ├─ design/                           设计文档
 │  ├─ deployment/                       部署方案
 │  ├─ reports/                          QA、UX 与审查报告
 │  └─ versions/                         版本关系说明
-├─ .github/workflows/                   GitHub Actions
-└─ *.html / *.js / *.css                甘特图展示资源
+└─ .github/workflows/                   GitHub Actions
 ```
 
-源码暂时保留在仓库根目录，因为现有导入路径依赖当前包结构。模块职责见 [项目结构参考](docs/project-structure.md)。
+首页不再平铺几十个 Python 文件。程序源码统一从 [`engine_plan/`](engine_plan/) 进入，辅助脚本、页面资源和配置各自归档。模块职责见 [项目结构参考](docs/project-structure.md)。
 
 ## 应该选择哪个版本
 
@@ -77,7 +79,7 @@ V1–V4 的独立源码快照目前不在本机目录中，因此没有伪造对
 
 ## 当前验证状态
 
-- 本地测试：`77 passed`
+- 本地测试：`79 passed`
 - GitHub Actions：Ubuntu / Windows × Python 3.11 / 3.13 全部通过
 - PR #1：已合并到 `master`
 
@@ -85,6 +87,7 @@ V1–V4 的独立源码快照目前不在本机目录中，因此没有伪造对
 
 ```bash
 python -m pip install -r requirements-dev.txt
+python -m engine_plan --help
 python -m pytest -q
 ```
 

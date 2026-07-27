@@ -9,8 +9,8 @@ DAG 模块单元测试
   - critical_path_hours: 关键路径计算
 """
 import pytest
-from 调度引擎V6.models import Project, Step
-from 调度引擎V6.dag import (
+from engine_plan.models import Project, Step
+from engine_plan.dag import (
     build_step_dag, build_global_dag, detect_cycle,
     topological_layers, topological_order, critical_path_hours,
 )

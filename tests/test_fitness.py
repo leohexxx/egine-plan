@@ -9,8 +9,8 @@ Fitness 模块单元测试
   - fitness_min_time: 适应度计算
 """
 import pytest
-from 调度引擎V6.models import ScheduleResult, StepSchedule
-from 调度引擎V6.fitness import (
+from engine_plan.models import ScheduleResult, StepSchedule
+from engine_plan.fitness import (
     count_cross_day_steps, count_team_switches, calc_zone_penalty,
     build_resource_profile, fitness_min_time,
     P_CROSS_DAY, P_TEAM_SWITCH, P_ZONE_UNFAMILIAR,

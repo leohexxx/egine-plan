@@ -55,7 +55,7 @@
 |------|------|------|------|
 | ① 开机 | 调用阿里云API启动ECS实例 | aliyun CLI | ~30s |
 | ② 上传 | SCP上传Excel数据文件到服务器 | scp | ~2s |
-| ③ 计算 | SSH远程执行调度引擎 | ssh + python -m 调度引擎V6 | 预计15-30分钟 |
+| ③ 计算 | SSH远程执行调度引擎 | ssh + python -m engine_plan | 预计15-30分钟 |
 | ④ 下载 | SCP下载调度结果和甘特图JSON | scp | ~3s |
 | ⑤ 关机 | 调用阿里云API停止实例 | aliyun CLI | ~10s |
 | ⑥ 查看 | 自动在浏览器打开本地甘特图HTML | start | 即时 |
