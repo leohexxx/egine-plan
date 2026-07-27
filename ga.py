@@ -405,14 +405,22 @@ def run_ga(projects, workers, trade_index, mode,
                 for fit, r in gen_results:
                     fitnesses.append(fit)
                     results.append(r)
-            except Exception:
-                # Windows spawn 子进程崩溃时回退到串行评估
+            except Exception as exc:
+                # Windows spawn 子进程崩溃时回退到串行评估。
+                import warnings
+                warnings.warn(
+                    "Parallel GA evaluation failed; falling back to serial "
+                    f"({type(exc).__name__}: {exc})",
+                    RuntimeWarning,
+                    stacklevel=2,
+                )
                 _use_parallel = False
-                # 继续执行下面的 else 分支（串行评估）
-            else:
-                # 并行成功，跳过串行评估
-                continue
-        else:
+                fitnesses.clear()
+                results.clear()
+
+        # 并行不可用或本代并行评估失败时，完整地串行重算本代。
+        # 并行成功时则保留上面收集的结果，并进入共同的进化流程。
+        if not fitnesses:
             for ind in pop:
                 ind_key = tuple(ind)
                 cached = _decode_cache.get(ind_key)

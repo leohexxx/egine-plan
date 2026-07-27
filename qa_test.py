@@ -1,9 +1,12 @@
 """V6 QA Batch Test — 5 runs with analysis"""
-import sys, io, time, os, json
-sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
+import sys, time, os, json
 
 
 def main():
+    # 只在脚本真正执行时调整编码，避免 pytest 导入模块时替换并关闭捕获流。
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
     from 调度引擎V6.reader import read_excel, read_workers, build_worker_trade_index
     from 调度引擎V6.working_calendar import WorkingCalendar
     from 调度引擎V6.orchestrator import two_level_schedule

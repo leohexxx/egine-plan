@@ -4,6 +4,9 @@
 """
 import sys, os, time, random, json, tempfile
 
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
 _script_dir = os.path.dirname(os.path.abspath(__file__))
 _parent_dir = os.path.dirname(_script_dir)
 sys.path.insert(0, _parent_dir)
