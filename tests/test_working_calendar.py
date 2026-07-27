@@ -8,7 +8,7 @@ WorkingCalendar 单元测试
   - add_working_hours
 """
 import pytest
-from 调度引擎V6.working_calendar import WorkingCalendar
+from engine_plan.working_calendar import WorkingCalendar
 
 
 @pytest.fixture

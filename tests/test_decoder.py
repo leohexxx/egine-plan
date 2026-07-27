@@ -8,13 +8,13 @@ Decoder 模块单元测试
   - parallel_sgs: 基本排程功能
 """
 import pytest
-from 调度引擎V6.models import Project, Step, Worker, WorkerAssign, ScheduleResult
-from 调度引擎V6.decoder import (
+from engine_plan.models import Project, Step, Worker, WorkerAssign, ScheduleResult
+from engine_plan.decoder import (
     WorkerState, WorkerPool, parallel_sgs,
     _normalize_trade, _build_trade_code_map,
     reset_trade_cache, compute_trade_hours_and_utilization,
 )
-from 调度引擎V6.working_calendar import WorkingCalendar
+from engine_plan.working_calendar import WorkingCalendar
 
 
 @pytest.fixture(autouse=True)
@@ -165,7 +165,7 @@ class TestComputeTradeUtilization:
         assert util == {}
 
     def test_normal_case(self):
-        from 调度引擎V6.models import StepSchedule
+        from engine_plan.models import StepSchedule
         result = ScheduleResult()
         result.step_schedules[("P1", 1)] = StepSchedule(
             proj_id="P1", step_end_node=1, step_id=1, step_name="s1",
