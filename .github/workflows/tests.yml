@@ -11,6 +11,10 @@ jobs:
   pytest:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 10
+    env:
+      PYTHONUTF8: "1"
+      PYTHONIOENCODING: utf-8
+      PIP_PROGRESS_BAR: "off"
     strategy:
       fail-fast: false
       matrix:
