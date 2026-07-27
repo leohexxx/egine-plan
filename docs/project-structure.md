@@ -51,7 +51,8 @@ python -m engine_plan 项目.xlsx --workers 人员.xlsx
 | `decoder.py` | 把工序顺序解码为满足资源与依赖约束的排程 |
 | `fitness.py` | 计算工期、资源、跨日和区域等适应度指标 |
 | `min_people_solver.py` | 在目标工期下搜索各工种最少人数 |
-| `force_scheduler.py` | 三班倒和强制目标工期求解 |
+| `planning_options.py` | 预计算并保存最短工期、增员和延期方案 |
+| `force_scheduler.py` | 同一人员池的8–12小时加班候选排程与逐人复核 |
 | `dag.py` | 依赖图、环检测、拓扑排序和关键路径 |
 | `working_calendar.py` | 工作时段、休息日、加班与日期换算 |
 

@@ -16,6 +16,7 @@
 import sys
 import os
 import time
+import math
 from pathlib import Path
 from datetime import datetime
 
@@ -168,8 +169,13 @@ class InteractiveSession:
 
         # 结果缓存
         self.min_time_result: Optional[ScheduleResult] = None
+        # 始终保存“默认工作日历 + 现有人员”的基准最短工期。
+        # 用户选择加班/增员方案后，不能把所选结果误当成下一次方案
+        # 预计算的基准。
+        self._baseline_min_time_result: Optional[ScheduleResult] = None
         self.min_people_result = None
         self.min_people_deadline: Optional[float] = None
+        self._planning_options_cache = {}
         self._cert_report = None
         self._last_sim_result = None  # 缓存最近模拟结果用于对比
 
@@ -236,6 +242,8 @@ class InteractiveSession:
                 self._cmd_history()
             elif choice in ("8", "w"):
                 self._cmd_calendar_config()
+            elif choice in ("9", "s"):
+                self._cmd_planning_options()
             elif choice in ("0", "q"):
                 print(f"\n  感谢使用调度引擎 V7！")
                 break
@@ -264,6 +272,7 @@ class InteractiveSession:
         print(f"  [6] {_bold('加大精度重排')}   — 用更大 GA 参数重新计算")
         print(f"  [7] {_bold('运行历史')}       — 查看/对比历史运行记录")
         print(f"  [8] {_bold('配置工作日历')}   — 修改工作时段")
+        print(f"  [9] {_bold('方案中心')}       — 预计算工期 / 增员 / 延期方案后选择")
         print(f"  [0] 退出")
         print(f"{_SEP2}")
 
@@ -312,6 +321,7 @@ class InteractiveSession:
                 calendar=self.calendar, do_bottleneck=True,
                 resource_limits=None,
             )
+            self._baseline_min_time_result = self.min_time_result
             self.ga_config.progress_callback = None
             sys.stdout.write("\n")  # 进度条后换行
 
@@ -319,6 +329,164 @@ class InteractiveSession:
         self._show_min_time_summary()
         # 🆕 自动保存运行历史
         self._save_run(f"min_time (种群{self.ga_config.pop_size})")
+
+    def _cmd_planning_options(self):
+        """一次计算并保存工期、增员和延期三类方案。"""
+        print(f"\n  {_bold('方案中心 — 工期 / 人员 / 资源平衡')}")
+        print("  只给定当前人员时可直接回车；如工期固定，请输入目标工作天数。")
+        raw = input("  目标工期（工作天，留空=只求最短工期）: ").strip()
+        target_hours = None
+        if raw:
+            try:
+                target_days = float(raw)
+            except ValueError:
+                print(f"  {_yellow('⚠')} 目标工期不是有效数字，本次按未指定工期处理")
+            else:
+                if not math.isfinite(target_days) or target_days <= 0:
+                    print(f"  {_yellow('⚠')} 目标工期必须大于 0，本次按未指定工期处理")
+                else:
+                    target_hours = target_days * 8.0
+
+        overtime_limits = None
+        if target_hours is not None:
+            allow_overtime = input(
+                "  是否同时预计算加班方案？(y/N): "
+            ).strip().lower()
+            if allow_overtime == "y":
+                from engine_plan.config import (
+                    DEFAULT_DAILY_HOURS, MAX_DAILY_HOURS,
+                )
+
+                overtime_limits = {}
+                print(
+                    "  这里的“班”按工种填写，不创建A/B/C独立班组；"
+                    "留空为8h，最高12h。"
+                )
+                for trade in sorted(self.trade_index):
+                    value = input(
+                        f"    {trade} 每人每日最长时长 "
+                        f"(8-{MAX_DAILY_HOURS:g}h，默认8): "
+                    ).strip()
+                    try:
+                        hours = (
+                            float(value) if value
+                            else DEFAULT_DAILY_HOURS
+                        )
+                    except ValueError:
+                        print(
+                            f"    {_yellow('⚠')} 输入无效，"
+                            f"{trade} 按默认8h继续"
+                        )
+                        hours = DEFAULT_DAILY_HOURS
+                    if not math.isfinite(hours):
+                        print(
+                            f"    {_yellow('⚠')} 输入不是有限数，"
+                            f"{trade} 按默认8h继续"
+                        )
+                        hours = DEFAULT_DAILY_HOURS
+                    if hours < DEFAULT_DAILY_HOURS:
+                        print(
+                            f"    {_yellow('⚠')} 低于基准8h，按8h继续"
+                        )
+                        hours = DEFAULT_DAILY_HOURS
+                    if hours > MAX_DAILY_HOURS:
+                        print(
+                            f"    {_yellow('⚠')} 超过单人12h上限，按12h继续"
+                        )
+                        hours = MAX_DAILY_HOURS
+                    overtime_limits[trade] = hours
+
+        cache_key = (
+            None if target_hours is None else round(target_hours, 6),
+            tuple(sorted((overtime_limits or {}).items())),
+        )
+        planning = self._planning_options_cache.get(cache_key)
+        if planning is None:
+            print(f"\n  {_bold('正在预计算全部可用方案...')}")
+            self.ga_config.progress_callback = _make_progress_callback()
+            from engine_plan.planning_options import precompute_planning_options
+
+            planning = precompute_planning_options(
+                self.projects,
+                self.workers,
+                self.trade_index,
+                target_deadline=target_hours,
+                ga_config=self.ga_config,
+                calendar=self.calendar,
+                cached_shortest=self._baseline_min_time_result,
+            )
+            shortest_option = planning.options.get("shortest")
+            if shortest_option and shortest_option.schedule is not None:
+                self._baseline_min_time_result = shortest_option.schedule
+            if overtime_limits is not None:
+                from engine_plan.force_scheduler import force_schedule_to_deadline
+                from engine_plan.planning_options import ScheduleOption
+
+                overtime = force_schedule_to_deadline(
+                    self.projects,
+                    self.workers,
+                    self.trade_index,
+                    target_hours=target_hours,
+                    ga_config=self.ga_config,
+                    base_date=self.base_date,
+                    verbose=False,
+                    daily_hour_limits=overtime_limits,
+                )
+                planning.options["overtime"] = ScheduleOption(
+                    kind="overtime",
+                    title="人员固定，允许加班",
+                    feasible=bool(
+                        overtime.schedule and overtime.deadline_achievable
+                    ),
+                    summary=(
+                        f"候选工期 {overtime.makespan_h:.1f} 排程工作小时"
+                        f"（折合 {overtime.makespan_days:.1f} 个所选加班工作日）；"
+                        + (
+                            "满足目标且逐人逐日工时复核通过"
+                            if overtime.deadline_achievable
+                            else "未满足目标或存在人员日工时超限"
+                        )
+                    ),
+                    schedule=overtime.schedule,
+                    target_deadline=target_hours,
+                    warnings=overtime.daily_limit_violations,
+                )
+            self.ga_config.progress_callback = None
+            sys.stdout.write("\n")
+            self._planning_options_cache[cache_key] = planning
+        else:
+            print(f"  {_green('✓')} 已读取预计算结果，不会重复运行算法")
+
+        order = ["shortest", "add_people", "extend_deadline", "overtime"]
+        available = [kind for kind in order if kind in planning.options]
+        print(f"\n  {_SEP}")
+        for number, kind in enumerate(available, 1):
+            option = planning.options[kind]
+            status = _green("可选") if option.feasible else _yellow("仅估算")
+            print(f"  [{number}] {option.title} [{status}]")
+            print(f"      {option.summary}")
+            for warning in option.warnings:
+                print(f"      {_yellow('⚠')} {warning}")
+        print("  [0] 返回，不切换当前结果")
+        print(f"  {_SEP}")
+
+        selected = input("  选择已预计算方案: ").strip()
+        if selected in ("", "0"):
+            return
+        try:
+            kind = available[int(selected) - 1]
+            option = planning.select(kind)
+        except (ValueError, IndexError, KeyError) as exc:
+            print(f"  {_yellow('⚠')} 无法选择该方案: {exc}")
+            return
+
+        if option.schedule is not None:
+            self.min_time_result = option.schedule
+        if option.min_people_result is not None:
+            self.min_people_result = option.min_people_result
+            self.min_people_deadline = option.target_deadline
+        print(f"  {_green('✓')} 已选择“{option.title}”；使用的是已保存结果")
+        self._save_run(f"方案中心/{option.kind}")
 
     def _show_min_time_summary(self):
         r = self.min_time_result
@@ -352,13 +520,16 @@ class InteractiveSession:
 
         # 问题统计
         zone_p = sum(len(s.zone_penalties) for s in r.step_schedules.values())
-        ot = sum(1 for s in r.step_schedules.values() if s.is_overtime)
-        if zone_p > 0 or ot > 0:
+        continuous = sum(
+            1 for s in r.step_schedules.values()
+            if s.penetrates_off_hours
+        )
+        if zone_p > 0 or continuous > 0:
             print(f"\n  {_yellow('⚠ 注意事项:')}")
             if zone_p > 0:
                 print(f"    作业区不熟悉分配: {zone_p} 次")
-            if ot > 0:
-                print(f"    加班工序: {ot} 道")
+            if continuous > 0:
+                print(f"    不可打断连续工序: {continuous} 道")
         print(f"  {_SEP}")
 
     # ═══════════════════════════════════════════════════════
@@ -803,7 +974,9 @@ class InteractiveSession:
 
         # 清除旧结果，触发重新计算
         self.min_time_result = None
+        self._baseline_min_time_result = None
         self.min_people_result = None
+        self._planning_options_cache.clear()
         self._cert_report = None
         self._last_sim_result = None
         print(f"\n  {_green('✓')} 参数已更新 → 种群={self.ga_config.pop_size}, 代数={self.ga_config.max_gens}")
@@ -932,7 +1105,9 @@ class InteractiveSession:
             self.calendar = WorkingCalendar(cfg, base_date=self.base_date)
             # Clear results since calendar changed
             self.min_time_result = None
+            self._baseline_min_time_result = None
             self.min_people_result = None
+            self._planning_options_cache.clear()
             print(f"  {_green('✓')} 日历已更新，请重新运行排程")
         else:
             print(f"  {_yellow('?')} 未知预设")
@@ -962,7 +1137,9 @@ class InteractiveSession:
             cfg = {"default": schedule, "overtime_threshold": 4, "overrides": {}}
             self.calendar = WorkingCalendar(cfg, base_date=self.base_date)
             self.min_time_result = None
+            self._baseline_min_time_result = None
             self.min_people_result = None
+            self._planning_options_cache.clear()
             print(f"  {_green('✓')} 自定义日历已生效，请重新运行排程")
         except Exception as e:
             print(f"  {_red('✗')} 配置失败: {e}")
@@ -978,17 +1155,17 @@ class InteractiveSession:
         print(f"  {_SEP}")
         print(f"  数据已加载: {len(self.projects)} 项目, {len(self.workers)} 人")
         print(f"\n  {_bold('快速开始:')}")
-        print(f"    [1] 排程分析 — 看看当前人员最快多久完成")
-        print(f"    [2] 人员规划 — 设定目标工期，计算需要多少人")
+        print(f"    [9] 方案中心 — 一次算好最短工期、增员和延期方案")
+        print(f"    [1] 排程分析 — 只看当前人员最快多久完成")
         print(f"\n  {_bold('推荐流程:')}")
-        print(f"    ① 先运行 [1] 排程分析 (≈10秒) → 看看目前最优工期")
-        print(f"    ② 运行 [4] 持证推荐 → 知道补哪些证能缩短工期")
-        print(f"    ③ 运行 [2] 人员规划 → 输入目标工期看需要多少人")
+        print(f"    ① 运行 [9] 方案中心 → 输入目标工期（也可以留空）")
+        print(f"    ② 系统预先计算并保存所有可用方案")
+        print(f"    ③ 直接选择“最短工期 / 增加人员 / 延长工期”")
         print(f"    ④ [5] 输出 Excel/甘特图 → 生成报告")
         print(f"\n  💡 提高精度: 运行 [6] 加大精度重排")
         print(f"  {_SEP}")
         # 🆕 提示用户一键开始
-        print(f"\n  按 [1] 直接开始排程分析，或按 [6] 切换高精度模式？")
+        print(f"\n  按 [9] 打开方案中心，或按 [6] 切换高精度模式。")
 
     # ================================================================
     # 逻辑二 辅助方法（保留原功能）
@@ -1062,11 +1239,33 @@ class InteractiveSession:
         print(f"\n    补证后可满足 {mp.target_deadline/8:.1f} 天目标工期")
 
     def _force_schedule(self):
-        print(f"\n  强行调整工期 — 三班倒模式 (08-12/14-18/20-24, 12h/天, 不休)")
-        print(f"  输入目标工期(h), 直接回车求最短:")
+        print(f"\n  允许加班 — 同一人员池，基准8h，单人最长12h/天")
+        print(f"  输入目标工期(h)，直接回车求加班条件下最短工期:")
 
         target_input = input("> ").strip()
-        target = float(target_input) if target_input else None
+        try:
+            target = float(target_input) if target_input else None
+        except ValueError:
+            print(f"  {_yellow('⚠')} 目标工期无效，按未指定目标继续")
+            target = None
+        if target is not None and (
+            not math.isfinite(target) or target <= 0
+        ):
+            print(f"  {_yellow('⚠')} 目标工期必须为正有限数，按未指定目标继续")
+            target = None
+
+        limits = {}
+        for trade in sorted(self.trade_index):
+            raw = input(f"  {trade} 每人每日最长时长 (8-12h，默认8): ").strip()
+            try:
+                value = float(raw) if raw else 8.0
+            except ValueError:
+                print(f"  {_yellow('⚠')} 输入无效，{trade}按默认8h")
+                value = 8.0
+            if not math.isfinite(value):
+                print(f"  {_yellow('⚠')} 输入不是有限数，{trade}按默认8h")
+                value = 8.0
+            limits[trade] = min(12.0, max(8.0, value))
 
         from engine_plan.force_scheduler import (
             force_schedule_to_deadline, force_schedule_shortest
@@ -1077,12 +1276,14 @@ class InteractiveSession:
                 self.projects, self.workers, self.trade_index,
                 target_hours=target,
                 ga_config=self.ga_config,
+                daily_hour_limits=limits,
                 verbose=True,
             )
         else:
             result = force_schedule_shortest(
                 self.projects, self.workers, self.trade_index,
                 ga_config=self.ga_config,
+                daily_hour_limits=limits,
                 verbose=True,
             )
 
