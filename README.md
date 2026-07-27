@@ -1,15 +1,48 @@
 # 智能调度引擎
 
-这是调度引擎的主仓库。为了避免在分支、提交记录和旧目录之间迷路，版本入口统一整理在本页。
+> 当前程序版本：**V7.0.1** · 默认分支：**`master`** · 测试状态：**77 passed / GitHub Actions 8/8**
 
-## 从这里开始
+这是调度引擎的主仓库。首页只保留运行入口、版本入口和文档导航；设计文档与历史报告统一放在 [`docs/`](docs/README.md)。
 
-- **当前推荐版本：[`v7.0.1`](https://github.com/leohexxx/egine-plan/releases/tag/v7.0.1)**
-- **当前稳定代码：[`master`](https://github.com/leohexxx/egine-plan/tree/master)**
-- **全部可下载版本：[Releases](https://github.com/leohexxx/egine-plan/releases)**
-- **完整变更记录：[CHANGELOG.md](CHANGELOG.md)**
+## 先看这里
 
-日常查看和继续开发请使用 `master`。旧的 `main` 只是仓库创建时留下的占位分支，不包含完整项目代码。
+| 你想做什么 | 正确入口 |
+|---|---|
+| 查看当前稳定代码 | [`master`](https://github.com/leohexxx/egine-plan/tree/master) |
+| 下载当前推荐版本 | [`v7.0.1 Release`](https://github.com/leohexxx/egine-plan/releases/tag/v7.0.1) |
+| 下载其他历史版本 | [Releases](https://github.com/leohexxx/egine-plan/releases) |
+| 理解分支、标签和版本号 | [How to 正确查看 GitHub 中的版本和目录](docs/how-to-read-github.md) |
+| 查找设计文档和历史报告 | [文档中心](docs/README.md) |
+| 查看完整版本变化 | [CHANGELOG.md](CHANGELOG.md) |
+
+日常查看和继续开发请使用 `master`。旧的 `main` 是仓库创建时留下的占位分支，不包含完整项目代码。
+
+## 为什么文件右侧的“版本号”看起来不一致
+
+GitHub 文件列表右侧显示的是**该文件最后一次被修改时的提交标题**，不是该文件所属版本。
+
+例如，某个文件右侧显示“V6 原始代码基线”，只说明它从 V6 之后没有再次修改；它仍然存在于当前 V7.0.1 代码中。`VERSION` 文件记录程序版本，Tags 和 Releases 保存可下载的历史快照。仅整理文档时，`master` 可以出现新的文档提交，但程序版本仍保持 V7.0.1。
+
+详细图解和操作步骤见 [GitHub 阅读指南](docs/how-to-read-github.md)。
+
+## 仓库结构
+
+```text
+egine-plan/
+├─ README.md / VERSION / CHANGELOG.md   项目与版本入口
+├─ *.py                                 调度引擎源码
+├─ working_hours.yaml                   工作日历配置
+├─ tests/                               自动测试
+├─ docs/
+│  ├─ design/                           设计文档
+│  ├─ deployment/                       部署方案
+│  ├─ reports/                          QA、UX 与审查报告
+│  └─ versions/                         版本关系说明
+├─ .github/workflows/                   GitHub Actions
+└─ *.html / *.js / *.css                甘特图展示资源
+```
+
+源码暂时保留在仓库根目录，因为现有导入路径依赖当前包结构。模块职责见 [项目结构参考](docs/project-structure.md)。
 
 ## 应该选择哪个版本
 
@@ -48,12 +81,14 @@ V1–V4 的独立源码快照目前不在本机目录中，因此没有伪造对
 - GitHub Actions：Ubuntu / Windows × Python 3.11 / 3.13 全部通过
 - PR #1：已合并到 `master`
 
-## 本地验证
+## 本地安装与验证
 
 ```bash
 python -m pip install -r requirements-dev.txt
 python -m pytest -q
 ```
+
+运行命令、模块职责和配置入口统一收录在 [文档中心](docs/README.md)。
 
 ## 版本规则
 
