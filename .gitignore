@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+.调度缓存/
+_test_validation.xlsx
+甘特图数据_*.json
+调度结果_*.xlsx
