@@ -197,6 +197,50 @@ def test_parallel_evaluation_still_runs_ga_evolution(monkeypatch):
     assert progress == [1, 2]
 
 
+def test_parallel_generation_decodes_each_unique_solution_once(monkeypatch):
+    """同一代16个重复方案只应提交一次解码，并把结果回填给全部个体。"""
+    import engine_plan.ga as ga_module
+
+    monkeypatch.setattr(concurrent.futures, "ProcessPoolExecutor", _InlineExecutor)
+    monkeypatch.setattr(
+        concurrent.futures, "as_completed", lambda futures: list(futures)
+    )
+    original_eval = ga_module._eval_individual
+    calls = {"count": 0}
+
+    def counting_eval(args):
+        calls["count"] += 1
+        return original_eval(args)
+
+    monkeypatch.setattr(ga_module, "_eval_individual", counting_eval)
+    calendar = WorkingCalendar(
+        {
+            "default": {
+                day: [["08:00", "12:00"], ["14:00", "18:00"]]
+                for day in (
+                    "Monday", "Tuesday", "Wednesday",
+                    "Thursday", "Friday",
+                )
+            },
+            "overtime_threshold": 4,
+            "overrides": {},
+        },
+        base_date="2026-06-19",
+    )
+
+    run_ga(
+        [make_project("P1")],
+        workers=[],
+        trade_index={},
+        mode="min_time",
+        config=GAConfig(pop_size=16, max_gens=2, seed=42),
+        calendar=calendar,
+    )
+
+    # 第1代的16个重复方案只算1次；第2代相同方案直接命中跨代LRU。
+    assert calls["count"] == 1
+
+
 def test_real_process_pool_completes_generation():
     """Windows spawn 和 Linux fork 都应完成一次真实并行评估。"""
     projects = [make_project("P1"), make_project("P2")]

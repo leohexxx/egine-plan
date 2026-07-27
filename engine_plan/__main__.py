@@ -47,9 +47,9 @@ def main():
     parser.add_argument("--cert-recommend", action="store_true",
                         help="输出持证推荐")
     parser.add_argument("--force-schedule", action="store_true",
-                        help="强行调整工期 (三班倒)")
+                        help="允许同一人员池加班（单人最长12h/天）")
     parser.add_argument("--force-deadline", type=float, default=None,
-                        help="强行调整工期目标(h)")
+                        help="加班候选排程的目标工期(h)")
     parser.add_argument("--show-both-options", action="store_true",
                         help="min_people 显示A/B两个缺人选项")
 
@@ -253,18 +253,21 @@ def main():
         # 统计
         total_zone_penalty = 0
         zone_penalty_count = 0
-        overtime_count = 0
+        continuous_count = 0
         for sched in result.step_schedules.values():
             if sched.zone_penalties:
                 zone_penalty_count += len(sched.zone_penalties)
                 total_zone_penalty += sum(p for _, _, p in sched.zone_penalties)
-            if sched.is_overtime:
-                overtime_count += 1
+            if sched.penetrates_off_hours:
+                continuous_count += 1
 
         if zone_penalty_count > 0:
             print(f"   作业区不熟悉分配: {zone_penalty_count} 次, 总惩罚: {total_zone_penalty:.1f}")
-        if overtime_count > 0:
-            print(f"   超长工序自动加班: {overtime_count} 道")
+        if continuous_count > 0:
+            print(
+                f"   不可打断连续工序: {continuous_count} 道"
+                "（可穿透午休等非工作时段）"
+            )
 
         # ---- min_people 特有输出 ----
         if mode == "min_people" and hasattr(result, '_min_people_info'):
@@ -326,12 +329,12 @@ def main():
             )
             print(f"  {cert_report.summary}")
 
-        # ---- V6: 强行调工期 ----
+        # ---- 允许同一人员池加班 ----
         if args.force_schedule and mode == "min_time":
             from engine_plan.force_scheduler import (
                 force_schedule_to_deadline, force_schedule_shortest
             )
-            print(f"\n--- 强行调整工期 (三班倒) ---")
+            print(f"\n--- 允许加班 (单人最长12h/天) ---")
             if args.force_deadline:
                 fs_result = force_schedule_to_deadline(
                     projects, workers, trade_index,
@@ -345,7 +348,7 @@ def main():
                     projects, workers, trade_index,
                     ga_config=ga_config,
                 )
-            print(f"  三班倒最短工期: {fs_result.makespan_h:.1f}h")
+            print(f"  加班候选最短工期: {fs_result.makespan_h:.1f}h")
 
     # ---- 输出 ----
     if result:

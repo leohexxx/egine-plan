@@ -16,11 +16,12 @@ V6.1:
 from collections import defaultdict
 from dataclasses import dataclass, field
 from bisect import bisect_right, insort
+import math
 from engine_plan.models import Project, Step, Worker, StepSchedule, ScheduleResult
 from engine_plan.working_calendar import WorkingCalendar
 from engine_plan.config import (
     CONTINUITY_BOOST, STARVATION_BOOST, STARVATION_RATIO, STARVATION_GEN_GAP,
-    DEADLOCK_THRESHOLD_FACTOR, MAX_ITERATIONS_FACTOR,
+    DEADLOCK_THRESHOLD_FACTOR, MAX_ITERATIONS_FACTOR, DEFAULT_DAILY_HOURS,
 )
 
 
@@ -112,6 +113,31 @@ class WorkerState:
                 break
         return earliest
 
+    def can_accept_daily_hours(
+        self,
+        intervals: list[tuple[float, float]],
+        daily_limit: float,
+    ) -> bool:
+        """检查加入候选区间后，任一自然日是否超过个人工时上限。"""
+        if daily_limit <= 0:
+            return False
+
+        hours_by_day: dict[int, float] = defaultdict(float)
+
+        def accumulate(items):
+            for start, end in items:
+                cursor = start
+                while cursor < end:
+                    day = math.floor(cursor / 24.0)
+                    boundary = (day + 1) * 24.0
+                    part_end = min(end, boundary)
+                    hours_by_day[day] += part_end - cursor
+                    cursor = part_end
+
+        accumulate(self.occupied_intervals)
+        accumulate(intervals)
+        return all(hours <= daily_limit + 1e-9 for hours in hours_by_day.values())
+
 
 class WorkerPool:
     """人员资源池（V6: occupied_intervals + 累积工时硬约束）"""
@@ -122,6 +148,23 @@ class WorkerPool:
         }
         self.trade_index = trade_index
         self._worker_lookup: dict[str, Worker] = {w.name: w for w in workers}
+        self._worker_trade_keys: dict[str, set[str]] = defaultdict(set)
+        for trade, trade_workers in trade_index.items():
+            for worker in trade_workers:
+                self._worker_trade_keys[worker.name].add(trade)
+
+    def personal_daily_limit(
+        self,
+        worker_name: str,
+        requested_trade: str,
+        limits: dict[str, float],
+    ) -> float:
+        """多证人员采用其可承担工种中最低的已填写上限。"""
+        relevant = set(self._worker_trade_keys.get(worker_name, set()))
+        if requested_trade != "ANY":
+            relevant.add(requested_trade)
+        values = [limits[trade] for trade in relevant if trade in limits]
+        return min(values) if values else 8.0
 
     def get_available_for_trade(
         self, trade: str, zone: str, at_time: float
@@ -350,6 +393,86 @@ def reset_trade_cache():
     _trade_cache.clear()
 
 
+def _match_distinct_workers(
+    pool: WorkerPool,
+    workers: list[Worker],
+    needed: dict[str, int],
+    zone: str,
+    intervals: list[tuple[float, float]],
+    daily_hour_limits: dict[str, float] = None,
+) -> tuple[dict[str, str], list[tuple[str, str, float]]] | None:
+    """用二分匹配为每个工种名额选择不同的实际人员。
+
+    这避免多证人员同时被两个工种计数，也避免贪心按公式顺序选人时
+    错过本来可行的组合。
+    """
+    slots: list[tuple[str, int]] = []
+    slot_candidates: dict[tuple[str, int], list[WorkerState]] = {}
+
+    for trade, count in needed.items():
+        if trade == "ANY":
+            candidates = [pool.states[w.name] for w in workers]
+        else:
+            candidates = [
+                pool.states[w.name]
+                for w in pool.trade_index.get(trade, [])
+            ]
+
+        filtered = []
+        for state in candidates:
+            if not state.is_free_during(intervals):
+                continue
+            if daily_hour_limits:
+                limit = pool.personal_daily_limit(
+                    state.worker.name, trade, daily_hour_limits
+                )
+                if not state.can_accept_daily_hours(intervals, limit):
+                    continue
+            filtered.append(state)
+
+        filtered.sort(
+            key=lambda state: (
+                -state.worker.familiarity(zone),
+                state.free_from,
+                state.worker.name,
+            )
+        )
+        for index in range(count):
+            slot = (trade, index)
+            slots.append(slot)
+            slot_candidates[slot] = filtered
+
+    # 先匹配候选最少的名额，减少多证人员被宽松工种提前占用。
+    slots.sort(key=lambda slot: (len(slot_candidates[slot]), slot[0], slot[1]))
+    worker_to_slot: dict[str, tuple[str, int]] = {}
+
+    def augment(slot: tuple[str, int], seen: set[str]) -> bool:
+        for state in slot_candidates[slot]:
+            name = state.worker.name
+            if name in seen:
+                continue
+            seen.add(name)
+            previous = worker_to_slot.get(name)
+            if previous is None or augment(previous, seen):
+                worker_to_slot[name] = slot
+                return True
+        return False
+
+    for slot in slots:
+        if not augment(slot, set()):
+            return None
+
+    assigned_with_trade = {
+        name: slot[0] for name, slot in worker_to_slot.items()
+    }
+    penalties = []
+    for name, trade in assigned_with_trade.items():
+        familiarity = pool.states[name].worker.familiarity(zone)
+        if 0 <= familiarity < 1.0:
+            penalties.append((name, zone, 1.0 - familiarity))
+    return assigned_with_trade, penalties
+
+
 # ============================================================
 # 核心解码函数：parallel_sgs V6
 # ============================================================
@@ -360,10 +483,17 @@ def parallel_sgs(
     workers: list[Worker],
     trade_index: dict[str, list[Worker]],
     calendar: WorkingCalendar = None,
+    daily_hour_limits: dict[str, float] = None,
 ) -> ScheduleResult:
     """全局并行 SGS 解码器 V6（双轨 makespan + splittable 驱动 + occupied_intervals）"""
     # 修正: 每次调用时清空工种缓存，避免跨调用（如 min_people 迭代）的缓存污染
     _trade_cache.clear()
+    if calendar is not None and daily_hour_limits is None:
+        # 标准排程默认 8h/人/日；只有用户明确填写加班上限时，
+        # 才允许某工种在 8～12h 范围内延长。
+        daily_hour_limits = {
+            trade: DEFAULT_DAILY_HOURS for trade in trade_index
+        }
 
     proj_map = {p.id: p for p in projects}
     priority_map = {pid: i for i, pid in enumerate(priority_list)}
@@ -549,20 +679,9 @@ def parallel_sgs(
             normalized = _normalize_trade(w.trade, trade_code_map, trade_index)
             needed[normalized] = needed.get(normalized, 0) + max(1, w.count)
         if not needed and step.worker_count > 0:
-            proj_trades = proj.job_inputs
-            if proj_trades:
-                n_trades = len(proj_trades)
-                per_trade = max(1, step.worker_count // n_trades)
-                remaining = step.worker_count
-                for t in list(proj_trades)[:n_trades]:
-                    normalized = _normalize_trade(t, trade_code_map, trade_index)
-                    alloc = min(per_trade, remaining)
-                    needed[normalized] = needed.get(normalized, 0) + alloc
-                    remaining -= alloc
-                    if remaining <= 0:
-                        break
-            else:
-                needed["ANY"] = max(1, step.worker_count)
+            # 未提供精确工种公式时，只保留实际到岗人数，不在项目工种间
+            # 猜测或平均分摊，否则会静默改变资格要求并丢失余数。
+            needed["ANY"] = max(1, step.worker_count)
 
         # 人员就绪时间 (估算阶段: 用 is_free_at 找大致可用时间)
         for trade, need_count in needed.items():
@@ -602,110 +721,43 @@ def parallel_sgs(
             t_end = t_start + step.duration
             occupy_intervals = [(t_start, t_end)]
 
-        # V6 硬约束：检查工种是否有足够人员在所有占用区间内空闲
-        hard_violated = False
-        for trade, need_count in needed.items():
-            if trade == "ANY":
-                continue
-            candidates = pool.trade_index.get(trade, [])
-            free_count = sum(
-                1 for w in candidates
-                if pool.states[w.name].is_free_during(occupy_intervals)
-            )
-            if free_count < need_count:
-                hard_violated = True
-                break
-        if hard_violated:
+        matched = _match_distinct_workers(
+            pool,
+            workers,
+            needed,
+            target_zone,
+            occupy_intervals,
+            daily_hour_limits=daily_hour_limits,
+        )
+        if matched is None:
+            daily_limit_blocked = False
+            if daily_hour_limits:
+                daily_limit_blocked = _match_distinct_workers(
+                    pool,
+                    workers,
+                    needed,
+                    target_zone,
+                    occupy_intervals,
+                    daily_hour_limits=None,
+                ) is not None
             queue.re_push(step, proj_id, priority_map.get(proj_id, 999))
+            if daily_limit_blocked and calendar:
+                next_day = (math.floor(t_start / 24.0) + 1) * 24.0
+                current_time = calendar.next_working_start(next_day)
             consecutive_failures += 1
             continue
 
-        # 分配人员 (用 is_free_during 检查整个工期可用性)
-        assigned: list[str] = []
-        zone_penalties: list[tuple[str, str, float]] = []
-        all_assigned = True
-
-        for trade, need_count in needed.items():
-            if trade == "ANY":
-                avail = [(pool.states[w.name], 0.0)
-                         for w in workers
-                         if pool.states[w.name].is_free_during(occupy_intervals)
-                         and w.name not in assigned]
-                avail.sort(key=lambda x: x[0].free_from)
-            else:
-                # 用 is_free_during 替代 is_free_at
-                candidates = pool.trade_index.get(trade, [])
-                avail = []
-                for w in candidates:
-                    state = pool.states[w.name]
-                    if state.worker.name in assigned:
-                        continue
-                    if state.is_free_during(occupy_intervals):
-                        fam = w.familiarity(target_zone)
-                        avail.append((state, -fam))
-                avail.sort(key=lambda x: x[1])
-                avail = [(s, -f) for s, f in avail]
-
-            if len(avail) < need_count:
-                all_assigned = False
-                break
-
-            for i in range(need_count):
-                chosen_state, fam = avail[i]
-                if fam < 1.0 and fam >= 0:
-                    zone_penalties.append(
-                        (chosen_state.worker.name, target_zone, 1.0 - fam))
-                assigned.append(chosen_state.worker.name)
-
-        if not all_assigned:
-            queue.re_push(step, proj_id, priority_map.get(proj_id, 999))
-            consecutive_failures += 1
-            continue
-
-        # V6.1: 按实际工种分配人员（而非统一标记为 first_trade）
-        assigned_with_trade: dict[str, str] = {}
-        for trade, need_count in needed.items():
-            count = 0
-            for name in assigned:
-                if name in assigned_with_trade:
-                    continue
-                w = pool._worker_lookup.get(name)
-                if w is None:
-                    continue
-                if trade != "ANY":
-                    # 检查此人是否有该工种资质
-                    has_trade = any(t == trade or trade in t or t in trade for t in w.trades)
-                    if not has_trade:
-                        continue
-                assigned_with_trade[name] = trade
-                count += 1
-                if count >= need_count:
-                    break
+        assigned_with_trade, zone_penalties = matched
+        assigned = list(assigned_with_trade)
 
         for name in assigned:
-            actual_trade = assigned_with_trade.get(name, list(needed.keys())[0] if needed else "ANY")
+            actual_trade = assigned_with_trade[name]
             pool.allocate(name, actual_trade, target_zone, occupy_intervals)
 
-        # 工种分配
+        # 工种分配直接使用匹配结果，避免多证人员被错误归到另一工种。
         actual_workers_used: dict[str, int] = {}
-        for name in assigned:
-            w = pool._worker_lookup.get(name)
-            if w:
-                matched = None
-                for t in w.trades:
-                    for need_trade in needed:
-                        if t == need_trade or need_trade in t or t in need_trade:
-                            matched = need_trade
-                            break
-                    if matched:
-                        break
-                if matched:
-                    actual_workers_used[matched] = actual_workers_used.get(matched, 0) + 1
-                elif w.trades:
-                    first_wt = next(iter(w.trades))
-                    actual_workers_used[first_wt] = actual_workers_used.get(first_wt, 0) + 1
-        if not actual_workers_used:
-            actual_workers_used = dict(needed)
+        for trade in assigned_with_trade.values():
+            actual_workers_used[trade] = actual_workers_used.get(trade, 0) + 1
 
         # 记录结果
         step_end_times[key] = t_end
@@ -722,6 +774,8 @@ def parallel_sgs(
             step_duration=step.duration,
             workers_used=actual_workers_used,
             assigned_names=assigned,
+            assigned_trades=assigned_with_trade,
+            occupied_intervals=list(occupy_intervals),
             zone_penalties=zone_penalties,
             penetrates_off_hours=cannot_split,
             is_overtime=cannot_split,       # 兼容旧字段，与 penetrates_off_hours 保持同步

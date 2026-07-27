@@ -1,4 +1,4 @@
-"""生成小型测试数据集: 3项目 + 5人员 + 清晰依赖链"""
+"""生成小型测试数据集: 3项目 + 7人员 + 清晰依赖链"""
 from openpyxl import Workbook
 from openpyxl.styles import Font
 
@@ -41,7 +41,7 @@ for c, h in enumerate(["标准项目编号*", "工种", "人数"], 1):
     ws3.cell(row=1, column=c, value=h).font = Font(bold=True)
 trade_data = [
     ["P_A", "QG-钳工", 2], ["P_A", "QZ-起重", 1], ["P_A", "DG-电工", 1],
-    ["P_B", "QG-钳工", 2], ["P_B", "HJ-焊接", 1],
+    ["P_B", "QG-钳工", 2], ["P_B", "HJ-焊接", 2],
     ["P_C", "DG-电工", 2], ["P_C", "QG-钳工", 1], ["P_C", "QZ-起重", 1],
 ]
 for r, row_data in enumerate(trade_data, 2):
@@ -68,44 +68,44 @@ p = None  # placeholder
 # ===== P_A: 更换泵电机 (4步, 无跨项目依赖) =====
 # [1]→[2] 检查确认 1h QGx2
 steps.append(["P_A","赵六","炼铁厂","作业一区","钳工班", 1,2,None,"否","是",
-              None,None, "检查确认", "触电","断电挂牌", "QG",2,1.0,None,None])
+              None,None, "检查确认", "触电","断电挂牌", "QG1,QG2",2,1.0,None,None])
 # [2]→[3] 拆卸旧电机 3h QGx2+QZx1
 steps.append(["P_A","赵六","炼铁厂","作业一区","钳工班", 2,3,None,"否","是",
-              None,None, "拆卸旧电机", "起重伤害","起重机检查", "QG,QZ",3,3.0,None,None])
+              None,None, "拆卸旧电机", "起重伤害","起重机检查", "QG1,QG2,QZ1",3,3.0,None,None])
 # [3]→[4] 安装新电机 4h QGx2+QZx1
 steps.append(["P_A","赵六","炼铁厂","作业一区","钳工班", 3,4,None,"否","是",
-              None,None, "安装新电机", "起重伤害","吊装方案", "QG,QZ",3,4.0,None,None])
+              None,None, "安装新电机", "起重伤害","吊装方案", "QG1,QG2,QZ1",3,4.0,None,None])
 # [4]→[5] 试运转 2h DGx1
 steps.append(["P_A","赵六","炼铁厂","作业一区","钳工班", 4,5,None,"否","是",
-              None,None, "试运转", "触电","绝缘防护", "DG",1,2.0,None,None])
+              None,None, "试运转", "触电","绝缘防护", "DG1",1,2.0,None,None])
 
 # ===== P_B: 更换冷却管道 (4步, 第3步依赖P_A[5]) =====
 # [1]→[2] 排水泄压 1h QGx2
 steps.append(["P_B","赵六","炼铁厂","作业一区","钳工班", 1,2,None,"否","是",
-              None,None, "排水泄压", "烫伤","冷却后操作", "QG",2,1.0,None,None])
+              None,None, "排水泄压", "烫伤","冷却后操作", "QG1,QG2",2,1.0,None,None])
 # [2]→[3] 拆除旧管道 4h QGx2+HJx1
 steps.append(["P_B","赵六","炼铁厂","作业一区","钳工班", 2,3,None,"否","是",
-              None,None, "拆除旧管道", "起重高温","吊装降温", "QG,HJ",3,4.0,None,None])
+              None,None, "拆除旧管道", "起重高温","吊装降温", "QG1,QG2,HJ1",3,4.0,None,None])
 # [3]→[4] 安装新管道 4h QGx2+HJx1 (依赖 P_A[5]=试运转)
 steps.append(["P_B","赵六","炼铁厂","作业一区","钳工班", 3,4,None,"否","是",
-              "P_A",5, "安装新管道", "起重高温","吊装降温", "QG,HJ",3,4.0,None,None])
+              "P_A",5, "安装新管道", "起重高温","吊装降温", "QG1,QG2,HJ1",3,4.0,None,None])
 # [4]→[5] 焊接固定 2h HJx2 (不可打断)
 steps.append(["P_B","赵六","炼铁厂","作业一区","焊工班", 4,5,None,"否","否",
-              None,None, "焊接固定", "火灾","配备灭火器", "HJ",2,2.0,None,None])
+              None,None, "焊接固定", "火灾","配备灭火器", "HJ1,HJ2",2,2.0,None,None])
 
 # ===== P_C: 更换变压器 (4步, 第3步依赖P_B[5]) =====
 # [1]→[2] 断电确认 1h DGx1
 steps.append(["P_C","赵六","炼铁厂","作业一区","电工班", 1,2,None,"否","是",
-              None,None, "断电确认", "触电","验电", "DG",1,1.0,None,None])
+              None,None, "断电确认", "触电","验电", "DG1",1,1.0,None,None])
 # [2]→[3] 拆除旧变压器 4h QGx1+DGx1
 steps.append(["P_C","赵六","炼铁厂","作业一区","电工班", 2,3,None,"否","是",
-              None,None, "拆除旧变压器", "触电起重","验电吊装", "QG,DG",2,4.0,None,None])
+              None,None, "拆除旧变压器", "触电起重","验电吊装", "QG1,DG1",2,4.0,None,None])
 # [3]→[4] 安装新变压器 4h QGx1+QZx1 (依赖 P_B[5]=焊接固定)
 steps.append(["P_C","赵六","炼铁厂","作业一区","电工班", 3,4,None,"否","是",
-              "P_B",5, "安装新变压器", "触电起重","验电吊装", "QG,QZ",2,4.0,None,None])
+              "P_B",5, "安装新变压器", "触电起重","验电吊装", "QG1,QZ1",2,4.0,None,None])
 # [4]→[5] 恢复送电 2h DGx2
 steps.append(["P_C","赵六","炼铁厂","作业一区","电工班", 4,5,None,"否","是",
-              None,None, "恢复送电", "触电","绝缘测试", "DG",2,2.0,None,None])
+              None,None, "恢复送电", "触电","绝缘测试", "DG1,DG2",2,2.0,None,None])
 
 for r, row_data in enumerate(steps, 2):
     for c, v in enumerate(row_data, 1):
@@ -115,7 +115,7 @@ wb.save("测试数据_项目_小型.xlsx")
 print("[OK] 测试数据_项目_小型.xlsx")
 
 # ==================================================================
-# 人员 Excel (5个人, 3个工种)
+# 人员 Excel (7个人, 4个工种)
 # ==================================================================
 wb2 = Workbook()
 ws = wb2.active
@@ -128,6 +128,8 @@ workers = [
     ["钳工B", "v", None, None, "v", 15],       # 钳工+起重
     ["电工A", None, None, "v", None, 18],       # 纯电工
     ["焊工A", None, "v", None, None, 12],       # 纯焊工
+    ["焊工B", None, "v", None, None, 10],       # 纯焊工
+    ["焊工C", None, "v", None, None, 8],        # 纯焊工
     ["多能工", "v", "v", "v", None, 25],       # 钳工+焊工+电工(全能)
 ]
 for r, row_data in enumerate(workers, 2):
@@ -143,9 +145,11 @@ print("  依赖链: P_B的第3步 依赖 P_A的第5步(试运转)")
 print("          P_C的第3步 依赖 P_B的第5步(焊接固定)")
 print("  每个项目4道工序, 共12道工序")
 print()
-print("5个人员: 钳工Ax2, 电工A, 焊工A, 多能工")
+print("7个人员: 钳工Ax2, 电工A, 焊工Ax3, 多能工")
 print("  钳工A: QG-钳工")
 print("  钳工B: QG-钳工 + QZ-起重")
 print("  电工A: DG-电工")
 print("  焊工A: HJ-焊接")
+print("  焊工B: HJ-焊接")
+print("  焊工C: HJ-焊接")
 print("  多能工: QG-钳工 + HJ-焊接 + DG-电工 (全能)")
