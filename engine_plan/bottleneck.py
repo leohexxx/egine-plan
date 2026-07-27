@@ -7,10 +7,12 @@ V6 优化: 工种工时计算复用 decoder.compute_trade_hours_and_utilization�
        消除重复代码。
 V6.1: 新增 DAG 拓扑下界（考虑依赖结构），efficiency 改用 max(资源下界, DAG下界) / 实际
 """
+import math
+from collections import defaultdict
+
 from engine_plan.models import Project, Worker, ScheduleResult, BottleneckReport, TradeAnalysis
 from engine_plan.working_calendar import WorkingCalendar
 from engine_plan.decoder import compute_trade_hours_and_utilization
-from engine_plan.dag import build_global_dag, critical_path_hours as _project_cp
 
 
 class BottleneckAnalyzer:
@@ -42,6 +44,12 @@ class BottleneckAnalyzer:
         trade_hours, _ = compute_trade_hours_and_utilization(
             schedule, trade_index, calendar
         )
+        peak_physical_need: dict[str, int] = defaultdict(int)
+        for step_schedule in schedule.step_schedules.values():
+            for trade, count in step_schedule.workers_used.items():
+                peak_physical_need[trade] = max(
+                    peak_physical_need[trade], count
+                )
 
         # 2. 计算排程期内可用工作小时
         raw_makespan = max(s.end for s in schedule.step_schedules.values())
@@ -59,26 +67,59 @@ class BottleneckAnalyzer:
         for trade in sorted(trade_hours.keys()):
             total_h = trade_hours[trade]
             worker_count = len(trade_index.get(trade, []))
-            available_h = worker_count * total_available_per_person if total_available_per_person > 0 else 1.0
+            available_h = (
+                worker_count * total_available_per_person
+                if total_available_per_person > 0 else 1.0
+            )
             utilization = total_h / available_h if available_h > 0 else float('inf')
-            serial_time = total_h / worker_count if worker_count > 0 else total_h
+            serial_time = (
+                total_h / worker_count
+                if worker_count > 0 else total_h
+            )
             max_serial_time = max(max_serial_time, serial_time)
 
             # 瓶颈等级 → 业务影响 + 行动方案
             if utilization > 1.0:
                 level = "严重"
-                extra = max(1, int(total_h / total_available_per_person) - worker_count + 1) if total_available_per_person > 0 else 0
-                rec = f"建议增加 {extra}-{extra+1} 名{trade}人员"
+                workload_gap = (
+                    max(0.0, total_h / total_available_per_person - worker_count)
+                    if total_available_per_person > 0 else 0.0
+                )
+                workload_extra = math.ceil(workload_gap)
+                physical_extra = max(
+                    0, peak_physical_need.get(trade, 0) - worker_count
+                )
+                extra = max(1, workload_extra, physical_extra)
+                rec = f"建议增加 {extra} 名{trade}人员"
                 # 业务影响：该工种的理论最短时间超出排程期
                 impact = max(0, serial_time - total_available_per_person) / 8.0
+                cert_impact = (
+                    min(
+                        serial_time / worker_count
+                        - total_available_per_person / worker_count,
+                        impact,
+                    )
+                    if worker_count > 0 else 0.0
+                )
                 actions = [
                     f"方案A: 增加 {extra} 名{trade}人员 → 预计缩短 {impact:.1f} 天",
                     f"方案B: {trade}每日加班1h → 预计缩短 {min(impact*0.4, impact):.1f} 天",
-                    f"方案C: 为现有人员补{trade}证 → 最多缩短 {min(serial_time/worker_count - total_available_per_person/worker_count, impact):.1f} 天",
+                    f"方案C: 为现有人员补{trade}证 → 最多缩短 {cert_impact:.1f} 天",
                 ]
             elif utilization > 0.8:
                 level = "紧张"
-                shortage = max(0, int(total_h / total_available_per_person * 1.1) - worker_count) if total_available_per_person > 0 else 0
+                desired_effective = (
+                    total_h / total_available_per_person * 1.1
+                    if total_available_per_person > 0 else 0.0
+                )
+                shortage = math.ceil(
+                    max(0.0, desired_effective - worker_count)
+                )
+                shortage = max(
+                    shortage,
+                    peak_physical_need.get(trade, 0) - worker_count,
+                    0,
+                )
                 rec = f"建议增加 {shortage} 名{trade}或补证" if shortage > 0 else f"可考虑为该工种补证"
                 impact = max(0, serial_time * 1.05 - total_available_per_person) / 8.0
                 actions = [
@@ -138,45 +179,51 @@ class BottleneckAnalyzer:
 
 
 def _compute_dag_lower_bound(projects: list[Project]) -> float:
+    """按工序级依赖计算全局 DAG 最长路径。
+
+    跨项目依赖只串联明确指定的 ``dep_step``，不会再把依赖项目的
+    整条关键路径和当前项目的整条关键路径强行相加。
     """
-    V6.1: 计算全局 DAG 拓扑下界。
-
-    构建跨项目依赖图（项目级），计算最长依赖链上的 CP 之和。
-    例如: A→B→C 依赖链，下界 = CP(A) + CP(B) + CP(C)。
-
-    结果 = max(各依赖链串行CP之和, max(各项目CP))
-    """
-    from collections import defaultdict
-
     if not projects:
         return 0.0
 
-    proj_cp = {p.id: p.critical_path_hours for p in projects}
-
-    # 构建项目级依赖图: pid -> [depends_on_pid]
-    dep_of: dict[str, list[str]] = defaultdict(list)
+    durations: dict[tuple[str, int], float] = {}
+    predecessors: dict[tuple[str, int], list[tuple[str, int]]] = defaultdict(list)
     for p in projects:
+        for step in p.steps:
+            durations[(p.id, step.end_node)] = max(0.0, step.duration)
+
+    for p in projects:
+        by_end: dict[int, list] = defaultdict(list)
+        for step in p.steps:
+            by_end[step.end_node].append(step)
         for s in p.steps:
-            if s.dep_proj and s.dep_proj != p.id and s.dep_proj in proj_cp:
-                dep_of[p.id].append(s.dep_proj)
+            key = (p.id, s.end_node)
+            for pred in by_end.get(s.start_node, []):
+                pred_key = (p.id, pred.end_node)
+                if pred_key != key:
+                    predecessors[key].append(pred_key)
+            if s.dep_proj and s.dep_step is not None:
+                cross_key = (s.dep_proj, s.dep_step)
+                if cross_key in durations:
+                    predecessors[key].append(cross_key)
 
-    memo: dict[str, float] = {}
+    memo: dict[tuple[str, int], float] = {}
+    visiting: set[tuple[str, int]] = set()
 
-    def chain_cp(pid: str, visited: set[str]) -> float:
-        if pid in memo:
-            return memo[pid]
-        if pid in visited:
-            return proj_cp.get(pid, 0.0)
-        visited.add(pid)
-        max_pred_chain = 0.0
-        for dep in dep_of.get(pid, []):
-            pred_chain = chain_cp(dep, visited.copy())
-            max_pred_chain = max(max_pred_chain, pred_chain)
-        result = proj_cp.get(pid, 0.0) + max_pred_chain
-        memo[pid] = result
-        return result
+    def longest_to(key: tuple[str, int]) -> float:
+        if key in memo:
+            return memo[key]
+        if key in visiting:
+            # 环由数据校验单独报告；下界计算在环处截断，确保可终止。
+            return 0.0
+        visiting.add(key)
+        pred_length = max(
+            (longest_to(pred) for pred in predecessors.get(key, [])),
+            default=0.0,
+        )
+        visiting.remove(key)
+        memo[key] = durations.get(key, 0.0) + pred_length
+        return memo[key]
 
-    max_chain = max((chain_cp(p.id, set()) for p in projects), default=0.0)
-    max_single = max(proj_cp.values()) if proj_cp else 0.0
-
-    return max(max_chain, max_single)
+    return max((longest_to(key) for key in durations), default=0.0)

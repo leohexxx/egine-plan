@@ -332,7 +332,7 @@ class LruDecodeCache:
 
 def run_ga(projects, workers, trade_index, mode,
            target_deadline=None, config=None, seeds=None, seed_ratio=GA_SEED_RATIO,
-           calendar=None):
+           calendar=None, daily_hour_limits=None):
     """V6.1: 新增 LRU 缓存 + 移民策略"""
     if config is None:
         config = GAConfig()
@@ -371,21 +371,43 @@ def run_ga(projects, workers, trade_index, mode,
         if _use_parallel:
             try:
                 from concurrent.futures import ProcessPoolExecutor, as_completed
-                mp_args = [
-                    (ind, projects, workers, trade_index, _cal_config, _base_date,
-                     mode, target_deadline, best_fitness)
-                    for ind in pop
-                ]
-                with ProcessPoolExecutor(max_workers=min(GA_PARALLEL_MAX_WORKERS, config.pop_size)) as executor:
-                    futures = {executor.submit(_eval_individual, a): i
-                              for i, a in enumerate(mp_args)}
-                    gen_results = [None] * len(pop)
+                # 同一代可能包含大量相同染色体。先按方案去重，再查跨代
+                # LRU；每个唯一方案只提交一次，结果回填到全部重复位置。
+                key_to_indices: dict[tuple, list[int]] = {}
+                for i, ind in enumerate(pop):
+                    key_to_indices.setdefault(tuple(ind), []).append(i)
+
+                gen_results = [None] * len(pop)
+                pending: dict[tuple, tuple] = {}
+                for ind_key, indices in key_to_indices.items():
+                    cached = _decode_cache.get(ind_key)
+                    if cached is not None:
+                        for i in indices:
+                            gen_results[i] = cached
+                    else:
+                        pending[ind_key] = (
+                            list(ind_key), projects, workers, trade_index,
+                            _cal_config, _base_date, mode, target_deadline,
+                            best_fitness, daily_hour_limits,
+                        )
+
+                with ProcessPoolExecutor(
+                    max_workers=min(GA_PARALLEL_MAX_WORKERS, config.pop_size)
+                ) as executor:
+                    futures = {
+                        executor.submit(_eval_individual, args): ind_key
+                        for ind_key, args in pending.items()
+                    }
                     for future in as_completed(futures):
-                        i = futures[future]
+                        ind_key = futures[future]
                         try:
-                            gen_results[i] = future.result(timeout=60)
+                            evaluated = future.result(timeout=60)
+                            _decode_cache.put(ind_key, evaluated)
+                            for i in key_to_indices[ind_key]:
+                                gen_results[i] = evaluated
                         except Exception:
-                            gen_results[i] = None
+                            for i in key_to_indices[ind_key]:
+                                gen_results[i] = None
                 # 串行回填失败项
                 for i in range(len(pop)):
                     if gen_results[i] is None:
@@ -394,7 +416,10 @@ def run_ga(projects, workers, trade_index, mode,
                         if cached is not None:
                             gen_results[i] = cached
                         else:
-                            result = parallel_sgs(projects, pop[i], workers, trade_index, calendar)
+                            result = parallel_sgs(
+                                projects, pop[i], workers, trade_index, calendar,
+                                daily_hour_limits=daily_hour_limits,
+                            )
                             if mode == "min_people":
                                 p = build_resource_profile(result)
                                 fit = fitness_min_people(
@@ -402,6 +427,7 @@ def run_ga(projects, workers, trade_index, mode,
                             else:
                                 fit = fitness_min_time(result, len(workers))
                             gen_results[i] = (fit, result)
+                            _decode_cache.put(ind_key, gen_results[i])
                 for fit, r in gen_results:
                     fitnesses.append(fit)
                     results.append(r)
@@ -427,17 +453,18 @@ def run_ga(projects, workers, trade_index, mode,
                 if cached is not None:
                     fit, result = cached
                 else:
-                    result = parallel_sgs(projects, ind, workers, trade_index, calendar)
+                    result = parallel_sgs(
+                        projects, ind, workers, trade_index, calendar,
+                        daily_hour_limits=daily_hour_limits,
+                    )
                     if mode == "min_people":
                         profile = build_resource_profile(result)
                         fit = fitness_min_people(
                             result, target_deadline or result.makespan, len(workers))
                     else:
-                        if (result.makespan > best_fitness * 1.5
-                                and best_fitness < float('inf')):
-                            fit = result.makespan * 100
-                        else:
-                            fit = fitness_min_time(result, len(workers))
+                        # 适应度必须只由染色体和输入决定，才能安全跨代缓存。
+                        # 不能依赖会随代变化的 best_fitness。
+                        fit = fitness_min_time(result, len(workers))
                     _decode_cache.put(ind_key, (fit, result))
                 fitnesses.append(fit)
                 results.append(result)
@@ -493,7 +520,10 @@ def run_ga(projects, workers, trade_index, mode,
         pop = new_pop[:config.pop_size]
 
     if best_result is None:
-        best_result = parallel_sgs(projects, pop[0], workers, trade_index, calendar)
+        best_result = parallel_sgs(
+            projects, pop[0], workers, trade_index, calendar,
+            daily_hour_limits=daily_hour_limits,
+        )
         best_individual = pop[0]
 
     return best_result, history, best_individual
@@ -503,17 +533,17 @@ def run_ga(projects, workers, trade_index, mode,
 def _eval_individual(args):
     """评估单个个体（供 ProcessPoolExecutor 并行调用）"""
     (ind, projects, workers, trade_index, calendar_config, base_date,
-     mode, target_deadline, best_fitness) = args
+     mode, target_deadline, best_fitness, daily_hour_limits) = args
     n_workers = len(workers)
     # 重建日历（WorkingCalendar 含缓存，不可跨进程共享）
     cal = WorkingCalendar(calendar_config, base_date=base_date) if calendar_config else None
-    result = parallel_sgs(projects, list(ind), workers, trade_index, cal)
+    result = parallel_sgs(
+        projects, list(ind), workers, trade_index, cal,
+        daily_hour_limits=daily_hour_limits,
+    )
     if mode == "min_people":
         profile = build_resource_profile(result)
         fit = fitness_min_people(result, target_deadline or result.makespan, n_workers)
     else:
-        if result.makespan > best_fitness * 1.5 and best_fitness < float('inf'):
-            fit = result.makespan * 100
-        else:
-            fit = fitness_min_time(result, n_workers)
+        fit = fitness_min_time(result, n_workers)
     return fit, result

@@ -109,6 +109,13 @@ def solve_min_people(
     返回:
       MinPeopleResult: 包含人员方案、验证排程、迭代历史
     """
+    try:
+        target_deadline = float(target_deadline)
+    except (TypeError, ValueError):
+        raise ValueError("目标工期必须是大于 0 的有限数") from None
+    if not math.isfinite(target_deadline) or target_deadline <= 0:
+        raise ValueError("目标工期必须是大于 0 的有限数")
+
     if ga_config is None:
         ga_config = GAConfig(pop_size=50, max_gens=50)
 
@@ -131,6 +138,7 @@ def solve_min_people(
 
     # ---- 步骤1: 计算各工种总需求工时 ----
     trade_demand: dict[str, float] = {}
+    trade_peak: dict[str, int] = {}
     for proj in projects:
         for step in proj.steps:
             duration = step.duration
@@ -140,13 +148,10 @@ def solve_min_people(
                     continue
                 count = max(1, wa.count)
                 trade_demand[trade] = trade_demand.get(trade, 0.0) + duration * count
-            # 没有显式指定工种 → 按项目工种投入分配
-            if not step.workers and step.worker_count > 0:
-                n_trades = len(proj.job_inputs) or 1
-                per_trade_count = max(1, step.worker_count // n_trades)
-                for t in proj.job_inputs:
-                    trade = norm_trade(t, trade_index)
-                    trade_demand[trade] = trade_demand.get(trade, 0.0) + duration * per_trade_count
+                trade_peak[trade] = max(trade_peak.get(trade, 0), count)
+            # 未提供精确工种公式时不猜测工种分配。reader 会把这类
+            # 工序保存为 ANY 实际到岗人数；人员建议必须提醒补数据，
+            # 不能把总人数平均到项目工种后给出看似精确的结果。
 
     if verbose:
         logger.info(f"\n  [step1] 各工种总需求工时:")
@@ -167,7 +172,11 @@ def solve_min_people(
         if available_per_person <= 0:
             available_per_person = 1.0
         # 给 10% 缓冲（因为 DAG 依赖和并发峰值）
-        estimated = max(1, int(math.ceil(demand / available_per_person * MP_INITIAL_BUFFER)))
+        estimated = max(
+            1,
+            trade_peak.get(trade, 1),
+            int(math.ceil(demand / available_per_person * MP_INITIAL_BUFFER)),
+        )
         current_counts[trade] = estimated
 
     # 确保所有工种至少1人（有些工种可能需求量很小但必须有）

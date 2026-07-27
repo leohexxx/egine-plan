@@ -127,13 +127,19 @@ def write_excel(result: ScheduleResult, output_path: str,
     ws0.cell(row=row, column=1, value="✅ 质量检查").font = h2_font
     row += 1
     zone_penalties = sum(len(s.zone_penalties) for s in result.step_schedules.values())
-    overtime_count = sum(1 for s in result.step_schedules.values() if s.is_overtime)
+    continuous_count = sum(
+        1 for s in result.step_schedules.values()
+        if s.penetrates_off_hours
+    )
     checks = [
         ("工序完整性", "✓", f"{len(result.step_schedules)} 道工序全部排程"),
         ("作业区匹配", "⚠" if zone_penalties > 0 else "✓",
          f"{zone_penalties} 次不熟悉分配" if zone_penalties > 0 else "全部匹配"),
-        ("加班工序", "⚠" if overtime_count > 0 else "✓",
-         f"{overtime_count} 道加班" if overtime_count > 0 else "无加班"),
+        ("不可打断工序", "⚠" if continuous_count > 0 else "✓",
+         (
+             f"{continuous_count} 道连续作业"
+             if continuous_count > 0 else "无连续穿透休息时段"
+         )),
     ]
     for label, icon, detail in checks:
         ws0.cell(row=row, column=1, value=f"{icon} {label}").font = Font(bold=True)
@@ -150,8 +156,11 @@ def write_excel(result: ScheduleResult, output_path: str,
         for ta in sorted_trades[:3]:
             if ta.bottleneck_level in ("严重", "紧张"):
                 actions.append(f"• {ta.trade}瓶颈({ta.utilization:.0%}): {ta.recommendation if ta.recommendation != '—' else '考虑增加人员或补证'}")
-    if overtime_count > 0:
-        actions.append(f"• {overtime_count}道工序存在加班，检查是否可优化排程顺序")
+    if continuous_count > 0:
+        actions.append(
+            f"• {continuous_count}道不可打断工序会连续作业，"
+            "请确认午休等非工作时段的现场安排"
+        )
     if zone_penalties > 0:
         actions.append(f"• {zone_penalties}次作业区不熟悉，建议安排人员跨区培训")
     if not actions:
@@ -176,7 +185,7 @@ def write_excel(result: ScheduleResult, output_path: str,
         "项目编号", "工序节点", "工序名称",
         "开始时间(h)", "结束时间(h)", "工期(h)",
         "日历开始", "日历结束",
-        "工种分配", "分配人员", "是否加班",
+        "工种分配", "分配人员", "是否不可打断",
         "作业区惩罚"
     ]
     for col, h in enumerate(headers, 1):
@@ -204,7 +213,11 @@ def write_excel(result: ScheduleResult, output_path: str,
         ws1.cell(row=row_idx, column=10,
                  value="，".join(s.assigned_names[:5]) +
                  ("..." if len(s.assigned_names) > 5 else ""))
-        ws1.cell(row=row_idx, column=11, value="是" if s.is_overtime else "否")
+        ws1.cell(
+            row=row_idx,
+            column=11,
+            value="是" if s.penetrates_off_hours else "否",
+        )
         if s.zone_penalties:
             ws1.cell(row=row_idx, column=12,
                      value="; ".join(f"{n}({z}):{p:.1f}" for n, z, p in s.zone_penalties[:3]))
@@ -282,7 +295,11 @@ def write_excel(result: ScheduleResult, output_path: str,
         ws5 = wb.create_sheet("工作日历")
         ws5.cell(row=1, column=1, value="工作时段配置").font = Font(bold=True)
         ws5.cell(row=2, column=1, value=f"基准日期: {calendar.base_date.strftime('%Y-%m-%d')}")
-        ws5.cell(row=3, column=1, value=f"超长工序阈值: {calendar.overtime_threshold}h")
+        ws5.cell(
+            row=3,
+            column=1,
+            value="不可打断工序按连续作业处理；加班上限由方案中心单独配置",
+        )
         ws5.cell(row=5, column=1, value="每日时段:")
         for i, day_name in enumerate(calendar.DAY_NAMES):
             slots = calendar.config.schedule.get(day_name, [])
@@ -437,6 +454,8 @@ def write_gantt_json(result: ScheduleResult, output_path: str,
             "assigned": s.assigned_names,
             "calendar_start": s.calendar_start,
             "calendar_end": s.calendar_end,
+            "penetrates_off_hours": s.penetrates_off_hours,
+            # 保留旧字段供现有前端兼容；其历史语义实际是“不可打断”。
             "overtime": s.is_overtime,
             "work_slots": s.work_slots if s.work_slots else [
                 [s.calendar_start, s.calendar_end]

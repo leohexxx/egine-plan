@@ -84,6 +84,8 @@ MP_VIRTUAL_FAMILIARITY = 0.0      # 🆕 V6修复: 虚拟人员熟悉度 0%（�
 # 工作日历
 # ============================================================
 DEFAULT_DAILY_HOURS  = 8.0        # 默认每天工作小时
+MAX_DAILY_HOURS      = 12.0       # 单人每天允许工作的业务上限
+DEFAULT_STEP_DURATION_HOURS = 1.0 # 工序时长无效时的继续运行兜底值
 CALENDAR_TOTAL_DAYS  = 500        # 预构建日历区间覆盖天数
 CALENDAR_DEFAULT_CONFIG = {
     "default": {

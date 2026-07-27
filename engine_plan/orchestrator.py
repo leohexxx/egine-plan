@@ -153,6 +153,7 @@ def _run_min_time(
         seeds=seeds,
         seed_ratio=seed_ratio,
         calendar=calendar,
+        daily_hour_limits=resource_limits,
     )
     elapsed = time.time() - t0
     logger.info(f"GA耗时: {elapsed:.1f}s, 最优适应度: {min(history):.1f}")
@@ -162,6 +163,9 @@ def _run_min_time(
         analyzer = BottleneckAnalyzer()
         report = analyzer.analyze(result, projects, workers, trade_index, calendar)
         result.bottleneck = report
+        result.trade_utilization = {
+            item.trade: item.utilization for item in report.trades
+        }
         logger.info(f"首要瓶颈: {report.primary_bottleneck}, "
                     f"效率: {report.efficiency:.1%}, "
                     f"理论最优: {report.theoretical_makespan:.1f}h")

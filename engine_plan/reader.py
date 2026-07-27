@@ -1,5 +1,6 @@
 """读取 Excel 数据 V6 — splittable字段 + critical_path_hours"""
 import re
+import math
 try:
     import yaml
 except ImportError:
@@ -8,8 +9,13 @@ from pathlib import Path
 from openpyxl import load_workbook
 from engine_plan.models import Project, Step, WorkerAssign, Worker
 from engine_plan.log_utils import get_logger
+from engine_plan.config import DEFAULT_STEP_DURATION_HOURS
 
 logger = get_logger(__name__)
+
+_DURATION_PATTERN = re.compile(
+    r"^[+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?(?:h|小时)?$"
+)
 
 
 def clean_value(value, target_type):
@@ -20,9 +26,23 @@ def clean_value(value, target_type):
         if isinstance(value, (int, float)):
             return float(value)
         s = str(value).strip().lower().replace(" ", "")
-        match = re.search(r"(\d+(?:\.\d+)?)", s)
+        match = re.search(r"[-+]?(?:\d+(?:\.\d*)?|\.\d+)", s)
         return float(match.group(1)) if match else 0.0
     return str(value).strip()
+
+
+def _parse_duration(value) -> float | None:
+    """严格解析工序时长；返回 None 表示应使用业务默认值。"""
+    if isinstance(value, bool) or value is None:
+        return None
+    if isinstance(value, (int, float)):
+        numeric = float(value)
+        return numeric if math.isfinite(numeric) and numeric > 0 else None
+    text = str(value).strip().replace(" ", "").lower()
+    if not _DURATION_PATTERN.fullmatch(text):
+        return None
+    numeric = float(re.sub(r"(?:h|小时)$", "", text, flags=re.IGNORECASE))
+    return numeric if math.isfinite(numeric) and numeric > 0 else None
 
 
 def _parse_splittable(value) -> bool:
@@ -149,10 +169,14 @@ def read_excel(filepath: str) -> list[Project]:
             step_id_counter += 1
 
             # V6 输入校验
-            duration = clean_value(ws_steps.cell(row=row_idx, column=18).value, float)
-            if duration <= 0:
-                logger.warning(f"项目 {proj_id} 行 {row_idx}: 工序时长 {duration}h ≤ 0，跳过")
-                continue
+            raw_duration = ws_steps.cell(row=row_idx, column=18).value
+            duration = _parse_duration(raw_duration)
+            if duration is None:
+                logger.warning(
+                    f"项目 {proj_id} 行 {row_idx}: 工序时长 {raw_duration!r} 无效；"
+                    f"使用默认 {DEFAULT_STEP_DURATION_HOURS:g}h 并继续排程"
+                )
+                duration = DEFAULT_STEP_DURATION_HOURS
             start_node = int(clean_value(ws_steps.cell(row=row_idx, column=6).value, float))
             end_node = int(clean_value(ws_steps.cell(row=row_idx, column=7).value, float))
             if start_node == end_node:
@@ -178,12 +202,21 @@ def read_excel(filepath: str) -> list[Project]:
             )
             codes_str = clean_value(ws_steps.cell(row=row_idx, column=16).value, str)       # was 15
             step.workers = _parse_worker_codes(codes_str)
-            if not step.workers:
-                n_steps = max(1, len(projects[proj_id].steps))
-                for trade, cnt in projects[proj_id].job_inputs.items():
-                    alloc = max(1, int(cnt * 2 / n_steps + 0.5)) if cnt > 0 else 0
-                    if alloc > 0:
-                        step.workers.append(WorkerAssign(trade=trade, count=alloc))
+            exact_count = sum(w.count for w in step.workers)
+            if step.workers and step.worker_count > 0 and exact_count != step.worker_count:
+                logger.warning(
+                    f"项目 {proj_id} 行 {row_idx}: 作业人员代码表示 {exact_count} 人，"
+                    f"但作业人数为 {step.worker_count}；按人员代码中的精确工种人数排程"
+                )
+                step.worker_count = exact_count
+            elif step.workers:
+                step.worker_count = exact_count
+            elif step.worker_count > 0:
+                logger.warning(
+                    f"项目 {proj_id} 行 {row_idx}: 未填写精确工种代码，"
+                    f"保留 {step.worker_count} 人的通用到岗要求；不会在工种间平均分摊"
+                )
+                step.workers = [WorkerAssign(trade="ANY", count=step.worker_count)]
             projects[proj_id].steps.append(step)
 
     wb.close()

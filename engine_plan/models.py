@@ -117,6 +117,8 @@ class StepSchedule:
     step_duration: float = 0.0            # 原始工序工时(工作小时)
     workers_used: dict[str, int] = field(default_factory=dict)
     assigned_names: list[str] = field(default_factory=list)
+    assigned_trades: dict[str, str] = field(default_factory=dict)
+    occupied_intervals: list[tuple[float, float]] = field(default_factory=list)
     zone_penalties: list[tuple[str, str, float]] = field(default_factory=list)
     penetrates_off_hours: bool = False     # 🆕 V6.1: splittable=False 的工序穿透非工作时段
     is_overtime: bool = False              # 兼容旧字段（同 penetrates_off_hours）
