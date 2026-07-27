@@ -10,13 +10,16 @@ GA 模块单元测试
   - GAConfig: 配置默认值
 """
 import pytest
+import concurrent.futures
+import warnings
 from 调度引擎V6.models import Project, Step, Worker
 from 调度引擎V6.ga import (
     build_dependency_map, is_topologically_valid,
     _make_random_individual, initialize_population,
-    order_crossover, swap_mutate, GAConfig,
+    order_crossover, swap_mutate, GAConfig, run_ga,
     generate_heuristic_seeds,
 )
+from 调度引擎V6.working_calendar import WorkingCalendar
 
 
 def make_project(pid, deps=None):
@@ -129,3 +132,145 @@ class TestHeuristicSeeds:
         projects = [make_project("P1"), make_project("P2")]
         seeds = generate_heuristic_seeds(projects, trade_index=None)
         assert len(seeds) >= 1
+
+
+class _InlineFuture:
+    def __init__(self, fn, arg):
+        self._result = fn(arg)
+
+    def result(self, timeout=None):
+        return self._result
+
+
+class _InlineExecutor:
+    """在当前进程执行任务，稳定覆盖并行分支的控制流。"""
+
+    def __init__(self, max_workers=None):
+        self.max_workers = max_workers
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, exc_type, exc, tb):
+        return False
+
+    def submit(self, fn, arg):
+        return _InlineFuture(fn, arg)
+
+
+def test_parallel_evaluation_still_runs_ga_evolution(monkeypatch):
+    monkeypatch.setattr(concurrent.futures, "ProcessPoolExecutor", _InlineExecutor)
+    monkeypatch.setattr(concurrent.futures, "as_completed", lambda futures: list(futures))
+
+    projects = [make_project("P1"), make_project("P2")]
+    calendar = WorkingCalendar(
+        {
+            "default": {
+                day: [["08:00", "12:00"], ["14:00", "18:00"]]
+                for day in ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday")
+            },
+            "overtime_threshold": 4,
+            "overrides": {},
+        },
+        base_date="2026-06-19",
+    )
+    progress = []
+    config = GAConfig(
+        pop_size=16,
+        max_gens=2,
+        seed=42,
+        progress_callback=lambda gen, total, best, elapsed: progress.append(gen),
+    )
+
+    result, history, best = run_ga(
+        projects,
+        workers=[],
+        trade_index={},
+        mode="min_time",
+        config=config,
+        calendar=calendar,
+    )
+
+    assert result is not None
+    assert best is not None
+    assert len(history) == 2
+    assert progress == [1, 2]
+
+
+def test_real_process_pool_completes_generation():
+    """Windows spawn 和 Linux fork 都应完成一次真实并行评估。"""
+    projects = [make_project("P1"), make_project("P2")]
+    calendar = WorkingCalendar(
+        {
+            "default": {
+                day: [["08:00", "12:00"], ["14:00", "18:00"]]
+                for day in ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday")
+            },
+            "overtime_threshold": 4,
+            "overrides": {},
+        },
+        base_date="2026-06-19",
+    )
+    config = GAConfig(pop_size=16, max_gens=1, seed=42)
+
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("always")
+        result, history, best = run_ga(
+            projects,
+            workers=[],
+            trade_index={},
+            mode="min_time",
+            config=config,
+            calendar=calendar,
+        )
+
+    fallback_warnings = [
+        item for item in caught
+        if "Parallel GA evaluation failed" in str(item.message)
+    ]
+    assert fallback_warnings == []
+    assert result is not None
+    assert best is not None
+    assert len(history) == 1
+
+
+def test_parallel_executor_failure_falls_back_to_serial(monkeypatch):
+    class BrokenExecutor:
+        def __init__(self, max_workers=None):
+            pass
+
+        def __enter__(self):
+            raise RuntimeError("worker startup failed")
+
+        def __exit__(self, exc_type, exc, tb):
+            return False
+
+    monkeypatch.setattr(concurrent.futures, "ProcessPoolExecutor", BrokenExecutor)
+
+    projects = [make_project("P1"), make_project("P2")]
+    calendar = WorkingCalendar(
+        {
+            "default": {
+                day: [["08:00", "12:00"], ["14:00", "18:00"]]
+                for day in ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday")
+            },
+            "overtime_threshold": 4,
+            "overrides": {},
+        },
+        base_date="2026-06-19",
+    )
+    config = GAConfig(pop_size=16, max_gens=2, seed=42)
+
+    with pytest.warns(RuntimeWarning, match="worker startup failed"):
+        result, history, best = run_ga(
+            projects,
+            workers=[],
+            trade_index={},
+            mode="min_time",
+            config=config,
+            calendar=calendar,
+        )
+
+    assert result is not None
+    assert best is not None
+    assert len(history) == 2
