@@ -1,0 +1,1521 @@
+{
+  "status": "measured",
+  "tiers": [
+    {
+      "scope": "P0",
+      "orders": [
+        "O1"
+      ],
+      "support": {
+        "status": "optimal",
+        "mode": "support",
+        "primary": {
+          "rows": [
+            {
+              "order": "O1",
+              "step": "01",
+              "begin": 30,
+              "finish": 120,
+              "crew": {
+                "焊工": [
+                  "焊工-甲"
+                ]
+              }
+            }
+          ],
+          "selected": [
+            "O1"
+          ],
+          "deferred": [],
+          "p1": 0,
+          "p2": 0,
+          "resume": 150,
+          "peak": 1,
+          "people": 1,
+          "person_minutes": 90,
+          "cost": 0,
+          "overtime": 0,
+          "support": {},
+          "added": 0,
+          "by_trade": {},
+          "added_minutes": 0,
+          "timeline": {
+            "ok": true,
+            "errors": [],
+            "warnings": [],
+            "events": [
+              {
+                "order": "O1",
+                "step": "01",
+                "begin": 510,
+                "finish": 600,
+                "kind": "work",
+                "allow_night": false,
+                "plant": "模拟厂部",
+                "unit": "模拟机组",
+                "equipment": "模拟设备",
+                "worker": "焊工-甲",
+                "trade": "焊工",
+                "handover": false,
+                "minutes": 90,
+                "night_minutes": 0,
+                "normal_minutes": 90,
+                "overtime_minutes": 0
+              }
+            ],
+            "workers": {
+              "焊工-甲": {
+                "shift": "normal",
+                "totals": {
+                  "work": 90,
+                  "briefing": 0,
+                  "wait": 0,
+                  "transfer": 0,
+                  "busy": 0,
+                  "total": 90,
+                  "normal": 90,
+                  "overtime": 0,
+                  "night": 0
+                },
+                "peak_round": 90,
+                "peak_round_end": 600,
+                "peak_24": 90,
+                "peak_24_end": 600
+              },
+              "模拟-焊工-1": {
+                "shift": "normal",
+                "totals": {
+                  "work": 0,
+                  "briefing": 0,
+                  "wait": 0,
+                  "transfer": 0,
+                  "busy": 0,
+                  "total": 0,
+                  "normal": 0,
+                  "overtime": 0,
+                  "night": 0
+                },
+                "peak_round": 0,
+                "peak_round_end": null,
+                "peak_24": 0,
+                "peak_24_end": null
+              }
+            },
+            "totals": {
+              "work": 90,
+              "briefing": 0,
+              "wait": 0,
+              "transfer": 0,
+              "busy": 0,
+              "total": 90,
+              "normal": 90,
+              "overtime": 0,
+              "night": 0
+            },
+            "curves": [
+              {
+                "begin": 510,
+                "finish": 600,
+                "construction": 1,
+                "occupied": 1,
+                "wait": 0,
+                "transfer": 0,
+                "briefing": 0,
+                "busy": 0
+              }
+            ],
+            "status": "valid",
+            "checked": true
+          }
+        },
+        "tolerance": 0,
+        "hours_status": "verified",
+        "hours_note": "已按人员号复核连续工作、有效休息、滚动工时、班次与转场，包含已用的模拟人员。",
+        "extension": 0
+      },
+      "normal": {
+        "status": "optimal",
+        "mode": "time",
+        "primary": {
+          "rows": [
+            {
+              "order": "O1",
+              "step": "01",
+              "begin": 30,
+              "finish": 120,
+              "crew": {
+                "焊工": [
+                  "焊工-甲"
+                ]
+              }
+            }
+          ],
+          "selected": [
+            "O1"
+          ],
+          "deferred": [],
+          "p1": 0,
+          "p2": 0,
+          "resume": 150,
+          "peak": 1,
+          "people": 1,
+          "person_minutes": 90,
+          "cost": 0,
+          "overtime": 0,
+          "support": {},
+          "added": 0,
+          "by_trade": {},
+          "added_minutes": 0,
+          "timeline": {
+            "ok": true,
+            "errors": [],
+            "warnings": [],
+            "events": [
+              {
+                "order": "O1",
+                "step": "01",
+                "begin": 510,
+                "finish": 600,
+                "kind": "work",
+                "allow_night": false,
+                "plant": "模拟厂部",
+                "unit": "模拟机组",
+                "equipment": "模拟设备",
+                "worker": "焊工-甲",
+                "trade": "焊工",
+                "handover": false,
+                "minutes": 90,
+                "night_minutes": 0,
+                "normal_minutes": 90,
+                "overtime_minutes": 0
+              }
+            ],
+            "workers": {
+              "焊工-甲": {
+                "shift": "normal",
+                "totals": {
+                  "work": 90,
+                  "briefing": 0,
+                  "wait": 0,
+                  "transfer": 0,
+                  "busy": 0,
+                  "total": 90,
+                  "normal": 90,
+                  "overtime": 0,
+                  "night": 0
+                },
+                "peak_round": 90,
+                "peak_round_end": 600,
+                "peak_24": 90,
+                "peak_24_end": 600
+              }
+            },
+            "totals": {
+              "work": 90,
+              "briefing": 0,
+              "wait": 0,
+              "transfer": 0,
+              "busy": 0,
+              "total": 90,
+              "normal": 90,
+              "overtime": 0,
+              "night": 0
+            },
+            "curves": [
+              {
+                "begin": 510,
+                "finish": 600,
+                "construction": 1,
+                "occupied": 1,
+                "wait": 0,
+                "transfer": 0,
+                "briefing": 0,
+                "busy": 0
+              }
+            ],
+            "status": "valid",
+            "checked": true
+          }
+        },
+        "tolerance": 0,
+        "hours_status": "verified",
+        "hours_note": "已按人员号复核连续工作、有效休息、滚动工时、班次与转场，包含已用的模拟人员。",
+        "extension": 0
+      },
+      "adjusted": {
+        "status": "optimal",
+        "mode": "time",
+        "primary": {
+          "rows": [
+            {
+              "order": "O1",
+              "step": "01",
+              "begin": 30,
+              "finish": 120,
+              "crew": {
+                "焊工": [
+                  "焊工-甲"
+                ]
+              }
+            }
+          ],
+          "selected": [
+            "O1"
+          ],
+          "deferred": [],
+          "p1": 0,
+          "p2": 0,
+          "resume": 150,
+          "peak": 1,
+          "people": 1,
+          "person_minutes": 90,
+          "cost": 0,
+          "overtime": 0,
+          "support": {},
+          "added": 0,
+          "by_trade": {},
+          "added_minutes": 0,
+          "timeline": {
+            "ok": true,
+            "errors": [],
+            "warnings": [],
+            "events": [
+              {
+                "order": "O1",
+                "step": "01",
+                "begin": 510,
+                "finish": 600,
+                "kind": "work",
+                "allow_night": false,
+                "plant": "模拟厂部",
+                "unit": "模拟机组",
+                "equipment": "模拟设备",
+                "worker": "焊工-甲",
+                "trade": "焊工",
+                "handover": false,
+                "minutes": 90,
+                "night_minutes": 0,
+                "normal_minutes": 90,
+                "overtime_minutes": 0
+              }
+            ],
+            "workers": {
+              "焊工-甲": {
+                "shift": "normal",
+                "totals": {
+                  "work": 90,
+                  "briefing": 0,
+                  "wait": 0,
+                  "transfer": 0,
+                  "busy": 0,
+                  "total": 90,
+                  "normal": 90,
+                  "overtime": 0,
+                  "night": 0
+                },
+                "peak_round": 90,
+                "peak_round_end": 600,
+                "peak_24": 90,
+                "peak_24_end": 600
+              }
+            },
+            "totals": {
+              "work": 90,
+              "briefing": 0,
+              "wait": 0,
+              "transfer": 0,
+              "busy": 0,
+              "total": 90,
+              "normal": 90,
+              "overtime": 0,
+              "night": 0
+            },
+            "curves": [
+              {
+                "begin": 510,
+                "finish": 600,
+                "construction": 1,
+                "occupied": 1,
+                "wait": 0,
+                "transfer": 0,
+                "briefing": 0,
+                "busy": 0
+              }
+            ],
+            "status": "valid",
+            "checked": true
+          }
+        },
+        "tolerance": 0,
+        "hours_status": "verified",
+        "hours_note": "已按人员号复核连续工作、有效休息、滚动工时、班次与转场，包含已用的模拟人员。",
+        "extension": 0
+      }
+    },
+    {
+      "scope": "P1",
+      "orders": [
+        "O1",
+        "O2"
+      ],
+      "support": {
+        "status": "optimal",
+        "mode": "support",
+        "primary": {
+          "rows": [
+            {
+              "order": "O1",
+              "step": "01",
+              "begin": 30,
+              "finish": 120,
+              "crew": {
+                "焊工": [
+                  "模拟-焊工-1"
+                ]
+              }
+            },
+            {
+              "order": "O2",
+              "step": "01",
+              "begin": 30,
+              "finish": 120,
+              "crew": {
+                "焊工": [
+                  "焊工-甲"
+                ]
+              }
+            }
+          ],
+          "selected": [
+            "O1",
+            "O2"
+          ],
+          "deferred": [],
+          "p1": 1,
+          "p2": 0,
+          "resume": 150,
+          "peak": 2,
+          "people": 2,
+          "person_minutes": 180,
+          "cost": 4,
+          "overtime": 0,
+          "support": {
+            "模拟-焊工-1": {
+              "trade": "焊工",
+              "periods": [
+                {
+                  "begin": 30,
+                  "finish": 120,
+                  "order": "O1",
+                  "step": "01"
+                }
+              ]
+            }
+          },
+          "added": 1,
+          "by_trade": {
+            "焊工": 1
+          },
+          "added_minutes": 90,
+          "timeline": {
+            "ok": true,
+            "errors": [],
+            "warnings": [],
+            "events": [
+              {
+                "order": "O1",
+                "step": "01",
+                "begin": 510,
+                "finish": 600,
+                "kind": "work",
+                "allow_night": false,
+                "plant": "模拟厂部",
+                "unit": "模拟机组",
+                "equipment": "模拟设备",
+                "worker": "模拟-焊工-1",
+                "trade": "焊工",
+                "handover": false,
+                "minutes": 90,
+                "night_minutes": 0,
+                "normal_minutes": 90,
+                "overtime_minutes": 0
+              },
+              {
+                "order": "O2",
+                "step": "01",
+                "begin": 510,
+                "finish": 600,
+                "kind": "work",
+                "allow_night": false,
+                "plant": "模拟厂部",
+                "unit": "模拟机组",
+                "equipment": "模拟设备",
+                "worker": "焊工-甲",
+                "trade": "焊工",
+                "handover": false,
+                "minutes": 90,
+                "night_minutes": 0,
+                "normal_minutes": 90,
+                "overtime_minutes": 0
+              }
+            ],
+            "workers": {
+              "焊工-甲": {
+                "shift": "normal",
+                "totals": {
+                  "work": 90,
+                  "briefing": 0,
+                  "wait": 0,
+                  "transfer": 0,
+                  "busy": 0,
+                  "total": 90,
+                  "normal": 90,
+                  "overtime": 0,
+                  "night": 0
+                },
+                "peak_round": 90,
+                "peak_round_end": 600,
+                "peak_24": 90,
+                "peak_24_end": 600
+              },
+              "模拟-焊工-1": {
+                "shift": "normal",
+                "totals": {
+                  "work": 90,
+                  "briefing": 0,
+                  "wait": 0,
+                  "transfer": 0,
+                  "busy": 0,
+                  "total": 90,
+                  "normal": 90,
+                  "overtime": 0,
+                  "night": 0
+                },
+                "peak_round": 90,
+                "peak_round_end": 600,
+                "peak_24": 90,
+                "peak_24_end": 600
+              },
+              "模拟-焊工-2": {
+                "shift": "normal",
+                "totals": {
+                  "work": 0,
+                  "briefing": 0,
+                  "wait": 0,
+                  "transfer": 0,
+                  "busy": 0,
+                  "total": 0,
+                  "normal": 0,
+                  "overtime": 0,
+                  "night": 0
+                },
+                "peak_round": 0,
+                "peak_round_end": null,
+                "peak_24": 0,
+                "peak_24_end": null
+              }
+            },
+            "totals": {
+              "work": 180,
+              "briefing": 0,
+              "wait": 0,
+              "transfer": 0,
+              "busy": 0,
+              "total": 180,
+              "normal": 180,
+              "overtime": 0,
+              "night": 0
+            },
+            "curves": [
+              {
+                "begin": 510,
+                "finish": 600,
+                "construction": 2,
+                "occupied": 2,
+                "wait": 0,
+                "transfer": 0,
+                "briefing": 0,
+                "busy": 0
+              }
+            ],
+            "status": "valid",
+            "checked": true
+          }
+        },
+        "tolerance": 0,
+        "hours_status": "verified",
+        "hours_note": "已按人员号复核连续工作、有效休息、滚动工时、班次与转场，包含已用的模拟人员。",
+        "extension": 0
+      },
+      "normal": {
+        "status": "optimal",
+        "mode": "time",
+        "primary": {
+          "rows": [
+            {
+              "order": "O1",
+              "step": "01",
+              "begin": 30,
+              "finish": 120,
+              "crew": {
+                "焊工": [
+                  "焊工-甲"
+                ]
+              }
+            },
+            {
+              "order": "O2",
+              "step": "01",
+              "begin": 210,
+              "finish": 300,
+              "crew": {
+                "焊工": [
+                  "焊工-甲"
+                ]
+              }
+            }
+          ],
+          "selected": [
+            "O1",
+            "O2"
+          ],
+          "deferred": [],
+          "p1": 1,
+          "p2": 0,
+          "resume": 330,
+          "peak": 1,
+          "people": 1,
+          "person_minutes": 180,
+          "cost": 2,
+          "overtime": 0,
+          "support": {},
+          "added": 0,
+          "by_trade": {},
+          "added_minutes": 0,
+          "timeline": {
+            "ok": true,
+            "errors": [],
+            "warnings": [],
+            "events": [
+              {
+                "order": "O1",
+                "step": "01",
+                "begin": 510,
+                "finish": 600,
+                "kind": "work",
+                "allow_night": false,
+                "plant": "模拟厂部",
+                "unit": "模拟机组",
+                "equipment": "模拟设备",
+                "worker": "焊工-甲",
+                "trade": "焊工",
+                "handover": false,
+                "minutes": 90,
+                "night_minutes": 0,
+                "normal_minutes": 90,
+                "overtime_minutes": 0
+              },
+              {
+                "order": "O2",
+                "step": "01",
+                "begin": 690,
+                "finish": 780,
+                "kind": "work",
+                "allow_night": false,
+                "plant": "模拟厂部",
+                "unit": "模拟机组",
+                "equipment": "模拟设备",
+                "worker": "焊工-甲",
+                "trade": "焊工",
+                "handover": false,
+                "minutes": 90,
+                "night_minutes": 0,
+                "normal_minutes": 90,
+                "overtime_minutes": 0
+              }
+            ],
+            "workers": {
+              "焊工-甲": {
+                "shift": "normal",
+                "totals": {
+                  "work": 180,
+                  "briefing": 0,
+                  "wait": 0,
+                  "transfer": 0,
+                  "busy": 0,
+                  "total": 180,
+                  "normal": 180,
+                  "overtime": 0,
+                  "night": 0
+                },
+                "peak_round": 180,
+                "peak_round_end": 780,
+                "peak_24": 180,
+                "peak_24_end": 780
+              }
+            },
+            "totals": {
+              "work": 180,
+              "briefing": 0,
+              "wait": 0,
+              "transfer": 0,
+              "busy": 0,
+              "total": 180,
+              "normal": 180,
+              "overtime": 0,
+              "night": 0
+            },
+            "curves": [
+              {
+                "begin": 510,
+                "finish": 600,
+                "construction": 1,
+                "occupied": 1,
+                "wait": 0,
+                "transfer": 0,
+                "briefing": 0,
+                "busy": 0
+              },
+              {
+                "begin": 600,
+                "finish": 690,
+                "construction": 0,
+                "occupied": 0,
+                "wait": 0,
+                "transfer": 0,
+                "briefing": 0,
+                "busy": 0
+              },
+              {
+                "begin": 690,
+                "finish": 780,
+                "construction": 1,
+                "occupied": 1,
+                "wait": 0,
+                "transfer": 0,
+                "briefing": 0,
+                "busy": 0
+              }
+            ],
+            "status": "valid",
+            "checked": true
+          }
+        },
+        "tolerance": 0,
+        "hours_status": "verified",
+        "hours_note": "已按人员号复核连续工作、有效休息、滚动工时、班次与转场，包含已用的模拟人员。",
+        "extension": 150
+      },
+      "adjusted": {
+        "status": "optimal",
+        "mode": "time",
+        "primary": {
+          "rows": [
+            {
+              "order": "O1",
+              "step": "01",
+              "begin": 30,
+              "finish": 120,
+              "crew": {
+                "焊工": [
+                  "焊工-甲"
+                ]
+              }
+            },
+            {
+              "order": "O2",
+              "step": "01",
+              "begin": 120,
+              "finish": 210,
+              "crew": {
+                "焊工": [
+                  "焊工-甲"
+                ]
+              }
+            }
+          ],
+          "selected": [
+            "O1",
+            "O2"
+          ],
+          "deferred": [],
+          "p1": 1,
+          "p2": 0,
+          "resume": 240,
+          "peak": 1,
+          "people": 1,
+          "person_minutes": 180,
+          "cost": 2,
+          "overtime": 60,
+          "support": {},
+          "added": 0,
+          "by_trade": {},
+          "added_minutes": 0,
+          "timeline": {
+            "ok": true,
+            "errors": [],
+            "warnings": [],
+            "events": [
+              {
+                "order": "O1",
+                "step": "01",
+                "begin": 510,
+                "finish": 600,
+                "kind": "work",
+                "allow_night": false,
+                "plant": "模拟厂部",
+                "unit": "模拟机组",
+                "equipment": "模拟设备",
+                "worker": "焊工-甲",
+                "trade": "焊工",
+                "handover": false,
+                "minutes": 90,
+                "night_minutes": 0,
+                "normal_minutes": 90,
+                "overtime_minutes": 0
+              },
+              {
+                "order": "O2",
+                "step": "01",
+                "begin": 600,
+                "finish": 690,
+                "kind": "work",
+                "allow_night": false,
+                "plant": "模拟厂部",
+                "unit": "模拟机组",
+                "equipment": "模拟设备",
+                "worker": "焊工-甲",
+                "trade": "焊工",
+                "handover": false,
+                "minutes": 90,
+                "night_minutes": 0,
+                "normal_minutes": 30,
+                "overtime_minutes": 60
+              }
+            ],
+            "workers": {
+              "焊工-甲": {
+                "shift": "normal",
+                "totals": {
+                  "work": 180,
+                  "briefing": 0,
+                  "wait": 0,
+                  "transfer": 0,
+                  "busy": 0,
+                  "total": 180,
+                  "normal": 120,
+                  "overtime": 60,
+                  "night": 0
+                },
+                "peak_round": 180,
+                "peak_round_end": 690,
+                "peak_24": 180,
+                "peak_24_end": 690
+              }
+            },
+            "totals": {
+              "work": 180,
+              "briefing": 0,
+              "wait": 0,
+              "transfer": 0,
+              "busy": 0,
+              "total": 180,
+              "normal": 120,
+              "overtime": 60,
+              "night": 0
+            },
+            "curves": [
+              {
+                "begin": 510,
+                "finish": 600,
+                "construction": 1,
+                "occupied": 1,
+                "wait": 0,
+                "transfer": 0,
+                "briefing": 0,
+                "busy": 0
+              },
+              {
+                "begin": 600,
+                "finish": 690,
+                "construction": 1,
+                "occupied": 1,
+                "wait": 0,
+                "transfer": 0,
+                "briefing": 0,
+                "busy": 0
+              }
+            ],
+            "status": "valid",
+            "checked": true
+          }
+        },
+        "tolerance": 0,
+        "hours_status": "verified",
+        "hours_note": "已按人员号复核连续工作、有效休息、滚动工时、班次与转场，包含已用的模拟人员。",
+        "extension": 60
+      }
+    },
+    {
+      "scope": "P2",
+      "orders": [
+        "O1",
+        "O2",
+        "O3"
+      ],
+      "support": {
+        "status": "optimal",
+        "mode": "support",
+        "primary": {
+          "rows": [
+            {
+              "order": "O1",
+              "step": "01",
+              "begin": 30,
+              "finish": 120,
+              "crew": {
+                "焊工": [
+                  "模拟-焊工-1"
+                ]
+              }
+            },
+            {
+              "order": "O2",
+              "step": "01",
+              "begin": 30,
+              "finish": 120,
+              "crew": {
+                "焊工": [
+                  "模拟-焊工-2"
+                ]
+              }
+            },
+            {
+              "order": "O3",
+              "step": "01",
+              "begin": 30,
+              "finish": 120,
+              "crew": {
+                "焊工": [
+                  "焊工-甲"
+                ]
+              }
+            }
+          ],
+          "selected": [
+            "O1",
+            "O2",
+            "O3"
+          ],
+          "deferred": [],
+          "p1": 1,
+          "p2": 1,
+          "resume": 150,
+          "peak": 3,
+          "people": 3,
+          "person_minutes": 270,
+          "cost": 6,
+          "overtime": 0,
+          "support": {
+            "模拟-焊工-1": {
+              "trade": "焊工",
+              "periods": [
+                {
+                  "begin": 30,
+                  "finish": 120,
+                  "order": "O1",
+                  "step": "01"
+                }
+              ]
+            },
+            "模拟-焊工-2": {
+              "trade": "焊工",
+              "periods": [
+                {
+                  "begin": 30,
+                  "finish": 120,
+                  "order": "O2",
+                  "step": "01"
+                }
+              ]
+            }
+          },
+          "added": 2,
+          "by_trade": {
+            "焊工": 2
+          },
+          "added_minutes": 180,
+          "timeline": {
+            "ok": true,
+            "errors": [],
+            "warnings": [],
+            "events": [
+              {
+                "order": "O1",
+                "step": "01",
+                "begin": 510,
+                "finish": 600,
+                "kind": "work",
+                "allow_night": false,
+                "plant": "模拟厂部",
+                "unit": "模拟机组",
+                "equipment": "模拟设备",
+                "worker": "模拟-焊工-1",
+                "trade": "焊工",
+                "handover": false,
+                "minutes": 90,
+                "night_minutes": 0,
+                "normal_minutes": 90,
+                "overtime_minutes": 0
+              },
+              {
+                "order": "O2",
+                "step": "01",
+                "begin": 510,
+                "finish": 600,
+                "kind": "work",
+                "allow_night": false,
+                "plant": "模拟厂部",
+                "unit": "模拟机组",
+                "equipment": "模拟设备",
+                "worker": "模拟-焊工-2",
+                "trade": "焊工",
+                "handover": false,
+                "minutes": 90,
+                "night_minutes": 0,
+                "normal_minutes": 90,
+                "overtime_minutes": 0
+              },
+              {
+                "order": "O3",
+                "step": "01",
+                "begin": 510,
+                "finish": 600,
+                "kind": "work",
+                "allow_night": false,
+                "plant": "模拟厂部",
+                "unit": "模拟机组",
+                "equipment": "模拟设备",
+                "worker": "焊工-甲",
+                "trade": "焊工",
+                "handover": false,
+                "minutes": 90,
+                "night_minutes": 0,
+                "normal_minutes": 90,
+                "overtime_minutes": 0
+              }
+            ],
+            "workers": {
+              "焊工-甲": {
+                "shift": "normal",
+                "totals": {
+                  "work": 90,
+                  "briefing": 0,
+                  "wait": 0,
+                  "transfer": 0,
+                  "busy": 0,
+                  "total": 90,
+                  "normal": 90,
+                  "overtime": 0,
+                  "night": 0
+                },
+                "peak_round": 90,
+                "peak_round_end": 600,
+                "peak_24": 90,
+                "peak_24_end": 600
+              },
+              "模拟-焊工-1": {
+                "shift": "normal",
+                "totals": {
+                  "work": 90,
+                  "briefing": 0,
+                  "wait": 0,
+                  "transfer": 0,
+                  "busy": 0,
+                  "total": 90,
+                  "normal": 90,
+                  "overtime": 0,
+                  "night": 0
+                },
+                "peak_round": 90,
+                "peak_round_end": 600,
+                "peak_24": 90,
+                "peak_24_end": 600
+              },
+              "模拟-焊工-2": {
+                "shift": "normal",
+                "totals": {
+                  "work": 90,
+                  "briefing": 0,
+                  "wait": 0,
+                  "transfer": 0,
+                  "busy": 0,
+                  "total": 90,
+                  "normal": 90,
+                  "overtime": 0,
+                  "night": 0
+                },
+                "peak_round": 90,
+                "peak_round_end": 600,
+                "peak_24": 90,
+                "peak_24_end": 600
+              },
+              "模拟-焊工-3": {
+                "shift": "normal",
+                "totals": {
+                  "work": 0,
+                  "briefing": 0,
+                  "wait": 0,
+                  "transfer": 0,
+                  "busy": 0,
+                  "total": 0,
+                  "normal": 0,
+                  "overtime": 0,
+                  "night": 0
+                },
+                "peak_round": 0,
+                "peak_round_end": null,
+                "peak_24": 0,
+                "peak_24_end": null
+              }
+            },
+            "totals": {
+              "work": 270,
+              "briefing": 0,
+              "wait": 0,
+              "transfer": 0,
+              "busy": 0,
+              "total": 270,
+              "normal": 270,
+              "overtime": 0,
+              "night": 0
+            },
+            "curves": [
+              {
+                "begin": 510,
+                "finish": 600,
+                "construction": 3,
+                "occupied": 3,
+                "wait": 0,
+                "transfer": 0,
+                "briefing": 0,
+                "busy": 0
+              }
+            ],
+            "status": "valid",
+            "checked": true
+          }
+        },
+        "tolerance": 0,
+        "hours_status": "verified",
+        "hours_note": "已按人员号复核连续工作、有效休息、滚动工时、班次与转场，包含已用的模拟人员。",
+        "extension": 0
+      },
+      "normal": {
+        "status": "optimal",
+        "mode": "time",
+        "primary": {
+          "rows": [
+            {
+              "order": "O2",
+              "step": "01",
+              "begin": 30,
+              "finish": 120,
+              "crew": {
+                "焊工": [
+                  "焊工-甲"
+                ]
+              }
+            },
+            {
+              "order": "O1",
+              "step": "01",
+              "begin": 210,
+              "finish": 300,
+              "crew": {
+                "焊工": [
+                  "焊工-甲"
+                ]
+              }
+            },
+            {
+              "order": "O3",
+              "step": "01",
+              "begin": 300,
+              "finish": 390,
+              "crew": {
+                "焊工": [
+                  "焊工-甲"
+                ]
+              }
+            }
+          ],
+          "selected": [
+            "O1",
+            "O2",
+            "O3"
+          ],
+          "deferred": [],
+          "p1": 1,
+          "p2": 1,
+          "resume": 420,
+          "peak": 1,
+          "people": 1,
+          "person_minutes": 270,
+          "cost": 4,
+          "overtime": 0,
+          "support": {},
+          "added": 0,
+          "by_trade": {},
+          "added_minutes": 0,
+          "timeline": {
+            "ok": true,
+            "errors": [],
+            "warnings": [],
+            "events": [
+              {
+                "order": "O2",
+                "step": "01",
+                "begin": 510,
+                "finish": 600,
+                "kind": "work",
+                "allow_night": false,
+                "plant": "模拟厂部",
+                "unit": "模拟机组",
+                "equipment": "模拟设备",
+                "worker": "焊工-甲",
+                "trade": "焊工",
+                "handover": false,
+                "minutes": 90,
+                "night_minutes": 0,
+                "normal_minutes": 90,
+                "overtime_minutes": 0
+              },
+              {
+                "order": "O1",
+                "step": "01",
+                "begin": 690,
+                "finish": 780,
+                "kind": "work",
+                "allow_night": false,
+                "plant": "模拟厂部",
+                "unit": "模拟机组",
+                "equipment": "模拟设备",
+                "worker": "焊工-甲",
+                "trade": "焊工",
+                "handover": false,
+                "minutes": 90,
+                "night_minutes": 0,
+                "normal_minutes": 90,
+                "overtime_minutes": 0
+              },
+              {
+                "order": "O3",
+                "step": "01",
+                "begin": 780,
+                "finish": 870,
+                "kind": "work",
+                "allow_night": false,
+                "plant": "模拟厂部",
+                "unit": "模拟机组",
+                "equipment": "模拟设备",
+                "worker": "焊工-甲",
+                "trade": "焊工",
+                "handover": false,
+                "minutes": 90,
+                "night_minutes": 0,
+                "normal_minutes": 90,
+                "overtime_minutes": 0
+              }
+            ],
+            "workers": {
+              "焊工-甲": {
+                "shift": "normal",
+                "totals": {
+                  "work": 270,
+                  "briefing": 0,
+                  "wait": 0,
+                  "transfer": 0,
+                  "busy": 0,
+                  "total": 270,
+                  "normal": 270,
+                  "overtime": 0,
+                  "night": 0
+                },
+                "peak_round": 270,
+                "peak_round_end": 870,
+                "peak_24": 270,
+                "peak_24_end": 870
+              }
+            },
+            "totals": {
+              "work": 270,
+              "briefing": 0,
+              "wait": 0,
+              "transfer": 0,
+              "busy": 0,
+              "total": 270,
+              "normal": 270,
+              "overtime": 0,
+              "night": 0
+            },
+            "curves": [
+              {
+                "begin": 510,
+                "finish": 600,
+                "construction": 1,
+                "occupied": 1,
+                "wait": 0,
+                "transfer": 0,
+                "briefing": 0,
+                "busy": 0
+              },
+              {
+                "begin": 600,
+                "finish": 690,
+                "construction": 0,
+                "occupied": 0,
+                "wait": 0,
+                "transfer": 0,
+                "briefing": 0,
+                "busy": 0
+              },
+              {
+                "begin": 690,
+                "finish": 780,
+                "construction": 1,
+                "occupied": 1,
+                "wait": 0,
+                "transfer": 0,
+                "briefing": 0,
+                "busy": 0
+              },
+              {
+                "begin": 780,
+                "finish": 870,
+                "construction": 1,
+                "occupied": 1,
+                "wait": 0,
+                "transfer": 0,
+                "briefing": 0,
+                "busy": 0
+              }
+            ],
+            "status": "valid",
+            "checked": true
+          }
+        },
+        "tolerance": 0,
+        "hours_status": "verified",
+        "hours_note": "已按人员号复核连续工作、有效休息、滚动工时、班次与转场，包含已用的模拟人员。",
+        "extension": 240
+      },
+      "adjusted": {
+        "status": "optimal",
+        "mode": "time",
+        "primary": {
+          "rows": [
+            {
+              "order": "O3",
+              "step": "01",
+              "begin": 30,
+              "finish": 120,
+              "crew": {
+                "焊工": [
+                  "焊工-甲"
+                ]
+              }
+            },
+            {
+              "order": "O2",
+              "step": "01",
+              "begin": 120,
+              "finish": 210,
+              "crew": {
+                "焊工": [
+                  "焊工-甲"
+                ]
+              }
+            },
+            {
+              "order": "O1",
+              "step": "01",
+              "begin": 210,
+              "finish": 300,
+              "crew": {
+                "焊工": [
+                  "焊工-甲"
+                ]
+              }
+            }
+          ],
+          "selected": [
+            "O1",
+            "O2",
+            "O3"
+          ],
+          "deferred": [],
+          "p1": 1,
+          "p2": 1,
+          "resume": 330,
+          "peak": 1,
+          "people": 1,
+          "person_minutes": 270,
+          "cost": 4,
+          "overtime": 60,
+          "support": {},
+          "added": 0,
+          "by_trade": {},
+          "added_minutes": 0,
+          "timeline": {
+            "ok": true,
+            "errors": [],
+            "warnings": [],
+            "events": [
+              {
+                "order": "O3",
+                "step": "01",
+                "begin": 510,
+                "finish": 600,
+                "kind": "work",
+                "allow_night": false,
+                "plant": "模拟厂部",
+                "unit": "模拟机组",
+                "equipment": "模拟设备",
+                "worker": "焊工-甲",
+                "trade": "焊工",
+                "handover": false,
+                "minutes": 90,
+                "night_minutes": 0,
+                "normal_minutes": 90,
+                "overtime_minutes": 0
+              },
+              {
+                "order": "O2",
+                "step": "01",
+                "begin": 600,
+                "finish": 690,
+                "kind": "work",
+                "allow_night": false,
+                "plant": "模拟厂部",
+                "unit": "模拟机组",
+                "equipment": "模拟设备",
+                "worker": "焊工-甲",
+                "trade": "焊工",
+                "handover": false,
+                "minutes": 90,
+                "night_minutes": 0,
+                "normal_minutes": 30,
+                "overtime_minutes": 60
+              },
+              {
+                "order": "O1",
+                "step": "01",
+                "begin": 690,
+                "finish": 780,
+                "kind": "work",
+                "allow_night": false,
+                "plant": "模拟厂部",
+                "unit": "模拟机组",
+                "equipment": "模拟设备",
+                "worker": "焊工-甲",
+                "trade": "焊工",
+                "handover": false,
+                "minutes": 90,
+                "night_minutes": 0,
+                "normal_minutes": 90,
+                "overtime_minutes": 0
+              }
+            ],
+            "workers": {
+              "焊工-甲": {
+                "shift": "normal",
+                "totals": {
+                  "work": 270,
+                  "briefing": 0,
+                  "wait": 0,
+                  "transfer": 0,
+                  "busy": 0,
+                  "total": 270,
+                  "normal": 210,
+                  "overtime": 60,
+                  "night": 0
+                },
+                "peak_round": 270,
+                "peak_round_end": 780,
+                "peak_24": 270,
+                "peak_24_end": 780
+              }
+            },
+            "totals": {
+              "work": 270,
+              "briefing": 0,
+              "wait": 0,
+              "transfer": 0,
+              "busy": 0,
+              "total": 270,
+              "normal": 210,
+              "overtime": 60,
+              "night": 0
+            },
+            "curves": [
+              {
+                "begin": 510,
+                "finish": 600,
+                "construction": 1,
+                "occupied": 1,
+                "wait": 0,
+                "transfer": 0,
+                "briefing": 0,
+                "busy": 0
+              },
+              {
+                "begin": 600,
+                "finish": 690,
+                "construction": 1,
+                "occupied": 1,
+                "wait": 0,
+                "transfer": 0,
+                "briefing": 0,
+                "busy": 0
+              },
+              {
+                "begin": 690,
+                "finish": 780,
+                "construction": 1,
+                "occupied": 1,
+                "wait": 0,
+                "transfer": 0,
+                "briefing": 0,
+                "busy": 0
+              }
+            ],
+            "status": "valid",
+            "checked": true
+          }
+        },
+        "tolerance": 0,
+        "hours_status": "verified",
+        "hours_note": "已按人员号复核连续工作、有效休息、滚动工时、班次与转场，包含已用的模拟人员。",
+        "extension": 150
+      }
+    }
+  ],
+  "limits": {
+    "max_window": 420,
+    "support_available": [
+      [
+        30,
+        150
+      ]
+    ],
+    "support_limit": 3
+  },
+  "scope_note": "单班、同设备、依给定人员日历及增援上限。不可行只针对给定搜索范围。逐案核验个人工时，复核失败或待核只标未判定，不出具该案缺口。",
+  "source": {
+    "file": "gaps.json",
+    "sha256": "f0432cd1f8db97ea765c27fdf3434baae76c61f37467e1bb4056a65e37a1e755",
+    "mode": "gaps",
+    "write_back": false
+  }
+}

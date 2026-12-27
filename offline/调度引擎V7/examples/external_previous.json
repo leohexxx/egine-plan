@@ -1,0 +1,9 @@
+{
+  "as_of":"2026-12-27T07:30:00+08:00",
+  "sources":["生产","物流","能介"],
+  "records":[
+    {"plan":"P01","unit":"U01","source":"生产","version":1,"status":"confirmed","hard":true,"allowed_windows":[[480,1080]]},
+    {"plan":"P01","unit":"U01","source":"物流","version":1,"status":"confirmed","hard":true,"allowed_windows":[[480,1080]]},
+    {"plan":"P01","unit":"U01","source":"能介","version":1,"status":"confirmed","hard":true,"allowed_windows":[[480,1080]]}
+  ]
+}

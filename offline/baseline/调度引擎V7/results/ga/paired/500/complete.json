@@ -1,0 +1,1 @@
+{"size":500,"steps":2500,"workers":500,"platform":"Windows-11-10.0.26300-SP0","python":"3.13.1 (tags/v3.13.1:0671451, Dec  3 2024, 19:06:28) [MSC v.1942 64 bit (AMD64)]","seed_count":5,"seeds":[113,227,409,619,863],"changes":[10,40],"evaluations":1200,"training":1200,"training_seed":7513,"population":24}

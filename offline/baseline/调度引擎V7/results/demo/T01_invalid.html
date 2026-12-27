@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T01-工时缺失 · 定年修试算</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f2;color:#18392f;
+font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1100px;padding:28px;margin:auto}header{background:#073f35;color:white;
+padding:24px 30px;border-radius:16px}header small{color:#f5c18e;font-size:14px;letter-spacing:1px}
+h1,h2,h3,p,dd{margin:0}h1{font-size:28px;margin:8px 0}h2{font-size:21px;margin:30px 0 10px}
+h3{font-size:16px;margin:16px 0 8px}p{margin:6px 0}aside,article,.plot,table{background:white}
+aside,article{border:1px solid #d3dfd9;padding:16px 20px;margin:16px 0;border-radius:12px;
+overflow-wrap:anywhere;min-width:0}.warning{border-left:5px solid #ad4a0c;background:#fff6e9}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:16px}
+article{margin:0;border-top:4px solid #126e5c}article+article{border-top-color:#bd5512}
+a{color:#06483a;font-weight:700;text-decoration:none;font-size:19px}a:hover{text-decoration:underline}
+dl{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}dt,.legend,footer{font-size:13px;color:#456159}
+dd{font-size:25px;font-weight:700}dd small{font-size:12px;margin-left:3px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;min-width:580px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid #d8e4dc;overflow-wrap:anywhere}
+th{background:#dcebe3}tr:nth-child(even){background:#f8faf9}main>div td:nth-child(5){white-space:nowrap}
+.plot{padding:12px 20px;min-width:660px;font-size:13px}.lane{display:grid;
+grid-template-columns:25% 1fr;align-items:center;border-bottom:1px solid #e4ebe7;min-height:32px}
+.lane>span{padding-right:8px;overflow-wrap:anywhere}.axis{display:flex;justify-content:space-between}
+.track{height:100%;position:relative;background:linear-gradient(to right,#d9e3dc 1px,transparent 1px) 0 0/16.66667% 100%}
+i,.legend b:before{background:#126e5c}i{position:absolute;top:21%;height:58%;border-radius:3px}
+.legend b{margin-right:14px}.legend b:before{content:"";display:inline-block;width:13px;height:10px;margin-right:4px}
+.p1,.legend b:nth-child(2):before{background:#c15b15}.p2,.legend b:nth-child(3):before{background:#477394}
+.wait,.legend b:nth-child(4):before{background:repeating-linear-gradient(135deg,#849690 0 3px,#e5eee9 3px 6px)}
+.curve{height:94px;margin-top:18px}.curve i{top:auto;bottom:0;background:#9acdb8;
+color:#073f35;text-align:center;font-style:normal;font-weight:bold;border-top:2px solid #126e5c;border-radius:0}
+footer{border-top:1px solid #c7d6cc;padding-top:14px;margin-top:24px}
+@media(max-width:600px){main{padding:12px}header,article,aside{padding:16px}dl{grid-template-columns:1fr 1fr}h1{font-size:22px}}
+@media print{body{background:white;font-size:11px;print-color-adjust:exact}main{padding:0}
+.grid{grid-template-columns:1fr 1fr}.plot,table{min-width:0;font-size:10px}
+.scroll{overflow:visible}th,td{padding:4px}article{padding:10px}h2,h3{break-after:avoid}
+tr,article,.plot{break-inside:avoid}dd{font-size:17px}dt,.legend{font-size:10px}}
+</style><body><main>
+<header><small>调度引擎 V7　/　T01-工时缺失　/　单机组试算</small><h1>必做范围受阻，整次按期尚不能确认</h1>
+<p>停机窗口 360 分钟　交付预留 30 分钟　试车预留 30 分钟</p></header>
+<p>短班离散模型，按授权时段、整道工序、同一作业地点试算。未含集中交底、人员接替及跨地点调度。未提供个人工时参数，未核验连续工时、滚动工时等规则。</p><aside class="warning"><p><strong>必做范围受阻，整次按期尚不能确认</strong>　A、B</p><p><strong>依赖受阻</strong>　A</p><p><strong>本次必须实施，含必要前置</strong>　A、B、D</p><div class=scroll><table><thead><tr><th scope=col>委托单</th><th scope=col>标准项目</th><th scope=col>工序</th><th scope=col>字段</th><th scope=col>需核实的问题</th></tr></thead><tbody><tr><td>B</td><td>SB</td><td>1</td><td>minutes</td><td>工时须为 30 分钟的正整数倍</td></tr></tbody></table></div></aside>
+<h2>方案对比</h2><div class="grid"><article><a href="#s0">主目标方案 ↓</a><p>本模型已证最优 · 样例约束核验通过</p><dl><div><dt>预计复机</dt><dd>180<small>分钟</small></dd></div><div><dt>施工人数</dt><dd>3<small>人</small></dd></div><div><dt>同时施工峰值</dt><dd>2<small>人</small></dd></div><div><dt>匹配罚分</dt><dd>0<small>分</small></dd></div></dl><p>所排委托单　C、D、E、F</p><p>优先项目未排，须协调　无</p><p>允许延期项目建议暂缓　无</p></article><article><a href="#s1">综合平衡方案 ↓</a><p>本模型已证最优 · 样例约束核验通过</p><dl><div><dt>预计复机</dt><dd>180<small>分钟</small></dd></div><div><dt>施工人数</dt><dd>3<small>人</small></dd></div><div><dt>同时施工峰值</dt><dd>2<small>人</small></dd></div><div><dt>匹配罚分</dt><dd>0<small>分</small></dd></div></dl><p>所排委托单　C、D、E、F</p><p>优先项目未排，须协调　无</p><p>允许延期项目建议暂缓　无</p></article></div>
+<p>复机时间从停机起算。主目标为逐级选单后尽早复机，综合方案容差 30 分钟。人员匹配罚分越低越好。</p>
+<h2 id="s0">主目标方案 · 施工明细</h2><p class=legend><b>必须实施 P0</b><b>优先实施 P1</b><b>允许延期 P2</b><b>无人等待</b>　颜色按原等级，必做前置见上方清单</p><div class=scroll><div class=plot><div class=lane><b>停机后 · 分钟</b><div class=axis><span>+0</span><span>+60</span><span>+120</span><span>+180</span><span>+240</span><span>+300</span><span>+360</span></div></div><div class=lane><span>D · 清洁管路</span><div class=track><i class="p1" style="left:8.33333%;width:16.66667%" title="+30 至 +90 分钟"></i></div></div><div class=lane><span>E · 传感器标定</span><div class=track><i class="p2" style="left:8.33333%;width:16.66667%" title="+30 至 +90 分钟"></i></div></div><div class=lane><span>C · 检验联锁</span><div class=track><i class="p1" style="left:25.00000%;width:16.66667%" title="+90 至 +150 分钟"></i></div></div><div class=lane><span>F · 限位调整</span><div class=track><i class="p2" style="left:33.33333%;width:8.33333%" title="+120 至 +150 分钟"></i></div></div><div class=lane><b>实际施工人数</b><div class="track curve"><i style="left:8.33333%;width:16.66667%;height:100.000%" title="+30 至 +90 分钟，2 人">2</i><i style="left:25.00000%;width:8.33333%;height:50.000%" title="+90 至 +120 分钟，1 人">1</i><i style="left:33.33333%;width:8.33333%;height:100.000%" title="+120 至 +150 分钟，2 人">2</i></div></div></div></div><h3>岗位及人员时段</h3><div class=scroll><table><thead><tr><th scope=col>单号</th><th scope=col>原等级</th><th scope=col>工序</th><th scope=col>工作内容</th><th scope=col>停机后分钟</th><th scope=col>工种与人员</th></tr></thead><tbody><tr><td>D</td><td>P1</td><td>1</td><td>清洁管路</td><td>+30 ～ +90</td><td>钳工 · W03</td></tr><tr><td>E</td><td>P2</td><td>1</td><td>传感器标定</td><td>+30 ～ +90</td><td>仪表工 · W08</td></tr><tr><td>C</td><td>P1</td><td>1</td><td>检验联锁</td><td>+90 ～ +150</td><td>电工 · W06</td></tr><tr><td>F</td><td>P2</td><td>1</td><td>限位调整</td><td>+120 ～ +150</td><td>仪表工 · W08</td></tr></tbody></table></div><h2 id="s1">综合平衡方案 · 施工明细</h2><p class=legend><b>必须实施 P0</b><b>优先实施 P1</b><b>允许延期 P2</b><b>无人等待</b>　颜色按原等级，必做前置见上方清单</p><div class=scroll><div class=plot><div class=lane><b>停机后 · 分钟</b><div class=axis><span>+0</span><span>+60</span><span>+120</span><span>+180</span><span>+240</span><span>+300</span><span>+360</span></div></div><div class=lane><span>D · 清洁管路</span><div class=track><i class="p1" style="left:8.33333%;width:16.66667%" title="+30 至 +90 分钟"></i></div></div><div class=lane><span>E · 传感器标定</span><div class=track><i class="p2" style="left:8.33333%;width:16.66667%" title="+30 至 +90 分钟"></i></div></div><div class=lane><span>C · 检验联锁</span><div class=track><i class="p1" style="left:25.00000%;width:16.66667%" title="+90 至 +150 分钟"></i></div></div><div class=lane><span>F · 限位调整</span><div class=track><i class="p2" style="left:33.33333%;width:8.33333%" title="+120 至 +150 分钟"></i></div></div><div class=lane><b>实际施工人数</b><div class="track curve"><i style="left:8.33333%;width:16.66667%;height:100.000%" title="+30 至 +90 分钟，2 人">2</i><i style="left:25.00000%;width:8.33333%;height:50.000%" title="+90 至 +120 分钟，1 人">1</i><i style="left:33.33333%;width:8.33333%;height:100.000%" title="+120 至 +150 分钟，2 人">2</i></div></div></div></div><h3>岗位及人员时段</h3><div class=scroll><table><thead><tr><th scope=col>单号</th><th scope=col>原等级</th><th scope=col>工序</th><th scope=col>工作内容</th><th scope=col>停机后分钟</th><th scope=col>工种与人员</th></tr></thead><tbody><tr><td>D</td><td>P1</td><td>1</td><td>清洁管路</td><td>+30 ～ +90</td><td>钳工 · W03</td></tr><tr><td>E</td><td>P2</td><td>1</td><td>传感器标定</td><td>+30 ～ +90</td><td>仪表工 · W08</td></tr><tr><td>C</td><td>P1</td><td>1</td><td>检验联锁</td><td>+90 ～ +150</td><td>电工 · W06</td></tr><tr><td>F</td><td>P2</td><td>1</td><td>限位调整</td><td>+120 ～ +150</td><td>仪表工 · W08</td></tr></tbody></table></div>
+<footer>仅作样例测算，不能作为正式派工依据。曲线按同一时刻实际施工人员去重，不计无人值守的等待。</footer>
+</main></body></html>

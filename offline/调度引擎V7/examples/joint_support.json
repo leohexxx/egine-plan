@@ -1,0 +1,52 @@
+{
+  "tick": 30,
+  "min_segment": 30,
+  "rules": {
+    "max_work": 240,
+    "rest": 120,
+    "rolling": 360,
+    "transfer": [15,30,60],
+    "handover": 30,
+    "night": [[0,360],[1320,1440]]
+  },
+  "weights": {"secondary": 1, "unfamiliar": 2},
+  "joint_weights": {"match": 1, "transfer": 1, "wait": 1, "overtime": 2},
+  "tolerances": {"time": 30, "overtime": 15},
+  "plans": [
+    {
+      "plan":"J1", "plant":"冷轧", "unit":"机组甲",
+      "begin":480, "window":60, "delivery":0, "restart":0, "allow_night":false,
+      "orders":[
+        {
+          "id":"A", "standard":"SA", "company":"甲单位", "equipment":"减速机甲",
+          "priority":"P0", "steps":[
+            {"id":"1", "start":1, "end":2, "minutes":60, "split":false, "change":false,
+             "crew":{"钳工":1,"焊工":1,"电工":1}, "grades":{"焊工":[2,1]}}
+          ]
+        }
+      ]
+    },
+    {
+      "plan":"J2", "plant":"冷轧", "unit":"机组乙",
+      "begin":570, "window":150, "delivery":0, "restart":0, "allow_night":false,
+      "orders":[
+        {
+          "id":"B", "standard":"SB", "company":"乙单位", "equipment":"电控乙",
+          "priority":"P1", "steps":[
+            {"id":"1", "start":1, "end":2, "minutes":60, "split":false, "change":false, "crew":{"电工":1}}
+          ]
+        }
+      ]
+    }
+  ],
+  "workers":[
+    {"id":"W1","company":"甲单位","main":"钳工","trades":{"钳工":3,"焊工":2},"normal":[[480,540]],"history":["SA"]},
+    {"id":"W2","company":"甲单位","main":"钳工","trades":{"钳工":1},"normal":[[480,540]]}
+  ],
+  "support_pool":[
+    {"id":"S1", "trades":{"电工":2}, "normal":[[480,570],[630,720]],"overtime":[[570,630]]},
+    {"id":"S2", "trades":{"电工":2}, "normal":[[420,720]],
+     "standby":[{"plant":"冷轧","unit":"机组甲","equipment":"减速机甲","begin":420,"finish":450}]}
+  ],
+  "events":[]
+}

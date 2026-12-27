@@ -1,0 +1,13 @@
+{
+  "tick": 30, "min_segment": 60, "extensions": [], "events": [],
+  "rules": {"max_work": 600, "rest": 480, "rolling": 840, "transfer": [15,30,60],
+            "handover": 30, "night": [[0,360],[1320,1440]]},
+  "workers": [{"id":"W001","company":"甲","trades":{"焊工":2},"normal":[[480,1080]]}],
+  "plans": [
+    {"plan":"P01","unit":"U01","plant":"示例厂","begin":480,"delivery":30,
+     "restart":30,"window":120,"orders":[
+       {"id":"J001","standard":"S001","company":"甲","priority":"P0","equipment":"E01",
+        "steps":[{"id":"1","start":1,"end":2,"minutes":60,"crew":{"焊工":1}}]}
+     ]}
+  ]
+}

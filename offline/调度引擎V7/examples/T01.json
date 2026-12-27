@@ -1,0 +1,350 @@
+{
+  "plan": "T01-冷轧减速机",
+  "tick": 30,
+  "delivery": 30,
+  "restart": 30,
+  "window": 360,
+  "tolerance": 30,
+  "weights": {
+    "secondary": 1,
+    "unfamiliar": 2
+  },
+  "orders": [
+    {
+      "id": "A",
+      "standard": "SA",
+      "name": "主轴回装",
+      "priority": "P0",
+      "steps": [
+        {
+          "id": "1",
+          "name": "定位焊接",
+          "start": 1,
+          "end": 2,
+          "minutes": 60,
+          "crew": {
+            "焊工": 1,
+            "钳工": 1
+          }
+        },
+        {
+          "id": "2",
+          "name": "复核间隙",
+          "start": 2,
+          "end": 3,
+          "minutes": 30,
+          "crew": {
+            "钳工": 1
+          }
+        }
+      ],
+      "requires": [
+        {
+          "at": 1,
+          "order": "B",
+          "node": 3
+        },
+        {
+          "at": 1,
+          "order": "D",
+          "node": 2
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "standard": "SB",
+      "name": "减速机拆检",
+      "priority": "P2",
+      "steps": [
+        {
+          "id": "1",
+          "name": "主轴拆卸",
+          "start": 1,
+          "end": 3,
+          "minutes": 90,
+          "crew": {
+            "钳工": 2
+          },
+          "grades": {
+            "钳工": [
+              3,
+              1
+            ]
+          }
+        },
+        {
+          "id": "2",
+          "name": "电气隔离复核",
+          "start": 1,
+          "end": 3,
+          "minutes": 60,
+          "crew": {
+            "电工": 1
+          }
+        },
+        {
+          "id": "3",
+          "name": "密封固化",
+          "start": 3,
+          "end": 4,
+          "minutes": 60,
+          "crew": {},
+          "kind": "wait"
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "standard": "SC",
+      "name": "联锁检查",
+      "priority": "P1",
+      "steps": [
+        {
+          "id": "1",
+          "name": "检验联锁",
+          "start": 1,
+          "end": 2,
+          "minutes": 60,
+          "crew": {
+            "电工": 1
+          }
+        }
+      ],
+      "requires": [
+        {
+          "at": 1,
+          "order": "D",
+          "node": 2
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "standard": "SD",
+      "name": "润滑回路清理",
+      "priority": "P1",
+      "steps": [
+        {
+          "id": "1",
+          "name": "清洁管路",
+          "start": 1,
+          "end": 2,
+          "minutes": 60,
+          "crew": {
+            "钳工": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "E",
+      "standard": "SE",
+      "name": "振动传感器校验",
+      "priority": "P2",
+      "steps": [
+        {
+          "id": "1",
+          "name": "传感器标定",
+          "start": 1,
+          "end": 2,
+          "minutes": 60,
+          "crew": {
+            "仪表工": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "F",
+      "standard": "SF",
+      "name": "限位检查",
+      "priority": "P2",
+      "steps": [
+        {
+          "id": "1",
+          "name": "限位调整",
+          "start": 1,
+          "end": 2,
+          "minutes": 30,
+          "crew": {
+            "仪表工": 1
+          }
+        }
+      ]
+    }
+  ],
+  "workers": [
+    {
+      "id": "W01",
+      "main": "钳工",
+      "trades": {
+        "钳工": 3
+      },
+      "history": [
+        "SB",
+        "SA"
+      ],
+      "available": [
+        [
+          0,
+          360
+        ]
+      ]
+    },
+    {
+      "id": "W02",
+      "main": "钳工",
+      "trades": {
+        "钳工": 1
+      },
+      "history": [
+        "SB"
+      ],
+      "available": [
+        [
+          0,
+          360
+        ]
+      ]
+    },
+    {
+      "id": "W03",
+      "main": "钳工",
+      "trades": {
+        "钳工": 2
+      },
+      "history": [
+        "SD"
+      ],
+      "available": [
+        [
+          0,
+          360
+        ]
+      ]
+    },
+    {
+      "id": "W04",
+      "main": "焊工",
+      "trades": {
+        "焊工": 3
+      },
+      "history": [
+        "SA"
+      ],
+      "available": [
+        [
+          150,
+          360
+        ]
+      ]
+    },
+    {
+      "id": "W05",
+      "main": "焊工",
+      "trades": {
+        "焊工": 2
+      },
+      "history": [
+        "SG"
+      ],
+      "available": [
+        [
+          0,
+          360
+        ]
+      ]
+    },
+    {
+      "id": "W06",
+      "main": "电工",
+      "trades": {
+        "电工": 2
+      },
+      "history": [
+        "SB",
+        "SC"
+      ],
+      "available": [
+        [
+          0,
+          360
+        ]
+      ]
+    },
+    {
+      "id": "W07",
+      "main": "电工",
+      "trades": {
+        "电工": 1
+      },
+      "history": [
+        "SD"
+      ],
+      "available": [
+        [
+          0,
+          360
+        ]
+      ]
+    },
+    {
+      "id": "W08",
+      "main": "仪表工",
+      "trades": {
+        "仪表工": 2
+      },
+      "history": [
+        "SE",
+        "SF"
+      ],
+      "available": [
+        [
+          0,
+          360
+        ]
+      ]
+    },
+    {
+      "id": "W09",
+      "main": "钳工",
+      "trades": {
+        "钳工": 1,
+        "电工": 1
+      },
+      "history": [
+        "SA"
+      ],
+      "available": [
+        [
+          0,
+          360
+        ]
+      ]
+    },
+    {
+      "id": "W10",
+      "main": "焊工",
+      "trades": {
+        "焊工": 3
+      },
+      "history": [
+        "SA"
+      ],
+      "available": [
+        [
+          0,
+          360
+        ]
+      ],
+      "reserve": true
+    }
+  ],
+  "mutex": [
+    [
+      "C",
+      "E"
+    ]
+  ]
+}

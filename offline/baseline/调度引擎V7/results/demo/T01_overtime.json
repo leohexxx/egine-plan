@@ -1,0 +1,1414 @@
+{
+  "plan": "T01-冷轧减速机",
+  "window": 360,
+  "delivery": 30,
+  "restart": 30,
+  "tolerance": 0,
+  "errors": [],
+  "blocked": [],
+  "required": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+  ],
+  "ready": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+  ],
+  "missing_required": [],
+  "patches": [],
+  "mode": "overtime",
+  "decisions": [],
+  "solutions": [
+    {
+      "selected": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "deferred": [],
+      "p1": 2,
+      "p2": 3,
+      "resume": 240,
+      "peak": 5,
+      "people": 7,
+      "person_minutes": 600,
+      "cost": 9,
+      "overtime": 0,
+      "support": {},
+      "added": 0,
+      "by_trade": {},
+      "added_minutes": 0,
+      "to_confirm": [],
+      "suggest_defer": [],
+      "title": "主目标方案",
+      "status": "本模型已证最优",
+      "rows": [
+        {
+          "order": "B",
+          "step": "1",
+          "begin": 30,
+          "finish": 120,
+          "crew": {
+            "钳工": [
+              "W01",
+              "W02"
+            ]
+          },
+          "label": "主轴拆卸",
+          "priority": "P2"
+        },
+        {
+          "order": "B",
+          "step": "2",
+          "begin": 30,
+          "finish": 90,
+          "crew": {
+            "电工": [
+              "W06"
+            ]
+          },
+          "label": "电气隔离复核",
+          "priority": "P2"
+        },
+        {
+          "order": "F",
+          "step": "1",
+          "begin": 30,
+          "finish": 60,
+          "crew": {
+            "仪表工": [
+              "W08"
+            ]
+          },
+          "label": "限位调整",
+          "priority": "P2"
+        },
+        {
+          "order": "D",
+          "step": "1",
+          "begin": 60,
+          "finish": 120,
+          "crew": {
+            "钳工": [
+              "W03"
+            ]
+          },
+          "label": "清洁管路",
+          "priority": "P1"
+        },
+        {
+          "order": "E",
+          "step": "1",
+          "begin": 60,
+          "finish": 120,
+          "crew": {
+            "仪表工": [
+              "W08"
+            ]
+          },
+          "label": "传感器标定",
+          "priority": "P2"
+        },
+        {
+          "order": "A",
+          "step": "1",
+          "begin": 120,
+          "finish": 180,
+          "crew": {
+            "焊工": [
+              "W05"
+            ],
+            "钳工": [
+              "W02"
+            ]
+          },
+          "label": "定位焊接",
+          "priority": "P0"
+        },
+        {
+          "order": "C",
+          "step": "1",
+          "begin": 120,
+          "finish": 180,
+          "crew": {
+            "电工": [
+              "W09"
+            ]
+          },
+          "label": "检验联锁",
+          "priority": "P1"
+        },
+        {
+          "order": "B",
+          "step": "3",
+          "begin": 150,
+          "finish": 210,
+          "crew": {},
+          "label": "密封固化",
+          "priority": "P2"
+        },
+        {
+          "order": "A",
+          "step": "2",
+          "begin": 180,
+          "finish": 210,
+          "crew": {
+            "钳工": [
+              "W02"
+            ]
+          },
+          "label": "复核间隙",
+          "priority": "P0"
+        }
+      ],
+      "verified": true,
+      "issues": [],
+      "timeline": {
+        "ok": true,
+        "errors": [],
+        "warnings": [],
+        "events": [
+          {
+            "order": "B",
+            "step": "1",
+            "begin": 510,
+            "finish": 600,
+            "kind": "work",
+            "allow_night": false,
+            "plant": "冷轧",
+            "unit": "冷轧1",
+            "equipment": "示例作业面",
+            "worker": "W01",
+            "trade": "钳工",
+            "handover": false,
+            "minutes": 90,
+            "night_minutes": 0,
+            "normal_minutes": 90,
+            "overtime_minutes": 0
+          },
+          {
+            "order": "B",
+            "step": "1",
+            "begin": 510,
+            "finish": 600,
+            "kind": "work",
+            "allow_night": false,
+            "plant": "冷轧",
+            "unit": "冷轧1",
+            "equipment": "示例作业面",
+            "worker": "W02",
+            "trade": "钳工",
+            "handover": false,
+            "minutes": 90,
+            "night_minutes": 0,
+            "normal_minutes": 90,
+            "overtime_minutes": 0
+          },
+          {
+            "order": "B",
+            "step": "2",
+            "begin": 510,
+            "finish": 570,
+            "kind": "work",
+            "allow_night": false,
+            "plant": "冷轧",
+            "unit": "冷轧1",
+            "equipment": "示例作业面",
+            "worker": "W06",
+            "trade": "电工",
+            "handover": false,
+            "minutes": 60,
+            "night_minutes": 0,
+            "normal_minutes": 60,
+            "overtime_minutes": 0
+          },
+          {
+            "order": "F",
+            "step": "1",
+            "begin": 510,
+            "finish": 540,
+            "kind": "work",
+            "allow_night": false,
+            "plant": "冷轧",
+            "unit": "冷轧1",
+            "equipment": "示例作业面",
+            "worker": "W08",
+            "trade": "仪表工",
+            "handover": false,
+            "minutes": 30,
+            "night_minutes": 0,
+            "normal_minutes": 30,
+            "overtime_minutes": 0
+          },
+          {
+            "order": "D",
+            "step": "1",
+            "begin": 540,
+            "finish": 600,
+            "kind": "work",
+            "allow_night": false,
+            "plant": "冷轧",
+            "unit": "冷轧1",
+            "equipment": "示例作业面",
+            "worker": "W03",
+            "trade": "钳工",
+            "handover": false,
+            "minutes": 60,
+            "night_minutes": 0,
+            "normal_minutes": 60,
+            "overtime_minutes": 0
+          },
+          {
+            "order": "E",
+            "step": "1",
+            "begin": 540,
+            "finish": 600,
+            "kind": "work",
+            "allow_night": false,
+            "plant": "冷轧",
+            "unit": "冷轧1",
+            "equipment": "示例作业面",
+            "worker": "W08",
+            "trade": "仪表工",
+            "handover": false,
+            "minutes": 60,
+            "night_minutes": 0,
+            "normal_minutes": 60,
+            "overtime_minutes": 0
+          },
+          {
+            "order": "A",
+            "step": "1",
+            "begin": 600,
+            "finish": 660,
+            "kind": "work",
+            "allow_night": false,
+            "plant": "冷轧",
+            "unit": "冷轧1",
+            "equipment": "示例作业面",
+            "worker": "W02",
+            "trade": "钳工",
+            "handover": false,
+            "minutes": 60,
+            "night_minutes": 0,
+            "normal_minutes": 60,
+            "overtime_minutes": 0
+          },
+          {
+            "order": "A",
+            "step": "1",
+            "begin": 600,
+            "finish": 660,
+            "kind": "work",
+            "allow_night": false,
+            "plant": "冷轧",
+            "unit": "冷轧1",
+            "equipment": "示例作业面",
+            "worker": "W05",
+            "trade": "焊工",
+            "handover": false,
+            "minutes": 60,
+            "night_minutes": 0,
+            "normal_minutes": 60,
+            "overtime_minutes": 0
+          },
+          {
+            "order": "C",
+            "step": "1",
+            "begin": 600,
+            "finish": 660,
+            "kind": "work",
+            "allow_night": false,
+            "plant": "冷轧",
+            "unit": "冷轧1",
+            "equipment": "示例作业面",
+            "worker": "W09",
+            "trade": "电工",
+            "handover": false,
+            "minutes": 60,
+            "night_minutes": 0,
+            "normal_minutes": 60,
+            "overtime_minutes": 0
+          },
+          {
+            "order": "A",
+            "step": "2",
+            "begin": 660,
+            "finish": 690,
+            "kind": "work",
+            "allow_night": false,
+            "plant": "冷轧",
+            "unit": "冷轧1",
+            "equipment": "示例作业面",
+            "worker": "W02",
+            "trade": "钳工",
+            "handover": false,
+            "minutes": 30,
+            "night_minutes": 0,
+            "normal_minutes": 30,
+            "overtime_minutes": 0
+          }
+        ],
+        "workers": {
+          "W01": {
+            "shift": "normal",
+            "totals": {
+              "work": 90,
+              "briefing": 0,
+              "wait": 0,
+              "transfer": 0,
+              "busy": 0,
+              "total": 90,
+              "normal": 90,
+              "overtime": 0,
+              "night": 0
+            },
+            "peak_round": 90,
+            "peak_round_end": 600,
+            "peak_24": 90,
+            "peak_24_end": 600
+          },
+          "W02": {
+            "shift": "normal",
+            "totals": {
+              "work": 180,
+              "briefing": 0,
+              "wait": 0,
+              "transfer": 0,
+              "busy": 0,
+              "total": 180,
+              "normal": 180,
+              "overtime": 0,
+              "night": 0
+            },
+            "peak_round": 180,
+            "peak_round_end": 690,
+            "peak_24": 180,
+            "peak_24_end": 690
+          },
+          "W03": {
+            "shift": "normal",
+            "totals": {
+              "work": 60,
+              "briefing": 0,
+              "wait": 0,
+              "transfer": 0,
+              "busy": 0,
+              "total": 60,
+              "normal": 60,
+              "overtime": 0,
+              "night": 0
+            },
+            "peak_round": 60,
+            "peak_round_end": 600,
+            "peak_24": 60,
+            "peak_24_end": 600
+          },
+          "W04": {
+            "shift": "normal",
+            "totals": {
+              "work": 0,
+              "briefing": 0,
+              "wait": 0,
+              "transfer": 0,
+              "busy": 0,
+              "total": 0,
+              "normal": 0,
+              "overtime": 0,
+              "night": 0
+            },
+            "peak_round": 0,
+            "peak_round_end": null,
+            "peak_24": 0,
+            "peak_24_end": null
+          },
+          "W05": {
+            "shift": "normal",
+            "totals": {
+              "work": 60,
+              "briefing": 0,
+              "wait": 0,
+              "transfer": 0,
+              "busy": 0,
+              "total": 60,
+              "normal": 60,
+              "overtime": 0,
+              "night": 0
+            },
+            "peak_round": 60,
+            "peak_round_end": 660,
+            "peak_24": 60,
+            "peak_24_end": 660
+          },
+          "W06": {
+            "shift": "normal",
+            "totals": {
+              "work": 60,
+              "briefing": 0,
+              "wait": 0,
+              "transfer": 0,
+              "busy": 0,
+              "total": 60,
+              "normal": 60,
+              "overtime": 0,
+              "night": 0
+            },
+            "peak_round": 60,
+            "peak_round_end": 570,
+            "peak_24": 60,
+            "peak_24_end": 570
+          },
+          "W07": {
+            "shift": "normal",
+            "totals": {
+              "work": 0,
+              "briefing": 0,
+              "wait": 0,
+              "transfer": 0,
+              "busy": 0,
+              "total": 0,
+              "normal": 0,
+              "overtime": 0,
+              "night": 0
+            },
+            "peak_round": 0,
+            "peak_round_end": null,
+            "peak_24": 0,
+            "peak_24_end": null
+          },
+          "W08": {
+            "shift": "normal",
+            "totals": {
+              "work": 90,
+              "briefing": 0,
+              "wait": 0,
+              "transfer": 0,
+              "busy": 0,
+              "total": 90,
+              "normal": 90,
+              "overtime": 0,
+              "night": 0
+            },
+            "peak_round": 90,
+            "peak_round_end": 600,
+            "peak_24": 90,
+            "peak_24_end": 600
+          },
+          "W09": {
+            "shift": "normal",
+            "totals": {
+              "work": 60,
+              "briefing": 0,
+              "wait": 0,
+              "transfer": 0,
+              "busy": 0,
+              "total": 60,
+              "normal": 60,
+              "overtime": 0,
+              "night": 0
+            },
+            "peak_round": 60,
+            "peak_round_end": 660,
+            "peak_24": 60,
+            "peak_24_end": 660
+          },
+          "W10": {
+            "shift": "normal",
+            "totals": {
+              "work": 0,
+              "briefing": 0,
+              "wait": 0,
+              "transfer": 0,
+              "busy": 0,
+              "total": 0,
+              "normal": 0,
+              "overtime": 0,
+              "night": 0
+            },
+            "peak_round": 0,
+            "peak_round_end": null,
+            "peak_24": 0,
+            "peak_24_end": null
+          }
+        },
+        "totals": {
+          "work": 600,
+          "briefing": 0,
+          "wait": 0,
+          "transfer": 0,
+          "busy": 0,
+          "total": 600,
+          "normal": 600,
+          "overtime": 0,
+          "night": 0
+        },
+        "curves": [
+          {
+            "begin": 510,
+            "finish": 540,
+            "construction": 4,
+            "occupied": 4,
+            "wait": 0,
+            "transfer": 0,
+            "briefing": 0,
+            "busy": 0
+          },
+          {
+            "begin": 540,
+            "finish": 570,
+            "construction": 5,
+            "occupied": 5,
+            "wait": 0,
+            "transfer": 0,
+            "briefing": 0,
+            "busy": 0
+          },
+          {
+            "begin": 570,
+            "finish": 600,
+            "construction": 4,
+            "occupied": 4,
+            "wait": 0,
+            "transfer": 0,
+            "briefing": 0,
+            "busy": 0
+          },
+          {
+            "begin": 600,
+            "finish": 660,
+            "construction": 3,
+            "occupied": 3,
+            "wait": 0,
+            "transfer": 0,
+            "briefing": 0,
+            "busy": 0
+          },
+          {
+            "begin": 660,
+            "finish": 690,
+            "construction": 1,
+            "occupied": 1,
+            "wait": 0,
+            "transfer": 0,
+            "briefing": 0,
+            "busy": 0
+          }
+        ],
+        "status": "valid",
+        "checked": true
+      },
+      "demand": {
+        "钳工": {
+          "peak": 3,
+          "curve": [
+            [
+              30,
+              60,
+              2
+            ],
+            [
+              60,
+              120,
+              3
+            ],
+            [
+              120,
+              180,
+              1
+            ],
+            [
+              180,
+              210,
+              1
+            ]
+          ],
+          "periods": [
+            [
+              60,
+              120
+            ]
+          ]
+        },
+        "电工": {
+          "peak": 1,
+          "curve": [
+            [
+              30,
+              90,
+              1
+            ],
+            [
+              120,
+              180,
+              1
+            ]
+          ],
+          "periods": [
+            [
+              30,
+              90
+            ],
+            [
+              120,
+              180
+            ]
+          ]
+        },
+        "仪表工": {
+          "peak": 1,
+          "curve": [
+            [
+              30,
+              60,
+              1
+            ],
+            [
+              60,
+              120,
+              1
+            ]
+          ],
+          "periods": [
+            [
+              30,
+              60
+            ],
+            [
+              60,
+              120
+            ]
+          ]
+        },
+        "焊工": {
+          "peak": 1,
+          "curve": [
+            [
+              120,
+              180,
+              1
+            ]
+          ],
+          "periods": [
+            [
+              120,
+              180
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "selected": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "deferred": [],
+      "p1": 2,
+      "p2": 3,
+      "resume": 270,
+      "peak": 5,
+      "people": 7,
+      "person_minutes": 600,
+      "cost": 0,
+      "overtime": 0,
+      "support": {},
+      "added": 0,
+      "by_trade": {},
+      "added_minutes": 0,
+      "to_confirm": [],
+      "suggest_defer": [],
+      "title": "综合平衡方案",
+      "status": "本模型已证最优",
+      "rows": [
+        {
+          "order": "B",
+          "step": "1",
+          "begin": 30,
+          "finish": 120,
+          "crew": {
+            "钳工": [
+              "W01",
+              "W02"
+            ]
+          },
+          "label": "主轴拆卸",
+          "priority": "P2"
+        },
+        {
+          "order": "B",
+          "step": "2",
+          "begin": 30,
+          "finish": 90,
+          "crew": {
+            "电工": [
+              "W06"
+            ]
+          },
+          "label": "电气隔离复核",
+          "priority": "P2"
+        },
+        {
+          "order": "D",
+          "step": "1",
+          "begin": 30,
+          "finish": 90,
+          "crew": {
+            "钳工": [
+              "W03"
+            ]
+          },
+          "label": "清洁管路",
+          "priority": "P1"
+        },
+        {
+          "order": "E",
+          "step": "1",
+          "begin": 30,
+          "finish": 90,
+          "crew": {
+            "仪表工": [
+              "W08"
+            ]
+          },
+          "label": "传感器标定",
+          "priority": "P2"
+        },
+        {
+          "order": "C",
+          "step": "1",
+          "begin": 90,
+          "finish": 150,
+          "crew": {
+            "电工": [
+              "W06"
+            ]
+          },
+          "label": "检验联锁",
+          "priority": "P1"
+        },
+        {
+          "order": "F",
+          "step": "1",
+          "begin": 90,
+          "finish": 120,
+          "crew": {
+            "仪表工": [
+              "W08"
+            ]
+          },
+          "label": "限位调整",
+          "priority": "P2"
+        },
+        {
+          "order": "A",
+          "step": "1",
+          "begin": 150,
+          "finish": 210,
+          "crew": {
+            "焊工": [
+              "W04"
+            ],
+            "钳工": [
+              "W09"
+            ]
+          },
+          "label": "定位焊接",
+          "priority": "P0"
+        },
+        {
+          "order": "B",
+          "step": "3",
+          "begin": 180,
+          "finish": 240,
+          "crew": {},
+          "label": "密封固化",
+          "priority": "P2"
+        },
+        {
+          "order": "A",
+          "step": "2",
+          "begin": 210,
+          "finish": 240,
+          "crew": {
+            "钳工": [
+              "W01"
+            ]
+          },
+          "label": "复核间隙",
+          "priority": "P0"
+        }
+      ],
+      "verified": true,
+      "issues": [],
+      "timeline": {
+        "ok": true,
+        "errors": [],
+        "warnings": [],
+        "events": [
+          {
+            "order": "B",
+            "step": "1",
+            "begin": 510,
+            "finish": 600,
+            "kind": "work",
+            "allow_night": false,
+            "plant": "冷轧",
+            "unit": "冷轧1",
+            "equipment": "示例作业面",
+            "worker": "W01",
+            "trade": "钳工",
+            "handover": false,
+            "minutes": 90,
+            "night_minutes": 0,
+            "normal_minutes": 90,
+            "overtime_minutes": 0
+          },
+          {
+            "order": "B",
+            "step": "1",
+            "begin": 510,
+            "finish": 600,
+            "kind": "work",
+            "allow_night": false,
+            "plant": "冷轧",
+            "unit": "冷轧1",
+            "equipment": "示例作业面",
+            "worker": "W02",
+            "trade": "钳工",
+            "handover": false,
+            "minutes": 90,
+            "night_minutes": 0,
+            "normal_minutes": 90,
+            "overtime_minutes": 0
+          },
+          {
+            "order": "D",
+            "step": "1",
+            "begin": 510,
+            "finish": 570,
+            "kind": "work",
+            "allow_night": false,
+            "plant": "冷轧",
+            "unit": "冷轧1",
+            "equipment": "示例作业面",
+            "worker": "W03",
+            "trade": "钳工",
+            "handover": false,
+            "minutes": 60,
+            "night_minutes": 0,
+            "normal_minutes": 60,
+            "overtime_minutes": 0
+          },
+          {
+            "order": "B",
+            "step": "2",
+            "begin": 510,
+            "finish": 570,
+            "kind": "work",
+            "allow_night": false,
+            "plant": "冷轧",
+            "unit": "冷轧1",
+            "equipment": "示例作业面",
+            "worker": "W06",
+            "trade": "电工",
+            "handover": false,
+            "minutes": 60,
+            "night_minutes": 0,
+            "normal_minutes": 60,
+            "overtime_minutes": 0
+          },
+          {
+            "order": "E",
+            "step": "1",
+            "begin": 510,
+            "finish": 570,
+            "kind": "work",
+            "allow_night": false,
+            "plant": "冷轧",
+            "unit": "冷轧1",
+            "equipment": "示例作业面",
+            "worker": "W08",
+            "trade": "仪表工",
+            "handover": false,
+            "minutes": 60,
+            "night_minutes": 0,
+            "normal_minutes": 60,
+            "overtime_minutes": 0
+          },
+          {
+            "order": "C",
+            "step": "1",
+            "begin": 570,
+            "finish": 630,
+            "kind": "work",
+            "allow_night": false,
+            "plant": "冷轧",
+            "unit": "冷轧1",
+            "equipment": "示例作业面",
+            "worker": "W06",
+            "trade": "电工",
+            "handover": false,
+            "minutes": 60,
+            "night_minutes": 0,
+            "normal_minutes": 60,
+            "overtime_minutes": 0
+          },
+          {
+            "order": "F",
+            "step": "1",
+            "begin": 570,
+            "finish": 600,
+            "kind": "work",
+            "allow_night": false,
+            "plant": "冷轧",
+            "unit": "冷轧1",
+            "equipment": "示例作业面",
+            "worker": "W08",
+            "trade": "仪表工",
+            "handover": false,
+            "minutes": 30,
+            "night_minutes": 0,
+            "normal_minutes": 30,
+            "overtime_minutes": 0
+          },
+          {
+            "order": "A",
+            "step": "1",
+            "begin": 630,
+            "finish": 690,
+            "kind": "work",
+            "allow_night": false,
+            "plant": "冷轧",
+            "unit": "冷轧1",
+            "equipment": "示例作业面",
+            "worker": "W04",
+            "trade": "焊工",
+            "handover": false,
+            "minutes": 60,
+            "night_minutes": 0,
+            "normal_minutes": 60,
+            "overtime_minutes": 0
+          },
+          {
+            "order": "A",
+            "step": "1",
+            "begin": 630,
+            "finish": 690,
+            "kind": "work",
+            "allow_night": false,
+            "plant": "冷轧",
+            "unit": "冷轧1",
+            "equipment": "示例作业面",
+            "worker": "W09",
+            "trade": "钳工",
+            "handover": false,
+            "minutes": 60,
+            "night_minutes": 0,
+            "normal_minutes": 60,
+            "overtime_minutes": 0
+          },
+          {
+            "order": "A",
+            "step": "2",
+            "begin": 690,
+            "finish": 720,
+            "kind": "work",
+            "allow_night": false,
+            "plant": "冷轧",
+            "unit": "冷轧1",
+            "equipment": "示例作业面",
+            "worker": "W01",
+            "trade": "钳工",
+            "handover": false,
+            "minutes": 30,
+            "night_minutes": 0,
+            "normal_minutes": 30,
+            "overtime_minutes": 0
+          }
+        ],
+        "workers": {
+          "W01": {
+            "shift": "normal",
+            "totals": {
+              "work": 120,
+              "briefing": 0,
+              "wait": 0,
+              "transfer": 0,
+              "busy": 0,
+              "total": 120,
+              "normal": 120,
+              "overtime": 0,
+              "night": 0
+            },
+            "peak_round": 120,
+            "peak_round_end": 720,
+            "peak_24": 120,
+            "peak_24_end": 720
+          },
+          "W02": {
+            "shift": "normal",
+            "totals": {
+              "work": 90,
+              "briefing": 0,
+              "wait": 0,
+              "transfer": 0,
+              "busy": 0,
+              "total": 90,
+              "normal": 90,
+              "overtime": 0,
+              "night": 0
+            },
+            "peak_round": 90,
+            "peak_round_end": 600,
+            "peak_24": 90,
+            "peak_24_end": 600
+          },
+          "W03": {
+            "shift": "normal",
+            "totals": {
+              "work": 60,
+              "briefing": 0,
+              "wait": 0,
+              "transfer": 0,
+              "busy": 0,
+              "total": 60,
+              "normal": 60,
+              "overtime": 0,
+              "night": 0
+            },
+            "peak_round": 60,
+            "peak_round_end": 570,
+            "peak_24": 60,
+            "peak_24_end": 570
+          },
+          "W04": {
+            "shift": "normal",
+            "totals": {
+              "work": 60,
+              "briefing": 0,
+              "wait": 0,
+              "transfer": 0,
+              "busy": 0,
+              "total": 60,
+              "normal": 60,
+              "overtime": 0,
+              "night": 0
+            },
+            "peak_round": 60,
+            "peak_round_end": 690,
+            "peak_24": 60,
+            "peak_24_end": 690
+          },
+          "W05": {
+            "shift": "normal",
+            "totals": {
+              "work": 0,
+              "briefing": 0,
+              "wait": 0,
+              "transfer": 0,
+              "busy": 0,
+              "total": 0,
+              "normal": 0,
+              "overtime": 0,
+              "night": 0
+            },
+            "peak_round": 0,
+            "peak_round_end": null,
+            "peak_24": 0,
+            "peak_24_end": null
+          },
+          "W06": {
+            "shift": "normal",
+            "totals": {
+              "work": 120,
+              "briefing": 0,
+              "wait": 0,
+              "transfer": 0,
+              "busy": 0,
+              "total": 120,
+              "normal": 120,
+              "overtime": 0,
+              "night": 0
+            },
+            "peak_round": 120,
+            "peak_round_end": 630,
+            "peak_24": 120,
+            "peak_24_end": 630
+          },
+          "W07": {
+            "shift": "normal",
+            "totals": {
+              "work": 0,
+              "briefing": 0,
+              "wait": 0,
+              "transfer": 0,
+              "busy": 0,
+              "total": 0,
+              "normal": 0,
+              "overtime": 0,
+              "night": 0
+            },
+            "peak_round": 0,
+            "peak_round_end": null,
+            "peak_24": 0,
+            "peak_24_end": null
+          },
+          "W08": {
+            "shift": "normal",
+            "totals": {
+              "work": 90,
+              "briefing": 0,
+              "wait": 0,
+              "transfer": 0,
+              "busy": 0,
+              "total": 90,
+              "normal": 90,
+              "overtime": 0,
+              "night": 0
+            },
+            "peak_round": 90,
+            "peak_round_end": 600,
+            "peak_24": 90,
+            "peak_24_end": 600
+          },
+          "W09": {
+            "shift": "normal",
+            "totals": {
+              "work": 60,
+              "briefing": 0,
+              "wait": 0,
+              "transfer": 0,
+              "busy": 0,
+              "total": 60,
+              "normal": 60,
+              "overtime": 0,
+              "night": 0
+            },
+            "peak_round": 60,
+            "peak_round_end": 690,
+            "peak_24": 60,
+            "peak_24_end": 690
+          },
+          "W10": {
+            "shift": "normal",
+            "totals": {
+              "work": 0,
+              "briefing": 0,
+              "wait": 0,
+              "transfer": 0,
+              "busy": 0,
+              "total": 0,
+              "normal": 0,
+              "overtime": 0,
+              "night": 0
+            },
+            "peak_round": 0,
+            "peak_round_end": null,
+            "peak_24": 0,
+            "peak_24_end": null
+          }
+        },
+        "totals": {
+          "work": 600,
+          "briefing": 0,
+          "wait": 0,
+          "transfer": 0,
+          "busy": 0,
+          "total": 600,
+          "normal": 600,
+          "overtime": 0,
+          "night": 0
+        },
+        "curves": [
+          {
+            "begin": 510,
+            "finish": 570,
+            "construction": 5,
+            "occupied": 5,
+            "wait": 0,
+            "transfer": 0,
+            "briefing": 0,
+            "busy": 0
+          },
+          {
+            "begin": 570,
+            "finish": 600,
+            "construction": 4,
+            "occupied": 4,
+            "wait": 0,
+            "transfer": 0,
+            "briefing": 0,
+            "busy": 0
+          },
+          {
+            "begin": 600,
+            "finish": 630,
+            "construction": 1,
+            "occupied": 1,
+            "wait": 0,
+            "transfer": 0,
+            "briefing": 0,
+            "busy": 0
+          },
+          {
+            "begin": 630,
+            "finish": 690,
+            "construction": 2,
+            "occupied": 2,
+            "wait": 0,
+            "transfer": 0,
+            "briefing": 0,
+            "busy": 0
+          },
+          {
+            "begin": 690,
+            "finish": 720,
+            "construction": 1,
+            "occupied": 1,
+            "wait": 0,
+            "transfer": 0,
+            "briefing": 0,
+            "busy": 0
+          }
+        ],
+        "status": "valid",
+        "checked": true
+      },
+      "demand": {
+        "钳工": {
+          "peak": 3,
+          "curve": [
+            [
+              30,
+              90,
+              3
+            ],
+            [
+              90,
+              120,
+              2
+            ],
+            [
+              150,
+              210,
+              1
+            ],
+            [
+              210,
+              240,
+              1
+            ]
+          ],
+          "periods": [
+            [
+              30,
+              90
+            ]
+          ]
+        },
+        "电工": {
+          "peak": 1,
+          "curve": [
+            [
+              30,
+              90,
+              1
+            ],
+            [
+              90,
+              150,
+              1
+            ]
+          ],
+          "periods": [
+            [
+              30,
+              90
+            ],
+            [
+              90,
+              150
+            ]
+          ]
+        },
+        "仪表工": {
+          "peak": 1,
+          "curve": [
+            [
+              30,
+              90,
+              1
+            ],
+            [
+              90,
+              120,
+              1
+            ]
+          ],
+          "periods": [
+            [
+              30,
+              90
+            ],
+            [
+              90,
+              120
+            ]
+          ]
+        },
+        "焊工": {
+          "peak": 1,
+          "curve": [
+            [
+              150,
+              210,
+              1
+            ]
+          ],
+          "periods": [
+            [
+              150,
+              210
+            ]
+          ]
+        }
+      }
+    }
+  ],
+  "objective": "固定清单加班最少",
+  "tolerance_unit": "分钟",
+  "scope": "短班离散模型，按授权时段、整道工序、同一作业地点试算。未含集中交底、人员接替及跨地点调度。",
+  "engine": "HiGHS MILP",
+  "solver": {
+    "status": "optimal",
+    "mode": "overtime",
+    "tolerance": 0,
+    "hours_status": "verified",
+    "hours_note": "已按人员号复核连续工作、有效休息、滚动工时、班次与转场，包含已用的模拟人员。",
+    "balanced_status": "optimal"
+  },
+  "eligible_deferrals": [],
+  "code": "optimal",
+  "status": "本模型已证最优",
+  "source": {
+    "file": "T01_hours.json",
+    "sha256": "e8db020dbec7a4cf8cc8ae0b51a3e3066e569c9044d3e22ab773f0b1d74621e7",
+    "mode": "overtime",
+    "write_back": false
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "status": "revalidated",
+  "seed": 113,
+  "budget": 240,
+  "limit": 10,
+  "population": 24,
+  "origin": "5d4929f2bc6ab9476a957f2a2fa7802ac2ec2b8abc498bb55658842cc16e5e47",
+  "memory": {
+    "reason": "已按标准项目、版本、节点和当前可用人员筛选",
+    "hit": true,
+    "matched": 6,
+    "pinned": 6,
+    "restored_steps": 9,
+    "exact_reuse": true,
+    "used_for_search": false,
+    "winning_origin": "replay"
+  },
+  "verified": true,
+  "optimality_proven": false,
+  "setup_seconds": 0.0009407999459654093,
+  "checks": 1,
+  "attempts": 0,
+  "crossovers": 0,
+  "milestones": {},
+  "improvements": [],
+  "first_seconds": 0.0014471999602392316,
+  "hours": "复核启用",
+  "rows": [
+    {
+      "order": "A",
+      "step": "1",
+      "begin": 120,
+      "finish": 180,
+      "crew": {
+        "焊工": [
+          "W05"
+        ],
+        "钳工": [
+          "W01"
+        ]
+      }
+    },
+    {
+      "order": "A",
+      "step": "2",
+      "begin": 180,
+      "finish": 210,
+      "crew": {
+        "钳工": [
+          "W01"
+        ]
+      }
+    },
+    {
+      "order": "B",
+      "step": "1",
+      "begin": 30,
+      "finish": 120,
+      "crew": {
+        "钳工": [
+          "W01",
+          "W02"
+        ]
+      }
+    },
+    {
+      "order": "B",
+      "step": "2",
+      "begin": 30,
+      "finish": 90,
+      "crew": {
+        "电工": [
+          "W06"
+        ]
+      }
+    },
+    {
+      "order": "B",
+      "step": "3",
+      "begin": 120,
+      "finish": 180,
+      "crew": {}
+    },
+    {
+      "order": "C",
+      "step": "1",
+      "begin": 90,
+      "finish": 150,
+      "crew": {
+        "电工": [
+          "W06"
+        ]
+      }
+    },
+    {
+      "order": "D",
+      "step": "1",
+      "begin": 30,
+      "finish": 90,
+      "crew": {
+        "钳工": [
+          "W03"
+        ]
+      }
+    },
+    {
+      "order": "E",
+      "step": "1",
+      "begin": 30,
+      "finish": 90,
+      "crew": {
+        "仪表工": [
+          "W08"
+        ]
+      }
+    },
+    {
+      "order": "F",
+      "step": "1",
+      "begin": 90,
+      "finish": 120,
+      "crew": {
+        "仪表工": [
+          "W08"
+        ]
+      }
+    }
+  ],
+  "score": {
+    "selected": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "deferred": [],
+    "p1": 2,
+    "p2": 3,
+    "resume": 240,
+    "peak": 5,
+    "people": 6,
+    "person_minutes": 600,
+    "cost": 2
+  },
+  "seconds": 0.0014471999602392316,
+  "source": {
+    "file": "memory.json",
+    "sha256": "d21e40d8a3d8b82f1a405879e289b167d482a6f55e9bd66137235ddb60f2e7fb",
+    "mode": "memory",
+    "write_back": false
+  },
+  "record_file": "memory-memory.record.json"
+}

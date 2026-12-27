@@ -1,0 +1,120 @@
+{
+  "description": "合成核对样例。第一天 00:00 为第 0 分钟，参数只供测试。",
+  "rules": {
+    "max_work": 720,
+    "rest": 480,
+    "rolling": 840,
+    "night": [
+      [0, 360],
+      [1320, 1440]
+    ],
+    "transfer": [
+      10,
+      30,
+      60
+    ],
+    "handover": 30
+  },
+  "workers": [
+    {
+      "id": "A",
+      "normal": [
+        [480, 720],
+        [840, 1080]
+      ],
+      "overtime": [
+        [720, 840],
+        [1080, 1140]
+      ],
+      "busy": [
+        [-600, -540]
+      ],
+      "unavailable": [
+        [1200, 1320]
+      ]
+    },
+    {
+      "id": "B",
+      "shifts": {
+        "day": [
+          [480, 720],
+          [840, 1080]
+        ],
+        "night": [
+          [1290, 1800]
+        ]
+      }
+    }
+  ],
+  "events": [
+    {
+      "worker": "A",
+      "order": "D1",
+      "step": "拆卸",
+      "plant": "一厂",
+      "unit": "甲机组",
+      "equipment": "1号减速机",
+      "begin": 480,
+      "finish": 720,
+      "kind": "work",
+      "allow_night": false
+    },
+    {
+      "worker": "A",
+      "order": "D1",
+      "step": "等待后续作业",
+      "begin": 720,
+      "finish": 900,
+      "kind": "wait"
+    },
+    {
+      "worker": "A",
+      "order": "D2",
+      "step": "处理缺陷",
+      "plant": "一厂",
+      "unit": "乙机组",
+      "equipment": "1号水泵",
+      "begin": 750,
+      "finish": 810,
+      "kind": "work",
+      "allow_night": false
+    },
+    {
+      "worker": "A",
+      "order": "D1",
+      "step": "安装",
+      "plant": "一厂",
+      "unit": "甲机组",
+      "equipment": "1号减速机",
+      "begin": 900,
+      "finish": 1140,
+      "kind": "work",
+      "allow_night": false
+    },
+    {
+      "worker": "B",
+      "order": "D3",
+      "step": "接班交底",
+      "plant": "二厂",
+      "unit": "乙机组",
+      "equipment": "*",
+      "begin": 1320,
+      "finish": 1350,
+      "kind": "briefing",
+      "handover": true,
+      "allow_night": true
+    },
+    {
+      "worker": "B",
+      "order": "D3",
+      "step": "检查",
+      "plant": "二厂",
+      "unit": "乙机组",
+      "equipment": "2号减速机",
+      "begin": 1350,
+      "finish": 1620,
+      "kind": "work",
+      "allow_night": true
+    }
+  ]
+}

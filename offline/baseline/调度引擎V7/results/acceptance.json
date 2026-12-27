@@ -1,0 +1,3317 @@
+{
+  "time": "2026-12-27T05:59:55+08:00",
+  "python": "3.13.1",
+  "scipy": "1.18.0",
+  "numpy": "2.5.1",
+  "openpyxl": "3.1.5",
+  "status": "passed",
+  "scope": "合成样例及软件回归，非生产签收",
+  "expansion": {
+    "delta": {
+      "counts": {
+        "两者都有": 5,
+        "现场数据或口径": 5,
+        "验证不足": 3,
+        "代码缺口": 9
+      },
+      "scopes": {
+        "样例覆盖": 15,
+        "部分覆盖": 7
+      },
+      "rows": [
+        {
+          "id": "3",
+          "title": "委托单引用指定设备的维标",
+          "cause": "两者都有",
+          "prior": "保留标准项目和当次版本，重复和缺引用可识别，未接维标版本库自动取数。",
+          "done": "从导出库按设备、机组、标准号和有效期选版。错设备、重号和重叠版本拦截。",
+          "status": "样例覆盖",
+          "field": "提供维标版本、有效日期和设备对应表。",
+          "limit": "已支持离线导入，实时版本库接口另接。",
+          "code": "planner/source.py",
+          "file": "tests/test_source.py",
+          "test": "test_q03_version_equipment_binding"
+        },
+        {
+          "id": "11",
+          "title": "维标搭接与本次调整分开保存",
+          "cause": "两者都有",
+          "prior": "本次解除可追踪且原关系不改，长期修订只生成请求，未持久化至标准库。",
+          "done": "本次解除和长期修订分开留档。可核验业务侧已发布版本，后续按指定生效版本读取。",
+          "status": "部分覆盖",
+          "field": "需正式审批记录、批准人和新维标生效版本。",
+          "limit": "本地留档已验证，未接生产标准库的审批、发布和回写。",
+          "code": "planner/change_log.py",
+          "file": "tests/test_change_log.py",
+          "test": "test_confirmed_release_exact_version_and_future_plan"
+        },
+        {
+          "id": "16",
+          "title": "单机组使用净可用人员，公司占用只扣一次",
+          "cause": "现场数据或口径",
+          "prior": "人员已知不可用和占用可按并集扣除，准备工作的实际占用需明确输入。",
+          "done": "净名单和全量名单分开。占用取并集，另计实际工时。前序地点缺失提示核实，补齐后再验。",
+          "status": "样例覆盖",
+          "field": "需人号、占用起止、是否计工、前后地点。",
+          "limit": "未知占用不会自动推断，净名单须明确口径。",
+          "code": "planner/source.py",
+          "file": "tests/test_source.py",
+          "test": "test_q16_net_calendar_union"
+        },
+        {
+          "id": "18",
+          "title": "允许跨班组选人并保留班组经验",
+          "cause": "现场数据或口径",
+          "prior": "班组履历可补充个人经历，跨组优先权及现场权重仍待校准。",
+          "done": "扫码累计到个人和班组，跨组可选，验证个人经历优先以及冲突时替补。",
+          "status": "部分覆盖",
+          "field": "需历次班组归属、标准号、扫码明细及调配评价。",
+          "limit": "常规试排可选次数、天数及跨组权重，未完成现场标定。记忆搜索仍按有无履历。",
+          "code": "planner/experience.py",
+          "file": "tests/test_experience.py",
+          "test": "test_q18_q77_sensitivity_by_dimension"
+        },
+        {
+          "id": "21",
+          "title": "合格为先，主工种适度优先，保护稀缺人选",
+          "cause": "验证不足",
+          "prior": "合格人员可兼顾主工种和稀缺岗位，尚未证明跨整次检修的组合代价最优。",
+          "done": "同岗及跨机组示例保护唯一合格焊工，主工种偏好不能挤掉必需资质。",
+          "status": "样例覆盖",
+          "field": "需主工种、多证有效期、岗位和特殊等级要求。",
+          "limit": "给定小样验证资格及稀缺人员保护，未证明公司范围组合最优。",
+          "code": "planner/joint_support.py",
+          "file": "tests/test_joint_support.py",
+          "test": "test_q21_prior_work_keeps_sole_welder_available_for_next_plan"
+        },
+        {
+          "id": "30",
+          "title": "可选最短工期或按期最少加班，比较两案",
+          "cause": "代码缺口",
+          "prior": "固定清单可分别选最早复机和最少加班，精确比较限定短班模型。",
+          "done": "固定同一人选和窗口，最短总跨度 150 分钟、加班 60 分钟，最少加班案 240 分钟、加班为零。",
+          "status": "样例覆盖",
+          "field": "需自然班、允许加班时段及实际停机窗口。",
+          "limit": "整道对照限 24 工序、40 人，另有 240 工序分段换人启发式对照，两个目标可能同解。",
+          "code": "planner/joint_support.py",
+          "file": "tests/test_joint_support.py",
+          "test": "test_q30_time_and_overtime_comparable_roster_and_original_windows"
+        },
+        {
+          "id": "34",
+          "title": "两班或三班模板可按施工需求调节",
+          "cause": "代码缺口",
+          "prior": "支持多个给定班次模板，未实现任意连续时刻的自由班次优化。",
+          "done": "班次可按授权步长提前或延后，保留午休。验证固定班、换班到场与请假。",
+          "status": "样例覆盖",
+          "field": "需各单位模板、可调幅度和固定班人员。",
+          "limit": "按模板整体平移，不独立拉伸各段。",
+          "code": "planner/timeline.py",
+          "file": "tests/test_joint_policy.py",
+          "test": "test_q34_two_shifts_and_hard_boundaries"
+        },
+        {
+          "id": "36",
+          "title": "两个开关缺省允许，纯工艺等待连续且不占人",
+          "cause": "验证不足",
+          "prior": "无人等待不占人且按自然时间，缺省两开关允许，维标自动识别在上游。",
+          "done": "默认可中断、可换人。连续无人等待期间允许人员做其他单，伪造的中断会被拒绝。",
+          "status": "样例覆盖",
+          "field": "维标需标注纯等待、是否用人及两个开关。",
+          "limit": "按标注执行。名称自动识别留在上游。",
+          "code": "planner/dispatch.py",
+          "file": "tests/test_joint_policy.py",
+          "test": "test_q36_wait_is_continuous_and_unmanned"
+        },
+        {
+          "id": "43",
+          "title": "允许中断时可主动分段穿插",
+          "cause": "代码缺口",
+          "prior": "允许中断时可以跨可用间隙分段，未验证主动插活的整体最优安排。",
+          "done": "验证施工 120 分钟后插入 30 分钟紧窗口任务，再完成 60 分钟。另验往返与禁拆。",
+          "status": "样例覆盖",
+          "field": "需可中断标记、最短分段时长和任务窗口。",
+          "limit": "按候选时间窗主动穿插，未穷尽全部拆法。",
+          "code": "planner/dispatch.py",
+          "file": "tests/test_joint_policy.py",
+          "test": "test_q43_active_insertion_retains_mandatory"
+        },
+        {
+          "id": "63",
+          "title": "模拟人可跨时段复用，必须满足完整个人约束",
+          "cause": "代码缺口",
+          "prior": "复核模拟人跨单复用、滚动和连续工时。尚未联排跨机组的模拟调动。",
+          "done": "验证模拟人员的跨厂往返、接续与三条工时约束。240 工序试算中，6 名模拟人有 5 人跨单、4 人跨机组。",
+          "status": "样例覆盖",
+          "field": "需各层级转场参数和模拟人员可用班次。",
+          "limit": "增援按给定单工种池联排，实名可调配性需再核。",
+          "code": "planner/support_scale.py",
+          "file": "tests/test_support_scale.py",
+          "test": "test_q63_shared_pool_replay"
+        },
+        {
+          "id": "64",
+          "title": "先少补人，再少占用增援人时",
+          "cause": "代码缺口",
+          "prior": "固定同地点样例先少补人再少占人时，跨区移动和等待成本未纳入比较。",
+          "done": "先少补人，同人数再少占用。样例共 900 人分钟，施工 450、交底 270、转场 180，另验待命与空档。",
+          "status": "样例覆盖",
+          "field": "需明确待命时间、地点与可释放条件。",
+          "limit": "有限候选最优，未证明全局最小。增援人时与加班成本交换后续再做。",
+          "code": "planner/support_scale.py",
+          "file": "tests/test_support_scale.py",
+          "test": "test_q64_people_then_minutes"
+        },
+        {
+          "id": "67",
+          "title": "日修、定年修、抢修优先级及锁定边界",
+          "cause": "两者都有",
+          "prior": "日修限明确可动、未开工、非关键任务移位，锁定或已开始不挪动，抢修另走只读推荐。",
+          "done": "验证未开工日修整组调整、已开工保留实绩、获确认后暂停或合格换人，锁定不动。",
+          "status": "部分覆盖",
+          "field": "需开工状态、已做及剩余分钟、允许暂停换人和锁定记录。",
+          "limit": "多段未完且依赖不清时保留原安排，不能凭扫码猜测剩余工序。",
+          "code": "planner/coordination.py",
+          "file": "tests/test_joint_policy.py",
+          "test": "test_q67_started_pause_only_after_confirmation"
+        },
+        {
+          "id": "68",
+          "title": "抢修优先，影响必做时只给建议并交管理组（102–104）",
+          "cause": "两者都有",
+          "prior": "列出抽调关联影响，重要项目保护交管理组，未自动测算所有后续复机变化。",
+          "done": "假设抽调唯一焊工，复机从 09:00 推至 09:30。仍报缺人，保护必做项目，待管理组确认。",
+          "status": "部分覆盖",
+          "field": "需基准排班、占用时段、可试延长量及管理组指定人选。",
+          "limit": "基准未开工才测算延时。已开工或时长不明仅核实已知影响。",
+          "code": "planner/disruption.py",
+          "file": "tests/test_joint_policy.py",
+          "test": "test_q68_protected_delay_measured_on_copy"
+        },
+        {
+          "id": "77",
+          "title": "抢修先核资格与时段，再比技能履历及班组协作",
+          "cause": "现场数据或口径",
+          "prior": "资格与等级先满足，再按技能履历和协作因素排序，参数尚待现场校准。",
+          "done": "先筛时段、工种、等级和资质，再用个人、班组履历排序。扫码状态改变可延期项目释放顺序。",
+          "status": "部分覆盖",
+          "field": "需抢修调用记录、拒选原因及合格候选人的实际反馈。",
+          "limit": "建议次序可复现，尚不能证明现场最优匹配。无单时不预占人员。",
+          "code": "planner/rescue.py",
+          "file": "tests/test_experience.py",
+          "test": "test_q77_direct_team_days_with_no_duplicate_credit"
+        },
+        {
+          "id": "81",
+          "title": "跨机组共享人员，先调项目再建议移窗",
+          "cause": "代码缺口",
+          "prior": "原窗口内优先协调，比较一次调整一个机组的候选，未穷尽多机组联动。",
+          "done": "先在原窗口协调或建议暂缓，再联动移动、延长多台机组。锁定窗口不动，保留搜索停止原因。",
+          "status": "样例覆盖",
+          "field": "需不可动窗口、已维护的调节范围及厂部确认。",
+          "limit": "在候选预算内提建议，不替生产端确认可行性。",
+          "code": "planner/movements.py",
+          "file": "tests/test_joint_policy.py",
+          "test": "test_q81_multi_window_and_budget"
+        },
+        {
+          "id": "87",
+          "title": "长短定修重合时暂按较长定修",
+          "cause": "现场数据或口径",
+          "prior": "同机组不同类型重叠暂留长定修，项目承接和下次周期仍待核实。",
+          "done": "重合时可配置长修替短修。保留短修原单，只有确认的项目转入，歧义不自动处理。",
+          "status": "部分覆盖",
+          "field": "待确认各机组重合定义、项目承接及下次短修日期。",
+          "limit": "未确认不自动重置周期，按现有暂定口径演示。",
+          "code": "planner/forecast.py",
+          "file": "tests/test_source.py",
+          "test": "test_q87_configured_replacement"
+        },
+        {
+          "id": "92",
+          "title": "区分跨月迁移、模拟移期与实际撤销",
+          "cause": "现场数据或口径",
+          "prior": "区分试算、正式移期和真正取消，原号变更及无承接单后续处置需业务方确认。",
+          "done": "区分模拟移期、沿号改期、正式撤销。确认承接后逐单移动，未实施不重算周期。",
+          "status": "样例覆盖",
+          "field": "改号须给同次标记、新计划号、逐单去向和确认人。",
+          "limit": "处理外部已确认结果。无去向仍列待确认，不替业务归档。",
+          "code": "planner/forecast.py",
+          "file": "tests/test_source.py",
+          "test": "test_q92_confirmed_successor"
+        },
+        {
+          "id": "97",
+          "title": "空闲先借，再评估调出单位内部调整",
+          "cause": "代码缺口",
+          "prior": "可试排独立日修任务后再调人，未全面覆盖调出方定年修重排与两步可借总量。",
+          "done": "甲缺 5 人，乙直接可借 2 人，保护乙必做并调整后共可借 4 人，甲还缺 1 人。",
+          "status": "样例覆盖",
+          "field": "需调出方基准和调入方分时岗位需求。",
+          "limit": "有限组合内试借，调入方完整网络需联合复核。两次结果不相加。",
+          "code": "planner/loans.py",
+          "file": "tests/test_joint_policy.py",
+          "test": "test_q97_direct_two_adjusted_four"
+        },
+        {
+          "id": "99",
+          "title": "复用历史并区分首解速度与方案质量",
+          "cause": "代码缺口",
+          "prior": "数据变化时旧顺序可作为提示，仍按新人员重排。命中与实际复用分列，提速幅度仍待对照。",
+          "done": "保存最佳排班及对应基因。原样复核、改号部分复用、两路择优均有实跑记录。",
+          "status": "样例覆盖",
+          "field": "需同机组同类型的连续两次维标、排班及可用名单。",
+          "limit": "遗传记忆限单作业面编制期。多机组保留原方案提示，不承诺提速。",
+          "code": "planner/memory_ga.py",
+          "file": "tests/test_ga_memory.py",
+          "test": "test_q99_renumber_partial_and_genetic_search"
+        },
+        {
+          "id": "100",
+          "title": "编制、下发、在施阶段分别保护既有安排",
+          "cause": "两者都有",
+          "prior": "下发后比较改动，剔除统一平移，施工阶段仅提示核实，实绩仍依赖上游。",
+          "done": "编制、下发、在施分别处理。下发后统计变化，已有实绩时只读，漏填阶段也不重排。",
+          "status": "样例覆盖",
+          "field": "需已下发版本和实名工序实绩。只有委托单扫码时需人核实。",
+          "limit": "不推算个人工序，不更改实际派工。",
+          "code": "planner/protection.py",
+          "file": "tests/test_joint_policy.py",
+          "test": "test_q100_prepared_issued_executing"
+        },
+        {
+          "id": "109",
+          "title": "按次设置重点机组，未设置则推荐整体影响小的方案",
+          "cause": "代码缺口",
+          "prior": "在给定候选中保护本次重点机组，尚未穷尽多台机组联动方案。",
+          "done": "联动另外两台以保护重点机组。无重点时按变更台数、时移及工期等排序并列备选。",
+          "status": "样例覆盖",
+          "field": "重点保障计划可选，厂部核实移动建议。",
+          "limit": "影响最小限已检查候选，保留搜索预算和停止原因。",
+          "code": "planner/coordination.py",
+          "file": "tests/test_joint_policy.py",
+          "test": "test_q109_two_other_moves_can_protect_key"
+        },
+        {
+          "id": "113",
+          "title": "保留 V6，按六阶段及 T01–T07 独立交付 V7",
+          "cause": "验证不足",
+          "prior": "V7 独立样例可复现，阶段与七套规模验收须结合全套报告，不代表现场验收。",
+          "done": "保留原版，补 500、1000 单遗传搜索、四机组分组联合排程及故意破坏结果的反例。",
+          "status": "部分覆盖",
+          "field": "需真实历史计划、原人工排班、完工结果和现场验收阈值。",
+          "limit": "结构化大样可复算。尚无真实全公司负载回放或业务签收。",
+          "code": "tools/large_joint.py",
+          "file": "tests/test_large_joint.py",
+          "test": "test_q113_replay_saved_500_and_1000_globally"
+        }
+      ]
+    },
+    "fit": {
+      "cases": 39,
+      "verified": 33,
+      "diverse_hits": 32,
+      "priority_hits": 33,
+      "polished_hits": 33
+    },
+    "early": {
+      "pairs": 39,
+      "feasible": 33,
+      "infeasible": 6,
+      "legal_schedules": 50431,
+      "exact_agreement": 39,
+      "rejected_old_worker": 15,
+      "rejected_old_step": 12,
+      "with_retained_seed_rows": 39,
+      "hard_violations": 0,
+      "better_than_enumeration": 0,
+      "runs": {
+        "cold": {
+          "verified": 33,
+          "optimal_hits": 29,
+          "priority_hits": 30,
+          "unknown": 0,
+          "nonoptimal": 4
+        },
+        "warm": {
+          "verified": 33,
+          "optimal_hits": 29,
+          "priority_hits": 30,
+          "unknown": 0,
+          "nonoptimal": 4
+        },
+        "best": {
+          "verified": 33,
+          "optimal_hits": 29,
+          "priority_hits": 30,
+          "unknown": 0,
+          "nonoptimal": 4
+        }
+      },
+      "budget_per_branch": 48,
+      "seeds": [
+        71,
+        122,
+        183
+      ]
+    },
+    "pool": {
+      "ok": true,
+      "errors": [],
+      "input": {
+        "plans": 4,
+        "orders": 100,
+        "steps": 500,
+        "workers": 180,
+        "prior_events": 50,
+        "seed": 20261226,
+        "by_priority": {
+          "P2": 25,
+          "P1": 30,
+          "P0": 45
+        },
+        "dependencies": 22,
+        "multitrade": 50
+      },
+      "base": {
+        "status": "feasible",
+        "best_strategy": "grade_first",
+        "original_status": "unknown",
+        "accepted": 2,
+        "attempts": 4,
+        "seconds": 2.539361,
+        "selected": 97,
+        "deferred": [
+          "精轧-13",
+          "镀锌-04",
+          "镀锌-24"
+        ],
+        "required": 48,
+        "by_priority": {
+          "P2": 24,
+          "P0": 45,
+          "P1": 28
+        },
+        "by_plan": {
+          "J1": 25,
+          "J2": 23,
+          "J3": 24,
+          "J4": 25
+        },
+        "resume": {
+          "J1": 930,
+          "J2": 1140,
+          "J3": 1200,
+          "J4": 1170
+        },
+        "assigned": 172,
+        "crossed_units": 96,
+        "crossed_plants": 64,
+        "example_worker": "W010",
+        "example_plans": [
+          "J1",
+          "J2",
+          "J4"
+        ],
+        "borrowed": 35,
+        "work_minutes": 22920,
+        "history_matched_minutes": 10770,
+        "prior_minutes": 3000,
+        "briefing_groups": 12,
+        "briefing_minutes": 6120,
+        "transfer_minutes": 9780,
+        "transfer_counts": {
+          "plant": 96,
+          "unit": 84,
+          "equipment": 98,
+          "handover": 1
+        },
+        "transfer_by_tier": {
+          "plant": 5760,
+          "unit": 2520,
+          "equipment": 1470,
+          "handover": 30
+        },
+        "overtime_minutes": 12120,
+        "splits": 0,
+        "replacements": 13,
+        "peak_round": 600,
+        "peak_24": 600
+      },
+      "focus": {
+        "status": "feasible",
+        "best_strategy": "grade_first",
+        "original_status": "unknown",
+        "accepted": 2,
+        "attempts": 4,
+        "seconds": 3.016418,
+        "selected": 98,
+        "deferred": [
+          "镀锌-18",
+          "镀锌-24"
+        ],
+        "required": 48,
+        "by_priority": {
+          "P2": 24,
+          "P0": 45,
+          "P1": 29
+        },
+        "by_plan": {
+          "J1": 25,
+          "J2": 23,
+          "J3": 25,
+          "J4": 25
+        },
+        "resume": {
+          "J1": 1020,
+          "J2": 1200,
+          "J3": 1230,
+          "J4": 1260
+        },
+        "assigned": 172,
+        "crossed_units": 97,
+        "crossed_plants": 75,
+        "example_worker": "W009",
+        "example_plans": [
+          "J1",
+          "J2",
+          "J3",
+          "J4"
+        ],
+        "borrowed": 32,
+        "work_minutes": 23010,
+        "history_matched_minutes": 11040,
+        "prior_minutes": 3000,
+        "briefing_groups": 12,
+        "briefing_minutes": 6240,
+        "transfer_minutes": 11175,
+        "transfer_counts": {
+          "plant": 120,
+          "unit": 77,
+          "equipment": 99,
+          "handover": 6
+        },
+        "transfer_by_tier": {
+          "plant": 7200,
+          "unit": 2310,
+          "equipment": 1485,
+          "handover": 180
+        },
+        "overtime_minutes": 13110,
+        "splits": 1,
+        "replacements": 22,
+        "peak_round": 570,
+        "peak_24": 570
+      },
+      "delta": {
+        "added": [
+          "精轧-13",
+          "镀锌-04"
+        ],
+        "removed": [
+          "镀锌-18"
+        ],
+        "selected": 1,
+        "transfer_minutes": 1395,
+        "overtime_minutes": 990,
+        "resume": {
+          "J1": 90,
+          "J2": 60,
+          "J3": 30,
+          "J4": 90
+        }
+      },
+      "shortage": {
+        "demand_minutes": 570,
+        "capacity_upper_bound": 390,
+        "eligible_minutes": {
+          "W162": 390
+        },
+        "minimum_shortfall": 180,
+        "window": [
+          510,
+          1410
+        ],
+        "required_steps": [
+          [
+            "酸轧-04",
+            "施焊"
+          ],
+          [
+            "酸轧-12",
+            "施焊"
+          ],
+          [
+            "酸轧-16",
+            "施焊"
+          ],
+          [
+            "酸轧-24",
+            "施焊"
+          ],
+          [
+            "镀锌-07",
+            "施焊"
+          ],
+          [
+            "镀锌-09",
+            "施焊"
+          ],
+          [
+            "镀锌-17",
+            "施焊"
+          ],
+          [
+            "精轧-01",
+            "施焊"
+          ],
+          [
+            "精轧-05",
+            "施焊"
+          ],
+          [
+            "精轧-20",
+            "施焊"
+          ],
+          [
+            "精轧-22",
+            "施焊"
+          ],
+          [
+            "精轧-23",
+            "施焊"
+          ],
+          [
+            "卷取-19",
+            "施焊"
+          ]
+        ],
+        "solver_status": "unknown",
+        "old_rows_rejected": true,
+        "seconds": 0.13112
+      },
+      "optimality_proven": false
+    },
+    "big": {
+      "ok": true,
+      "errors": [],
+      "cases": {
+        "500": {
+          "status": "feasible",
+          "verified": true,
+          "seed": 20261226,
+          "plans": 4,
+          "orders": 500,
+          "steps": 2500,
+          "workers": 1000,
+          "prior_events": 259,
+          "prior_minutes": 15540,
+          "required": 237,
+          "input_priority": {
+            "P2": 101,
+            "P1": 177,
+            "P0": 222
+          },
+          "dependencies": 67,
+          "multitrade": 322,
+          "graded_steps": 376,
+          "grade3_welders": 49,
+          "grade3_mandatory_steps": 46,
+          "grade3_demand": 1920,
+          "grade3_upper": 35250,
+          "grade3_minimum_shortfall": 0,
+          "selected": 500,
+          "deferred": 0,
+          "assigned": 978,
+          "crossed_units": 487,
+          "crossed_plants": 359,
+          "borrowed": 21,
+          "transfer_minutes": 46050,
+          "overtime_minutes": 63720,
+          "briefing_groups": 12,
+          "by_plan": {
+            "J1": 125,
+            "J2": 125,
+            "J3": 125,
+            "J4": 125
+          },
+          "by_priority": {
+            "P1": 177,
+            "P2": 101,
+            "P0": 222
+          },
+          "work_minutes": 119580,
+          "peak_occupied": 591,
+          "simultaneous_working_units": 4,
+          "construction_peaks": {
+            "钳工": 245,
+            "电工": 82,
+            "焊工": 67
+          },
+          "best_strategy": "scarcity_first",
+          "seconds": 82.231192,
+          "attempts": 4,
+          "accepted": 4,
+          "original_status": "feasible",
+          "trials": [
+            {
+              "strategy": "original",
+              "status": "feasible",
+              "seconds": 19.88118,
+              "accepted": true,
+              "rank": [
+                -177,
+                -100,
+                1770,
+                286740
+              ]
+            },
+            {
+              "strategy": "grade_first",
+              "status": "feasible",
+              "seconds": 20.620884,
+              "accepted": true,
+              "rank": [
+                -175,
+                -101,
+                1800,
+                285665
+              ]
+            },
+            {
+              "strategy": "scarcity_first",
+              "status": "feasible",
+              "seconds": 21.035643,
+              "accepted": true,
+              "rank": [
+                -177,
+                -101,
+                1800,
+                288905
+              ]
+            },
+            {
+              "strategy": "labor_first",
+              "status": "feasible",
+              "seconds": 20.545426,
+              "accepted": true,
+              "rank": [
+                -175,
+                -100,
+                1800,
+                283430
+              ]
+            }
+          ],
+          "input": "500.input.json.gz",
+          "solution": "500.result.json.gz",
+          "resume": {
+            "J1": 930,
+            "J2": 1200,
+            "J3": 1080,
+            "J4": 1230
+          },
+          "example_worker": "W913",
+          "example_plans": [
+            "J1",
+            "J2",
+            "J3",
+            "J4"
+          ],
+          "history_matched_minutes": 57750,
+          "briefing_minutes": 32460,
+          "transfer_counts": {
+            "plant": 480,
+            "unit": 355,
+            "equipment": 390,
+            "handover": 25
+          },
+          "transfer_by_tier": {
+            "plant": 28800,
+            "unit": 10650,
+            "equipment": 5850,
+            "handover": 750
+          },
+          "splits": 2,
+          "replacements": 101,
+          "peak_round": 600,
+          "peak_24": 600
+        },
+        "1000": {
+          "status": "feasible",
+          "verified": true,
+          "seed": 20261226,
+          "plans": 4,
+          "orders": 1000,
+          "steps": 5000,
+          "workers": 2000,
+          "prior_events": 523,
+          "prior_minutes": 31380,
+          "required": 503,
+          "input_priority": {
+            "P2": 218,
+            "P1": 322,
+            "P0": 460
+          },
+          "dependencies": 153,
+          "multitrade": 665,
+          "graded_steps": 758,
+          "grade3_welders": 88,
+          "grade3_mandatory_steps": 84,
+          "grade3_demand": 3540,
+          "grade3_upper": 68070,
+          "grade3_minimum_shortfall": 0,
+          "selected": 1000,
+          "deferred": 0,
+          "assigned": 1990,
+          "crossed_units": 949,
+          "crossed_plants": 686,
+          "borrowed": 50,
+          "transfer_minutes": 89655,
+          "overtime_minutes": 127215,
+          "briefing_groups": 12,
+          "by_plan": {
+            "J1": 250,
+            "J2": 250,
+            "J3": 250,
+            "J4": 250
+          },
+          "by_priority": {
+            "P1": 322,
+            "P0": 460,
+            "P2": 218
+          },
+          "work_minutes": 237480,
+          "peak_occupied": 1189,
+          "simultaneous_working_units": 4,
+          "construction_peaks": {
+            "钳工": 535,
+            "焊工": 117,
+            "电工": 158
+          },
+          "best_strategy": "original",
+          "seconds": 348.486235,
+          "attempts": 4,
+          "accepted": 4,
+          "original_status": "feasible",
+          "trials": [
+            {
+              "strategy": "original",
+              "status": "feasible",
+              "seconds": 80.342609,
+              "accepted": true,
+              "rank": [
+                -322,
+                -218,
+                1770,
+                569730
+              ]
+            },
+            {
+              "strategy": "grade_first",
+              "status": "feasible",
+              "seconds": 88.886973,
+              "accepted": true,
+              "rank": [
+                -322,
+                -218,
+                1950,
+                571655
+              ]
+            },
+            {
+              "strategy": "scarcity_first",
+              "status": "feasible",
+              "seconds": 88.766227,
+              "accepted": true,
+              "rank": [
+                -322,
+                -218,
+                1800,
+                572620
+              ]
+            },
+            {
+              "strategy": "labor_first",
+              "status": "feasible",
+              "seconds": 90.154185,
+              "accepted": true,
+              "rank": [
+                -322,
+                -218,
+                1770,
+                570625
+              ]
+            }
+          ],
+          "input": "1000.input.json.gz",
+          "solution": "1000.result.json.gz",
+          "resume": {
+            "J1": 960,
+            "J2": 1050,
+            "J3": 1110,
+            "J4": 1290
+          },
+          "example_worker": "W042",
+          "example_plans": [
+            "J1",
+            "J3",
+            "J4"
+          ],
+          "history_matched_minutes": 114000,
+          "briefing_minutes": 65100,
+          "transfer_counts": {
+            "plant": 932,
+            "unit": 699,
+            "equipment": 759,
+            "handover": 46
+          },
+          "transfer_by_tier": {
+            "plant": 55920,
+            "unit": 20970,
+            "equipment": 11385,
+            "handover": 1380
+          },
+          "splits": 3,
+          "replacements": 225,
+          "peak_round": 600,
+          "peak_24": 600
+        }
+      },
+      "all_feasible": true,
+      "time_limit": 1500,
+      "optimality_proven": false
+    },
+    "groups": [
+      {
+        "status": "feasible",
+        "verified": true,
+        "optimality_proven": false,
+        "orders": 500,
+        "workers": 1000,
+        "steps": 2500,
+        "plans": 4,
+        "dispatch_calls": 140,
+        "conflict_pairs": 40,
+        "elapsed_seconds": 1.29,
+        "independent_seconds": 0.6106,
+        "conflict_seconds": 0.5721,
+        "audit_seconds": 0.1049,
+        "crew_count": 100,
+        "assigned_workers": 950,
+        "history_events": 100,
+        "output_rows": 2690,
+        "briefings": 100,
+        "briefing_minutes": 13200,
+        "splits": 90,
+        "replacements": 100,
+        "transfer_minutes": 19050,
+        "transfer_by_tier": {
+          "unit": 1950,
+          "equipment": 11400,
+          "plant": 2700,
+          "handover": 3000
+        },
+        "overtime_minutes": 3000,
+        "night_minutes": 9000,
+        "peak_work": 330,
+        "peak_24": 330,
+        "negative_checks": {
+          "over_limit": [
+            "G003-2-W1 MAX_WORK 至 930 本轮 330 分钟超过 329"
+          ],
+          "missing_briefing": [
+            "缺少班组交底"
+          ]
+        },
+        "input": "input_500.json",
+        "solution": "solution_500.json"
+      },
+      {
+        "status": "feasible",
+        "verified": true,
+        "optimality_proven": false,
+        "orders": 1000,
+        "workers": 2000,
+        "steps": 5000,
+        "plans": 4,
+        "dispatch_calls": 280,
+        "conflict_pairs": 80,
+        "elapsed_seconds": 2.7322,
+        "independent_seconds": 1.2903,
+        "conflict_seconds": 1.2097,
+        "audit_seconds": 0.2248,
+        "crew_count": 200,
+        "assigned_workers": 1900,
+        "history_events": 200,
+        "output_rows": 5380,
+        "briefings": 200,
+        "briefing_minutes": 26400,
+        "splits": 180,
+        "replacements": 200,
+        "transfer_minutes": 38100,
+        "transfer_by_tier": {
+          "unit": 3900,
+          "equipment": 22800,
+          "plant": 5400,
+          "handover": 6000
+        },
+        "overtime_minutes": 6000,
+        "night_minutes": 18000,
+        "peak_work": 330,
+        "peak_24": 330,
+        "negative_checks": {
+          "over_limit": [
+            "G003-2-W1 MAX_WORK 至 930 本轮 330 分钟超过 329"
+          ],
+          "missing_briefing": [
+            "缺少班组交底"
+          ]
+        },
+        "input": "input_1000.json",
+        "solution": "solution_1000.json"
+      }
+    ],
+    "support": {
+      "trials": 176,
+      "eligible": 8,
+      "regular": 180,
+      "seconds": 24.821366399992257,
+      "accepted": 22,
+      "orders": 48,
+      "steps": 240,
+      "plans": 4,
+      "optimality_proven": false,
+      "scope": "固定清单，给定单工种候选池。人数是已证可行的补人上界，未找到不表示必然缺人。",
+      "support": {
+        "added": 6,
+        "by_trade": {
+          "焊工": 6
+        },
+        "added_minutes": 900,
+        "people": 126,
+        "makespan": 690,
+        "overtime": 6930,
+        "transfer": 3780,
+        "rows": 242,
+        "briefings": 10,
+        "multi_order": 5,
+        "multi_unit": 4,
+        "support_components": {
+          "work": 450,
+          "transfer": 180,
+          "wait": 0,
+          "briefing": 270
+        }
+      },
+      "time": {
+        "added": 6,
+        "by_trade": {
+          "焊工": 6
+        },
+        "added_minutes": 900,
+        "people": 125,
+        "makespan": 690,
+        "overtime": 6840,
+        "transfer": 3765,
+        "rows": 243,
+        "briefings": 10,
+        "multi_order": 5,
+        "multi_unit": 4,
+        "support_components": {
+          "work": 450,
+          "transfer": 180,
+          "wait": 0,
+          "briefing": 270
+        }
+      },
+      "overtime": {
+        "added": 6,
+        "by_trade": {
+          "焊工": 6
+        },
+        "added_minutes": 900,
+        "people": 125,
+        "makespan": 690,
+        "overtime": 6840,
+        "transfer": 3765,
+        "rows": 243,
+        "briefings": 10,
+        "multi_order": 5,
+        "multi_unit": 4,
+        "support_components": {
+          "work": 450,
+          "transfer": 180,
+          "wait": 0,
+          "briefing": 270
+        }
+      }
+    },
+    "ga": {
+      "original": [
+        {
+          "n": 150,
+          "seed": 113,
+          "evaluations": 8,
+          "seconds": 0.31977579998783767,
+          "sha": "1e36a07fe3d9274a1d153f39e27145929dec2ee9f6cc032c8891510caaa11556",
+          "count": 122,
+          "p1": 46,
+          "p2": 46,
+          "resume": 480,
+          "peak": 150,
+          "people": 150,
+          "person_minutes": 44430,
+          "cost": 1661
+        },
+        {
+          "n": 500,
+          "seed": 113,
+          "evaluations": 8,
+          "seconds": 4.441335899988189,
+          "sha": "bce423fc703e2e8d21ea3f9cd73d397d1269a6e0c789f0579c3d48f5e840f474",
+          "count": 395,
+          "p1": 155,
+          "p2": 140,
+          "resume": 480,
+          "peak": 491,
+          "people": 492,
+          "person_minutes": 145860,
+          "cost": 5528
+        },
+        {
+          "n": 1000,
+          "seed": 113,
+          "evaluations": 8,
+          "seconds": 20.78528210008517,
+          "sha": "41247d5f1e87266197d84dc94e5a6fac6fbeb4bc35eb691467ccfcfc43a23bad",
+          "count": 785,
+          "p1": 292,
+          "p2": 293,
+          "resume": 480,
+          "peak": 998,
+          "people": 1000,
+          "person_minutes": 288360,
+          "cost": 8547
+        },
+        {
+          "n": 150,
+          "seed": 113,
+          "evaluations": 60,
+          "seconds": 2.6406758000375703,
+          "sha": "1e36a07fe3d9274a1d153f39e27145929dec2ee9f6cc032c8891510caaa11556",
+          "count": 121,
+          "p1": 46,
+          "p2": 45,
+          "resume": 480,
+          "peak": 146,
+          "people": 147,
+          "person_minutes": 43830,
+          "cost": 1652
+        },
+        {
+          "n": 500,
+          "seed": 113,
+          "evaluations": 60,
+          "seconds": 30.339130599983037,
+          "sha": "bce423fc703e2e8d21ea3f9cd73d397d1269a6e0c789f0579c3d48f5e840f474",
+          "count": 391,
+          "p1": 157,
+          "p2": 134,
+          "resume": 480,
+          "peak": 490,
+          "people": 490,
+          "person_minutes": 144240,
+          "cost": 5486
+        },
+        {
+          "n": 1000,
+          "seed": 113,
+          "evaluations": 60,
+          "seconds": 128.61304109997582,
+          "sha": "41247d5f1e87266197d84dc94e5a6fac6fbeb4bc35eb691467ccfcfc43a23bad",
+          "count": 791,
+          "p1": 296,
+          "p2": 295,
+          "resume": 480,
+          "peak": 1000,
+          "people": 1000,
+          "person_minutes": 289830,
+          "cost": 11113
+        }
+      ],
+      "repeat": [
+        {
+          "n": 150,
+          "train": 9.65640999993775,
+          "replay": 0.043543800013139844,
+          "retained": 124,
+          "reload": 0.045383799937553704,
+          "samples": [
+            0.04324949998408556,
+            0.045383799937553704,
+            0.04551959992386401
+          ]
+        },
+        {
+          "n": 500,
+          "train": 40.00760130002163,
+          "replay": 0.18043060007039458,
+          "retained": 398,
+          "reload": 0.14689220010768622,
+          "samples": [
+            0.1446264999685809,
+            0.14689220010768622,
+            0.22638760006520897
+          ]
+        },
+        {
+          "n": 1000,
+          "train": 92.51432189997286,
+          "replay": 0.34665240009780973,
+          "retained": 803,
+          "reload": 0.4149172999896109,
+          "samples": [
+            0.4149172999896109,
+            0.32796029991004616,
+            0.4409314999356866
+          ]
+        }
+      ],
+      "groups": [
+        {
+          "n": 150,
+          "change": 10,
+          "pairs": 5,
+          "wins": 1,
+          "ties": 0,
+          "losses": 4,
+          "wins60": 2,
+          "cases_reaching": 1,
+          "cold": {
+            "p1": 47,
+            "p2": 47,
+            "count": 124,
+            "seconds": 10.4692,
+            "first": 0.0374,
+            "same_orders": 1,
+            "matched": 0,
+            "pinned": 0,
+            "attempts": 1200
+          },
+          "warm": {
+            "p1": 47,
+            "p2": 47,
+            "count": 124,
+            "seconds": 10.5137,
+            "first": 0.0491,
+            "same_orders": 2,
+            "matched": 131,
+            "pinned": 82,
+            "attempts": 1200
+          }
+        },
+        {
+          "n": 150,
+          "change": 40,
+          "pairs": 5,
+          "wins": 2,
+          "ties": 1,
+          "losses": 2,
+          "wins60": 3,
+          "cases_reaching": 3,
+          "cold": {
+            "p1": 49,
+            "p2": 48,
+            "count": 127,
+            "seconds": 10.4008,
+            "first": 0.0424,
+            "same_orders": 2,
+            "matched": 0,
+            "pinned": 0,
+            "attempts": 1200
+          },
+          "warm": {
+            "p1": 49,
+            "p2": 48,
+            "count": 127,
+            "seconds": 10.4846,
+            "first": 0.0494,
+            "same_orders": 2,
+            "matched": 78,
+            "pinned": 29,
+            "attempts": 1200
+          }
+        },
+        {
+          "n": 500,
+          "change": 10,
+          "pairs": 5,
+          "wins": 3,
+          "ties": 0,
+          "losses": 2,
+          "wins60": 5,
+          "cases_reaching": 3,
+          "cold": {
+            "p1": 159,
+            "p2": 143,
+            "count": 402,
+            "seconds": 46.7269,
+            "first": 0.1641,
+            "same_orders": 6,
+            "matched": 0,
+            "pinned": 0,
+            "attempts": 1200
+          },
+          "warm": {
+            "p1": 159,
+            "p2": 144,
+            "count": 403,
+            "seconds": 45.2165,
+            "first": 0.1872,
+            "same_orders": 14,
+            "matched": 429,
+            "pinned": 266,
+            "attempts": 1200
+          }
+        },
+        {
+          "n": 500,
+          "change": 40,
+          "pairs": 5,
+          "wins": 2,
+          "ties": 1,
+          "losses": 2,
+          "wins60": 2,
+          "cases_reaching": 3,
+          "cold": {
+            "p1": 159,
+            "p2": 142,
+            "count": 401,
+            "seconds": 46.849,
+            "first": 0.1704,
+            "same_orders": 4,
+            "matched": 0,
+            "pinned": 0,
+            "attempts": 1200
+          },
+          "warm": {
+            "p1": 159,
+            "p2": 142,
+            "count": 401,
+            "seconds": 46.0345,
+            "first": 0.1718,
+            "same_orders": 4,
+            "matched": 254,
+            "pinned": 87,
+            "attempts": 1200
+          }
+        },
+        {
+          "n": 1000,
+          "change": 10,
+          "pairs": 5,
+          "wins": 4,
+          "ties": 0,
+          "losses": 1,
+          "wins60": 5,
+          "cases_reaching": 4,
+          "cold": {
+            "p1": 296,
+            "p2": 300,
+            "count": 795,
+            "seconds": 110.9039,
+            "first": 0.3445,
+            "same_orders": 13,
+            "matched": 0,
+            "pinned": 0,
+            "attempts": 1200
+          },
+          "warm": {
+            "p1": 296,
+            "p2": 305,
+            "count": 801,
+            "seconds": 108.0038,
+            "first": 0.468,
+            "same_orders": 30,
+            "matched": 861,
+            "pinned": 518,
+            "attempts": 1200
+          }
+        },
+        {
+          "n": 1000,
+          "change": 40,
+          "pairs": 5,
+          "wins": 1,
+          "ties": 1,
+          "losses": 3,
+          "wins60": 2,
+          "cases_reaching": 2,
+          "cold": {
+            "p1": 307,
+            "p2": 289,
+            "count": 796,
+            "seconds": 110.2127,
+            "first": 0.4008,
+            "same_orders": 4,
+            "matched": 0,
+            "pinned": 0,
+            "attempts": 1200
+          },
+          "warm": {
+            "p1": 306,
+            "p2": 286,
+            "count": 790,
+            "seconds": 110.4698,
+            "first": 0.4888,
+            "same_orders": 5,
+            "matched": 516,
+            "pinned": 151,
+            "attempts": 1200
+          }
+        }
+      ],
+      "pairs": 30,
+      "endurance": [
+        {
+          "name": "history",
+          "change": 0,
+          "seed": 18031,
+          "warm": false,
+          "attempts": 15699,
+          "crossovers": 15675,
+          "seconds": 1200.1059834000189,
+          "checkpoints": [
+            {
+              "limit": 60,
+              "count": 792,
+              "people": 1000,
+              "rank": [
+                -298,
+                -294,
+                480,
+                5394
+              ],
+              "at": 686
+            },
+            {
+              "limit": 300,
+              "count": 810,
+              "people": 1000,
+              "rank": [
+                -298,
+                -312,
+                480,
+                5493
+              ],
+              "at": 3708
+            },
+            {
+              "limit": 600,
+              "count": 823,
+              "people": 1000,
+              "rank": [
+                -298,
+                -325,
+                480,
+                5555
+              ],
+              "at": 7122
+            },
+            {
+              "limit": 1200,
+              "count": 828,
+              "people": 1000,
+              "rank": [
+                -298,
+                -330,
+                480,
+                5537
+              ],
+              "at": 14035
+            }
+          ]
+        },
+        {
+          "name": "c10-s131-cold",
+          "change": 10,
+          "seed": 131,
+          "warm": false,
+          "attempts": 14457,
+          "crossovers": 14433,
+          "seconds": 1200.0639498999808,
+          "checkpoints": [
+            {
+              "limit": 60,
+              "count": 785,
+              "people": 1000,
+              "rank": [
+                -296,
+                -289,
+                480,
+                5688
+              ],
+              "at": 685
+            },
+            {
+              "limit": 300,
+              "count": 804,
+              "people": 1000,
+              "rank": [
+                -296,
+                -308,
+                480,
+                5829
+              ],
+              "at": 3531
+            },
+            {
+              "limit": 600,
+              "count": 810,
+              "people": 1000,
+              "rank": [
+                -296,
+                -314,
+                480,
+                5864
+              ],
+              "at": 5361
+            },
+            {
+              "limit": 1200,
+              "count": 816,
+              "people": 1000,
+              "rank": [
+                -296,
+                -320,
+                480,
+                5905
+              ],
+              "at": 14285
+            }
+          ]
+        },
+        {
+          "name": "c10-s131-warm",
+          "change": 10,
+          "seed": 131,
+          "warm": true,
+          "attempts": 15227,
+          "crossovers": 15203,
+          "seconds": 1200.0831520999782,
+          "checkpoints": [
+            {
+              "limit": 60,
+              "count": 804,
+              "people": 1000,
+              "rank": [
+                -296,
+                -308,
+                480,
+                5799
+              ],
+              "at": 677
+            },
+            {
+              "limit": 300,
+              "count": 815,
+              "people": 1000,
+              "rank": [
+                -296,
+                -319,
+                480,
+                5929
+              ],
+              "at": 3505
+            },
+            {
+              "limit": 600,
+              "count": 823,
+              "people": 1000,
+              "rank": [
+                -296,
+                -327,
+                480,
+                5899
+              ],
+              "at": 7276
+            },
+            {
+              "limit": 1200,
+              "count": 828,
+              "people": 1000,
+              "rank": [
+                -296,
+                -332,
+                480,
+                5921
+              ],
+              "at": 15075
+            }
+          ]
+        },
+        {
+          "name": "c40-s371-warm",
+          "change": 40,
+          "seed": 371,
+          "warm": true,
+          "attempts": 15221,
+          "crossovers": 15197,
+          "seconds": 1200.0600811999757,
+          "checkpoints": [
+            {
+              "limit": 60,
+              "count": 789,
+              "people": 1000,
+              "rank": [
+                -305,
+                -284,
+                480,
+                6715
+              ],
+              "at": 738
+            },
+            {
+              "limit": 300,
+              "count": 810,
+              "people": 1000,
+              "rank": [
+                -306,
+                -304,
+                480,
+                6884
+              ],
+              "at": 3442
+            },
+            {
+              "limit": 600,
+              "count": 807,
+              "people": 1000,
+              "rank": [
+                -307,
+                -300,
+                480,
+                6828
+              ],
+              "at": 7348
+            },
+            {
+              "limit": 1200,
+              "count": 814,
+              "people": 1000,
+              "rank": [
+                -307,
+                -307,
+                480,
+                6901
+              ],
+              "at": 14367
+            }
+          ]
+        },
+        {
+          "name": "c40-s371-cold",
+          "change": 40,
+          "seed": 371,
+          "warm": false,
+          "attempts": 16138,
+          "crossovers": 16114,
+          "seconds": 1200.0750232000137,
+          "checkpoints": [
+            {
+              "limit": 60,
+              "count": 786,
+              "people": 1000,
+              "rank": [
+                -306,
+                -280,
+                480,
+                6720
+              ],
+              "at": 633
+            },
+            {
+              "limit": 300,
+              "count": 801,
+              "people": 1000,
+              "rank": [
+                -306,
+                -295,
+                480,
+                6796
+              ],
+              "at": 3286
+            },
+            {
+              "limit": 600,
+              "count": 808,
+              "people": 1000,
+              "rank": [
+                -306,
+                -302,
+                480,
+                6856
+              ],
+              "at": 6720
+            },
+            {
+              "limit": 1200,
+              "count": 812,
+              "people": 1000,
+              "rank": [
+                -306,
+                -306,
+                480,
+                6931
+              ],
+              "at": 15137
+            }
+          ]
+        },
+        {
+          "name": "c10-s631-cold",
+          "change": 10,
+          "seed": 631,
+          "warm": false,
+          "attempts": 16807,
+          "crossovers": 16783,
+          "seconds": 1200.0637267000275,
+          "checkpoints": [
+            {
+              "limit": 60,
+              "count": 791,
+              "people": 1000,
+              "rank": [
+                -295,
+                -296,
+                480,
+                5749
+              ],
+              "at": 804
+            },
+            {
+              "limit": 300,
+              "count": 799,
+              "people": 1000,
+              "rank": [
+                -295,
+                -304,
+                480,
+                5758
+              ],
+              "at": 3658
+            },
+            {
+              "limit": 600,
+              "count": 802,
+              "people": 1000,
+              "rank": [
+                -295,
+                -307,
+                480,
+                5768
+              ],
+              "at": 7902
+            },
+            {
+              "limit": 1200,
+              "count": 809,
+              "people": 1000,
+              "rank": [
+                -296,
+                -313,
+                480,
+                5806
+              ],
+              "at": 16485
+            }
+          ]
+        },
+        {
+          "name": "c10-s631-warm",
+          "change": 10,
+          "seed": 631,
+          "warm": true,
+          "attempts": 16165,
+          "crossovers": 16141,
+          "seconds": 1200.0897164999042,
+          "checkpoints": [
+            {
+              "limit": 60,
+              "count": 811,
+              "people": 1000,
+              "rank": [
+                -296,
+                -315,
+                480,
+                5867
+              ],
+              "at": 770
+            },
+            {
+              "limit": 300,
+              "count": 819,
+              "people": 1000,
+              "rank": [
+                -296,
+                -323,
+                480,
+                5904
+              ],
+              "at": 3773
+            },
+            {
+              "limit": 600,
+              "count": 822,
+              "people": 1000,
+              "rank": [
+                -296,
+                -326,
+                480,
+                5901
+              ],
+              "at": 7454
+            },
+            {
+              "limit": 1200,
+              "count": 832,
+              "people": 1000,
+              "rank": [
+                -296,
+                -336,
+                480,
+                6007
+              ],
+              "at": 14405
+            }
+          ]
+        },
+        {
+          "name": "c40-s997-warm",
+          "change": 40,
+          "seed": 997,
+          "warm": true,
+          "attempts": 16048,
+          "crossovers": 16024,
+          "seconds": 1200.1349100000225,
+          "checkpoints": [
+            {
+              "limit": 60,
+              "count": 795,
+              "people": 1000,
+              "rank": [
+                -305,
+                -290,
+                480,
+                6832
+              ],
+              "at": 759
+            },
+            {
+              "limit": 300,
+              "count": 811,
+              "people": 1000,
+              "rank": [
+                -306,
+                -305,
+                480,
+                6923
+              ],
+              "at": 3888
+            },
+            {
+              "limit": 600,
+              "count": 812,
+              "people": 1000,
+              "rank": [
+                -307,
+                -305,
+                480,
+                6933
+              ],
+              "at": 7958
+            },
+            {
+              "limit": 1200,
+              "count": 817,
+              "people": 1000,
+              "rank": [
+                -307,
+                -310,
+                480,
+                6840
+              ],
+              "at": 15554
+            }
+          ]
+        },
+        {
+          "name": "c40-s997-cold",
+          "change": 40,
+          "seed": 997,
+          "warm": false,
+          "attempts": 16586,
+          "crossovers": 16562,
+          "seconds": 1200.1757455000188,
+          "checkpoints": [
+            {
+              "limit": 60,
+              "count": 787,
+              "people": 1000,
+              "rank": [
+                -304,
+                -283,
+                480,
+                6770
+              ],
+              "at": 663
+            },
+            {
+              "limit": 300,
+              "count": 799,
+              "people": 1000,
+              "rank": [
+                -304,
+                -295,
+                480,
+                6854
+              ],
+              "at": 3888
+            },
+            {
+              "limit": 600,
+              "count": 803,
+              "people": 1000,
+              "rank": [
+                -305,
+                -298,
+                480,
+                6861
+              ],
+              "at": 7134
+            },
+            {
+              "limit": 1200,
+              "count": 808,
+              "people": 1000,
+              "rank": [
+                -305,
+                -303,
+                480,
+                6912
+              ],
+              "at": 15404
+            }
+          ]
+        }
+      ],
+      "outcome": {
+        "warm": 13,
+        "cold": 14,
+        "tie": 3
+      },
+      "short_outcome": {
+        "cold": 8,
+        "warm": 19,
+        "tie": 3
+      },
+      "repaired": 20,
+      "total_attempts": 218152
+    },
+    "transfer": {
+      "groups": [
+        {
+          "n": 500,
+          "rate": 10,
+          "groups": 5,
+          "stable": 5,
+          "outcomes": {
+            "warm_vs_cold": {
+              "warm": 3,
+              "cold": 2
+            },
+            "retain_vs_cold": {
+              "warm": 4,
+              "cold": 1
+            },
+            "retain_vs_warm": {
+              "cold": 3,
+              "warm": 2
+            }
+          },
+          "med": {
+            "eligible": 256,
+            "fixed": 255,
+            "stable_same": 255,
+            "stable_count": 397,
+            "stable_p1": 159,
+            "stable_p2": 140,
+            "cold_count": 397,
+            "cold_p1": 159,
+            "cold_p2": 142,
+            "cold_seconds": 42.5739,
+            "cold_same": 0,
+            "warm_count": 400,
+            "warm_p1": 159,
+            "warm_p2": 142,
+            "warm_seconds": 41.5733,
+            "warm_same": 0,
+            "retain_count": 400,
+            "retain_p1": 159,
+            "retain_p2": 142,
+            "retain_seconds": 39.8277,
+            "retain_same": 74
+          }
+        },
+        {
+          "n": 500,
+          "rate": 40,
+          "groups": 5,
+          "stable": 5,
+          "outcomes": {
+            "warm_vs_cold": {
+              "warm": 3,
+              "tie": 2
+            },
+            "retain_vs_cold": {
+              "warm": 3,
+              "cold": 2
+            },
+            "retain_vs_warm": {
+              "cold": 3,
+              "warm": 2
+            }
+          },
+          "med": {
+            "eligible": 76,
+            "fixed": 19,
+            "stable_same": 22,
+            "stable_count": 400,
+            "stable_p1": 161,
+            "stable_p2": 139,
+            "cold_count": 398,
+            "cold_p1": 163,
+            "cold_p2": 138,
+            "cold_seconds": 41.5199,
+            "cold_same": 0,
+            "warm_count": 400,
+            "warm_p1": 163,
+            "warm_p2": 140,
+            "warm_seconds": 41.331,
+            "warm_same": 0,
+            "retain_count": 401,
+            "retain_p1": 162,
+            "retain_p2": 139,
+            "retain_seconds": 38.536,
+            "retain_same": 5
+          }
+        },
+        {
+          "n": 1000,
+          "rate": 10,
+          "groups": 5,
+          "stable": 5,
+          "outcomes": {
+            "warm_vs_cold": {
+              "warm": 2,
+              "cold": 2,
+              "tie": 1
+            },
+            "retain_vs_cold": {
+              "warm": 4,
+              "cold": 1
+            },
+            "retain_vs_warm": {
+              "warm": 4,
+              "cold": 1
+            }
+          },
+          "med": {
+            "eligible": 544,
+            "fixed": 198,
+            "stable_same": 213,
+            "stable_count": 800,
+            "stable_p1": 297,
+            "stable_p2": 301,
+            "cold_count": 797,
+            "cold_p1": 299,
+            "cold_p2": 297,
+            "cold_seconds": 97.6203,
+            "cold_same": 0,
+            "warm_count": 797,
+            "warm_p1": 299,
+            "warm_p2": 297,
+            "warm_seconds": 97.9327,
+            "warm_same": 0,
+            "retain_count": 804,
+            "retain_p1": 299,
+            "retain_p2": 304,
+            "retain_seconds": 86.5301,
+            "retain_same": 31
+          }
+        },
+        {
+          "n": 1000,
+          "rate": 40,
+          "groups": 5,
+          "stable": 5,
+          "outcomes": {
+            "warm_vs_cold": {
+              "cold": 1,
+              "warm": 2,
+              "tie": 2
+            },
+            "retain_vs_cold": {
+              "cold": 2,
+              "warm": 3
+            },
+            "retain_vs_warm": {
+              "warm": 3,
+              "cold": 2
+            }
+          },
+          "med": {
+            "eligible": 163,
+            "fixed": 47,
+            "stable_same": 49,
+            "stable_count": 793,
+            "stable_p1": 306,
+            "stable_p2": 290,
+            "cold_count": 792,
+            "cold_p1": 307,
+            "cold_p2": 289,
+            "cold_seconds": 97.6969,
+            "cold_same": 0,
+            "warm_count": 794,
+            "warm_p1": 307,
+            "warm_p2": 286,
+            "warm_seconds": 97.7784,
+            "warm_same": 0,
+            "retain_count": 796,
+            "retain_p1": 307,
+            "retain_p2": 291,
+            "retain_seconds": 95.533,
+            "retain_same": 0
+          }
+        }
+      ],
+      "total": 20,
+      "runs": 60,
+      "budget": 1200,
+      "outcomes": {
+        "warm_vs_cold": {
+          "warm": 10,
+          "cold": 5,
+          "tie": 5
+        },
+        "retain_vs_cold": {
+          "warm": 14,
+          "cold": 6
+        },
+        "retain_vs_warm": {
+          "cold": 9,
+          "warm": 11
+        }
+      },
+      "stable": 20,
+      "stable_priority_loss": 6,
+      "faster": 18,
+      "median_saved_seconds": 4.5983
+    },
+    "experience": {
+      "default": {
+        "regular": [
+          "V"
+        ],
+        "rescue": [
+          "V"
+        ]
+      },
+      "personal_visits": {
+        "regular": [
+          "V"
+        ],
+        "rescue": [
+          "V"
+        ]
+      },
+      "personal_days": {
+        "regular": [
+          "D"
+        ],
+        "rescue": [
+          "D"
+        ]
+      },
+      "team_visits": {
+        "regular": [
+          "TV"
+        ],
+        "rescue": [
+          "TV"
+        ]
+      },
+      "team_days": {
+        "regular": [
+          "TD"
+        ],
+        "rescue": [
+          "TD"
+        ]
+      },
+      "cross_team": {
+        "regular": [
+          "L"
+        ],
+        "rescue": [
+          "L"
+        ]
+      },
+      "combined": {
+        "regular": [
+          "V"
+        ],
+        "rescue": [
+          "V"
+        ]
+      }
+    },
+    "furnace": {
+      "ok": true,
+      "errors": [],
+      "cases": {
+        "16": {
+          "hours": 16,
+          "input": "16h.input.json.gz",
+          "plans": 1,
+          "orders": 500,
+          "steps": 2500,
+          "workers": 700,
+          "prior_events": 230,
+          "required": 239,
+          "priorities": {
+            "P2": 120,
+            "P0": 225,
+            "P1": 155
+          },
+          "dependencies": 80,
+          "grade3_demand": 2520,
+          "multitrade": 228,
+          "original": {
+            "status": "unknown",
+            "verified": false,
+            "solution": "16h.result.json.gz",
+            "seconds": 3.88669,
+            "first_seconds": null,
+            "first_selected": null,
+            "first_attempt": null,
+            "attempts": 4,
+            "accepted": 0,
+            "selected": null,
+            "assigned": null,
+            "resume_minute": null,
+            "night_minutes": null,
+            "required": 239,
+            "best_strategy": null,
+            "trials": [
+              {
+                "strategy": "original",
+                "status": "unknown",
+                "seconds": 0.453574
+              },
+              {
+                "strategy": "grade_first",
+                "status": "unknown",
+                "seconds": 0.917929
+              },
+              {
+                "strategy": "scarcity_first",
+                "status": "unknown",
+                "seconds": 0.380706
+              },
+              {
+                "strategy": "labor_first",
+                "status": "unknown",
+                "seconds": 1.998156
+              }
+            ]
+          },
+          "release": {
+            "status": "feasible",
+            "verified": true,
+            "solution": "16h.release.result.json.gz",
+            "seconds": 201.311091,
+            "first_seconds": 48.021553,
+            "first_selected": 490,
+            "first_attempt": 1,
+            "attempts": 4,
+            "accepted": 4,
+            "selected": 491,
+            "assigned": 581,
+            "resume_minute": 1320,
+            "night_minutes": 0,
+            "required": 239,
+            "best_strategy": "labor_first",
+            "trials": [
+              {
+                "strategy": "original",
+                "status": "feasible",
+                "seconds": 47.990593,
+                "rank": [
+                  -155,
+                  -110,
+                  840,
+                  287750
+                ]
+              },
+              {
+                "strategy": "grade_first",
+                "status": "feasible",
+                "seconds": 50.246866,
+                "rank": [
+                  -155,
+                  -111,
+                  840,
+                  292680
+                ]
+              },
+              {
+                "strategy": "scarcity_first",
+                "status": "feasible",
+                "seconds": 51.921283,
+                "rank": [
+                  -155,
+                  -110,
+                  840,
+                  292690
+                ]
+              },
+              {
+                "strategy": "labor_first",
+                "status": "feasible",
+                "seconds": 50.989402,
+                "rank": [
+                  -155,
+                  -111,
+                  840,
+                  290415
+                ]
+              }
+            ],
+            "first_solution": "16h.release.first.json.gz",
+            "original_status": "feasible",
+            "deferred": [
+              "高炉-102",
+              "高炉-130",
+              "高炉-19",
+              "高炉-213",
+              "高炉-233",
+              "高炉-267",
+              "高炉-335",
+              "高炉-352",
+              "高炉-459"
+            ],
+            "by_priority": {
+              "P2": 111,
+              "P0": 225,
+              "P1": 155
+            },
+            "by_plan": {
+              "BF01": 491
+            },
+            "resume": {
+              "BF01": 1320
+            },
+            "crossed_units": 0,
+            "crossed_plants": 0,
+            "example_worker": null,
+            "example_plans": [],
+            "borrowed": 95,
+            "work_minutes": 117420,
+            "history_matched_minutes": 39030,
+            "prior_minutes": 13800,
+            "briefing_groups": 6,
+            "briefing_minutes": 19830,
+            "transfer_minutes": 24450,
+            "transfer_counts": {
+              "plant": 78,
+              "unit": 68,
+              "equipment": 1174,
+              "handover": 4
+            },
+            "transfer_by_tier": {
+              "plant": 4680,
+              "unit": 2040,
+              "equipment": 17610,
+              "handover": 120
+            },
+            "overtime_minutes": 55095,
+            "splits": 3,
+            "replacements": 66,
+            "peak_round": 600,
+            "peak_24": 600,
+            "peak_occupied": 457,
+            "simultaneous_working_units": 1,
+            "construction_peaks": {
+              "钳工": 249,
+              "焊工": 71,
+              "电工": 64
+            },
+            "groups": {
+              "检修一部-甲区作业班": 510,
+              "检修二部-乙区作业班": 780,
+              "检修三部-乙区作业班": 780,
+              "检修三部-甲区作业班": 510,
+              "检修一部-乙区作业班": 780,
+              "检修二部-甲区作业班": 510
+            }
+          },
+          "first_block": {
+            "order": "高炉-85",
+            "step": "试验",
+            "earliest": 1170,
+            "briefing": 510,
+            "groups": {
+              "检修三部-甲区作业班": 510,
+              "检修一部-甲区作业班": 510,
+              "检修一部-乙区作业班": 510,
+              "检修二部-甲区作业班": 510,
+              "检修二部-乙区作业班": 510,
+              "检修三部-乙区作业班": 510
+            },
+            "bounds": {
+              "电工": {
+                "in_roster": 300,
+                "can_brief_at_most": 144,
+                "last_finish": 1170,
+                "can_work_after_ready_at_most": 0
+              }
+            }
+          }
+        },
+        "20": {
+          "hours": 20,
+          "input": "20h.input.json.gz",
+          "plans": 1,
+          "orders": 500,
+          "steps": 2500,
+          "workers": 700,
+          "prior_events": 230,
+          "required": 239,
+          "priorities": {
+            "P2": 120,
+            "P0": 225,
+            "P1": 155
+          },
+          "dependencies": 80,
+          "grade3_demand": 2520,
+          "multitrade": 228,
+          "original": {
+            "status": "unknown",
+            "verified": false,
+            "solution": "20h.result.json.gz",
+            "seconds": 4.081398,
+            "first_seconds": null,
+            "first_selected": null,
+            "first_attempt": null,
+            "attempts": 4,
+            "accepted": 0,
+            "selected": null,
+            "assigned": null,
+            "resume_minute": null,
+            "night_minutes": null,
+            "required": 239,
+            "best_strategy": null,
+            "trials": [
+              {
+                "strategy": "original",
+                "status": "unknown",
+                "seconds": 0.522105
+              },
+              {
+                "strategy": "grade_first",
+                "status": "unknown",
+                "seconds": 0.919873
+              },
+              {
+                "strategy": "scarcity_first",
+                "status": "unknown",
+                "seconds": 0.411222
+              },
+              {
+                "strategy": "labor_first",
+                "status": "unknown",
+                "seconds": 2.084343
+              }
+            ]
+          },
+          "release": {
+            "status": "feasible",
+            "verified": true,
+            "solution": "20h.release.result.json.gz",
+            "seconds": 208.217969,
+            "first_seconds": 48.65242,
+            "first_selected": 490,
+            "first_attempt": 1,
+            "attempts": 4,
+            "accepted": 4,
+            "selected": 491,
+            "assigned": 581,
+            "resume_minute": 1320,
+            "night_minutes": 0,
+            "required": 239,
+            "best_strategy": "labor_first",
+            "trials": [
+              {
+                "strategy": "original",
+                "status": "feasible",
+                "seconds": 48.614378,
+                "rank": [
+                  -155,
+                  -110,
+                  840,
+                  287750
+                ]
+              },
+              {
+                "strategy": "grade_first",
+                "status": "feasible",
+                "seconds": 53.13394,
+                "rank": [
+                  -155,
+                  -111,
+                  840,
+                  292680
+                ]
+              },
+              {
+                "strategy": "scarcity_first",
+                "status": "feasible",
+                "seconds": 54.100122,
+                "rank": [
+                  -155,
+                  -110,
+                  840,
+                  292690
+                ]
+              },
+              {
+                "strategy": "labor_first",
+                "status": "feasible",
+                "seconds": 52.186135,
+                "rank": [
+                  -155,
+                  -111,
+                  840,
+                  290415
+                ]
+              }
+            ],
+            "first_solution": "20h.release.first.json.gz",
+            "original_status": "feasible",
+            "deferred": [
+              "高炉-102",
+              "高炉-130",
+              "高炉-19",
+              "高炉-213",
+              "高炉-233",
+              "高炉-267",
+              "高炉-335",
+              "高炉-352",
+              "高炉-459"
+            ],
+            "by_priority": {
+              "P2": 111,
+              "P0": 225,
+              "P1": 155
+            },
+            "by_plan": {
+              "BF01": 491
+            },
+            "resume": {
+              "BF01": 1320
+            },
+            "crossed_units": 0,
+            "crossed_plants": 0,
+            "example_worker": null,
+            "example_plans": [],
+            "borrowed": 95,
+            "work_minutes": 117420,
+            "history_matched_minutes": 39030,
+            "prior_minutes": 13800,
+            "briefing_groups": 6,
+            "briefing_minutes": 19830,
+            "transfer_minutes": 24450,
+            "transfer_counts": {
+              "plant": 78,
+              "unit": 68,
+              "equipment": 1174,
+              "handover": 4
+            },
+            "transfer_by_tier": {
+              "plant": 4680,
+              "unit": 2040,
+              "equipment": 17610,
+              "handover": 120
+            },
+            "overtime_minutes": 55095,
+            "splits": 3,
+            "replacements": 66,
+            "peak_round": 600,
+            "peak_24": 600,
+            "peak_occupied": 457,
+            "simultaneous_working_units": 1,
+            "construction_peaks": {
+              "钳工": 249,
+              "焊工": 71,
+              "电工": 64
+            },
+            "groups": {
+              "检修一部-甲区作业班": 510,
+              "检修二部-乙区作业班": 780,
+              "检修三部-乙区作业班": 780,
+              "检修三部-甲区作业班": 510,
+              "检修一部-乙区作业班": 780,
+              "检修二部-甲区作业班": 510
+            }
+          },
+          "first_block": {
+            "order": "高炉-85",
+            "step": "试验",
+            "earliest": 1170,
+            "briefing": 510,
+            "groups": {
+              "检修三部-甲区作业班": 510,
+              "检修一部-甲区作业班": 510,
+              "检修一部-乙区作业班": 510,
+              "检修二部-甲区作业班": 510,
+              "检修二部-乙区作业班": 510,
+              "检修三部-乙区作业班": 510
+            },
+            "bounds": {
+              "电工": {
+                "in_roster": 300,
+                "can_brief_at_most": 144,
+                "last_finish": 1170,
+                "can_work_after_ready_at_most": 0
+              }
+            }
+          }
+        }
+      },
+      "seed": 20261226,
+      "optimality_proven": false,
+      "original_all_feasible": false,
+      "release_all_feasible": true
+    },
+    "stream": {
+      "stream": {
+        "selected": 1000,
+        "first_selected": 1000,
+        "first": 81.064054,
+        "total": 353.302699,
+        "attempts": 4,
+        "required": 503,
+        "strategy": "early"
+      },
+      "furnace": {
+        "selected": 491,
+        "first_selected": 490,
+        "first": 67.675185,
+        "total": 281.197052,
+        "attempts": 4,
+        "required": 239,
+        "strategy": "release"
+      }
+    },
+    "example": {
+      "stages": {
+        "cold": {
+          "count": 789,
+          "same": 0,
+          "p1": 299,
+          "p2": 290,
+          "people": 1000,
+          "resume": 480,
+          "cost": 11091
+        },
+        "warm": {
+          "count": 802,
+          "same": 27,
+          "p1": 299,
+          "p2": 303,
+          "people": 1000,
+          "resume": 480,
+          "cost": 5857
+        },
+        "stable": {
+          "count": 793,
+          "same": 509,
+          "p1": 297,
+          "p2": 296,
+          "people": 1000,
+          "resume": 480,
+          "cost": 6008
+        },
+        "final": {
+          "count": 802,
+          "same": 27,
+          "p1": 299,
+          "p2": 303,
+          "people": 1000,
+          "resume": 480,
+          "cost": 5690
+        }
+      },
+      "winner": "warm",
+      "polish": {
+        "before": [
+          -299,
+          -303,
+          480,
+          5857
+        ],
+        "after": [
+          -299,
+          -303,
+          480,
+          5690
+        ],
+        "tried": 5504,
+        "accepted": true,
+        "moved": 85,
+        "seconds": 0.5267359999706969,
+        "errors": []
+      },
+      "fixed": 505,
+      "eligible": 505,
+      "seconds": 177.72548060002737
+    }
+  },
+  "tests": 394,
+  "coverage": {
+    "样例覆盖": 106,
+    "部分覆盖": 7,
+    "边界保留": 3
+  },
+  "demos": {
+    "T01": {
+      "file": "T01填写示例.xlsx",
+      "seconds": 0.0841,
+      "status": "optimal"
+    },
+    "T01_invalid": {
+      "file": "T01_invalid.json",
+      "seconds": 0.0209,
+      "status": "partial"
+    },
+    "T01_patch": {
+      "file": "T01_invalid.json",
+      "seconds": 0.0584,
+      "status": "optimal"
+    },
+    "T01_people": {
+      "file": "T01_hours.json",
+      "seconds": 0.2852,
+      "status": "optimal"
+    },
+    "T01_time": {
+      "file": "T01_hours.json",
+      "seconds": 0.0384,
+      "status": "optimal"
+    },
+    "T01_overtime": {
+      "file": "T01_hours.json",
+      "seconds": 0.0537,
+      "status": "optimal"
+    },
+    "T02": {
+      "file": "T02.json",
+      "seconds": 0.7011,
+      "status": "optimal"
+    },
+    "T03": {
+      "file": "T03.json",
+      "seconds": 0.5414,
+      "status": "feasible"
+    },
+    "T04": {
+      "file": "T04.json",
+      "seconds": 6.3096,
+      "status": "feasible"
+    },
+    "T01_hours": {
+      "file": "T01_hours.json",
+      "seconds": 0.0584,
+      "status": "optimal"
+    },
+    "T02_joint": {
+      "file": "T02_joint.json",
+      "seconds": 0.1077,
+      "status": "feasible"
+    },
+    "timeline": {
+      "file": "timeline.json",
+      "seconds": 0.0014,
+      "status": true
+    },
+    "forecast": {
+      "file": "forecast.json",
+      "seconds": 0.0016,
+      "status": "已测算"
+    },
+    "rescue": {
+      "file": "rescue.json",
+      "seconds": 0.0018,
+      "status": "recommended"
+    },
+    "source": {
+      "file": "现场回放填写示例.xlsx",
+      "seconds": 0.0362,
+      "status": "review"
+    },
+    "joint_support": {
+      "file": "joint_support.json",
+      "seconds": 0.0081,
+      "status": "feasible"
+    },
+    "memory": {
+      "file": "memory.json",
+      "seconds": 0.0218,
+      "status": "feasible"
+    },
+    "multistart": {
+      "file": "T02_joint.json",
+      "seconds": 0.5127,
+      "status": "feasible"
+    },
+    "support_scale": {
+      "file": "joint_support.json",
+      "seconds": 0.0503,
+      "status": "feasible"
+    },
+    "alternatives": {
+      "file": "dispatch.json",
+      "seconds": 0.0336,
+      "status": "feasible"
+    },
+    "defer": {
+      "file": "defer.json",
+      "seconds": 0.0107,
+      "status": "simulation"
+    },
+    "gaps": {
+      "file": "gaps.json",
+      "seconds": 0.1064,
+      "status": "measured"
+    },
+    "dispatch": {
+      "file": "dispatch.json",
+      "seconds": 0.0075,
+      "status": "feasible"
+    },
+    "company": {
+      "file": "联合调度填写示例.xlsx",
+      "seconds": 0.1177,
+      "status": "suggested"
+    },
+    "unit": {
+      "file": "dispatch.json",
+      "seconds": 0.0038,
+      "status": "unknown"
+    },
+    "memory_next": {
+      "file": "memory_next.json",
+      "seconds": 0.0757,
+      "status": "feasible"
+    },
+    "forecast_routes": {
+      "file": "forecast_routes.json",
+      "seconds": 0.0022,
+      "status": "已测算"
+    },
+    "source_confirmed": {
+      "file": "source_confirmed.json",
+      "seconds": 0.0178,
+      "status": "optimal"
+    },
+    "loans": {
+      "file": "loans.json",
+      "seconds": 0.0114,
+      "status": "suggested"
+    },
+    "impact": {
+      "file": "impact.json",
+      "seconds": 0.0045,
+      "status": "shortage"
+    }
+  },
+  "oracle": {
+    "cases": 60,
+    "feasible": 46,
+    "infeasible": 14,
+    "primary_matches": 46,
+    "balanced_matches": 46,
+    "infeasible_matches": 14,
+    "sgs_feasible": 46,
+    "ga_feasible": 46,
+    "legal_schedules": 3753
+  },
+  "benchmark": {
+    "baseline": [
+      [
+        6,
+        "SGS",
+        12,
+        11,
+        5,
+        3,
+        0.0005
+      ],
+      [
+        6,
+        "GA",
+        36,
+        36,
+        18,
+        11,
+        0.00589
+      ],
+      [
+        6,
+        "MILP",
+        12,
+        12,
+        12,
+        12,
+        0.33638
+      ],
+      [
+        30,
+        "SGS",
+        5,
+        3,
+        1,
+        0,
+        0.00283
+      ],
+      [
+        30,
+        "GA",
+        15,
+        12,
+        3,
+        0,
+        0.04346
+      ],
+      [
+        30,
+        "MILP",
+        5,
+        5,
+        5,
+        5,
+        2.91799
+      ]
+    ],
+    "timed": [
+      [
+        "T03",
+        "60",
+        0.096,
+        122,
+        46,
+        46,
+        150,
+        736
+      ],
+      [
+        "T03",
+        "300",
+        0.096,
+        124,
+        46,
+        48,
+        150,
+        1674
+      ],
+      [
+        "T04",
+        "60",
+        1.292,
+        359,
+        119,
+        160,
+        669,
+        1292
+      ],
+      [
+        "T04",
+        "300",
+        1.292,
+        359,
+        119,
+        160,
+        667,
+        1214
+      ]
+    ],
+    "verified": 85,
+    "environment": {
+      "python": "3.13.1 (tags/v3.13.1:0671451, Dec  3 2024, 19:06:28) [MSC v.1942 64 bit (AMD64)]",
+      "scipy": "1.18.0",
+      "numpy": "2.5.1",
+      "os": "Windows-11-10.0.26300-SP0",
+      "cpu": "",
+      "logical_cpus": 16,
+      "limit_seconds_each_milp": 15.0,
+      "evaluations_each_ga": 60,
+      "ga_seeds": [
+        0,
+        1,
+        2
+      ],
+      "samples": [
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          6,
+          10
+        ],
+        [
+          6,
+          11
+        ],
+        [
+          30,
+          0
+        ],
+        [
+          30,
+          1
+        ],
+        [
+          30,
+          2
+        ],
+        [
+          30,
+          3
+        ],
+        [
+          30,
+          4
+        ]
+      ]
+    }
+  },
+  "extended": [
+    {
+      "code": "T05",
+      "seed": 702032,
+      "plans": [
+        {
+          "plan": "T05-U01",
+          "orders": 2160,
+          "people": 450,
+          "resume": 11490,
+          "deadline": 11970
+        }
+      ],
+      "pool": 450,
+      "orders": 2160,
+      "steps": 10800,
+      "scheduled_rows": 10800,
+      "participants": 450,
+      "daily": [
+        450,
+        450,
+        450,
+        450,
+        450,
+        450,
+        450,
+        450
+      ],
+      "peak_actual": 450,
+      "peak_occupied": 450,
+      "peak_round": 470,
+      "peak_24": 470,
+      "totals": {
+        "work": 1455600,
+        "briefing": 0,
+        "wait": 0,
+        "transfer": 72000,
+        "busy": 0,
+        "total": 1527600,
+        "normal": 1223250,
+        "overtime": 304350,
+        "night": 79200
+      },
+      "transfer_minutes": {
+        "equipment": 72000
+      },
+      "verified": true,
+      "errors": [],
+      "warnings": [],
+      "negative_rejections": {
+        "missing": "覆盖异常 ('OU01-00-000', '1') 需求 1 排入 0",
+        "early": "OU01-00-000/4 开始时前置 OU01-00-000 节点 3 尚未完成",
+        "double_assignment": "W0001 OVERLAP work 至 510 与 work 自 480 重叠"
+      },
+      "seconds": {
+        "generate": 0.015755,
+        "construct": 0.021019,
+        "audit": 0.659336,
+        "negative_checks": 0.765061
+      }
+    },
+    {
+      "code": "T06",
+      "seed": 702033,
+      "plans": [
+        {
+          "plan": "T06-U01",
+          "orders": 340,
+          "people": 870,
+          "resume": 1230,
+          "deadline": 1410
+        },
+        {
+          "plan": "T06-U02",
+          "orders": 160,
+          "people": 420,
+          "resume": 1230,
+          "deadline": 1410
+        },
+        {
+          "plan": "T06-U03",
+          "orders": 140,
+          "people": 370,
+          "resume": 1230,
+          "deadline": 1410
+        },
+        {
+          "plan": "T06-U04",
+          "orders": 120,
+          "people": 320,
+          "resume": 1230,
+          "deadline": 1410
+        }
+      ],
+      "pool": 2000,
+      "orders": 760,
+      "steps": 3800,
+      "scheduled_rows": 3800,
+      "participants": 1900,
+      "daily": [
+        1900
+      ],
+      "peak_actual": 950,
+      "peak_occupied": 950,
+      "peak_round": 330,
+      "peak_24": 330,
+      "totals": {
+        "work": 512100,
+        "briefing": 0,
+        "wait": 0,
+        "transfer": 20200,
+        "busy": 0,
+        "total": 532300,
+        "normal": 389200,
+        "overtime": 143100,
+        "night": 0
+      },
+      "transfer_minutes": {
+        "plant": 1200,
+        "unit": 800,
+        "equipment": 18200
+      },
+      "verified": true,
+      "errors": [],
+      "warnings": [],
+      "negative_rejections": {
+        "missing": "覆盖异常 ('OU01-00-000', '1') 需求 1 排入 0",
+        "early": "OU01-00-000/4 开始时前置 OU01-00-000 节点 3 尚未完成",
+        "double_assignment": "W0001 OVERLAP work 至 510 与 work 自 480 重叠"
+      },
+      "seconds": {
+        "generate": 0.00635,
+        "construct": 0.008241,
+        "audit": 0.192485,
+        "negative_checks": 0.213577
+      }
+    },
+    {
+      "code": "T07",
+      "seed": 702034,
+      "plans": [
+        {
+          "plan": "T07-U01",
+          "orders": 99,
+          "people": 185,
+          "resume": 1410,
+          "deadline": 1410
+        },
+        {
+          "plan": "T07-U02",
+          "orders": 99,
+          "people": 185,
+          "resume": 1410,
+          "deadline": 1410
+        },
+        {
+          "plan": "T07-U03",
+          "orders": 99,
+          "people": 185,
+          "resume": 1410,
+          "deadline": 1410
+        },
+        {
+          "plan": "T07-U04",
+          "orders": 99,
+          "people": 185,
+          "resume": 1410,
+          "deadline": 1410
+        },
+        {
+          "plan": "T07-U05",
+          "orders": 99,
+          "people": 185,
+          "resume": 1410,
+          "deadline": 1410
+        },
+        {
+          "plan": "T07-U06",
+          "orders": 99,
+          "people": 185,
+          "resume": 1410,
+          "deadline": 1410
+        },
+        {
+          "plan": "T07-U07",
+          "orders": 99,
+          "people": 185,
+          "resume": 1410,
+          "deadline": 1410
+        },
+        {
+          "plan": "T07-U08",
+          "orders": 99,
+          "people": 185,
+          "resume": 1410,
+          "deadline": 1410
+        },
+        {
+          "plan": "T07-U09",
+          "orders": 99,
+          "people": 185,
+          "resume": 1410,
+          "deadline": 1410
+        },
+        {
+          "plan": "T07-U10",
+          "orders": 99,
+          "people": 185,
+          "resume": 1410,
+          "deadline": 1410
+        },
+        {
+          "plan": "T07-U11",
+          "orders": 99,
+          "people": 185,
+          "resume": 1410,
+          "deadline": 1410
+        },
+        {
+          "plan": "T07-U12",
+          "orders": 99,
+          "people": 185,
+          "resume": 1410,
+          "deadline": 1410
+        }
+      ],
+      "pool": 2000,
+      "orders": 1188,
+      "steps": 5940,
+      "scheduled_rows": 5940,
+      "participants": 1980,
+      "daily": [
+        1980
+      ],
+      "peak_actual": 1980,
+      "peak_occupied": 1980,
+      "peak_round": 510,
+      "peak_24": 510,
+      "totals": {
+        "work": 798300,
+        "briefing": 0,
+        "wait": 0,
+        "transfer": 46800,
+        "busy": 0,
+        "total": 845100,
+        "normal": 673350,
+        "overtime": 171750,
+        "night": 40500
+      },
+      "transfer_minutes": {
+        "plant": 7200,
+        "unit": 4800,
+        "equipment": 34800
+      },
+      "verified": true,
+      "errors": [],
+      "warnings": [],
+      "negative_rejections": {
+        "missing": "覆盖异常 ('OU01-00-000', '1') 需求 1 排入 0",
+        "early": "OU01-00-000/4 开始时前置 OU01-00-000 节点 3 尚未完成",
+        "double_assignment": "W0001 OVERLAP work 至 510 与 work 自 480 重叠"
+      },
+      "seconds": {
+        "generate": 0.008932,
+        "construct": 0.009636,
+        "audit": 0.30268,
+        "negative_checks": 0.378122
+      }
+    }
+  ]
+}

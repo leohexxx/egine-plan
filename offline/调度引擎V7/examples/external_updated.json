@@ -1,0 +1,13 @@
+{
+  "as_of": "2026-12-27T08:00:00+08:00",
+  "sources": ["生产","物流","能介"],
+  "records": [
+    {"plan":"P01","unit":"U01","source":"生产","version":2,"status":"confirmed","hard":true,
+     "offset_range":[240,480],"allowed_windows":[[720,1080]],"max_extend":60},
+    {"plan":"P01","unit":"U01","source":"物流","version":2,"status":"confirmed","hard":true,
+     "offset_range":[180,360],"forbidden_windows":[[0,720]]},
+    {"plan":"P01","unit":"U01","source":"能介","version":2,"status":"confirmed","hard":true,
+     "offset_range":[300,600],"valid_from":"2026-12-27T07:00:00+08:00","valid_until":"2026-12-27T18:00:00+08:00"}
+  ]
+}
+

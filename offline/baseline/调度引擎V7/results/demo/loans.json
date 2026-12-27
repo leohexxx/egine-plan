@@ -1,0 +1,775 @@
+{
+  "status": "suggested",
+  "snapshot": "42be435228e182e39f8034cfb25184952f9e87322aef43a8f77c6dfe0a6277ca",
+  "unit": {
+    "status": "feasible",
+    "scope": "unit",
+    "verified": true,
+    "selected": [
+      "A1",
+      "A2",
+      "A3"
+    ],
+    "deferred": [],
+    "required": [
+      "A1",
+      "A2",
+      "A3"
+    ],
+    "eligible_deferrals": [],
+    "rows": [
+      {
+        "order": "A1",
+        "step": "1",
+        "begin": 480,
+        "finish": 540,
+        "crew": {
+          "焊工": [
+            "A"
+          ]
+        }
+      },
+      {
+        "order": "A2",
+        "step": "1",
+        "begin": 480,
+        "finish": 540,
+        "crew": {
+          "焊工": [
+            "B"
+          ]
+        }
+      },
+      {
+        "order": "A3",
+        "step": "1",
+        "begin": 480,
+        "finish": 540,
+        "crew": {
+          "焊工": [
+            "C"
+          ]
+        }
+      }
+    ],
+    "briefings": [],
+    "borrowed": [],
+    "people": 3,
+    "resume": {
+      "U": 540
+    },
+    "ok": true,
+    "errors": [],
+    "defects": [],
+    "timeline": {
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "events": [
+        {
+          "kind": "work",
+          "worker": "A",
+          "trade": "焊工",
+          "order": "A1",
+          "step": "1",
+          "unit": "U",
+          "plant": "厂",
+          "equipment": "E",
+          "begin": 480,
+          "finish": 540,
+          "allow_night": false,
+          "handover": false,
+          "minutes": 60,
+          "night_minutes": 0,
+          "normal_minutes": 60,
+          "overtime_minutes": 0
+        },
+        {
+          "kind": "work",
+          "worker": "B",
+          "trade": "焊工",
+          "order": "A2",
+          "step": "1",
+          "unit": "U",
+          "plant": "厂",
+          "equipment": "E",
+          "begin": 480,
+          "finish": 540,
+          "allow_night": false,
+          "handover": false,
+          "minutes": 60,
+          "night_minutes": 0,
+          "normal_minutes": 60,
+          "overtime_minutes": 0
+        },
+        {
+          "kind": "work",
+          "worker": "C",
+          "trade": "焊工",
+          "order": "A3",
+          "step": "1",
+          "unit": "U",
+          "plant": "厂",
+          "equipment": "E",
+          "begin": 480,
+          "finish": 540,
+          "allow_night": false,
+          "handover": false,
+          "minutes": 60,
+          "night_minutes": 0,
+          "normal_minutes": 60,
+          "overtime_minutes": 0
+        }
+      ],
+      "workers": {
+        "A": {
+          "shift": "normal",
+          "totals": {
+            "work": 60,
+            "briefing": 0,
+            "wait": 0,
+            "transfer": 0,
+            "busy": 0,
+            "total": 60,
+            "normal": 60,
+            "overtime": 0,
+            "night": 0
+          },
+          "peak_round": 60,
+          "peak_round_end": 540,
+          "peak_24": 60,
+          "peak_24_end": 540
+        },
+        "B": {
+          "shift": "normal",
+          "totals": {
+            "work": 60,
+            "briefing": 0,
+            "wait": 0,
+            "transfer": 0,
+            "busy": 0,
+            "total": 60,
+            "normal": 60,
+            "overtime": 0,
+            "night": 0
+          },
+          "peak_round": 60,
+          "peak_round_end": 540,
+          "peak_24": 60,
+          "peak_24_end": 540
+        },
+        "C": {
+          "shift": "normal",
+          "totals": {
+            "work": 60,
+            "briefing": 0,
+            "wait": 0,
+            "transfer": 0,
+            "busy": 0,
+            "total": 60,
+            "normal": 60,
+            "overtime": 0,
+            "night": 0
+          },
+          "peak_round": 60,
+          "peak_round_end": 540,
+          "peak_24": 60,
+          "peak_24_end": 540
+        },
+        "D": {
+          "shift": "normal",
+          "totals": {
+            "work": 0,
+            "briefing": 0,
+            "wait": 0,
+            "transfer": 0,
+            "busy": 0,
+            "total": 0,
+            "normal": 0,
+            "overtime": 0,
+            "night": 0
+          },
+          "peak_round": 0,
+          "peak_round_end": null,
+          "peak_24": 0,
+          "peak_24_end": null
+        },
+        "E": {
+          "shift": "normal",
+          "totals": {
+            "work": 0,
+            "briefing": 0,
+            "wait": 0,
+            "transfer": 0,
+            "busy": 0,
+            "total": 0,
+            "normal": 0,
+            "overtime": 0,
+            "night": 0
+          },
+          "peak_round": 0,
+          "peak_round_end": null,
+          "peak_24": 0,
+          "peak_24_end": null
+        }
+      },
+      "totals": {
+        "work": 180,
+        "briefing": 0,
+        "wait": 0,
+        "transfer": 0,
+        "busy": 0,
+        "total": 180,
+        "normal": 180,
+        "overtime": 0,
+        "night": 0
+      },
+      "curves": [
+        {
+          "begin": 480,
+          "finish": 540,
+          "construction": 3,
+          "occupied": 3,
+          "wait": 0,
+          "transfer": 0,
+          "briefing": 0,
+          "busy": 0
+        }
+      ]
+    },
+    "splits": 0,
+    "replacements": 0,
+    "demand": {
+      "焊工": {
+        "peak": 3,
+        "curve": [
+          [
+            480,
+            540,
+            3
+          ]
+        ],
+        "periods": [
+          [
+            480,
+            540
+          ]
+        ]
+      }
+    },
+    "priority_counts": [
+      0,
+      0
+    ],
+    "changes": {
+      "steps": [],
+      "workers": [],
+      "shift": 0
+    },
+    "offsets": {},
+    "costs": {
+      "transfer": 0,
+      "standby": 0,
+      "overtime": 0,
+      "splits": 0,
+      "replacements": 0,
+      "changes": 0,
+      "loans": 0
+    },
+    "soft_score": 0,
+    "rank": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "company": {
+    "status": "feasible",
+    "scope": "company",
+    "verified": true,
+    "selected": [
+      "A1",
+      "A2",
+      "A3"
+    ],
+    "deferred": [],
+    "required": [
+      "A1",
+      "A2",
+      "A3"
+    ],
+    "eligible_deferrals": [],
+    "rows": [
+      {
+        "order": "A1",
+        "step": "1",
+        "begin": 480,
+        "finish": 540,
+        "crew": {
+          "焊工": [
+            "A"
+          ]
+        }
+      },
+      {
+        "order": "A2",
+        "step": "1",
+        "begin": 480,
+        "finish": 540,
+        "crew": {
+          "焊工": [
+            "B"
+          ]
+        }
+      },
+      {
+        "order": "A3",
+        "step": "1",
+        "begin": 480,
+        "finish": 540,
+        "crew": {
+          "焊工": [
+            "C"
+          ]
+        }
+      }
+    ],
+    "briefings": [],
+    "borrowed": [],
+    "people": 3,
+    "resume": {
+      "U": 540
+    },
+    "ok": true,
+    "errors": [],
+    "defects": [],
+    "timeline": {
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "events": [
+        {
+          "kind": "work",
+          "worker": "A",
+          "trade": "焊工",
+          "order": "A1",
+          "step": "1",
+          "unit": "U",
+          "plant": "厂",
+          "equipment": "E",
+          "begin": 480,
+          "finish": 540,
+          "allow_night": false,
+          "handover": false,
+          "minutes": 60,
+          "night_minutes": 0,
+          "normal_minutes": 60,
+          "overtime_minutes": 0
+        },
+        {
+          "kind": "work",
+          "worker": "B",
+          "trade": "焊工",
+          "order": "A2",
+          "step": "1",
+          "unit": "U",
+          "plant": "厂",
+          "equipment": "E",
+          "begin": 480,
+          "finish": 540,
+          "allow_night": false,
+          "handover": false,
+          "minutes": 60,
+          "night_minutes": 0,
+          "normal_minutes": 60,
+          "overtime_minutes": 0
+        },
+        {
+          "kind": "work",
+          "worker": "C",
+          "trade": "焊工",
+          "order": "A3",
+          "step": "1",
+          "unit": "U",
+          "plant": "厂",
+          "equipment": "E",
+          "begin": 480,
+          "finish": 540,
+          "allow_night": false,
+          "handover": false,
+          "minutes": 60,
+          "night_minutes": 0,
+          "normal_minutes": 60,
+          "overtime_minutes": 0
+        }
+      ],
+      "workers": {
+        "A": {
+          "shift": "normal",
+          "totals": {
+            "work": 60,
+            "briefing": 0,
+            "wait": 0,
+            "transfer": 0,
+            "busy": 0,
+            "total": 60,
+            "normal": 60,
+            "overtime": 0,
+            "night": 0
+          },
+          "peak_round": 60,
+          "peak_round_end": 540,
+          "peak_24": 60,
+          "peak_24_end": 540
+        },
+        "B": {
+          "shift": "normal",
+          "totals": {
+            "work": 60,
+            "briefing": 0,
+            "wait": 0,
+            "transfer": 0,
+            "busy": 0,
+            "total": 60,
+            "normal": 60,
+            "overtime": 0,
+            "night": 0
+          },
+          "peak_round": 60,
+          "peak_round_end": 540,
+          "peak_24": 60,
+          "peak_24_end": 540
+        },
+        "C": {
+          "shift": "normal",
+          "totals": {
+            "work": 60,
+            "briefing": 0,
+            "wait": 0,
+            "transfer": 0,
+            "busy": 0,
+            "total": 60,
+            "normal": 60,
+            "overtime": 0,
+            "night": 0
+          },
+          "peak_round": 60,
+          "peak_round_end": 540,
+          "peak_24": 60,
+          "peak_24_end": 540
+        },
+        "D": {
+          "shift": "normal",
+          "totals": {
+            "work": 0,
+            "briefing": 0,
+            "wait": 0,
+            "transfer": 0,
+            "busy": 0,
+            "total": 0,
+            "normal": 0,
+            "overtime": 0,
+            "night": 0
+          },
+          "peak_round": 0,
+          "peak_round_end": null,
+          "peak_24": 0,
+          "peak_24_end": null
+        },
+        "E": {
+          "shift": "normal",
+          "totals": {
+            "work": 0,
+            "briefing": 0,
+            "wait": 0,
+            "transfer": 0,
+            "busy": 0,
+            "total": 0,
+            "normal": 0,
+            "overtime": 0,
+            "night": 0
+          },
+          "peak_round": 0,
+          "peak_round_end": null,
+          "peak_24": 0,
+          "peak_24_end": null
+        }
+      },
+      "totals": {
+        "work": 180,
+        "briefing": 0,
+        "wait": 0,
+        "transfer": 0,
+        "busy": 0,
+        "total": 180,
+        "normal": 180,
+        "overtime": 0,
+        "night": 0
+      },
+      "curves": [
+        {
+          "begin": 480,
+          "finish": 540,
+          "construction": 3,
+          "occupied": 3,
+          "wait": 0,
+          "transfer": 0,
+          "briefing": 0,
+          "busy": 0
+        }
+      ]
+    },
+    "splits": 0,
+    "replacements": 0,
+    "demand": {
+      "焊工": {
+        "peak": 3,
+        "curve": [
+          [
+            480,
+            540,
+            3
+          ]
+        ],
+        "periods": [
+          [
+            480,
+            540
+          ]
+        ]
+      }
+    },
+    "priority_counts": [
+      0,
+      0
+    ],
+    "changes": {
+      "steps": [],
+      "workers": [],
+      "shift": 0
+    },
+    "offsets": {},
+    "costs": {
+      "transfer": 0,
+      "standby": 0,
+      "overtime": 0,
+      "splits": 0,
+      "replacements": 0,
+      "changes": 0,
+      "loans": 0
+    },
+    "soft_score": 0,
+    "rank": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "adjust_daily": null,
+  "alternatives": [],
+  "recommendation": "公司原窗口",
+  "recommendation_reason": "未指定重点机组。通过复核的方案中，本案调整 0 台，累计移动和延长 0 分钟。按机组影响、各级完成数、日修调整与综合代价依次比较。建议暂缓 0 项。",
+  "impacts": [
+    {
+      "plan": "U",
+      "key_unit": false,
+      "original": [
+        480,
+        600
+      ],
+      "proposed": [
+        480,
+        600
+      ],
+      "estimated_resume": 540,
+      "slack": 60,
+      "people": 3,
+      "workers": [
+        "A",
+        "B",
+        "C"
+      ],
+      "staff_changes": null,
+      "deferred": []
+    }
+  ],
+  "search": {
+    "configured": 0,
+    "evaluated": 0,
+    "exhausted": true,
+    "limit": 128,
+    "stop_reason": null
+  },
+  "note": "所有结果只供协调。优先在原窗口试排，建议不改变实际业务数据。",
+  "loan_capacity": {
+    "status": "measured",
+    "source": "simulation",
+    "direct": {
+      "covered": 2,
+      "people": 2,
+      "shortage": 3,
+      "requests": [
+        {
+          "request": "甲需焊工",
+          "source": "乙",
+          "target": "甲",
+          "begin": 480,
+          "finish": 540,
+          "trade": "焊工",
+          "workers": [
+            "D",
+            "E"
+          ],
+          "shortage": 3
+        }
+      ],
+      "changes": {
+        "steps": [],
+        "workers": [],
+        "shift": 0
+      },
+      "rows": [
+        {
+          "order": "A1",
+          "step": "1",
+          "begin": 480,
+          "finish": 540,
+          "crew": {
+            "焊工": [
+              "A"
+            ]
+          }
+        },
+        {
+          "order": "A2",
+          "step": "1",
+          "begin": 480,
+          "finish": 540,
+          "crew": {
+            "焊工": [
+              "B"
+            ]
+          }
+        },
+        {
+          "order": "A3",
+          "step": "1",
+          "begin": 480,
+          "finish": 540,
+          "crew": {
+            "焊工": [
+              "C"
+            ]
+          }
+        }
+      ],
+      "briefings": [],
+      "shift_changes": [],
+      "deferred": [],
+      "transfer": []
+    },
+    "adjusted": {
+      "covered": 4,
+      "people": 4,
+      "shortage": 1,
+      "requests": [
+        {
+          "request": "甲需焊工",
+          "source": "乙",
+          "target": "甲",
+          "begin": 480,
+          "finish": 540,
+          "trade": "焊工",
+          "workers": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "shortage": 1
+        }
+      ],
+      "changes": {
+        "steps": [
+          [
+            "A1",
+            "1"
+          ],
+          [
+            "A2",
+            "1"
+          ],
+          [
+            "A3",
+            "1"
+          ]
+        ],
+        "workers": [
+          "A",
+          "B",
+          "C",
+          "E"
+        ],
+        "shift": 120
+      },
+      "rows": [
+        {
+          "order": "A1",
+          "step": "1",
+          "begin": 480,
+          "finish": 540,
+          "crew": {
+            "焊工": [
+              "E"
+            ]
+          }
+        },
+        {
+          "order": "A2",
+          "step": "1",
+          "begin": 540,
+          "finish": 600,
+          "crew": {
+            "焊工": [
+              "A"
+            ]
+          }
+        },
+        {
+          "order": "A3",
+          "step": "1",
+          "begin": 540,
+          "finish": 600,
+          "crew": {
+            "焊工": [
+              "B"
+            ]
+          }
+        }
+      ],
+      "briefings": [],
+      "shift_changes": [],
+      "deferred": [],
+      "transfer": []
+    },
+    "net_added": 2,
+    "attempts": 17,
+    "budget": 512,
+    "optimality_proven": false,
+    "note": "按请求时段统计可支援岗位数，每组方案内部人员去重。调整后已含直接支援，不能相加。"
+  },
+  "source": {
+    "file": "loans.json",
+    "sha256": "c64116eadf5b18cd6e1aaa17a3f9355b3a35f70897e9b97caf47d7ffb158df1a",
+    "mode": "company",
+    "write_back": false
+  }
+}

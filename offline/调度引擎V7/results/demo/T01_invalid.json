@@ -1,0 +1,373 @@
+{
+  "plan": "T01-工时缺失",
+  "window": 360,
+  "delivery": 30,
+  "restart": 30,
+  "tolerance": 30,
+  "errors": [
+    {
+      "order": "B",
+      "standard": "SB",
+      "step": "1",
+      "field": "minutes",
+      "message": "工时须为 30 分钟的正整数倍"
+    }
+  ],
+  "blocked": [
+    "A"
+  ],
+  "required": [
+    "A",
+    "B",
+    "D"
+  ],
+  "ready": [
+    "C",
+    "D",
+    "E",
+    "F"
+  ],
+  "missing_required": [
+    "A",
+    "B"
+  ],
+  "patches": [],
+  "mode": "select",
+  "decisions": [],
+  "solutions": [
+    {
+      "selected": [
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "deferred": [],
+      "p1": 2,
+      "p2": 2,
+      "resume": 180,
+      "peak": 2,
+      "people": 3,
+      "person_minutes": 210,
+      "cost": 0,
+      "overtime": 0,
+      "support": {},
+      "added": 0,
+      "by_trade": {},
+      "added_minutes": 0,
+      "to_confirm": [],
+      "suggest_defer": [],
+      "title": "主目标方案",
+      "status": "本模型已证最优",
+      "rows": [
+        {
+          "order": "D",
+          "step": "1",
+          "begin": 30,
+          "finish": 90,
+          "crew": {
+            "钳工": [
+              "W03"
+            ]
+          },
+          "label": "清洁管路",
+          "priority": "P1"
+        },
+        {
+          "order": "E",
+          "step": "1",
+          "begin": 30,
+          "finish": 90,
+          "crew": {
+            "仪表工": [
+              "W08"
+            ]
+          },
+          "label": "传感器标定",
+          "priority": "P2"
+        },
+        {
+          "order": "C",
+          "step": "1",
+          "begin": 90,
+          "finish": 150,
+          "crew": {
+            "电工": [
+              "W06"
+            ]
+          },
+          "label": "检验联锁",
+          "priority": "P1"
+        },
+        {
+          "order": "F",
+          "step": "1",
+          "begin": 120,
+          "finish": 150,
+          "crew": {
+            "仪表工": [
+              "W08"
+            ]
+          },
+          "label": "限位调整",
+          "priority": "P2"
+        }
+      ],
+      "verified": true,
+      "issues": [],
+      "timeline": {
+        "status": "missing_rules",
+        "checked": false,
+        "ok": false,
+        "errors": [
+          "missing_rules 缺少个人工时与转场配置"
+        ],
+        "warnings": [],
+        "events": [],
+        "workers": {},
+        "totals": {},
+        "curves": []
+      },
+      "demand": {
+        "钳工": {
+          "peak": 1,
+          "curve": [
+            [
+              30,
+              90,
+              1
+            ]
+          ],
+          "periods": [
+            [
+              30,
+              90
+            ]
+          ]
+        },
+        "仪表工": {
+          "peak": 1,
+          "curve": [
+            [
+              30,
+              90,
+              1
+            ],
+            [
+              120,
+              150,
+              1
+            ]
+          ],
+          "periods": [
+            [
+              30,
+              90
+            ],
+            [
+              120,
+              150
+            ]
+          ]
+        },
+        "电工": {
+          "peak": 1,
+          "curve": [
+            [
+              90,
+              150,
+              1
+            ]
+          ],
+          "periods": [
+            [
+              90,
+              150
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "selected": [
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "deferred": [],
+      "p1": 2,
+      "p2": 2,
+      "resume": 180,
+      "peak": 2,
+      "people": 3,
+      "person_minutes": 210,
+      "cost": 0,
+      "overtime": 0,
+      "support": {},
+      "added": 0,
+      "by_trade": {},
+      "added_minutes": 0,
+      "to_confirm": [],
+      "suggest_defer": [],
+      "title": "综合平衡方案",
+      "status": "本模型已证最优",
+      "rows": [
+        {
+          "order": "D",
+          "step": "1",
+          "begin": 30,
+          "finish": 90,
+          "crew": {
+            "钳工": [
+              "W03"
+            ]
+          },
+          "label": "清洁管路",
+          "priority": "P1"
+        },
+        {
+          "order": "E",
+          "step": "1",
+          "begin": 30,
+          "finish": 90,
+          "crew": {
+            "仪表工": [
+              "W08"
+            ]
+          },
+          "label": "传感器标定",
+          "priority": "P2"
+        },
+        {
+          "order": "C",
+          "step": "1",
+          "begin": 90,
+          "finish": 150,
+          "crew": {
+            "电工": [
+              "W06"
+            ]
+          },
+          "label": "检验联锁",
+          "priority": "P1"
+        },
+        {
+          "order": "F",
+          "step": "1",
+          "begin": 120,
+          "finish": 150,
+          "crew": {
+            "仪表工": [
+              "W08"
+            ]
+          },
+          "label": "限位调整",
+          "priority": "P2"
+        }
+      ],
+      "verified": true,
+      "issues": [],
+      "timeline": {
+        "status": "missing_rules",
+        "checked": false,
+        "ok": false,
+        "errors": [
+          "missing_rules 缺少个人工时与转场配置"
+        ],
+        "warnings": [],
+        "events": [],
+        "workers": {},
+        "totals": {},
+        "curves": []
+      },
+      "demand": {
+        "钳工": {
+          "peak": 1,
+          "curve": [
+            [
+              30,
+              90,
+              1
+            ]
+          ],
+          "periods": [
+            [
+              30,
+              90
+            ]
+          ]
+        },
+        "仪表工": {
+          "peak": 1,
+          "curve": [
+            [
+              30,
+              90,
+              1
+            ],
+            [
+              120,
+              150,
+              1
+            ]
+          ],
+          "periods": [
+            [
+              30,
+              90
+            ],
+            [
+              120,
+              150
+            ]
+          ]
+        },
+        "电工": {
+          "peak": 1,
+          "curve": [
+            [
+              90,
+              150,
+              1
+            ]
+          ],
+          "periods": [
+            [
+              90,
+              150
+            ]
+          ]
+        }
+      }
+    }
+  ],
+  "objective": "逐级选单后尽早复机",
+  "tolerance_unit": "分钟",
+  "scope": "短班离散模型，按授权时段、整道工序、同一作业地点试算。未含集中交底、人员接替及跨地点调度。未提供个人工时参数，未核验连续工时、滚动工时等规则。",
+  "engine": "HiGHS MILP",
+  "solver": {
+    "variables": 144,
+    "constraints": 204,
+    "primary_seconds": 0.015367499901913106,
+    "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "status": "optimal",
+    "primary_gap": 0.0,
+    "balanced_seconds": 0.0023015999468043447,
+    "balanced_source": "solver",
+    "balanced_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "balanced_status": "optimal"
+  },
+  "eligible_deferrals": [
+    "E",
+    "F"
+  ],
+  "code": "partial",
+  "status": "必做范围受阻，整次按期尚不能确认",
+  "source": {
+    "file": "T01_invalid.json",
+    "sha256": "e3577a5e8bf45dbffd76af02f015aa51f269bb281d4a6b741b677c920f3c6423",
+    "mode": "select",
+    "write_back": false
+  }
+}

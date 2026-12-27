@@ -1,0 +1,277 @@
+{
+  "method": "定型班组构造与独立校验，未做全局优化，非现场实绩",
+  "python": "3.13.1",
+  "system": "Windows-11-10.0.26300-SP0",
+  "cpu": "",
+  "logical_cpus": 16,
+  "cases": [
+    {
+      "code": "T05",
+      "seed": 702032,
+      "plans": [
+        {
+          "plan": "T05-U01",
+          "orders": 2160,
+          "people": 450,
+          "resume": 11490,
+          "deadline": 11970
+        }
+      ],
+      "pool": 450,
+      "orders": 2160,
+      "steps": 10800,
+      "scheduled_rows": 10800,
+      "participants": 450,
+      "daily": [
+        450,
+        450,
+        450,
+        450,
+        450,
+        450,
+        450,
+        450
+      ],
+      "peak_actual": 450,
+      "peak_occupied": 450,
+      "peak_round": 470,
+      "peak_24": 470,
+      "totals": {
+        "work": 1455600,
+        "briefing": 0,
+        "wait": 0,
+        "transfer": 72000,
+        "busy": 0,
+        "total": 1527600,
+        "normal": 1223250,
+        "overtime": 304350,
+        "night": 79200
+      },
+      "transfer_minutes": {
+        "equipment": 72000
+      },
+      "verified": true,
+      "errors": [],
+      "warnings": [],
+      "negative_rejections": {
+        "missing": "覆盖异常 ('OU01-00-000', '1') 需求 1 排入 0",
+        "early": "OU01-00-000/4 开始时前置 OU01-00-000 节点 3 尚未完成",
+        "double_assignment": "W0001 OVERLAP work 至 510 与 work 自 480 重叠"
+      },
+      "seconds": {
+        "generate": 0.015755,
+        "construct": 0.021019,
+        "audit": 0.659336,
+        "negative_checks": 0.765061
+      }
+    },
+    {
+      "code": "T06",
+      "seed": 702033,
+      "plans": [
+        {
+          "plan": "T06-U01",
+          "orders": 340,
+          "people": 870,
+          "resume": 1230,
+          "deadline": 1410
+        },
+        {
+          "plan": "T06-U02",
+          "orders": 160,
+          "people": 420,
+          "resume": 1230,
+          "deadline": 1410
+        },
+        {
+          "plan": "T06-U03",
+          "orders": 140,
+          "people": 370,
+          "resume": 1230,
+          "deadline": 1410
+        },
+        {
+          "plan": "T06-U04",
+          "orders": 120,
+          "people": 320,
+          "resume": 1230,
+          "deadline": 1410
+        }
+      ],
+      "pool": 2000,
+      "orders": 760,
+      "steps": 3800,
+      "scheduled_rows": 3800,
+      "participants": 1900,
+      "daily": [
+        1900
+      ],
+      "peak_actual": 950,
+      "peak_occupied": 950,
+      "peak_round": 330,
+      "peak_24": 330,
+      "totals": {
+        "work": 512100,
+        "briefing": 0,
+        "wait": 0,
+        "transfer": 20200,
+        "busy": 0,
+        "total": 532300,
+        "normal": 389200,
+        "overtime": 143100,
+        "night": 0
+      },
+      "transfer_minutes": {
+        "plant": 1200,
+        "unit": 800,
+        "equipment": 18200
+      },
+      "verified": true,
+      "errors": [],
+      "warnings": [],
+      "negative_rejections": {
+        "missing": "覆盖异常 ('OU01-00-000', '1') 需求 1 排入 0",
+        "early": "OU01-00-000/4 开始时前置 OU01-00-000 节点 3 尚未完成",
+        "double_assignment": "W0001 OVERLAP work 至 510 与 work 自 480 重叠"
+      },
+      "seconds": {
+        "generate": 0.00635,
+        "construct": 0.008241,
+        "audit": 0.192485,
+        "negative_checks": 0.213577
+      }
+    },
+    {
+      "code": "T07",
+      "seed": 702034,
+      "plans": [
+        {
+          "plan": "T07-U01",
+          "orders": 99,
+          "people": 185,
+          "resume": 1410,
+          "deadline": 1410
+        },
+        {
+          "plan": "T07-U02",
+          "orders": 99,
+          "people": 185,
+          "resume": 1410,
+          "deadline": 1410
+        },
+        {
+          "plan": "T07-U03",
+          "orders": 99,
+          "people": 185,
+          "resume": 1410,
+          "deadline": 1410
+        },
+        {
+          "plan": "T07-U04",
+          "orders": 99,
+          "people": 185,
+          "resume": 1410,
+          "deadline": 1410
+        },
+        {
+          "plan": "T07-U05",
+          "orders": 99,
+          "people": 185,
+          "resume": 1410,
+          "deadline": 1410
+        },
+        {
+          "plan": "T07-U06",
+          "orders": 99,
+          "people": 185,
+          "resume": 1410,
+          "deadline": 1410
+        },
+        {
+          "plan": "T07-U07",
+          "orders": 99,
+          "people": 185,
+          "resume": 1410,
+          "deadline": 1410
+        },
+        {
+          "plan": "T07-U08",
+          "orders": 99,
+          "people": 185,
+          "resume": 1410,
+          "deadline": 1410
+        },
+        {
+          "plan": "T07-U09",
+          "orders": 99,
+          "people": 185,
+          "resume": 1410,
+          "deadline": 1410
+        },
+        {
+          "plan": "T07-U10",
+          "orders": 99,
+          "people": 185,
+          "resume": 1410,
+          "deadline": 1410
+        },
+        {
+          "plan": "T07-U11",
+          "orders": 99,
+          "people": 185,
+          "resume": 1410,
+          "deadline": 1410
+        },
+        {
+          "plan": "T07-U12",
+          "orders": 99,
+          "people": 185,
+          "resume": 1410,
+          "deadline": 1410
+        }
+      ],
+      "pool": 2000,
+      "orders": 1188,
+      "steps": 5940,
+      "scheduled_rows": 5940,
+      "participants": 1980,
+      "daily": [
+        1980
+      ],
+      "peak_actual": 1980,
+      "peak_occupied": 1980,
+      "peak_round": 510,
+      "peak_24": 510,
+      "totals": {
+        "work": 798300,
+        "briefing": 0,
+        "wait": 0,
+        "transfer": 46800,
+        "busy": 0,
+        "total": 845100,
+        "normal": 673350,
+        "overtime": 171750,
+        "night": 40500
+      },
+      "transfer_minutes": {
+        "plant": 7200,
+        "unit": 4800,
+        "equipment": 34800
+      },
+      "verified": true,
+      "errors": [],
+      "warnings": [],
+      "negative_rejections": {
+        "missing": "覆盖异常 ('OU01-00-000', '1') 需求 1 排入 0",
+        "early": "OU01-00-000/4 开始时前置 OU01-00-000 节点 3 尚未完成",
+        "double_assignment": "W0001 OVERLAP work 至 510 与 work 自 480 重叠"
+      },
+      "seconds": {
+        "generate": 0.008932,
+        "construct": 0.009636,
+        "audit": 0.30268,
+        "negative_checks": 0.378122
+      }
+    }
+  ]
+}

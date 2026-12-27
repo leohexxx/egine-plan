@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>定年修 · V7 排程算法实测</title><link rel="icon" href="data:,">
+<style>
+:root{--ink:#132b39;--muted:#526877;--paper:#f3f5f3;--line:#dce4e3;--jade:#006957;--sun:#f6bb57;--dark:#0e2b37;--blue:#295480}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);font:15px/1.7 "Segoe UI","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+main,header>div{width:min(1200px,94%);margin:auto}header{color:white;background:linear-gradient(118deg,#0b2431,#143d4a 70%,#185750);padding:36px 0 58px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,3.7vw,42px);line-height:1.32;margin:.35em 0 .3em;letter-spacing:1px}h2{font-size:22px}h3{font-size:18px}
+small,.note{font-size:13px;color:var(--muted)}.light{color:#d0e5e3}a{color:var(--jade);text-underline-offset:3px}
+nav,.row{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;font-size:14px;border-bottom:1px solid #89bbb7}
+.label{font-size:12px;font-weight:700;letter-spacing:1.6px;color:var(--jade)}
+header .label{color:var(--sun)}section{margin:22px 0;background:white;border:1px solid var(--line);border-radius:15px;padding:clamp(15px,2vw,26px);min-width:0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:-30px}
+article{background:white;padding:20px;border-radius:12px;border:1px solid var(--line);box-shadow:0 8px 18px #0f353606}
+article h3{line-height:1.35;margin:.45em 0 .6em}
+article p{color:var(--muted);font-size:14px}
+section>p{margin:8px 0}button,select{font:inherit;border:1px solid #a9bdc0;background:white;color:var(--ink);padding:6px 12px;border-radius:7px;cursor:pointer}
+button:hover,select:hover{border-color:var(--jade)}button[aria-pressed=true]{background:var(--jade);color:white;border-color:var(--jade)}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:13px 0}
+label{font-size:14px;color:var(--muted)}
+.wrap{overflow:auto;margin:14px 0;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:14px;text-align:right;white-space:nowrap}
+td,th{padding:9px 12px;border-bottom:1px solid var(--line)}
+th{color:#385161;background:#edf3f2;font-weight:600}tr:last-child td{border-bottom:none}td:first-child,th:first-child{text-align:left;position:sticky;left:0;min-width:104px}
+td:first-child{background:#fff;font-weight:600}tr:hover td{background-color:#f3f7f9}
+.win td{background:#e1f5ed;color:#005b4a}.win td:first-child{background:#e1f5ed;border-left:4px solid #00795a;padding-left:8px}.no td{color:#924a1a}
+.tip{background:#edf5f3;padding:13px 16px;border-radius:8px;color:#124d46;margin:14px 0;border-left:4px solid var(--jade)}
+.bar{display:inline-block;vertical-align:middle;width:98px;margin-right:9px;background:#edf1f0;border-radius:5px;overflow:hidden}.bar b{display:block;height:9px;background:var(--jade);border-radius:5px}
+.chart{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.chart>div{min-width:0}
+details{margin:15px 0}summary{cursor:pointer;color:var(--jade);font-weight:600}
+ul{padding-left:20px}li{margin:.45em 0}
+footer{padding:0 0 35px}.link{color:var(--jade);text-decoration:underline;padding:0;border:0;background:none}
+strong{color:var(--jade)}.soft{background:#f6f8f9;padding:13px;border-radius:9px}
+@media(max-width:820px){.grid,.chart{grid-template-columns:1fr}.grid{gap:9px}article{padding:14px}nav{gap:10px}
+section{margin:15px 0}td,th{font-size:13px;padding:8px 9px}header{padding-top:22px}select{max-width:100%}}
+@media print{body{background:white}header{background:white;color:var(--ink);padding:5px}.light,header .label{color:var(--ink)}.grid{margin-top:10px}nav,.ctrl{display:none}.wrap{overflow:visible}td,th{font-size:9px;padding:3px}article,section{break-inside:avoid}}
+</style>
+<header><div>
+<div class="row"><div class="label">V7　/　定年修调度研究</div><nav><a href="#compare">逐组对照</a><a href="#board">算法表现</a><a href="#checks">验收依据</a></nav></div>
+<h1>同样的人员和时间，哪种方法排得更好？</h1>
+<div class="light" id="scope"></div></div></header>
+<main>
+<div class="grid" id="cards"></div>
+<section><div class="label">01　/　选型建议</div><h2>按现场任务选择算法</h2><div id="rec"></div>
+<p class="note">所有样例均为 V7 合成数据。每次先满足必做及其前置，再按优先实施单数、允许延期单数、停机分钟、软约束罚分依次择优。同等人员和时间预算下，一张优先单的收益高于任意张允许延期单。</p></section>
+<section id="compare"><div class="row"><div><div class="label">02　/　同一输入逐项对照</div><h2>查看实际排班结果</h2></div><a href="逐次实测.csv">逐次实测 CSV</a></div>
+<div class="ctrl"><label>清单　<select id="scenario"></select></label>
+<label>种子　<select id="seed"></select></label><label>查看时点　<select id="cut"></select></label></div>
+<div id="key" class="note"></div><div class="tip" id="banner"></div>
+<div id="result"></div>
+<p id="legend" class="note"></p>
+<details id="extra"><summary>核对首解来源、改进次数与实际返回时间</summary><p class="note">下表始终显示整轮统计。搜索的构造次数与整数求解次数含义不同。首次合格提交、最后一次改进与进程返回分别计时。</p><div id="details"></div></details>
+<details><summary>追踪某个方法的改善过程</summary><div class="ctrl"><label>方法　<select id="path"></select></label></div><div id="progress"></div></details>
+</section>
+<section id="board"><div class="row"><div><div class="label">03　/　同预算内的组间结果</div><h2>各算法取得最佳结果的次数</h2></div><a href="方法汇总.csv">方法汇总 CSV</a></div>
+<div id="tabs" class="ctrl"></div>
+<div id="summary"></div>
+<p class="note">同组同分并列。项目最佳同时要求 P1、P2 数量最佳，含工期再比较停机时间，完整最佳再比较末级罚分。胜平负直接与同组 GA 配对。首解中位数只计交过合格班表的轮次，大小样例不可等同。</p>
+<details><summary>每组胜出方法和并列情况</summary><div id="winner"></div></details>
+</section>
+<section id="checks"><div class="label">04　/　验收与边界</div><h2>怎么知道排班有效</h2><div id="proof"></div>
+<details><summary>逐个方法的微型穷举结果</summary><div id="oracle"></div></details>
+<div class="soft" id="limits"></div></section>
+<footer class="note"><div class="row"><a href="算法选型结论.md">结论与数表</a><a href="方法和试验协议.md">论文与协议</a><a href="README.md">复现实验</a><a href="evidence/protocol.json">试验清单</a><a href="测试记录.txt">自动测试</a><a href="版本复核.csv">两版本结果复核</a></div></footer>
+</main>
+<script id="payload" type="application/json">__PAYLOAD__</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),D=JSON.parse($('payload').textContent),all=D.evidence,lab=D.lab,names=D.names;
+const txt=(v,m=2)=>v==null?'—':typeof v==='number'&& !Number.isInteger(v)?v.toFixed(m):v;
+const sec=v=>v==null?'—':v<.01?'<0.01':txt(v);
+const tbl=(heads,rows)=>'<div class="wrap"><table><thead><tr>'+heads.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr class="'+(r.cls||'')+'">'+r.map(x=>'<td>'+txt(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+const pick=(id,items)=>$(id).innerHTML=items.map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('');
+const alg=k=>names[k]||k;
+const seq=(a,b)=>{if(!a)return b?1:0;if(!b)return -1;for(let i=0;i<4;i++)if(a[i]!==b[i])return a[i]-b[i];return 0};
+const pretty=r=>r?'优先 '+(-r[0])+' 单、允许延期 '+(-r[1])+' 单、停机 '+r[2]+' 分钟、罚分 '+r[3]:'暂无合格排班';
+$('scope').textContent='13 份 V7 清单　/　'+D.groups.length+' 组配对　/　'+D.total+' 次计时　/　每次固定 1 个逻辑处理器　/　合格提交 '+D.verified+' 次';
+$('cards').innerHTML=D.cards.map(r=>'<article><div class="label">'+r[0]+'</div><h3>'+r[1]+'</h3><p>'+r[2]+'</p></article>').join('');
+$('rec').innerHTML='<ul>'+D.actions.map(r=>'<li><strong>'+r[0]+'</strong>　'+r[1]+'</li>').join('')+'</ul>';
+pick('scenario',Object.entries(lab));
+function selectCase(seed=113){
+ const g=D.groups.filter(g=>g.case===$('scenario').value);pick('seed',g.map(q=>[q.seed,q.seed]));$('seed').value=seed;
+ const t=g[0].budget;pick('cut',[[t,'最终 · '+t+' 秒'],...[60,300].filter(v=>t>v).map(v=>[v,v+' 秒时'])]);draw()
+}
+function current(){return all.filter(r=>r.case===$('scenario').value&&r.seed==+$('seed').value)}
+function draw(){
+ let group=current(),u=group[0],joint=u.family==='joint',t=+$('cut').value,final=t===u.seconds;
+ const rows=group.map(r=>{let j=r.samples.filter(q=>q[0]<=t).at(-1);return {...r,at:j?.[0],n:j?.[1],score:j?.[2]}}).sort((a,b)=>seq(a.score,b.score)||(a.at||0)-(b.at||0));
+ const best=rows[0].score,w=rows.filter(r=>r.score&&!seq(r.score,best)),raw=rows.find(r=>r.ok);
+ $('key').textContent=u.orders+' 张委托单　·　'+u.workers+' 人　·　'+(raw?'必须单 '+raw.p0+'，含全部必要前置 '+raw.required+' 单　·　':'')+'输入指纹 '+u.input.slice(0,14)+'…';
+ $('banner').textContent=(w.length?'最佳 '+w.map(r=>alg(r.method)).join(' / ')+'。':'')+pretty(best)+'。'+(joint?'停机取各计划分钟之和。':'停机取本次复机相对分钟。');
+ let head=['算法','优先 P1','可延期 P2','合计','停机 / 分','罚分','首解 / 秒','达到表中结果 / 秒'];
+ if(final)head.push('用人',...(joint?['转场¹','加班¹']:[]),'本轮说明','班表');
+ const body=rows.map(r=>{const k=r.score;
+ let a=[alg(r.method),k?-k[0]:null,k?-k[1]:null,r.n,k?.[2],k?.[3],k?sec(r.first_at):null,sec(r.at)];
+ if(final)a.push(r.people,...(joint?[r.transfer,r.overtime]:[]),!k?'未交合格排班':r.verified_optimal?'已证明最优':r.seed_only?'仅构造解':r.exact_gain>0?'精修有改善':r.proved3?'前三目标已证明':r.mode==='pooled'?'聚合求解':'已复核',k?'<a href="排班明细/'+r.case+'/'+r.seed+'-'+r.method+'.csv">CSV</a>':'—');
+ a.cls=!k?'no':seq(k,best)===0?'win':'';return a});
+ $('result').innerHTML=tbl(head,body);
+ $('legend').textContent=joint?'¹ 单位为人分钟，含原有占用的时间轴。班表 CSV 可按人核对交底、施工和转场。CP-SAT 和 MILP 在联合模型中组合可行调整动作。只用构造解也计入交付率。':'短班 CSV 按停机相对分钟列出施工分工。人数为参与施工的去重人数。大模型可能聚合同类人员，实名还原后重新核验。罚分越低越好。';
+ $('details').innerHTML=tbl(['方法','首解来自','末解来自','构造尝试','求解调用²','精修改善','总改善','返回 / 秒','CPU / 秒','原始文件'],rows.map(r=>[alg(r.method),r.first_source,r.last_source,r.attempts,r.calls,r.exact_gain,r.improvements,sec(r.elapsed),sec(r.cpu),'<a href="'+r.file+'">明细</a>']))+'<p class="note">² 短班混合计局部求解请求，可能因时间或规模未进入后端。直接求解按有无后端状态计数。联合以实际调用计数。</p>';
+ pick('path',rows.map(r=>[r.method,alg(r.method)]));historyTable()
+}
+function historyTable(){
+ let r=current().find(x=>x.method===$('path').value);
+ $('progress').innerHTML=r.samples.length?tbl(['提交 / 秒','优先 P1','可延期 P2','合计','停机 / 分','罚分'],r.samples.map(([t,n,s])=>[sec(t),-s[0],-s[1],n,s[2],s[3]])):'未在预算内交出合格班表。'
+}
+$('scenario').onchange=()=>selectCase();$('seed').onchange=draw;$('cut').onchange=draw;$('path').onchange=historyTable;
+$('scenario').value='S150';selectCase();
+const labels=[['short','短班全部'],['bulk','短班 150–1000 单'],['joint','联合模型全部'],['heavy','联合模型 500–1000 单']];
+const mid=a=>{if(!a.length)return null;a.sort((a,b)=>a-b);let i=Math.floor(a.length/2);return (a[i]+a[(a.length-1)-i])/2};
+function show(tag){
+ $('tabs').innerHTML=labels.map(([k,label])=>'<button aria-pressed="'+(tag===k)+'" data-k="'+k+'">'+label+'</button>').join('');
+ $('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>show(b.dataset.k));
+ const sub=all.filter(r=>tag==='bulk'?r.family==='short'&&r.orders>=150:tag==='heavy'?r.family==='joint'&&r.orders>=500:r.family===tag);
+ const methods=Array.from(new Set(sub.map(r=>r.method)));
+ const scores=methods.map(m=>{
+  let rs=sub.filter(r=>r.method===m),n=rs.length;
+  let freq=k=>rs.filter(q=>q[k]).length,f=v=>rs.filter(q=>q.versus_ga===v).length;
+  return [alg(m),freq('ok')+'/'+n,freq('top_scope'),freq('top_finish'),freq('top'),f('win')+' / '+f('tie')+' / '+f('loss'),f('both_missed'),sec(mid(rs.filter(r=>r.ok).map(r=>r.first_at))),freq('fallback'),n]
+ }).sort((a,b)=>b[4]-a[4]||b[2]-a[2]);
+ for(const r of scores)r[4]='<span class="bar"><b style="width:'+(100*r[4]/r.pop())+'%"></b></span>'+r[4];
+ $('summary').innerHTML=tbl(['算法','合格提交','项目最佳','含工期最佳','完整最佳','对 GA 胜 / 平 / 负','均未交解','首解中位秒','整数仅初案'],scores);
+ $('winner').innerHTML=tbl(['样例','种子','限时 / 秒','交解','入选','完整目标最佳'],D.groups.filter(g=>sub.some(r=>r.case===g.case)).map(g=>['<button class="link" data-name="'+g.case+'" data-seed="'+g.seed+'">'+g.case+'</button>',g.seed,g.budget,g.valid+'/'+g.methods,g.selected,g.winners.map(alg).join(' / ')||'无']));
+ $('winner').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('scenario').value=b.dataset.name;selectCase(+b.dataset.seed);$('compare').scrollIntoView()})
+}
+show('bulk');
+const o=D.oracle,env=D.environment;
+$('proof').innerHTML='<ul>'+D.checks.map(r=>'<li>'+r+'</li>').join('')+'</ul>';
+$('oracle').innerHTML=tbl(['方法','可行中交解 / 33','项目最佳 / 33','完整最优 / 33','无假可行 / 6','证明不可行 / 6'],Object.entries(o.results).map(([k,r])=>[alg(k),r.feasible||0,r.priority||0,r.matched||0,r.no_false_witness||0,r.proved_infeasible||0]));
+$('limits').innerHTML='<b>复算环境</b>　'+env.cpu+'，Windows 11，Python '+env.python+'，OR-Tools '+env.ortools+'，SciPy '+env.scipy+'。<br>首条记录 '+D.start.slice(0,19).replace('T',' ')+'，末条记录 '+D.end.slice(0,19).replace('T',' ')+'。单逻辑处理器 '+env.core+'，各方法依次运行。<br>'+D.limits.join(' ');
+</script>
+</html>

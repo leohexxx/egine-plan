@@ -1,0 +1,290 @@
+{
+  "ok": true,
+  "errors": [],
+  "cases": {
+    "500": {
+      "status": "feasible",
+      "verified": true,
+      "seed": 20261226,
+      "plans": 4,
+      "orders": 500,
+      "steps": 2500,
+      "workers": 1000,
+      "prior_events": 259,
+      "prior_minutes": 15540,
+      "required": 237,
+      "input_priority": {
+        "P2": 101,
+        "P1": 177,
+        "P0": 222
+      },
+      "dependencies": 67,
+      "multitrade": 322,
+      "graded_steps": 376,
+      "grade3_welders": 49,
+      "grade3_mandatory_steps": 46,
+      "grade3_demand": 1920,
+      "grade3_upper": 35250,
+      "grade3_minimum_shortfall": 0,
+      "selected": 500,
+      "deferred": 0,
+      "assigned": 978,
+      "crossed_units": 487,
+      "crossed_plants": 359,
+      "borrowed": 21,
+      "transfer_minutes": 46050,
+      "overtime_minutes": 63720,
+      "briefing_groups": 12,
+      "by_plan": {
+        "J1": 125,
+        "J2": 125,
+        "J3": 125,
+        "J4": 125
+      },
+      "by_priority": {
+        "P1": 177,
+        "P2": 101,
+        "P0": 222
+      },
+      "work_minutes": 119580,
+      "peak_occupied": 591,
+      "simultaneous_working_units": 4,
+      "construction_peaks": {
+        "钳工": 245,
+        "电工": 82,
+        "焊工": 67
+      },
+      "best_strategy": "scarcity_first",
+      "seconds": 82.231192,
+      "attempts": 4,
+      "accepted": 4,
+      "original_status": "feasible",
+      "trials": [
+        {
+          "strategy": "original",
+          "status": "feasible",
+          "seconds": 19.88118,
+          "accepted": true,
+          "rank": [
+            -177,
+            -100,
+            1770,
+            286740
+          ]
+        },
+        {
+          "strategy": "grade_first",
+          "status": "feasible",
+          "seconds": 20.620884,
+          "accepted": true,
+          "rank": [
+            -175,
+            -101,
+            1800,
+            285665
+          ]
+        },
+        {
+          "strategy": "scarcity_first",
+          "status": "feasible",
+          "seconds": 21.035643,
+          "accepted": true,
+          "rank": [
+            -177,
+            -101,
+            1800,
+            288905
+          ]
+        },
+        {
+          "strategy": "labor_first",
+          "status": "feasible",
+          "seconds": 20.545426,
+          "accepted": true,
+          "rank": [
+            -175,
+            -100,
+            1800,
+            283430
+          ]
+        }
+      ],
+      "input": "500.input.json.gz",
+      "solution": "500.result.json.gz",
+      "resume": {
+        "J1": 930,
+        "J2": 1200,
+        "J3": 1080,
+        "J4": 1230
+      },
+      "example_worker": "W913",
+      "example_plans": [
+        "J1",
+        "J2",
+        "J3",
+        "J4"
+      ],
+      "history_matched_minutes": 57750,
+      "briefing_minutes": 32460,
+      "transfer_counts": {
+        "plant": 480,
+        "unit": 355,
+        "equipment": 390,
+        "handover": 25
+      },
+      "transfer_by_tier": {
+        "plant": 28800,
+        "unit": 10650,
+        "equipment": 5850,
+        "handover": 750
+      },
+      "splits": 2,
+      "replacements": 101,
+      "peak_round": 600,
+      "peak_24": 600
+    },
+    "1000": {
+      "status": "feasible",
+      "verified": true,
+      "seed": 20261226,
+      "plans": 4,
+      "orders": 1000,
+      "steps": 5000,
+      "workers": 2000,
+      "prior_events": 523,
+      "prior_minutes": 31380,
+      "required": 503,
+      "input_priority": {
+        "P2": 218,
+        "P1": 322,
+        "P0": 460
+      },
+      "dependencies": 153,
+      "multitrade": 665,
+      "graded_steps": 758,
+      "grade3_welders": 88,
+      "grade3_mandatory_steps": 84,
+      "grade3_demand": 3540,
+      "grade3_upper": 68070,
+      "grade3_minimum_shortfall": 0,
+      "selected": 1000,
+      "deferred": 0,
+      "assigned": 1990,
+      "crossed_units": 949,
+      "crossed_plants": 686,
+      "borrowed": 50,
+      "transfer_minutes": 89655,
+      "overtime_minutes": 127215,
+      "briefing_groups": 12,
+      "by_plan": {
+        "J1": 250,
+        "J2": 250,
+        "J3": 250,
+        "J4": 250
+      },
+      "by_priority": {
+        "P1": 322,
+        "P0": 460,
+        "P2": 218
+      },
+      "work_minutes": 237480,
+      "peak_occupied": 1189,
+      "simultaneous_working_units": 4,
+      "construction_peaks": {
+        "钳工": 535,
+        "焊工": 117,
+        "电工": 158
+      },
+      "best_strategy": "original",
+      "seconds": 348.486235,
+      "attempts": 4,
+      "accepted": 4,
+      "original_status": "feasible",
+      "trials": [
+        {
+          "strategy": "original",
+          "status": "feasible",
+          "seconds": 80.342609,
+          "accepted": true,
+          "rank": [
+            -322,
+            -218,
+            1770,
+            569730
+          ]
+        },
+        {
+          "strategy": "grade_first",
+          "status": "feasible",
+          "seconds": 88.886973,
+          "accepted": true,
+          "rank": [
+            -322,
+            -218,
+            1950,
+            571655
+          ]
+        },
+        {
+          "strategy": "scarcity_first",
+          "status": "feasible",
+          "seconds": 88.766227,
+          "accepted": true,
+          "rank": [
+            -322,
+            -218,
+            1800,
+            572620
+          ]
+        },
+        {
+          "strategy": "labor_first",
+          "status": "feasible",
+          "seconds": 90.154185,
+          "accepted": true,
+          "rank": [
+            -322,
+            -218,
+            1770,
+            570625
+          ]
+        }
+      ],
+      "input": "1000.input.json.gz",
+      "solution": "1000.result.json.gz",
+      "resume": {
+        "J1": 960,
+        "J2": 1050,
+        "J3": 1110,
+        "J4": 1290
+      },
+      "example_worker": "W042",
+      "example_plans": [
+        "J1",
+        "J3",
+        "J4"
+      ],
+      "history_matched_minutes": 114000,
+      "briefing_minutes": 65100,
+      "transfer_counts": {
+        "plant": 932,
+        "unit": 699,
+        "equipment": 759,
+        "handover": 46
+      },
+      "transfer_by_tier": {
+        "plant": 55920,
+        "unit": 20970,
+        "equipment": 11385,
+        "handover": 1380
+      },
+      "splits": 3,
+      "replacements": 225,
+      "peak_round": 600,
+      "peak_24": 600
+    }
+  },
+  "all_feasible": true,
+  "time_limit": 1500,
+  "optimality_proven": false
+}

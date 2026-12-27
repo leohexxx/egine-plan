@@ -1,0 +1,915 @@
+{
+  "scenario": "增加跨单搭接与互斥",
+  "seed": 183,
+  "old": {
+    "plan": "PREV-183",
+    "type": "短班",
+    "plant": "合成厂",
+    "unit": "U",
+    "equipment": "E",
+    "tick": 30,
+    "delivery": 30,
+    "restart": 30,
+    "window": 180,
+    "orders": [
+      {
+        "id": "A",
+        "standard": "SA",
+        "version": "v1",
+        "priority": "P0",
+        "steps": [
+          {
+            "id": "a",
+            "crew": {
+              "钳": 1
+            },
+            "start": 1,
+            "end": 2,
+            "minutes": 30,
+            "grades": {
+              "钳": [
+                2,
+                1
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "standard": "SB",
+        "version": "v1",
+        "priority": "P1",
+        "steps": [
+          {
+            "id": "b",
+            "crew": {
+              "焊": 1
+            },
+            "start": 1,
+            "end": 2,
+            "minutes": 30
+          }
+        ],
+        "requires": [
+          {
+            "order": "A",
+            "at": 1,
+            "node": 2
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "standard": "SC",
+        "version": "v1",
+        "priority": "P2",
+        "steps": [
+          {
+            "id": "c",
+            "crew": {
+              "钳": 1
+            },
+            "start": 1,
+            "end": 2,
+            "minutes": 30
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "standard": "SD",
+        "version": "v1",
+        "priority": "P2",
+        "steps": [
+          {
+            "id": "d",
+            "crew": {
+              "钳": 1
+            },
+            "start": 1,
+            "end": 2,
+            "minutes": 30
+          }
+        ]
+      }
+    ],
+    "workers": [
+      {
+        "id": "X",
+        "trades": {
+          "钳": 3,
+          "焊": 2
+        },
+        "main": "钳",
+        "history": [
+          "SA"
+        ],
+        "team_history": []
+      },
+      {
+        "id": "Y",
+        "trades": {
+          "钳": 2,
+          "焊": 2
+        },
+        "main": "焊",
+        "history": [
+          "SB"
+        ],
+        "team_history": [
+          "SB",
+          "SC"
+        ]
+      },
+      {
+        "id": "Z",
+        "trades": {
+          "钳": 1
+        },
+        "main": "钳",
+        "history": [
+          "SC",
+          "SD"
+        ],
+        "team_history": [],
+        "available": [
+          [
+            30,
+            90
+          ],
+          [
+            90,
+            150
+          ]
+        ]
+      }
+    ],
+    "mutex": [
+      [
+        "C",
+        "D"
+      ]
+    ],
+    "start_minute": 480,
+    "rules": {
+      "max_work": 240,
+      "rest": 480,
+      "rolling": 300,
+      "night": [],
+      "transfer": [
+        10,
+        20,
+        30
+      ]
+    },
+    "weights": {
+      "secondary": 2,
+      "unfamiliar": 3,
+      "team": 1
+    }
+  },
+  "plan": {
+    "plan": "NEXT-183",
+    "type": "短班",
+    "plant": "合成厂",
+    "unit": "U",
+    "equipment": "E",
+    "tick": 30,
+    "delivery": 30,
+    "restart": 30,
+    "window": 180,
+    "orders": [
+      {
+        "id": "ND",
+        "standard": "SD",
+        "version": "v1",
+        "priority": "P2",
+        "steps": [
+          {
+            "id": "d",
+            "crew": {
+              "钳": 1
+            },
+            "start": 1,
+            "end": 2,
+            "minutes": 30
+          }
+        ]
+      },
+      {
+        "id": "NA",
+        "standard": "SA",
+        "version": "v1",
+        "priority": "P0",
+        "steps": [
+          {
+            "id": "a",
+            "crew": {
+              "钳": 1
+            },
+            "start": 1,
+            "end": 2,
+            "minutes": 30,
+            "grades": {
+              "钳": [
+                2,
+                1
+              ]
+            }
+          }
+        ],
+        "requires": [
+          {
+            "order": "NC",
+            "at": 1,
+            "node": "final"
+          }
+        ]
+      },
+      {
+        "id": "NB",
+        "standard": "SB",
+        "version": "v1",
+        "priority": "P1",
+        "steps": [
+          {
+            "id": "b",
+            "crew": {
+              "焊": 1
+            },
+            "start": 1,
+            "end": 2,
+            "minutes": 30
+          }
+        ],
+        "requires": [
+          {
+            "order": "NA",
+            "at": 1,
+            "node": 2
+          },
+          {
+            "order": "ND",
+            "at": 1,
+            "node": 2
+          }
+        ]
+      },
+      {
+        "id": "NC",
+        "standard": "SC",
+        "version": "v1",
+        "priority": "P2",
+        "steps": [
+          {
+            "id": "c",
+            "crew": {
+              "钳": 1
+            },
+            "start": 1,
+            "end": 2,
+            "minutes": 30
+          }
+        ]
+      }
+    ],
+    "workers": [
+      {
+        "id": "Y",
+        "trades": {
+          "钳": 2,
+          "焊": 2
+        },
+        "main": "焊",
+        "history": [
+          "SB"
+        ],
+        "team_history": [
+          "SB",
+          "SC"
+        ]
+      },
+      {
+        "id": "X",
+        "trades": {
+          "钳": 3,
+          "焊": 2
+        },
+        "main": "钳",
+        "history": [
+          "SA"
+        ],
+        "team_history": []
+      },
+      {
+        "id": "Z",
+        "trades": {
+          "钳": 1
+        },
+        "main": "钳",
+        "history": [
+          "SC",
+          "SD"
+        ],
+        "team_history": [],
+        "available": [
+          [
+            30,
+            90
+          ],
+          [
+            90,
+            150
+          ]
+        ]
+      }
+    ],
+    "mutex": [
+      [
+        "NC",
+        "ND"
+      ],
+      [
+        "ND",
+        "NA"
+      ]
+    ],
+    "start_minute": 480,
+    "rules": {
+      "max_work": 240,
+      "rest": 480,
+      "rolling": 300,
+      "night": [],
+      "transfer": [
+        10,
+        20,
+        30
+      ]
+    },
+    "weights": {
+      "secondary": 2,
+      "unfamiliar": 3,
+      "team": 1
+    }
+  },
+  "truth": {
+    "count": 360,
+    "optimum": [
+      -1,
+      -2,
+      180,
+      0
+    ],
+    "ties": 3,
+    "witness": [
+      {
+        "order": "NA",
+        "step": "a",
+        "begin": 60,
+        "finish": 90,
+        "crew": {
+          "钳": [
+            "X"
+          ]
+        }
+      },
+      {
+        "order": "NB",
+        "step": "b",
+        "begin": 120,
+        "finish": 150,
+        "crew": {
+          "焊": [
+            "Y"
+          ]
+        }
+      },
+      {
+        "order": "NC",
+        "step": "c",
+        "begin": 30,
+        "finish": 60,
+        "crew": {
+          "钳": [
+            "Z"
+          ]
+        }
+      },
+      {
+        "order": "ND",
+        "step": "d",
+        "begin": 90,
+        "finish": 120,
+        "crew": {
+          "钳": [
+            "Z"
+          ]
+        }
+      }
+    ]
+  },
+  "history": {
+    "scope": [
+      "合成厂",
+      "U",
+      "短班"
+    ],
+    "version": "G1",
+    "snapshot": "ed60306742e4c09b76964e892ef590bac8a5c8d51567b6f66417897789f0c35e",
+    "equipment": "E",
+    "items": {
+      "SA": {
+        "stamp": "c377715f4741e08e03c4a2fd5d071dec4c82af39d8a6925bc25ea55d79c44220",
+        "order": "A",
+        "selection": 0.0,
+        "rotation": 0.0,
+        "steps": {
+          "a": 0.0
+        }
+      },
+      "SB": {
+        "stamp": "31a8facc081d362e35e082e71d050d6bb38fbbc8ff1682debf9681fc046c3783",
+        "order": "B",
+        "selection": 0.0,
+        "rotation": 0.0,
+        "steps": {
+          "b": 0.0
+        }
+      },
+      "SC": {
+        "stamp": "84852b1e14949d7d7ffcf43a69633eab1994d3b0f4bdd6fd4d8889ff742d0974",
+        "order": "C",
+        "selection": 0.0,
+        "rotation": 0.0,
+        "steps": {
+          "c": 0.0
+        }
+      },
+      "SD": {
+        "stamp": "f1863f9fb2572b9b499f3f21f499763b49f063410d11329ed988ae6436c79f8b",
+        "order": "D",
+        "selection": 0.0,
+        "rotation": 0.0,
+        "steps": {
+          "d": 0.0
+        }
+      }
+    },
+    "rows": [
+      {
+        "order": "A",
+        "step": "a",
+        "begin": 30,
+        "finish": 60,
+        "crew": {
+          "钳": [
+            "X"
+          ]
+        }
+      },
+      {
+        "order": "C",
+        "step": "c",
+        "begin": 30,
+        "finish": 60,
+        "crew": {
+          "钳": [
+            "Z"
+          ]
+        }
+      },
+      {
+        "order": "B",
+        "step": "b",
+        "begin": 60,
+        "finish": 90,
+        "crew": {
+          "焊": [
+            "Y"
+          ]
+        }
+      },
+      {
+        "order": "D",
+        "step": "d",
+        "begin": 60,
+        "finish": 90,
+        "crew": {
+          "钳": [
+            "Z"
+          ]
+        }
+      }
+    ],
+    "score": {
+      "selected": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "deferred": [],
+      "p1": 1,
+      "p2": 2,
+      "resume": 120,
+      "peak": 2,
+      "people": 3,
+      "person_minutes": 120,
+      "cost": 0
+    },
+    "checksum": "d9636b51501ca777a928e52fd3e536a0240a02d06a71fff2900287c1b39270f8"
+  },
+  "pinned": [
+    {
+      "order": "NC",
+      "step": "c",
+      "begin": 30,
+      "finish": 60,
+      "crew": {
+        "钳": [
+          "Z"
+        ]
+      }
+    }
+  ],
+  "exact": {
+    "variables": 77,
+    "constraints": 87,
+    "primary_seconds": 0.00936949998140335,
+    "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "primary": [
+      {
+        "order": "NC",
+        "step": "c",
+        "begin": 30,
+        "finish": 60,
+        "crew": {
+          "钳": [
+            "Z"
+          ]
+        }
+      },
+      {
+        "order": "ND",
+        "step": "d",
+        "begin": 60,
+        "finish": 90,
+        "crew": {
+          "钳": [
+            "Z"
+          ]
+        }
+      },
+      {
+        "order": "NA",
+        "step": "a",
+        "begin": 90,
+        "finish": 120,
+        "crew": {
+          "钳": [
+            "X"
+          ]
+        }
+      },
+      {
+        "order": "NB",
+        "step": "b",
+        "begin": 120,
+        "finish": 150,
+        "crew": {
+          "焊": [
+            "Y"
+          ]
+        }
+      }
+    ],
+    "status": "optimal",
+    "primary_gap": 0.0
+  },
+  "comparison": {
+    "winner": "cold",
+    "budget_per_run": 48,
+    "seconds_per_run": null,
+    "total_seconds": 0.005600000033155084,
+    "total_attempts": 96,
+    "tie": true,
+    "history_applied": true,
+    "policy": "必做全满足后，依次比较优先数、可延期数、复机时间、匹配罚分。平局用从头排。",
+    "runs": {
+      "cold": {
+        "status": "feasible",
+        "seed": 183,
+        "budget": 48,
+        "limit": null,
+        "population": 24,
+        "origin": "b77bc5829cf6944a673ce0bb85fd8227cae7bb218c393b03f20f86a8ffca4981",
+        "memory": {
+          "reason": "未提供记忆",
+          "hit": false,
+          "matched": 0,
+          "pinned": 0,
+          "restored_steps": 0,
+          "exact_reuse": false,
+          "used_for_search": false,
+          "winning_origin": "sgs"
+        },
+        "verified": true,
+        "optimality_proven": false,
+        "setup_seconds": 0.00026539992541074753,
+        "checks": 1,
+        "attempts": 48,
+        "crossovers": 24,
+        "milestones": {
+          "8": {
+            "seconds": 0.0008135999087244272,
+            "rank": [
+              -1,
+              -2,
+              180,
+              0
+            ]
+          },
+          "48": {
+            "seconds": 0.002273599966429174,
+            "rank": [
+              -1,
+              -2,
+              180,
+              0
+            ]
+          }
+        },
+        "improvements": [
+          {
+            "at": 1,
+            "seconds": 0.000534999999217689,
+            "source": "sgs",
+            "count": 4,
+            "rank": [
+              -1,
+              -2,
+              180,
+              0
+            ],
+            "people": 3
+          }
+        ],
+        "first_seconds": 0.000534999999217689,
+        "hours": "复核启用",
+        "score": {
+          "selected": [
+            "NA",
+            "NB",
+            "NC",
+            "ND"
+          ],
+          "deferred": [],
+          "p1": 1,
+          "p2": 2,
+          "resume": 180,
+          "peak": 1,
+          "people": 3,
+          "person_minutes": 120,
+          "cost": 0
+        },
+        "rows": [
+          {
+            "order": "NC",
+            "step": "c",
+            "begin": 30,
+            "finish": 60,
+            "crew": {
+              "钳": [
+                "Z"
+              ]
+            }
+          },
+          {
+            "order": "NA",
+            "step": "a",
+            "begin": 60,
+            "finish": 90,
+            "crew": {
+              "钳": [
+                "X"
+              ]
+            }
+          },
+          {
+            "order": "ND",
+            "step": "d",
+            "begin": 90,
+            "finish": 120,
+            "crew": {
+              "钳": [
+                "Z"
+              ]
+            }
+          },
+          {
+            "order": "NB",
+            "step": "b",
+            "begin": 120,
+            "finish": 150,
+            "crew": {
+              "焊": [
+                "Y"
+              ]
+            }
+          }
+        ],
+        "seconds": 0.002383099985308945
+      },
+      "warm": {
+        "status": "feasible",
+        "seed": 183,
+        "budget": 48,
+        "limit": null,
+        "population": 24,
+        "origin": "b77bc5829cf6944a673ce0bb85fd8227cae7bb218c393b03f20f86a8ffca4981",
+        "memory": {
+          "reason": "已按标准项目、版本、节点和当前可用人员筛选",
+          "hit": false,
+          "matched": 1,
+          "pinned": 1,
+          "restored_steps": 1,
+          "exact_reuse": false,
+          "used_for_search": true,
+          "winning_origin": "repair"
+        },
+        "verified": true,
+        "optimality_proven": false,
+        "setup_seconds": 0.00037329993210732937,
+        "checks": 1,
+        "attempts": 48,
+        "crossovers": 24,
+        "milestones": {
+          "8": {
+            "seconds": 0.0008249999955296516,
+            "rank": [
+              -1,
+              -2,
+              180,
+              0
+            ]
+          },
+          "48": {
+            "seconds": 0.0024898999836295843,
+            "rank": [
+              -1,
+              -2,
+              180,
+              0
+            ]
+          }
+        },
+        "improvements": [
+          {
+            "at": 1,
+            "seconds": 0.0005779999773949385,
+            "source": "repair",
+            "count": 4,
+            "rank": [
+              -1,
+              -2,
+              180,
+              0
+            ],
+            "people": 3
+          }
+        ],
+        "first_seconds": 0.0005779999773949385,
+        "hours": "复核启用",
+        "score": {
+          "selected": [
+            "NA",
+            "NB",
+            "NC",
+            "ND"
+          ],
+          "deferred": [],
+          "p1": 1,
+          "p2": 2,
+          "resume": 180,
+          "peak": 1,
+          "people": 3,
+          "person_minutes": 120,
+          "cost": 0
+        },
+        "rows": [
+          {
+            "order": "NC",
+            "step": "c",
+            "begin": 30,
+            "finish": 60,
+            "crew": {
+              "钳": [
+                "Z"
+              ]
+            }
+          },
+          {
+            "order": "NA",
+            "step": "a",
+            "begin": 60,
+            "finish": 90,
+            "crew": {
+              "钳": [
+                "X"
+              ]
+            }
+          },
+          {
+            "order": "ND",
+            "step": "d",
+            "begin": 90,
+            "finish": 120,
+            "crew": {
+              "钳": [
+                "Z"
+              ]
+            }
+          },
+          {
+            "order": "NB",
+            "step": "b",
+            "begin": 120,
+            "finish": 150,
+            "crew": {
+              "焊": [
+                "Y"
+              ]
+            }
+          }
+        ],
+        "seconds": 0.002618999918922782
+      }
+    }
+  },
+  "selected": {
+    "rows": [
+      {
+        "order": "NC",
+        "step": "c",
+        "begin": 30,
+        "finish": 60,
+        "crew": {
+          "钳": [
+            "Z"
+          ]
+        }
+      },
+      {
+        "order": "NA",
+        "step": "a",
+        "begin": 60,
+        "finish": 90,
+        "crew": {
+          "钳": [
+            "X"
+          ]
+        }
+      },
+      {
+        "order": "ND",
+        "step": "d",
+        "begin": 90,
+        "finish": 120,
+        "crew": {
+          "钳": [
+            "Z"
+          ]
+        }
+      },
+      {
+        "order": "NB",
+        "step": "b",
+        "begin": 120,
+        "finish": 150,
+        "crew": {
+          "焊": [
+            "Y"
+          ]
+        }
+      }
+    ],
+    "score": {
+      "selected": [
+        "NA",
+        "NB",
+        "NC",
+        "ND"
+      ],
+      "deferred": [],
+      "p1": 1,
+      "p2": 2,
+      "resume": 180,
+      "peak": 1,
+      "people": 3,
+      "person_minutes": 120,
+      "cost": 0
+    },
+    "status": "feasible"
+  }
+}

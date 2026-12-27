@@ -1,0 +1,611 @@
+{
+  "as_of": "2026-06-08",
+  "plans": {
+    "A16": {
+      "plan": "A16",
+      "unit": "酸轧A",
+      "type": "16H",
+      "category": "定修",
+      "date": "2026-06-15",
+      "start_minute": 480,
+      "window": 960,
+      "phase": "实单",
+      "actual_only": true,
+      "opening": "2026-06-03",
+      "released": [],
+      "errors": [],
+      "notes": [
+        "按已确认关系替代，承接须逐单明确"
+      ],
+      "covered_by": "A20",
+      "replacement": {
+        "criterion": "contains",
+        "confirmed_by": "测试管理组",
+        "next_short_date": "2026-07-15"
+      },
+      "disposition": {
+        "unresolved": [],
+        "decisions": [
+          {
+            "order": "A1",
+            "action": "move",
+            "from_plan": "A16",
+            "to_plan": "A20",
+            "confirmed_by": "点检甲",
+            "same_occurrence": false
+          }
+        ]
+      },
+      "orders": [
+        {
+          "id": "A1",
+          "standard": "S1",
+          "priority": "P0",
+          "kind": "其他",
+          "equipment": null,
+          "version": null
+        }
+      ],
+      "reference": {
+        "quarter": 2,
+        "expected_orders": null,
+        "expected_staff": null,
+        "seasonal_order_mean": null,
+        "seasonal_staff_mean": null,
+        "restoration_mean": null
+      },
+      "cycles": [],
+      "periodic_candidates": [],
+      "deferral_checks": [],
+      "usable": false,
+      "actual_count": 1,
+      "restoration_remaining": 0,
+      "basis": "待核实或不参与",
+      "demand_count": null
+    },
+    "A20": {
+      "plan": "A20",
+      "unit": "酸轧A",
+      "type": "20H",
+      "category": "定修",
+      "date": "2026-06-15",
+      "start_minute": 480,
+      "window": 1200,
+      "phase": "实单",
+      "actual_only": true,
+      "opening": "2026-06-03",
+      "released": [],
+      "errors": [],
+      "notes": [],
+      "incoming": [
+        {
+          "order": "A1",
+          "action": "move",
+          "from_plan": "A16",
+          "to_plan": "A20",
+          "confirmed_by": "点检甲",
+          "same_occurrence": false
+        }
+      ],
+      "orders": [
+        {
+          "id": "A1",
+          "standard": "S1",
+          "priority": "P0",
+          "kind": "其他",
+          "equipment": null,
+          "version": null
+        }
+      ],
+      "reference": {
+        "quarter": 2,
+        "expected_orders": null,
+        "expected_staff": null,
+        "seasonal_order_mean": null,
+        "seasonal_staff_mean": null,
+        "restoration_mean": null,
+        "interval_days": null
+      },
+      "gaps": {
+        "previous": null,
+        "following": null
+      },
+      "cycles": [],
+      "periodic_candidates": [],
+      "deferral_checks": [],
+      "usable": true,
+      "actual_count": 1,
+      "restoration_remaining": 0,
+      "basis": "实单",
+      "demand_count": 1
+    },
+    "B06": {
+      "plan": "B06",
+      "unit": "酸轧B",
+      "type": "16H",
+      "category": "定修",
+      "date": "2026-06-17",
+      "start_minute": 480,
+      "window": 960,
+      "phase": "撤销",
+      "actual_only": true,
+      "opening": "2026-06-05",
+      "released": [
+        [
+          "2026-06-17T08:00",
+          "2026-06-18T00:00"
+        ]
+      ],
+      "errors": [],
+      "notes": [
+        "已撤销，原单留痕，仅按明确的承接记录处理",
+        "存在未确认去向的原单，不自动迁移或标记完成"
+      ],
+      "disposition": {
+        "unresolved": [
+          "B3"
+        ],
+        "decisions": [
+          {
+            "order": "B1",
+            "action": "move",
+            "from_plan": "B06",
+            "to_plan": "B07",
+            "confirmed_by": "点检乙",
+            "same_occurrence": true
+          },
+          {
+            "order": "B2",
+            "action": "archive",
+            "from_plan": "B06",
+            "to_plan": null,
+            "confirmed_by": "点检乙"
+          }
+        ]
+      },
+      "orders": [
+        {
+          "id": "B1",
+          "standard": "S2",
+          "priority": "P2",
+          "kind": "周期",
+          "equipment": null,
+          "version": null
+        },
+        {
+          "id": "B2",
+          "standard": "S3",
+          "priority": "P1",
+          "kind": "其他",
+          "equipment": null,
+          "version": null
+        },
+        {
+          "id": "B3",
+          "standard": "S4",
+          "priority": "P2",
+          "kind": "恢复",
+          "equipment": null,
+          "version": null
+        }
+      ],
+      "reference": {
+        "quarter": 2,
+        "expected_orders": null,
+        "expected_staff": null,
+        "seasonal_order_mean": null,
+        "seasonal_staff_mean": null,
+        "restoration_mean": null
+      },
+      "cycles": [],
+      "periodic_candidates": [],
+      "deferral_checks": [],
+      "usable": false,
+      "actual_count": 3,
+      "restoration_remaining": 0,
+      "basis": "待核实或不参与",
+      "demand_count": null
+    },
+    "B07": {
+      "plan": "B07",
+      "unit": "酸轧B",
+      "type": "16H",
+      "category": "定修",
+      "date": "2026-07-03",
+      "start_minute": 480,
+      "window": 960,
+      "phase": "实单",
+      "actual_only": true,
+      "opening": "2026-06-23",
+      "released": [],
+      "errors": [],
+      "notes": [
+        "B1 暂缓后下次窗口未知，请点检员核对优先级"
+      ],
+      "incoming": [
+        {
+          "order": "B1",
+          "action": "move",
+          "from_plan": "B06",
+          "to_plan": "B07",
+          "confirmed_by": "点检乙",
+          "same_occurrence": true
+        }
+      ],
+      "orders": [
+        {
+          "id": "B1",
+          "standard": "S2",
+          "priority": "P2",
+          "kind": "周期",
+          "equipment": null,
+          "version": null
+        }
+      ],
+      "reference": {
+        "quarter": 3,
+        "expected_orders": null,
+        "expected_staff": null,
+        "seasonal_order_mean": null,
+        "seasonal_staff_mean": null,
+        "restoration_mean": null,
+        "interval_days": null
+      },
+      "gaps": {
+        "previous": null,
+        "following": null
+      },
+      "cycles": [
+        {
+          "standard": "S2",
+          "earliest": "2026-06-05",
+          "due": "2026-06-19",
+          "latest": "2026-07-18",
+          "actual": "B1"
+        }
+      ],
+      "periodic_candidates": [],
+      "deferral_checks": [
+        {
+          "order": "B1",
+          "latest": "2026-07-18",
+          "next_window": null,
+          "status": "下次窗口未知"
+        }
+      ],
+      "usable": true,
+      "actual_count": 1,
+      "restoration_remaining": 0,
+      "basis": "实单",
+      "demand_count": 1
+    }
+  },
+  "experience": {
+    "people": {},
+    "teams": {},
+    "profiles": {},
+    "orders": {
+      "A1": {
+        "plan": "A16",
+        "standard": "S1",
+        "workers": [],
+        "day_ends": [],
+        "project_end": null
+      },
+      "B1": {
+        "plan": "B06",
+        "standard": "S2",
+        "workers": [],
+        "day_ends": [],
+        "project_end": null
+      },
+      "B2": {
+        "plan": "B06",
+        "standard": "S3",
+        "workers": [],
+        "day_ends": [],
+        "project_end": null
+      },
+      "B3": {
+        "plan": "B06",
+        "standard": "S4",
+        "workers": [],
+        "day_ends": [],
+        "project_end": null
+      }
+    },
+    "plan_headcount": {}
+  },
+  "simulation": {
+    "A16": {
+      "plan": "A16",
+      "unit": "酸轧A",
+      "type": "16H",
+      "category": "定修",
+      "date": "2026-06-15",
+      "start_minute": 480,
+      "window": 960,
+      "phase": "实单",
+      "actual_only": true,
+      "opening": "2026-06-03",
+      "released": [],
+      "errors": [],
+      "notes": [
+        "按已确认关系替代，承接须逐单明确"
+      ],
+      "covered_by": "A20",
+      "replacement": {
+        "criterion": "contains",
+        "confirmed_by": "测试管理组",
+        "next_short_date": "2026-07-15"
+      },
+      "disposition": {
+        "unresolved": [],
+        "decisions": [
+          {
+            "order": "A1",
+            "action": "move",
+            "from_plan": "A16",
+            "to_plan": "A20",
+            "confirmed_by": "点检甲",
+            "same_occurrence": false
+          }
+        ]
+      },
+      "orders": [
+        {
+          "id": "A1",
+          "standard": "S1",
+          "priority": "P0",
+          "kind": "其他",
+          "equipment": null,
+          "version": null
+        }
+      ],
+      "reference": {
+        "quarter": 2,
+        "expected_orders": null,
+        "expected_staff": null,
+        "seasonal_order_mean": null,
+        "seasonal_staff_mean": null,
+        "restoration_mean": null
+      },
+      "cycles": [],
+      "periodic_candidates": [],
+      "deferral_checks": [],
+      "usable": false,
+      "actual_count": 1,
+      "restoration_remaining": 0,
+      "basis": "待核实或不参与",
+      "demand_count": null
+    },
+    "A20": {
+      "plan": "A20",
+      "unit": "酸轧A",
+      "type": "20H",
+      "category": "定修",
+      "date": "2026-06-15",
+      "start_minute": 480,
+      "window": 1200,
+      "phase": "实单",
+      "actual_only": true,
+      "opening": "2026-06-03",
+      "released": [],
+      "errors": [],
+      "notes": [],
+      "incoming": [
+        {
+          "order": "A1",
+          "action": "move",
+          "from_plan": "A16",
+          "to_plan": "A20",
+          "confirmed_by": "点检甲",
+          "same_occurrence": false
+        }
+      ],
+      "orders": [
+        {
+          "id": "A1",
+          "standard": "S1",
+          "priority": "P0",
+          "kind": "其他",
+          "equipment": null,
+          "version": null
+        }
+      ],
+      "reference": {
+        "quarter": 2,
+        "expected_orders": null,
+        "expected_staff": null,
+        "seasonal_order_mean": null,
+        "seasonal_staff_mean": null,
+        "restoration_mean": null,
+        "interval_days": null
+      },
+      "gaps": {
+        "previous": null,
+        "following": null
+      },
+      "cycles": [],
+      "periodic_candidates": [],
+      "deferral_checks": [],
+      "usable": true,
+      "actual_count": 1,
+      "restoration_remaining": 0,
+      "basis": "实单",
+      "demand_count": 1
+    },
+    "B06": {
+      "plan": "B06",
+      "unit": "酸轧B",
+      "type": "16H",
+      "category": "定修",
+      "date": "2026-06-17",
+      "start_minute": 480,
+      "window": 960,
+      "phase": "撤销",
+      "actual_only": true,
+      "opening": "2026-06-05",
+      "released": [
+        [
+          "2026-06-17T08:00",
+          "2026-06-18T00:00"
+        ]
+      ],
+      "errors": [],
+      "notes": [
+        "已撤销，原单留痕，仅按明确的承接记录处理",
+        "存在未确认去向的原单，不自动迁移或标记完成"
+      ],
+      "disposition": {
+        "unresolved": [
+          "B3"
+        ],
+        "decisions": [
+          {
+            "order": "B1",
+            "action": "move",
+            "from_plan": "B06",
+            "to_plan": "B07",
+            "confirmed_by": "点检乙",
+            "same_occurrence": true
+          },
+          {
+            "order": "B2",
+            "action": "archive",
+            "from_plan": "B06",
+            "to_plan": null,
+            "confirmed_by": "点检乙"
+          }
+        ]
+      },
+      "orders": [
+        {
+          "id": "B1",
+          "standard": "S2",
+          "priority": "P2",
+          "kind": "周期",
+          "equipment": null,
+          "version": null
+        },
+        {
+          "id": "B2",
+          "standard": "S3",
+          "priority": "P1",
+          "kind": "其他",
+          "equipment": null,
+          "version": null
+        },
+        {
+          "id": "B3",
+          "standard": "S4",
+          "priority": "P2",
+          "kind": "恢复",
+          "equipment": null,
+          "version": null
+        }
+      ],
+      "reference": {
+        "quarter": 2,
+        "expected_orders": null,
+        "expected_staff": null,
+        "seasonal_order_mean": null,
+        "seasonal_staff_mean": null,
+        "restoration_mean": null
+      },
+      "cycles": [],
+      "periodic_candidates": [],
+      "deferral_checks": [],
+      "usable": false,
+      "actual_count": 3,
+      "restoration_remaining": 0,
+      "basis": "待核实或不参与",
+      "demand_count": null
+    },
+    "B07": {
+      "plan": "B07",
+      "unit": "酸轧B",
+      "type": "16H",
+      "category": "定修",
+      "date": "2026-07-05",
+      "start_minute": 480,
+      "window": 960,
+      "phase": "实单",
+      "actual_only": true,
+      "opening": "2026-06-24",
+      "released": [
+        [
+          "2026-07-03T08:00",
+          "2026-07-04T00:00"
+        ]
+      ],
+      "errors": [],
+      "notes": [
+        "模拟窗口待协调",
+        "B1 暂缓后下次窗口未知，请点检员核对优先级"
+      ],
+      "incoming": [
+        {
+          "order": "B1",
+          "action": "move",
+          "from_plan": "B06",
+          "to_plan": "B07",
+          "confirmed_by": "点检乙",
+          "same_occurrence": true
+        }
+      ],
+      "orders": [
+        {
+          "id": "B1",
+          "standard": "S2",
+          "priority": "P2",
+          "kind": "周期",
+          "equipment": null,
+          "version": null
+        }
+      ],
+      "reference": {
+        "quarter": 3,
+        "expected_orders": null,
+        "expected_staff": null,
+        "seasonal_order_mean": null,
+        "seasonal_staff_mean": null,
+        "restoration_mean": null,
+        "interval_days": null
+      },
+      "gaps": {
+        "previous": null,
+        "following": null
+      },
+      "cycles": [
+        {
+          "standard": "S2",
+          "earliest": "2026-06-05",
+          "due": "2026-06-19",
+          "latest": "2026-07-18",
+          "actual": "B1"
+        }
+      ],
+      "periodic_candidates": [],
+      "deferral_checks": [
+        {
+          "order": "B1",
+          "latest": "2026-07-18",
+          "next_window": null,
+          "status": "下次窗口未知"
+        }
+      ],
+      "usable": true,
+      "actual_count": 1,
+      "restoration_remaining": 0,
+      "basis": "实单",
+      "demand_count": 1
+    }
+  },
+  "source": {
+    "file": "forecast_routes.json",
+    "sha256": "ba861a404c9109191a680b1751bdfca82a92fc320575e37513c0483922d8c5ba",
+    "mode": "forecast",
+    "write_back": false
+  }
+}

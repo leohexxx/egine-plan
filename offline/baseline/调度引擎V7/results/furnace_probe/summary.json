@@ -1,0 +1,428 @@
+{
+  "ok": true,
+  "errors": [],
+  "cases": {
+    "16": {
+      "hours": 16,
+      "input": "16h.input.json.gz",
+      "plans": 1,
+      "orders": 500,
+      "steps": 2500,
+      "workers": 700,
+      "prior_events": 230,
+      "required": 239,
+      "priorities": {
+        "P2": 120,
+        "P0": 225,
+        "P1": 155
+      },
+      "dependencies": 80,
+      "grade3_demand": 2520,
+      "multitrade": 228,
+      "original": {
+        "status": "unknown",
+        "verified": false,
+        "solution": "16h.result.json.gz",
+        "seconds": 3.88669,
+        "first_seconds": null,
+        "first_selected": null,
+        "first_attempt": null,
+        "attempts": 4,
+        "accepted": 0,
+        "selected": null,
+        "assigned": null,
+        "resume_minute": null,
+        "night_minutes": null,
+        "required": 239,
+        "best_strategy": null,
+        "trials": [
+          {
+            "strategy": "original",
+            "status": "unknown",
+            "seconds": 0.453574
+          },
+          {
+            "strategy": "grade_first",
+            "status": "unknown",
+            "seconds": 0.917929
+          },
+          {
+            "strategy": "scarcity_first",
+            "status": "unknown",
+            "seconds": 0.380706
+          },
+          {
+            "strategy": "labor_first",
+            "status": "unknown",
+            "seconds": 1.998156
+          }
+        ]
+      },
+      "release": {
+        "status": "feasible",
+        "verified": true,
+        "solution": "16h.release.result.json.gz",
+        "seconds": 201.311091,
+        "first_seconds": 48.021553,
+        "first_selected": 490,
+        "first_attempt": 1,
+        "attempts": 4,
+        "accepted": 4,
+        "selected": 491,
+        "assigned": 581,
+        "resume_minute": 1320,
+        "night_minutes": 0,
+        "required": 239,
+        "best_strategy": "labor_first",
+        "trials": [
+          {
+            "strategy": "original",
+            "status": "feasible",
+            "seconds": 47.990593,
+            "rank": [
+              -155,
+              -110,
+              840,
+              287750
+            ]
+          },
+          {
+            "strategy": "grade_first",
+            "status": "feasible",
+            "seconds": 50.246866,
+            "rank": [
+              -155,
+              -111,
+              840,
+              292680
+            ]
+          },
+          {
+            "strategy": "scarcity_first",
+            "status": "feasible",
+            "seconds": 51.921283,
+            "rank": [
+              -155,
+              -110,
+              840,
+              292690
+            ]
+          },
+          {
+            "strategy": "labor_first",
+            "status": "feasible",
+            "seconds": 50.989402,
+            "rank": [
+              -155,
+              -111,
+              840,
+              290415
+            ]
+          }
+        ],
+        "first_solution": "16h.release.first.json.gz",
+        "original_status": "feasible",
+        "deferred": [
+          "高炉-102",
+          "高炉-130",
+          "高炉-19",
+          "高炉-213",
+          "高炉-233",
+          "高炉-267",
+          "高炉-335",
+          "高炉-352",
+          "高炉-459"
+        ],
+        "by_priority": {
+          "P2": 111,
+          "P0": 225,
+          "P1": 155
+        },
+        "by_plan": {
+          "BF01": 491
+        },
+        "resume": {
+          "BF01": 1320
+        },
+        "crossed_units": 0,
+        "crossed_plants": 0,
+        "example_worker": null,
+        "example_plans": [],
+        "borrowed": 95,
+        "work_minutes": 117420,
+        "history_matched_minutes": 39030,
+        "prior_minutes": 13800,
+        "briefing_groups": 6,
+        "briefing_minutes": 19830,
+        "transfer_minutes": 24450,
+        "transfer_counts": {
+          "plant": 78,
+          "unit": 68,
+          "equipment": 1174,
+          "handover": 4
+        },
+        "transfer_by_tier": {
+          "plant": 4680,
+          "unit": 2040,
+          "equipment": 17610,
+          "handover": 120
+        },
+        "overtime_minutes": 55095,
+        "splits": 3,
+        "replacements": 66,
+        "peak_round": 600,
+        "peak_24": 600,
+        "peak_occupied": 457,
+        "simultaneous_working_units": 1,
+        "construction_peaks": {
+          "钳工": 249,
+          "焊工": 71,
+          "电工": 64
+        },
+        "groups": {
+          "检修一部-甲区作业班": 510,
+          "检修二部-乙区作业班": 780,
+          "检修三部-乙区作业班": 780,
+          "检修三部-甲区作业班": 510,
+          "检修一部-乙区作业班": 780,
+          "检修二部-甲区作业班": 510
+        }
+      },
+      "first_block": {
+        "order": "高炉-85",
+        "step": "试验",
+        "earliest": 1170,
+        "briefing": 510,
+        "groups": {
+          "检修三部-甲区作业班": 510,
+          "检修一部-甲区作业班": 510,
+          "检修一部-乙区作业班": 510,
+          "检修二部-甲区作业班": 510,
+          "检修二部-乙区作业班": 510,
+          "检修三部-乙区作业班": 510
+        },
+        "bounds": {
+          "电工": {
+            "in_roster": 300,
+            "can_brief_at_most": 144,
+            "last_finish": 1170,
+            "can_work_after_ready_at_most": 0
+          }
+        }
+      }
+    },
+    "20": {
+      "hours": 20,
+      "input": "20h.input.json.gz",
+      "plans": 1,
+      "orders": 500,
+      "steps": 2500,
+      "workers": 700,
+      "prior_events": 230,
+      "required": 239,
+      "priorities": {
+        "P2": 120,
+        "P0": 225,
+        "P1": 155
+      },
+      "dependencies": 80,
+      "grade3_demand": 2520,
+      "multitrade": 228,
+      "original": {
+        "status": "unknown",
+        "verified": false,
+        "solution": "20h.result.json.gz",
+        "seconds": 4.081398,
+        "first_seconds": null,
+        "first_selected": null,
+        "first_attempt": null,
+        "attempts": 4,
+        "accepted": 0,
+        "selected": null,
+        "assigned": null,
+        "resume_minute": null,
+        "night_minutes": null,
+        "required": 239,
+        "best_strategy": null,
+        "trials": [
+          {
+            "strategy": "original",
+            "status": "unknown",
+            "seconds": 0.522105
+          },
+          {
+            "strategy": "grade_first",
+            "status": "unknown",
+            "seconds": 0.919873
+          },
+          {
+            "strategy": "scarcity_first",
+            "status": "unknown",
+            "seconds": 0.411222
+          },
+          {
+            "strategy": "labor_first",
+            "status": "unknown",
+            "seconds": 2.084343
+          }
+        ]
+      },
+      "release": {
+        "status": "feasible",
+        "verified": true,
+        "solution": "20h.release.result.json.gz",
+        "seconds": 208.217969,
+        "first_seconds": 48.65242,
+        "first_selected": 490,
+        "first_attempt": 1,
+        "attempts": 4,
+        "accepted": 4,
+        "selected": 491,
+        "assigned": 581,
+        "resume_minute": 1320,
+        "night_minutes": 0,
+        "required": 239,
+        "best_strategy": "labor_first",
+        "trials": [
+          {
+            "strategy": "original",
+            "status": "feasible",
+            "seconds": 48.614378,
+            "rank": [
+              -155,
+              -110,
+              840,
+              287750
+            ]
+          },
+          {
+            "strategy": "grade_first",
+            "status": "feasible",
+            "seconds": 53.13394,
+            "rank": [
+              -155,
+              -111,
+              840,
+              292680
+            ]
+          },
+          {
+            "strategy": "scarcity_first",
+            "status": "feasible",
+            "seconds": 54.100122,
+            "rank": [
+              -155,
+              -110,
+              840,
+              292690
+            ]
+          },
+          {
+            "strategy": "labor_first",
+            "status": "feasible",
+            "seconds": 52.186135,
+            "rank": [
+              -155,
+              -111,
+              840,
+              290415
+            ]
+          }
+        ],
+        "first_solution": "20h.release.first.json.gz",
+        "original_status": "feasible",
+        "deferred": [
+          "高炉-102",
+          "高炉-130",
+          "高炉-19",
+          "高炉-213",
+          "高炉-233",
+          "高炉-267",
+          "高炉-335",
+          "高炉-352",
+          "高炉-459"
+        ],
+        "by_priority": {
+          "P2": 111,
+          "P0": 225,
+          "P1": 155
+        },
+        "by_plan": {
+          "BF01": 491
+        },
+        "resume": {
+          "BF01": 1320
+        },
+        "crossed_units": 0,
+        "crossed_plants": 0,
+        "example_worker": null,
+        "example_plans": [],
+        "borrowed": 95,
+        "work_minutes": 117420,
+        "history_matched_minutes": 39030,
+        "prior_minutes": 13800,
+        "briefing_groups": 6,
+        "briefing_minutes": 19830,
+        "transfer_minutes": 24450,
+        "transfer_counts": {
+          "plant": 78,
+          "unit": 68,
+          "equipment": 1174,
+          "handover": 4
+        },
+        "transfer_by_tier": {
+          "plant": 4680,
+          "unit": 2040,
+          "equipment": 17610,
+          "handover": 120
+        },
+        "overtime_minutes": 55095,
+        "splits": 3,
+        "replacements": 66,
+        "peak_round": 600,
+        "peak_24": 600,
+        "peak_occupied": 457,
+        "simultaneous_working_units": 1,
+        "construction_peaks": {
+          "钳工": 249,
+          "焊工": 71,
+          "电工": 64
+        },
+        "groups": {
+          "检修一部-甲区作业班": 510,
+          "检修二部-乙区作业班": 780,
+          "检修三部-乙区作业班": 780,
+          "检修三部-甲区作业班": 510,
+          "检修一部-乙区作业班": 780,
+          "检修二部-甲区作业班": 510
+        }
+      },
+      "first_block": {
+        "order": "高炉-85",
+        "step": "试验",
+        "earliest": 1170,
+        "briefing": 510,
+        "groups": {
+          "检修三部-甲区作业班": 510,
+          "检修一部-甲区作业班": 510,
+          "检修一部-乙区作业班": 510,
+          "检修二部-甲区作业班": 510,
+          "检修二部-乙区作业班": 510,
+          "检修三部-乙区作业班": 510
+        },
+        "bounds": {
+          "电工": {
+            "in_roster": 300,
+            "can_brief_at_most": 144,
+            "last_finish": 1170,
+            "can_work_after_ready_at_most": 0
+          }
+        }
+      }
+    }
+  },
+  "seed": 20261226,
+  "optimality_proven": false,
+  "original_all_feasible": false,
+  "release_all_feasible": true
+}

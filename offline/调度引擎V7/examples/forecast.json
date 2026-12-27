@@ -1,0 +1,69 @@
+{
+  "as_of": "2026-06-08",
+  "calendar": {"weekdays": [1, 2, 3, 4, 5], "holidays": ["2026-06-16"], "makeup": ["2026-06-13"]},
+  "near_days": 3,
+  "boundary_inclusive": false,
+  "plans": [
+    {
+      "plan": "A06", "unit": "酸轧A", "type": "A16", "category": "定修",
+      "type_cycle_months": 1,
+      "date": "2026-06-25", "start_minute": 480, "window": 960,
+      "scale": {"orders": 4, "staff": 8},
+      "interval_reference": [28, 35],
+      "limits": {"earliest": "2026-06-15", "latest": "2026-06-28"},
+      "orders": [
+        {"id": "O01", "standard": "S01", "priority": "P2", "version": "v2", "next_window": "2026-07-20"},
+        {"id": "O02", "standard": "R01", "priority": "P0"}
+      ],
+      "proposal": {"date": "2026-06-18"}
+    },
+    {
+      "plan": "B06", "unit": "酸轧B", "type": "B20", "category": "定修",
+      "date": "2026-06-18", "start_minute": 480, "window": 1200,
+      "orders": [{"id": "O03", "standard": "S03", "priority": "P1"}],
+      "changes": [{"effective": "2026-06-08", "date": "2026-07-18"}]
+    },
+    {
+      "plan": "A12", "unit": "酸轧A", "type": "A年", "category": "年修",
+      "date": "2026-12-31", "start_minute": 480, "window": 10080,
+      "scale": {"orders": 120, "staff": 150}
+    },
+    {
+      "plan": "D01", "unit": "酸轧A", "type": "日常", "category": "日修",
+      "date": "2026-06-09", "start_minute": 480, "window": 120,
+      "finalized_at": "2026-06-03",
+      "orders": [{"id": "O04", "standard": "D04", "priority": "P1"}]
+    }
+  ],
+  "standards": [
+    {"id": "S01", "equipment": "1号减速机", "unit": "酸轧A", "category": "定修", "kind": "周期", "cycle_days": 30, "last_done": "2026-05-02"},
+    {"id": "S02", "equipment": "2号减速机", "unit": "酸轧A", "category": "定修", "kind": "周期", "cycle_days": 30, "last_done": "2026-05-28"},
+    {"id": "R01", "equipment": "辊道", "unit": "酸轧A", "category": "定修", "kind": "恢复"},
+    {"id": "S03", "equipment": "出口辊", "unit": "酸轧B", "category": "定修", "kind": "其他"},
+    {"id": "Y01", "equipment": "主传动", "unit": "酸轧A", "category": "年修", "kind": "周期", "cycle_months": 12, "last_done": "2025-12-31"},
+    {"id": "D04", "equipment": "油站", "unit": "酸轧A", "category": "日修", "kind": "其他"}
+  ],
+  "history": [
+    {"plan": "A04", "unit": "酸轧A", "type": "A16", "category": "定修", "date": "2026-04-15", "orders": 5, "restoration": 1},
+    {"plan": "A05", "unit": "酸轧A", "type": "A16", "category": "定修", "date": "2026-05-15", "orders": 6, "restoration": 3},
+    {"plan": "B05", "unit": "酸轧B", "type": "B20", "category": "定修", "date": "2026-05-17", "orders": 12, "restoration": 9}
+  ],
+  "workers": [
+    {"id": "W01", "team": "甲", "phone": "sample-001"},
+    {"id": "W02", "team": "甲"},
+    {"id": "W03", "team": "乙"}
+  ],
+  "scan_orders": [
+    {"id": "R05", "plan": "A05", "standard": "R01"},
+    {"id": "O05", "plan": "A05", "standard": "S02"}
+  ],
+  "scans": [
+    {"date": "2026-05-15", "event": "start", "order": "R05", "phone": "sample-001"},
+    {"date": "2026-05-15", "event": "start", "order": "R05", "worker": "W02"},
+    {"date": "2026-05-15", "event": "start", "order": "R05", "worker": "W03"},
+    {"date": "2026-05-15", "event": "start", "order": "O05", "worker": "W01"},
+    {"date": "2026-05-15", "event": "day_end", "order": "R05", "worker": "W01"},
+    {"date": "2026-05-16", "event": "start", "order": "R05", "worker": "W01"},
+    {"date": "2026-05-16", "event": "project_end", "order": "R05", "worker": "W01"}
+  ]
+}

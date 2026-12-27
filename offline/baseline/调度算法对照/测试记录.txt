@@ -1,0 +1,44 @@
+test_both_solvers_recombine_different_orders_and_rebuild_briefing (test_joint_exact.JointExactTests.test_both_solvers_recombine_different_orders_and_rebuild_briefing) ... ok
+test_missing_p1_can_enter_and_be_rechecked (test_joint_exact.JointExactTests.test_missing_p1_can_enter_and_be_rechecked) ... ok
+test_no_execution_replan_or_late_emission (test_joint_exact.JointExactTests.test_no_execution_replan_or_late_emission) ... ok
+test_original_score_failure_cuts_combination_and_resolves (test_joint_exact.JointExactTests.test_original_score_failure_cuts_combination_and_resolves) ... ok
+test_replay_v7_and_immutable_strict_improvements (test_joint_exact.JointExactTests.test_replay_v7_and_immutable_strict_improvements) ... ok
+test_screen_predecessor_briefing_and_worker (test_joint_exact.JointExactTests.test_screen_predecessor_briefing_and_worker) ... ok
+test_corrupt_result_cannot_pass (test_joint_search.Guards.test_corrupt_result_cannot_pass) ... ok
+test_deadline_before_and_during_decode (test_joint_search.Guards.test_deadline_before_and_during_decode) ... ok
+test_execution_and_locked_data_never_published (test_joint_search.Guards.test_execution_and_locked_data_never_published) ... ok
+test_invalid_method_or_unbounded_deadline (test_joint_search.Guards.test_invalid_method_or_unbounded_deadline) ... ok
+test_reject_late_validation (test_joint_search.Guards.test_reject_late_validation) ... ok
+test_fixed_seed_repeats_at_equal_decode_count (test_joint_search.SearchTests.test_fixed_seed_repeats_at_equal_decode_count) ... ok
+test_methods_actually_search_and_only_publish_strict_improvements (test_joint_search.SearchTests.test_methods_actually_search_and_only_publish_strict_improvements) ... ok
+test_priority_queue_operators_keep_every_plan_intact (test_joint_search.SearchTests.test_priority_queue_operators_keep_every_plan_intact) ... ok
+test_trial_tiebreak_does_not_change_real_weight_score (test_joint_search.SearchTests.test_trial_tiebreak_does_not_change_real_weight_score) ... ok
+test_every_method_starts_with_same_two_seeds_and_recovers (test_joint_search.SeedTests.test_every_method_starts_with_same_two_seeds_and_recovers) ... ok
+test_fixed_seed_order_independent_clones_and_failure_counts (test_joint_search.SeedTests.test_fixed_seed_order_independent_clones_and_failure_counts) ... ok
+test_public_t02_one_seed_revalidated (test_joint_search.SeedTests.test_public_t02_one_seed_revalidated) ... ok
+test_terminal_order_pressure_respects_restart (test_joint_search.SeedTests.test_terminal_order_pressure_respects_restart) ... ok
+test_evidence (test_replay.EvidenceTests.test_evidence) ... ok
+test_input_and_budget_preserved (test_replay.EvidenceTests.test_input_and_budget_preserved) ... ok
+test_missing_source_rejected (test_replay.EvidenceTests.test_missing_source_rejected) ... ok
+test_missing_work_even_if_digest_is_recomputed (test_replay.EvidenceTests.test_missing_work_even_if_digest_is_recomputed) ... ok
+test_no_witness_is_not_a_winner (test_replay.EvidenceTests.test_no_witness_is_not_a_winner) ... ok
+test_over_budget_rejected (test_replay.EvidenceTests.test_over_budget_rejected) ... ok
+test_p1_before_p2_and_ties (test_replay.EvidenceTests.test_p1_before_p2_and_ties) ... ok
+test_pairing (test_replay.EvidenceTests.test_pairing) ... ok
+test_score_not_trusted (test_replay.EvidenceTests.test_score_not_trusted) ... ok
+test_all_39_enumerated_cases_match_for_both_engines (test_short_exact.ShortExactTests.test_all_39_enumerated_cases_match_for_both_engines) ... ok
+test_forced_pool_calls_real_backend_and_never_claims_cost_proof (test_short_exact.ShortExactTests.test_forced_pool_calls_real_backend_and_never_claims_cost_proof) ... ok
+test_partial_repair_equals_enumeration_with_complement_fixed (test_short_exact.ShortExactTests.test_partial_repair_equals_enumeration_with_complement_fixed) ... ok
+test_reject_invalid_baseline_and_expired_deadline (test_short_exact.ShortExactTests.test_reject_invalid_baseline_and_expired_deadline) ... ok
+test_shift_review_blocks_relaxed_optimum (test_short_exact.ShortExactTests.test_shift_review_blocks_relaxed_optimum) ... ok
+test_short_cap_and_night_forbidden (test_short_exact.ShortExactTests.test_short_cap_and_night_forbidden) ... ok
+test_t01_compare_backends_and_bounds (test_short_exact.ShortExactTests.test_t01_compare_backends_and_bounds) ... ok
+test_unselected_fixed_order_never_enters (test_short_exact.ShortExactTests.test_unselected_fixed_order_never_enters) ... ok
+test_overdue_cannot_submit (test_short_search.SearchTests.test_overdue_cannot_submit) ... ok
+test_restarts_preserve_matching_genes_and_rows (test_short_search.SearchTests.test_restarts_preserve_matching_genes_and_rows) ... ok
+test_short_methods_submit_valid_monotone_candidates (test_short_search.SearchTests.test_short_methods_submit_valid_monotone_candidates) ... ok
+
+----------------------------------------------------------------------
+Ran 39 tests in 7.732s
+
+OK

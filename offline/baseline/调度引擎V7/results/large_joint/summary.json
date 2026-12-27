@@ -1,0 +1,95 @@
+{
+  "status": "passed",
+  "processes": 1,
+  "cases": [
+    {
+      "status": "feasible",
+      "verified": true,
+      "optimality_proven": false,
+      "orders": 500,
+      "workers": 1000,
+      "steps": 2500,
+      "plans": 4,
+      "dispatch_calls": 140,
+      "conflict_pairs": 40,
+      "elapsed_seconds": 1.29,
+      "independent_seconds": 0.6106,
+      "conflict_seconds": 0.5721,
+      "audit_seconds": 0.1049,
+      "crew_count": 100,
+      "assigned_workers": 950,
+      "history_events": 100,
+      "output_rows": 2690,
+      "briefings": 100,
+      "briefing_minutes": 13200,
+      "splits": 90,
+      "replacements": 100,
+      "transfer_minutes": 19050,
+      "transfer_by_tier": {
+        "unit": 1950,
+        "equipment": 11400,
+        "plant": 2700,
+        "handover": 3000
+      },
+      "overtime_minutes": 3000,
+      "night_minutes": 9000,
+      "peak_work": 330,
+      "peak_24": 330,
+      "negative_checks": {
+        "over_limit": [
+          "G003-2-W1 MAX_WORK 至 930 本轮 330 分钟超过 329"
+        ],
+        "missing_briefing": [
+          "缺少班组交底"
+        ]
+      },
+      "input": "input_500.json",
+      "solution": "solution_500.json"
+    },
+    {
+      "status": "feasible",
+      "verified": true,
+      "optimality_proven": false,
+      "orders": 1000,
+      "workers": 2000,
+      "steps": 5000,
+      "plans": 4,
+      "dispatch_calls": 280,
+      "conflict_pairs": 80,
+      "elapsed_seconds": 2.7322,
+      "independent_seconds": 1.2903,
+      "conflict_seconds": 1.2097,
+      "audit_seconds": 0.2248,
+      "crew_count": 200,
+      "assigned_workers": 1900,
+      "history_events": 200,
+      "output_rows": 5380,
+      "briefings": 200,
+      "briefing_minutes": 26400,
+      "splits": 180,
+      "replacements": 200,
+      "transfer_minutes": 38100,
+      "transfer_by_tier": {
+        "unit": 3900,
+        "equipment": 22800,
+        "plant": 5400,
+        "handover": 6000
+      },
+      "overtime_minutes": 6000,
+      "night_minutes": 18000,
+      "peak_work": 330,
+      "peak_24": 330,
+      "negative_checks": {
+        "over_limit": [
+          "G003-2-W1 MAX_WORK 至 930 本轮 330 分钟超过 329"
+        ],
+        "missing_briefing": [
+          "缺少班组交底"
+        ]
+      },
+      "input": "input_1000.json",
+      "solution": "solution_1000.json"
+    }
+  ],
+  "scope": "四机组、成对责任班组，先独立排、冲突组联排再全局复核。结构化合成试验，不证明最优性。"
+}

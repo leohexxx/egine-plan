@@ -1,0 +1,6 @@
+!*.xlsx
+!*.json
+.venv/
+__pycache__/
+*.pyc
+outputs/

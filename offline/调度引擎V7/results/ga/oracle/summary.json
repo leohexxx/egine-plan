@@ -1,0 +1,1173 @@
+{
+  "pairs": 39,
+  "feasible": 33,
+  "infeasible": 6,
+  "legal_schedules": 50431,
+  "exact_agreement": 39,
+  "rejected_old_worker": 15,
+  "rejected_old_step": 12,
+  "with_retained_seed_rows": 39,
+  "hard_violations": 0,
+  "better_than_enumeration": 0,
+  "runs": {
+    "cold": {
+      "verified": 33,
+      "optimal_hits": 29,
+      "priority_hits": 30,
+      "unknown": 0,
+      "nonoptimal": 4
+    },
+    "warm": {
+      "verified": 33,
+      "optimal_hits": 29,
+      "priority_hits": 30,
+      "unknown": 0,
+      "nonoptimal": 4
+    },
+    "best": {
+      "verified": 33,
+      "optimal_hits": 29,
+      "priority_hits": 30,
+      "unknown": 0,
+      "nonoptimal": 4
+    }
+  },
+  "budget_per_branch": 48,
+  "seeds": [
+    71,
+    122,
+    183
+  ],
+  "cases": [
+    {
+      "case": "离开人员库",
+      "seed": 71,
+      "legal": 291,
+      "optimum": [
+        -1,
+        -2,
+        150,
+        6
+      ],
+      "cold": [
+        -1,
+        -2,
+        150,
+        6
+      ],
+      "warm": [
+        -1,
+        -2,
+        150,
+        6
+      ],
+      "best": [
+        -1,
+        -2,
+        150,
+        6
+      ],
+      "winner": "cold",
+      "pinned": 2
+    },
+    {
+      "case": "离开人员库",
+      "seed": 122,
+      "legal": 206,
+      "optimum": [
+        -1,
+        -2,
+        90,
+        10
+      ],
+      "cold": [
+        -1,
+        -2,
+        90,
+        10
+      ],
+      "warm": [
+        -1,
+        -2,
+        90,
+        10
+      ],
+      "best": [
+        -1,
+        -2,
+        90,
+        10
+      ],
+      "winner": "cold",
+      "pinned": 2
+    },
+    {
+      "case": "离开人员库",
+      "seed": 183,
+      "legal": 438,
+      "optimum": [
+        -1,
+        -2,
+        120,
+        6
+      ],
+      "cold": [
+        -1,
+        -2,
+        120,
+        6
+      ],
+      "warm": [
+        -1,
+        -2,
+        120,
+        6
+      ],
+      "best": [
+        -1,
+        -2,
+        120,
+        6
+      ],
+      "winner": "cold",
+      "pinned": 2
+    },
+    {
+      "case": "请假覆盖旧班段",
+      "seed": 71,
+      "legal": 723,
+      "optimum": [
+        -1,
+        -2,
+        150,
+        6
+      ],
+      "cold": [
+        -1,
+        -2,
+        150,
+        6
+      ],
+      "warm": [
+        -1,
+        -2,
+        150,
+        6
+      ],
+      "best": [
+        -1,
+        -2,
+        150,
+        6
+      ],
+      "winner": "cold",
+      "pinned": 2
+    },
+    {
+      "case": "请假覆盖旧班段",
+      "seed": 122,
+      "legal": 745,
+      "optimum": [
+        -1,
+        -2,
+        90,
+        10
+      ],
+      "cold": [
+        -1,
+        -2,
+        90,
+        10
+      ],
+      "warm": [
+        -1,
+        -2,
+        90,
+        10
+      ],
+      "best": [
+        -1,
+        -2,
+        90,
+        10
+      ],
+      "winner": "cold",
+      "pinned": 2
+    },
+    {
+      "case": "请假覆盖旧班段",
+      "seed": 183,
+      "legal": 1295,
+      "optimum": [
+        -1,
+        -2,
+        120,
+        6
+      ],
+      "cold": [
+        -1,
+        -2,
+        120,
+        6
+      ],
+      "warm": [
+        -1,
+        -2,
+        120,
+        6
+      ],
+      "best": [
+        -1,
+        -2,
+        120,
+        6
+      ],
+      "winner": "cold",
+      "pinned": 2
+    },
+    {
+      "case": "资格提前失效",
+      "seed": 71,
+      "legal": 444,
+      "optimum": [
+        -1,
+        -2,
+        150,
+        6
+      ],
+      "cold": [
+        -1,
+        -2,
+        150,
+        6
+      ],
+      "warm": [
+        -1,
+        -2,
+        150,
+        6
+      ],
+      "best": [
+        -1,
+        -2,
+        150,
+        6
+      ],
+      "winner": "cold",
+      "pinned": 2
+    },
+    {
+      "case": "资格提前失效",
+      "seed": 122,
+      "legal": 708,
+      "optimum": [
+        -1,
+        -2,
+        60,
+        12
+      ],
+      "cold": [
+        -1,
+        -2,
+        60,
+        12
+      ],
+      "warm": [
+        -1,
+        -2,
+        60,
+        12
+      ],
+      "best": [
+        -1,
+        -2,
+        60,
+        12
+      ],
+      "winner": "cold",
+      "pinned": 2
+    },
+    {
+      "case": "资格提前失效",
+      "seed": 183,
+      "legal": 744,
+      "optimum": [
+        -1,
+        -2,
+        120,
+        6
+      ],
+      "cold": [
+        -1,
+        -2,
+        120,
+        6
+      ],
+      "warm": [
+        -1,
+        -2,
+        120,
+        6
+      ],
+      "best": [
+        -1,
+        -2,
+        120,
+        6
+      ],
+      "winner": "cold",
+      "pinned": 2
+    },
+    {
+      "case": "技能等级下降",
+      "seed": 71,
+      "legal": 926,
+      "optimum": [
+        -1,
+        -2,
+        150,
+        6
+      ],
+      "cold": [
+        -1,
+        -2,
+        150,
+        6
+      ],
+      "warm": [
+        -1,
+        -2,
+        150,
+        6
+      ],
+      "best": [
+        -1,
+        -2,
+        150,
+        6
+      ],
+      "winner": "cold",
+      "pinned": 2
+    },
+    {
+      "case": "技能等级下降",
+      "seed": 122,
+      "legal": 1036,
+      "optimum": [
+        -1,
+        -2,
+        60,
+        12
+      ],
+      "cold": [
+        -1,
+        -2,
+        60,
+        12
+      ],
+      "warm": [
+        -1,
+        -2,
+        60,
+        12
+      ],
+      "best": [
+        -1,
+        -2,
+        60,
+        12
+      ],
+      "winner": "cold",
+      "pinned": 2
+    },
+    {
+      "case": "技能等级下降",
+      "seed": 183,
+      "legal": 1592,
+      "optimum": [
+        -1,
+        -2,
+        120,
+        6
+      ],
+      "cold": [
+        -1,
+        -2,
+        120,
+        6
+      ],
+      "warm": [
+        -1,
+        -2,
+        120,
+        6
+      ],
+      "best": [
+        -1,
+        -2,
+        120,
+        6
+      ],
+      "winner": "cold",
+      "pinned": 2
+    },
+    {
+      "case": "转为专门保驾",
+      "seed": 71,
+      "legal": 291,
+      "optimum": [
+        -1,
+        -2,
+        150,
+        6
+      ],
+      "cold": [
+        -1,
+        -2,
+        150,
+        6
+      ],
+      "warm": [
+        -1,
+        -2,
+        150,
+        6
+      ],
+      "best": [
+        -1,
+        -2,
+        150,
+        6
+      ],
+      "winner": "cold",
+      "pinned": 2
+    },
+    {
+      "case": "转为专门保驾",
+      "seed": 122,
+      "legal": 206,
+      "optimum": [
+        -1,
+        -2,
+        90,
+        10
+      ],
+      "cold": [
+        -1,
+        -2,
+        90,
+        10
+      ],
+      "warm": [
+        -1,
+        -2,
+        90,
+        10
+      ],
+      "best": [
+        -1,
+        -2,
+        90,
+        10
+      ],
+      "winner": "cold",
+      "pinned": 2
+    },
+    {
+      "case": "转为专门保驾",
+      "seed": 183,
+      "legal": 438,
+      "optimum": [
+        -1,
+        -2,
+        120,
+        6
+      ],
+      "cold": [
+        -1,
+        -2,
+        120,
+        6
+      ],
+      "warm": [
+        -1,
+        -2,
+        120,
+        6
+      ],
+      "best": [
+        -1,
+        -2,
+        120,
+        6
+      ],
+      "winner": "cold",
+      "pinned": 2
+    },
+    {
+      "case": "工序换版并延长",
+      "seed": 71,
+      "legal": 1245,
+      "optimum": [
+        -1,
+        -2,
+        180,
+        0
+      ],
+      "cold": [
+        -1,
+        -2,
+        180,
+        0
+      ],
+      "warm": [
+        -1,
+        -2,
+        180,
+        0
+      ],
+      "best": [
+        -1,
+        -2,
+        180,
+        0
+      ],
+      "winner": "cold",
+      "pinned": 2
+    },
+    {
+      "case": "工序换版并延长",
+      "seed": 122,
+      "legal": 1563,
+      "optimum": [
+        -1,
+        -2,
+        90,
+        4
+      ],
+      "cold": [
+        -1,
+        -2,
+        90,
+        4
+      ],
+      "warm": [
+        -1,
+        -2,
+        90,
+        4
+      ],
+      "best": [
+        -1,
+        -2,
+        90,
+        4
+      ],
+      "winner": "cold",
+      "pinned": 2
+    },
+    {
+      "case": "工序换版并延长",
+      "seed": 183,
+      "legal": 2277,
+      "optimum": [
+        -1,
+        -2,
+        150,
+        0
+      ],
+      "cold": [
+        -1,
+        -2,
+        150,
+        0
+      ],
+      "warm": [
+        -1,
+        -2,
+        150,
+        0
+      ],
+      "best": [
+        -1,
+        -2,
+        150,
+        0
+      ],
+      "winner": "cold",
+      "pinned": 2
+    },
+    {
+      "case": "新增双分支汇合",
+      "seed": 71,
+      "legal": 6876,
+      "optimum": [
+        0,
+        -2,
+        150,
+        4
+      ],
+      "cold": [
+        0,
+        -2,
+        150,
+        4
+      ],
+      "warm": [
+        0,
+        -2,
+        150,
+        4
+      ],
+      "best": [
+        0,
+        -2,
+        150,
+        4
+      ],
+      "winner": "cold",
+      "pinned": 2
+    },
+    {
+      "case": "新增双分支汇合",
+      "seed": 122,
+      "legal": 5988,
+      "optimum": [
+        -1,
+        -2,
+        120,
+        8
+      ],
+      "cold": [
+        -1,
+        -2,
+        120,
+        10
+      ],
+      "warm": [
+        -1,
+        -2,
+        120,
+        10
+      ],
+      "best": [
+        -1,
+        -2,
+        120,
+        10
+      ],
+      "winner": "cold",
+      "pinned": 2
+    },
+    {
+      "case": "新增双分支汇合",
+      "seed": 183,
+      "legal": 9324,
+      "optimum": [
+        -1,
+        -2,
+        180,
+        4
+      ],
+      "cold": [
+        -1,
+        -2,
+        180,
+        4
+      ],
+      "warm": [
+        -1,
+        -2,
+        180,
+        4
+      ],
+      "best": [
+        -1,
+        -2,
+        180,
+        4
+      ],
+      "winner": "cold",
+      "pinned": 2
+    },
+    {
+      "case": "增加跨单搭接与互斥",
+      "seed": 71,
+      "legal": 252,
+      "optimum": [
+        0,
+        -2,
+        150,
+        0
+      ],
+      "cold": [
+        0,
+        -2,
+        150,
+        0
+      ],
+      "warm": [
+        0,
+        -2,
+        150,
+        0
+      ],
+      "best": [
+        0,
+        -2,
+        150,
+        0
+      ],
+      "winner": "cold",
+      "pinned": 1
+    },
+    {
+      "case": "增加跨单搭接与互斥",
+      "seed": 122,
+      "legal": 252,
+      "optimum": [
+        -1,
+        -2,
+        120,
+        4
+      ],
+      "cold": [
+        -1,
+        -2,
+        120,
+        4
+      ],
+      "warm": [
+        -1,
+        -2,
+        120,
+        4
+      ],
+      "best": [
+        -1,
+        -2,
+        120,
+        4
+      ],
+      "winner": "cold",
+      "pinned": 1
+    },
+    {
+      "case": "增加跨单搭接与互斥",
+      "seed": 183,
+      "legal": 360,
+      "optimum": [
+        -1,
+        -2,
+        180,
+        0
+      ],
+      "cold": [
+        -1,
+        -2,
+        180,
+        0
+      ],
+      "warm": [
+        -1,
+        -2,
+        180,
+        0
+      ],
+      "best": [
+        -1,
+        -2,
+        180,
+        0
+      ],
+      "winner": "cold",
+      "pinned": 1
+    },
+    {
+      "case": "混合工种同场",
+      "seed": 71,
+      "legal": 1148,
+      "optimum": [
+        -1,
+        -2,
+        150,
+        8
+      ],
+      "cold": [
+        -1,
+        -2,
+        150,
+        8
+      ],
+      "warm": [
+        -1,
+        -2,
+        150,
+        8
+      ],
+      "best": [
+        -1,
+        -2,
+        150,
+        8
+      ],
+      "winner": "cold",
+      "pinned": 2
+    },
+    {
+      "case": "混合工种同场",
+      "seed": 122,
+      "legal": 1376,
+      "optimum": [
+        -1,
+        -2,
+        90,
+        12
+      ],
+      "cold": [
+        -1,
+        -2,
+        90,
+        12
+      ],
+      "warm": [
+        -1,
+        -2,
+        90,
+        12
+      ],
+      "best": [
+        -1,
+        -2,
+        90,
+        12
+      ],
+      "winner": "cold",
+      "pinned": 2
+    },
+    {
+      "case": "混合工种同场",
+      "seed": 183,
+      "legal": 2000,
+      "optimum": [
+        -1,
+        -2,
+        150,
+        8
+      ],
+      "cold": [
+        -1,
+        -2,
+        150,
+        8
+      ],
+      "warm": [
+        -1,
+        -2,
+        150,
+        8
+      ],
+      "best": [
+        -1,
+        -2,
+        150,
+        8
+      ],
+      "winner": "cold",
+      "pinned": 2
+    },
+    {
+      "case": "无人等待后续接",
+      "seed": 71,
+      "legal": 2280,
+      "optimum": [
+        0,
+        -2,
+        150,
+        2
+      ],
+      "cold": [
+        0,
+        -2,
+        150,
+        2
+      ],
+      "warm": [
+        0,
+        -2,
+        150,
+        2
+      ],
+      "best": [
+        0,
+        -2,
+        150,
+        2
+      ],
+      "winner": "cold",
+      "pinned": 2
+    },
+    {
+      "case": "无人等待后续接",
+      "seed": 122,
+      "legal": 2144,
+      "optimum": [
+        -1,
+        -2,
+        120,
+        6
+      ],
+      "cold": [
+        -1,
+        -2,
+        120,
+        6
+      ],
+      "warm": [
+        -1,
+        -2,
+        120,
+        6
+      ],
+      "best": [
+        -1,
+        -2,
+        120,
+        6
+      ],
+      "winner": "cold",
+      "pinned": 2
+    },
+    {
+      "case": "无人等待后续接",
+      "seed": 183,
+      "legal": 3228,
+      "optimum": [
+        -1,
+        -2,
+        180,
+        2
+      ],
+      "cold": [
+        -1,
+        -2,
+        180,
+        2
+      ],
+      "warm": [
+        -1,
+        -2,
+        180,
+        2
+      ],
+      "best": [
+        -1,
+        -2,
+        180,
+        2
+      ],
+      "winner": "cold",
+      "pinned": 2
+    },
+    {
+      "case": "必做无人合格",
+      "seed": 71,
+      "legal": 0,
+      "optimum": null,
+      "cold": null,
+      "warm": null,
+      "best": null,
+      "winner": null,
+      "pinned": 2
+    },
+    {
+      "case": "必做无人合格",
+      "seed": 122,
+      "legal": 0,
+      "optimum": null,
+      "cold": null,
+      "warm": null,
+      "best": null,
+      "winner": null,
+      "pinned": 2
+    },
+    {
+      "case": "必做无人合格",
+      "seed": 183,
+      "legal": 0,
+      "optimum": null,
+      "cold": null,
+      "warm": null,
+      "best": null,
+      "winner": null,
+      "pinned": 2
+    },
+    {
+      "case": "窗口短于必要路径",
+      "seed": 71,
+      "legal": 0,
+      "optimum": null,
+      "cold": null,
+      "warm": null,
+      "best": null,
+      "winner": null,
+      "pinned": 1
+    },
+    {
+      "case": "窗口短于必要路径",
+      "seed": 122,
+      "legal": 0,
+      "optimum": null,
+      "cold": null,
+      "warm": null,
+      "best": null,
+      "winner": null,
+      "pinned": 1
+    },
+    {
+      "case": "窗口短于必要路径",
+      "seed": 183,
+      "legal": 0,
+      "optimum": null,
+      "cold": null,
+      "warm": null,
+      "best": null,
+      "winner": null,
+      "pinned": 1
+    },
+    {
+      "case": "多能工占岗反例",
+      "seed": 71,
+      "legal": 13,
+      "optimum": [
+        -1,
+        -1,
+        90,
+        10
+      ],
+      "cold": [
+        0,
+        -1,
+        90,
+        0
+      ],
+      "warm": [
+        0,
+        -1,
+        90,
+        0
+      ],
+      "best": [
+        0,
+        -1,
+        90,
+        0
+      ],
+      "winner": "cold",
+      "pinned": 2
+    },
+    {
+      "case": "多能工占岗反例",
+      "seed": 122,
+      "legal": 9,
+      "optimum": [
+        -1,
+        -1,
+        30,
+        10
+      ],
+      "cold": [
+        0,
+        -1,
+        30,
+        0
+      ],
+      "warm": [
+        0,
+        -1,
+        30,
+        0
+      ],
+      "best": [
+        0,
+        -1,
+        30,
+        0
+      ],
+      "winner": "cold",
+      "pinned": 2
+    },
+    {
+      "case": "多能工占岗反例",
+      "seed": 183,
+      "legal": 13,
+      "optimum": [
+        -1,
+        -1,
+        90,
+        10
+      ],
+      "cold": [
+        0,
+        -1,
+        90,
+        0
+      ],
+      "warm": [
+        0,
+        -1,
+        90,
+        0
+      ],
+      "best": [
+        0,
+        -1,
+        90,
+        0
+      ],
+      "winner": "cold",
+      "pinned": 2
+    }
+  ],
+  "hashes": {
+    "case-01-71.json": "caf638e7eed8f331438c4d59943f17efc434828be9032c16ab52bbe9ed995606",
+    "case-01-122.json": "140470f261c6729e0851b6eddf1461104ddeb79ebe121db069c8522bada7c171",
+    "case-01-183.json": "6e3d764355ca1adc00e9b3fca715cd3036f51b282fe27abf036e4f927684f685",
+    "case-02-71.json": "5b74b0fd83105b20046a44c43af7d82028ff8bba8c52a7d7d05f8a90316bacaa",
+    "case-02-122.json": "c75e7eaeb61c8445d68698cdececf8d5d2e32070d24b9907e4d33ffb91cb4fde",
+    "case-02-183.json": "92ad8bf990395cd61475399529e74e3e60ffa4cbba9c375886556030885b8cb5",
+    "case-03-71.json": "89f817c25459d506cdfab6720391e9a8e4e71d04ce5d898b5a0d3c13d222fc47",
+    "case-03-122.json": "fc86179dec8aa5d76f419b5a7a951ba281ad43d723c8edd4a955d67145e7fa17",
+    "case-03-183.json": "1e3bbf00675e2fa79d1bde3e916cc9a29e0c69035ac652c3c20d53c0a5b4fa30",
+    "case-04-71.json": "4131f504c125ae60fe5b4ac1cdc47a2fee68865c8c95468a16e10c15f763e94d",
+    "case-04-122.json": "3c372eee87ca67a5039af92f45d22d395df3bdcdce6846cd8a68b1124819aea7",
+    "case-04-183.json": "f66a176d562b6255870cfe3197034763618328d40ccc1926d64317ce841d5767",
+    "case-05-71.json": "e86accf70619d0993062f672a86e6fa905d250d5e1cdb251d4cffc7e6f8b4247",
+    "case-05-122.json": "68491161850beb19db1091c96c69be7eaeb23c80d5615a32f1f346bf5b949a9c",
+    "case-05-183.json": "b0f2af287a29a8e774af0e993753e8a12d7e5777a234d837f401f0015adc7cd2",
+    "case-06-71.json": "cefa0179764c39bd24226388dfc684a8f4dddc9a855760999b3f4573eeec3be7",
+    "case-06-122.json": "0e8c64f884d62082dce828c47e924e11549a0b3ea0728f26971281d40964c325",
+    "case-06-183.json": "9db5bb231defcc06fdfb89385708c7ce06910ea9461b6fd9b63737d310dbed01",
+    "case-07-71.json": "c92f53670e3176b2853acd779326ab96f898248ac9b8338b49ed952705e3db3f",
+    "case-07-122.json": "3211ce7403697a88748c057c13cac86b8be3e70bb7fe8427691cebdedb5ba549",
+    "case-07-183.json": "226dd5d4faa53d368a121c243449be01ec5b4d4476e36186097693b93df34c08",
+    "case-08-71.json": "5ee4ae1c8e2ac9254ad152f526d64e29fbee92f19c0135e15d2d69305702be16",
+    "case-08-122.json": "4ee3c5c8a7407f87d2119007fd241f2691b3caada7c64ec96d697f8c479edb89",
+    "case-08-183.json": "e1337f670df5a983e812eb88d15c0ec61fa19ff50109b07736c83b5e1044f9e4",
+    "case-09-71.json": "ebc16f8533bfdcace4eb21aa536fe44c8a4256cdd8d265e36f2d63993d0b0742",
+    "case-09-122.json": "f51efd75ad8b921546b8621e3105d2e6033fabbf427749fff3839233eb2fe8d8",
+    "case-09-183.json": "80e44ca46ed4725d2d91188bfcc2252a90ef6c521a413583350e0650a7519bd7",
+    "case-10-71.json": "19edfdeaf829346e50caa71cea6857986f7cc9b85743d95b5e76d78168fd2786",
+    "case-10-122.json": "e4c100b24f4734c9845739f30a9455ae6e5be9dd54b71c89ebf4711c9728e1be",
+    "case-10-183.json": "823d00a14e42f69edace4ac0a699f462e695bb846f996e5e9425e89bd16f564a",
+    "case-11-71.json": "e044edda962daa303e064660cd116ffd13bc2556b12ef0ca8de0d191ef4ee60c",
+    "case-11-122.json": "c63d899c0072ef306b1bc77491df2f4e31cd393844500ccc9112c93613a35e16",
+    "case-11-183.json": "8ea43fee3a6819532a31c32c7ac095b6f083a138199790c60f6d8a7928c3a222",
+    "case-12-71.json": "206258073ea4feadb81c4e65b2f14079d7c389040ae61d16f74216db8d0802a0",
+    "case-12-122.json": "d8a60a170f632f19de1fc2d717add9a47703d9ba908c8dad9c1c3d398ae614ee",
+    "case-12-183.json": "ab29a712d3be712e3aac500d96e4ad3e752e0f1891291f66222710dd2d46f27d",
+    "case-13-71.json": "7200ca8ba5d8944c67fca11c3aa11050768cf3e1f11de7b6580352c9b02f5719",
+    "case-13-122.json": "7923026db50524cb5d8087782a4bfb4e244e7369dade1b2d2381dbd79101e586",
+    "case-13-183.json": "e848c846a01d9223705f830ee1fe10fd64359c7d263beaf20ad00a69beba003f"
+  }
+}

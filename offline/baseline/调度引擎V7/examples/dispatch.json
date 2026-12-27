@@ -1,0 +1,233 @@
+{
+  "tick": 30,
+  "min_segment": 60,
+  "rules": {
+    "max_work": 600,
+    "rest": 480,
+    "rolling": 840,
+    "transfer": [
+      15,
+      30,
+      60
+    ],
+    "handover": 30,
+    "night": [
+      [
+        0,
+        360
+      ],
+      [
+        1320,
+        1440
+      ]
+    ]
+  },
+  "workers": [
+    {
+      "id": "W1",
+      "company": "甲",
+      "main": "钳工",
+      "trades": {
+        "钳工": 3
+      },
+      "normal": [
+        [
+          480,
+          570
+        ]
+      ],
+      "reserve": false
+    },
+    {
+      "id": "W2",
+      "company": "甲",
+      "main": "钳工",
+      "trades": {
+        "钳工": 3
+      },
+      "normal": [
+        [
+          480,
+          900
+        ]
+      ],
+      "reserve": false
+    },
+    {
+      "id": "W3",
+      "company": "乙",
+      "main": "焊工",
+      "trades": {
+        "焊工": 3
+      },
+      "normal": [
+        [
+          480,
+          1000
+        ]
+      ],
+      "reserve": false
+    },
+    {
+      "id": "W4",
+      "company": "乙",
+      "main": "电工",
+      "trades": {
+        "电工": 3
+      },
+      "normal": [
+        [
+          480,
+          900
+        ]
+      ],
+      "reserve": false
+    },
+    {
+      "id": "W5",
+      "company": "乙",
+      "main": "钳工",
+      "trades": {
+        "钳工": 3
+      },
+      "normal": [
+        [
+          570,
+          900
+        ]
+      ],
+      "reserve": false
+    },
+    {
+      "id": "W6",
+      "company": "甲",
+      "main": "焊工",
+      "trades": {
+        "焊工": 3
+      },
+      "normal": [
+        [
+          480,
+          860
+        ]
+      ],
+      "reserve": true
+    }
+  ],
+  "plans": [
+    {
+      "plan": "J1",
+      "unit": "机组1",
+      "plant": "冷轧",
+      "begin": 480,
+      "delivery": 0,
+      "restart": 30,
+      "window": 420,
+      "allow_night": false,
+      "orders": [
+        {
+          "id": "A",
+          "standard": "SA",
+          "priority": "P0",
+          "company": "甲",
+          "team": "甲一",
+          "equipment": "减速机",
+          "briefing": 30,
+          "steps": [
+            {
+              "id": "1",
+              "minutes": 150,
+              "start": 1,
+              "end": 2,
+              "crew": {
+                "钳工": 1
+              },
+              "split": false,
+              "change": true
+            }
+          ]
+        },
+        {
+          "id": "B",
+          "standard": "SB",
+          "priority": "P0",
+          "company": "甲",
+          "team": "甲一",
+          "equipment": "电机",
+          "briefing": 30,
+          "steps": [
+            {
+              "id": "1",
+              "minutes": 60,
+              "start": 1,
+              "end": 2,
+              "crew": {
+                "焊工": 1
+              }
+            }
+          ],
+          "requires": [
+            {
+              "at": 1,
+              "order": "A",
+              "node": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "plan": "J2",
+      "unit": "机组2",
+      "plant": "冷轧",
+      "begin": 480,
+      "delivery": 0,
+      "restart": 30,
+      "window": 420,
+      "allow_night": false,
+      "orders": [
+        {
+          "id": "D",
+          "standard": "SD",
+          "priority": "P0",
+          "company": "乙",
+          "team": "乙二",
+          "equipment": "电控",
+          "briefing": 30,
+          "steps": [
+            {
+              "id": "1",
+              "minutes": 90,
+              "start": 1,
+              "end": 2,
+              "crew": {
+                "电工": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "E",
+          "standard": "SE",
+          "priority": "P2",
+          "company": "乙",
+          "team": "乙二",
+          "equipment": "电控",
+          "briefing": 0,
+          "steps": [
+            {
+              "id": "1",
+              "minutes": 60,
+              "start": 1,
+              "end": 2,
+              "crew": {
+                "焊工": 1
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "events": []
+}

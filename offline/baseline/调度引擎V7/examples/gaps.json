@@ -1,0 +1,119 @@
+{
+  "plan": "T01-分层缺口",
+  "start_minute": 480,
+  "plant": "模拟厂部",
+  "unit": "模拟机组",
+  "equipment": "模拟设备",
+  "allow_night": false,
+  "rules": {
+    "max_work": 480,
+    "rest": 480,
+    "rolling": 600,
+    "transfer": [15, 30, 60],
+    "handover": 30,
+    "night": [[0, 360], [1320, 1440]]
+  },
+  "tick": 30,
+  "window": 180,
+  "delivery": 30,
+  "restart": 30,
+  "tolerance": 30,
+  "orders": [
+    {
+      "id": "O1",
+      "standard": "S1",
+      "priority": "P0",
+      "steps": [
+        {
+          "id": "01",
+          "start": 1,
+          "end": 2,
+          "minutes": 90,
+          "crew": {
+            "焊工": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "O2",
+      "standard": "S2",
+      "priority": "P1",
+      "steps": [
+        {
+          "id": "01",
+          "start": 1,
+          "end": 2,
+          "minutes": 90,
+          "crew": {
+            "焊工": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "O3",
+      "standard": "S3",
+      "priority": "P2",
+      "steps": [
+        {
+          "id": "01",
+          "start": 1,
+          "end": 2,
+          "minutes": 90,
+          "crew": {
+            "焊工": 1
+          }
+        }
+      ]
+    }
+  ],
+  "workers": [
+    {
+      "id": "焊工-甲",
+      "trades": {
+        "焊工": 2
+      },
+      "main": "焊工",
+      "history": [
+        "S1"
+      ],
+      "normal": [
+        [
+          30,
+          150
+        ],
+        [
+          210,
+          390
+        ]
+      ],
+      "available": [
+        [
+          30,
+          150
+        ],
+        [
+          210,
+          390
+        ]
+      ],
+      "extra": [
+        [
+          150,
+          210
+        ]
+      ]
+    }
+  ],
+  "gap_options": {
+    "max_window": 420,
+    "support_available": [
+      [
+        30,
+        150
+      ]
+    ],
+    "support_limit": 3
+  }
+}

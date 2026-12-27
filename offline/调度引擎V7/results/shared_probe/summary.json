@@ -1,0 +1,237 @@
+{
+  "ok": true,
+  "errors": [],
+  "input": {
+    "plans": 4,
+    "orders": 100,
+    "steps": 500,
+    "workers": 180,
+    "prior_events": 50,
+    "seed": 20261226,
+    "by_priority": {
+      "P2": 25,
+      "P1": 30,
+      "P0": 45
+    },
+    "dependencies": 22,
+    "multitrade": 50
+  },
+  "base": {
+    "status": "feasible",
+    "best_strategy": "grade_first",
+    "original_status": "unknown",
+    "accepted": 2,
+    "attempts": 4,
+    "seconds": 2.539361,
+    "selected": 97,
+    "deferred": [
+      "精轧-13",
+      "镀锌-04",
+      "镀锌-24"
+    ],
+    "required": 48,
+    "by_priority": {
+      "P2": 24,
+      "P0": 45,
+      "P1": 28
+    },
+    "by_plan": {
+      "J1": 25,
+      "J2": 23,
+      "J3": 24,
+      "J4": 25
+    },
+    "resume": {
+      "J1": 930,
+      "J2": 1140,
+      "J3": 1200,
+      "J4": 1170
+    },
+    "assigned": 172,
+    "crossed_units": 96,
+    "crossed_plants": 64,
+    "example_worker": "W010",
+    "example_plans": [
+      "J1",
+      "J2",
+      "J4"
+    ],
+    "borrowed": 35,
+    "work_minutes": 22920,
+    "history_matched_minutes": 10770,
+    "prior_minutes": 3000,
+    "briefing_groups": 12,
+    "briefing_minutes": 6120,
+    "transfer_minutes": 9780,
+    "transfer_counts": {
+      "plant": 96,
+      "unit": 84,
+      "equipment": 98,
+      "handover": 1
+    },
+    "transfer_by_tier": {
+      "plant": 5760,
+      "unit": 2520,
+      "equipment": 1470,
+      "handover": 30
+    },
+    "overtime_minutes": 12120,
+    "splits": 0,
+    "replacements": 13,
+    "peak_round": 600,
+    "peak_24": 600
+  },
+  "focus": {
+    "status": "feasible",
+    "best_strategy": "grade_first",
+    "original_status": "unknown",
+    "accepted": 2,
+    "attempts": 4,
+    "seconds": 3.016418,
+    "selected": 98,
+    "deferred": [
+      "镀锌-18",
+      "镀锌-24"
+    ],
+    "required": 48,
+    "by_priority": {
+      "P2": 24,
+      "P0": 45,
+      "P1": 29
+    },
+    "by_plan": {
+      "J1": 25,
+      "J2": 23,
+      "J3": 25,
+      "J4": 25
+    },
+    "resume": {
+      "J1": 1020,
+      "J2": 1200,
+      "J3": 1230,
+      "J4": 1260
+    },
+    "assigned": 172,
+    "crossed_units": 97,
+    "crossed_plants": 75,
+    "example_worker": "W009",
+    "example_plans": [
+      "J1",
+      "J2",
+      "J3",
+      "J4"
+    ],
+    "borrowed": 32,
+    "work_minutes": 23010,
+    "history_matched_minutes": 11040,
+    "prior_minutes": 3000,
+    "briefing_groups": 12,
+    "briefing_minutes": 6240,
+    "transfer_minutes": 11175,
+    "transfer_counts": {
+      "plant": 120,
+      "unit": 77,
+      "equipment": 99,
+      "handover": 6
+    },
+    "transfer_by_tier": {
+      "plant": 7200,
+      "unit": 2310,
+      "equipment": 1485,
+      "handover": 180
+    },
+    "overtime_minutes": 13110,
+    "splits": 1,
+    "replacements": 22,
+    "peak_round": 570,
+    "peak_24": 570
+  },
+  "delta": {
+    "added": [
+      "精轧-13",
+      "镀锌-04"
+    ],
+    "removed": [
+      "镀锌-18"
+    ],
+    "selected": 1,
+    "transfer_minutes": 1395,
+    "overtime_minutes": 990,
+    "resume": {
+      "J1": 90,
+      "J2": 60,
+      "J3": 30,
+      "J4": 90
+    }
+  },
+  "shortage": {
+    "demand_minutes": 570,
+    "capacity_upper_bound": 390,
+    "eligible_minutes": {
+      "W162": 390
+    },
+    "minimum_shortfall": 180,
+    "window": [
+      510,
+      1410
+    ],
+    "required_steps": [
+      [
+        "酸轧-04",
+        "施焊"
+      ],
+      [
+        "酸轧-12",
+        "施焊"
+      ],
+      [
+        "酸轧-16",
+        "施焊"
+      ],
+      [
+        "酸轧-24",
+        "施焊"
+      ],
+      [
+        "镀锌-07",
+        "施焊"
+      ],
+      [
+        "镀锌-09",
+        "施焊"
+      ],
+      [
+        "镀锌-17",
+        "施焊"
+      ],
+      [
+        "精轧-01",
+        "施焊"
+      ],
+      [
+        "精轧-05",
+        "施焊"
+      ],
+      [
+        "精轧-20",
+        "施焊"
+      ],
+      [
+        "精轧-22",
+        "施焊"
+      ],
+      [
+        "精轧-23",
+        "施焊"
+      ],
+      [
+        "卷取-19",
+        "施焊"
+      ]
+    ],
+    "solver_status": "unknown",
+    "old_rows_rejected": true,
+    "seconds": 0.13112
+  },
+  "optimality_proven": false
+}

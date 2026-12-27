@@ -1,0 +1,2288 @@
+{
+  "status": "passed",
+  "cases": 60,
+  "feasible": 46,
+  "infeasible": 14,
+  "primary_matches": 46,
+  "balanced_matches": 46,
+  "infeasible_matches": 14,
+  "sgs_feasible": 46,
+  "ga_feasible": 46,
+  "legal_schedules": 3753,
+  "failures": [],
+  "settings": {
+    "seed_first": 0,
+    "seed_last": 59,
+    "windows": [
+      90,
+      120,
+      150,
+      180,
+      210
+    ],
+    "tolerances": [
+      0,
+      30,
+      60
+    ],
+    "selection": "按种子分别对窗口列表长度和容差列表长度取余，15 种组合各 4 次",
+    "ga_evaluations": 8,
+    "per_solve_seconds": 10,
+    "oracle": "tests/test_oracle.py",
+    "scope": "4 张单各 1 道工序、每道工序 1 人、2 名多能工、单地点短班、前置与互斥。穷举验证主案及综合案的目标和合法性，启发式仅验证给出的方案合法性。该结果不能外推为大型年修、人员工时或跨机组全局最优证明。"
+  },
+  "details": [
+    {
+      "seed": 0,
+      "window": 90,
+      "tolerance": 0,
+      "legal_schedules": 0,
+      "solver_status": "infeasible",
+      "sgs": {
+        "status": "unknown"
+      },
+      "ga": {
+        "status": "unknown"
+      }
+    },
+    {
+      "seed": 1,
+      "window": 120,
+      "tolerance": 30,
+      "legal_schedules": 4,
+      "expected_primary": {
+        "p1": 0,
+        "p2": 1,
+        "resume": 120,
+        "cost": 11
+      },
+      "expected_balanced": {
+        "p1": 0,
+        "p2": 1,
+        "resume": 120,
+        "cost": 11
+      },
+      "solver_status": "optimal",
+      "primary": {
+        "p1": 0,
+        "p2": 1,
+        "resume": 120,
+        "cost": 11
+      },
+      "balanced": {
+        "p1": 0,
+        "p2": 1,
+        "resume": 120,
+        "cost": 11
+      },
+      "sgs": {
+        "status": "feasible",
+        "p1": 0,
+        "p2": 0,
+        "resume": 90,
+        "cost": 0
+      },
+      "ga": {
+        "status": "feasible",
+        "p1": 0,
+        "p2": 0,
+        "resume": 90,
+        "cost": 0
+      }
+    },
+    {
+      "seed": 2,
+      "window": 150,
+      "tolerance": 60,
+      "legal_schedules": 36,
+      "expected_primary": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 150,
+        "cost": 10
+      },
+      "expected_balanced": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 150,
+        "cost": 10
+      },
+      "solver_status": "optimal",
+      "primary": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 150,
+        "cost": 10
+      },
+      "balanced": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 150,
+        "cost": 10
+      },
+      "sgs": {
+        "status": "feasible",
+        "p1": 1,
+        "p2": 1,
+        "resume": 120,
+        "cost": 3
+      },
+      "ga": {
+        "status": "feasible",
+        "p1": 1,
+        "p2": 1,
+        "resume": 120,
+        "cost": 3
+      }
+    },
+    {
+      "seed": 3,
+      "window": 180,
+      "tolerance": 0,
+      "legal_schedules": 189,
+      "expected_primary": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 6
+      },
+      "expected_balanced": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 6
+      },
+      "solver_status": "optimal",
+      "primary": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 6
+      },
+      "balanced": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 6
+      },
+      "sgs": {
+        "status": "feasible",
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 6
+      },
+      "ga": {
+        "status": "feasible",
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 6
+      }
+    },
+    {
+      "seed": 4,
+      "window": 210,
+      "tolerance": 30,
+      "legal_schedules": 136,
+      "expected_primary": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 150,
+        "cost": 16
+      },
+      "expected_balanced": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 11
+      },
+      "solver_status": "optimal",
+      "primary": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 150,
+        "cost": 16
+      },
+      "balanced": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 11
+      },
+      "sgs": {
+        "status": "feasible",
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 15
+      },
+      "ga": {
+        "status": "feasible",
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 15
+      }
+    },
+    {
+      "seed": 5,
+      "window": 90,
+      "tolerance": 60,
+      "legal_schedules": 0,
+      "solver_status": "infeasible",
+      "sgs": {
+        "status": "unknown"
+      },
+      "ga": {
+        "status": "unknown"
+      }
+    },
+    {
+      "seed": 6,
+      "window": 120,
+      "tolerance": 0,
+      "legal_schedules": 2,
+      "expected_primary": {
+        "p1": 0,
+        "p2": 1,
+        "resume": 120,
+        "cost": 3
+      },
+      "expected_balanced": {
+        "p1": 0,
+        "p2": 1,
+        "resume": 120,
+        "cost": 3
+      },
+      "solver_status": "optimal",
+      "primary": {
+        "p1": 0,
+        "p2": 1,
+        "resume": 120,
+        "cost": 3
+      },
+      "balanced": {
+        "p1": 0,
+        "p2": 1,
+        "resume": 120,
+        "cost": 3
+      },
+      "sgs": {
+        "status": "feasible",
+        "p1": 0,
+        "p2": 1,
+        "resume": 120,
+        "cost": 3
+      },
+      "ga": {
+        "status": "feasible",
+        "p1": 0,
+        "p2": 1,
+        "resume": 120,
+        "cost": 3
+      }
+    },
+    {
+      "seed": 7,
+      "window": 150,
+      "tolerance": 30,
+      "legal_schedules": 14,
+      "expected_primary": {
+        "p1": 1,
+        "p2": 1,
+        "resume": 150,
+        "cost": 8
+      },
+      "expected_balanced": {
+        "p1": 1,
+        "p2": 1,
+        "resume": 150,
+        "cost": 8
+      },
+      "solver_status": "optimal",
+      "primary": {
+        "p1": 1,
+        "p2": 1,
+        "resume": 150,
+        "cost": 8
+      },
+      "balanced": {
+        "p1": 1,
+        "p2": 1,
+        "resume": 150,
+        "cost": 8
+      },
+      "sgs": {
+        "status": "feasible",
+        "p1": 0,
+        "p2": 1,
+        "resume": 120,
+        "cost": 8
+      },
+      "ga": {
+        "status": "feasible",
+        "p1": 0,
+        "p2": 1,
+        "resume": 120,
+        "cost": 8
+      }
+    },
+    {
+      "seed": 8,
+      "window": 180,
+      "tolerance": 60,
+      "legal_schedules": 242,
+      "expected_primary": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 150,
+        "cost": 8
+      },
+      "expected_balanced": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 150,
+        "cost": 8
+      },
+      "solver_status": "optimal",
+      "primary": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 150,
+        "cost": 8
+      },
+      "balanced": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 150,
+        "cost": 8
+      },
+      "sgs": {
+        "status": "feasible",
+        "p1": 1,
+        "p2": 2,
+        "resume": 150,
+        "cost": 8
+      },
+      "ga": {
+        "status": "feasible",
+        "p1": 1,
+        "p2": 2,
+        "resume": 150,
+        "cost": 8
+      }
+    },
+    {
+      "seed": 9,
+      "window": 210,
+      "tolerance": 0,
+      "legal_schedules": 66,
+      "expected_primary": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 11
+      },
+      "expected_balanced": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 11
+      },
+      "solver_status": "optimal",
+      "primary": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 11
+      },
+      "balanced": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 11
+      },
+      "sgs": {
+        "status": "feasible",
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 11
+      },
+      "ga": {
+        "status": "feasible",
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 11
+      }
+    },
+    {
+      "seed": 10,
+      "window": 90,
+      "tolerance": 30,
+      "legal_schedules": 0,
+      "solver_status": "infeasible",
+      "sgs": {
+        "status": "unknown"
+      },
+      "ga": {
+        "status": "unknown"
+      }
+    },
+    {
+      "seed": 11,
+      "window": 120,
+      "tolerance": 60,
+      "legal_schedules": 2,
+      "expected_primary": {
+        "p1": 0,
+        "p2": 1,
+        "resume": 120,
+        "cost": 13
+      },
+      "expected_balanced": {
+        "p1": 0,
+        "p2": 1,
+        "resume": 120,
+        "cost": 13
+      },
+      "solver_status": "optimal",
+      "primary": {
+        "p1": 0,
+        "p2": 1,
+        "resume": 120,
+        "cost": 13
+      },
+      "balanced": {
+        "p1": 0,
+        "p2": 1,
+        "resume": 120,
+        "cost": 13
+      },
+      "sgs": {
+        "status": "feasible",
+        "p1": 0,
+        "p2": 1,
+        "resume": 120,
+        "cost": 13
+      },
+      "ga": {
+        "status": "feasible",
+        "p1": 0,
+        "p2": 1,
+        "resume": 120,
+        "cost": 13
+      }
+    },
+    {
+      "seed": 12,
+      "window": 150,
+      "tolerance": 0,
+      "legal_schedules": 0,
+      "solver_status": "infeasible",
+      "sgs": {
+        "status": "unknown"
+      },
+      "ga": {
+        "status": "unknown"
+      }
+    },
+    {
+      "seed": 13,
+      "window": 180,
+      "tolerance": 30,
+      "legal_schedules": 242,
+      "expected_primary": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 150,
+        "cost": 14
+      },
+      "expected_balanced": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 11
+      },
+      "solver_status": "optimal",
+      "primary": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 150,
+        "cost": 14
+      },
+      "balanced": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 11
+      },
+      "sgs": {
+        "status": "feasible",
+        "p1": 1,
+        "p2": 2,
+        "resume": 150,
+        "cost": 14
+      },
+      "ga": {
+        "status": "feasible",
+        "p1": 1,
+        "p2": 2,
+        "resume": 150,
+        "cost": 14
+      }
+    },
+    {
+      "seed": 14,
+      "window": 210,
+      "tolerance": 60,
+      "legal_schedules": 33,
+      "expected_primary": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 16
+      },
+      "expected_balanced": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 16
+      },
+      "solver_status": "optimal",
+      "primary": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 16
+      },
+      "balanced": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 16
+      },
+      "sgs": {
+        "status": "feasible",
+        "p1": 1,
+        "p2": 1,
+        "resume": 150,
+        "cost": 5
+      },
+      "ga": {
+        "status": "feasible",
+        "p1": 1,
+        "p2": 1,
+        "resume": 150,
+        "cost": 5
+      }
+    },
+    {
+      "seed": 15,
+      "window": 90,
+      "tolerance": 0,
+      "legal_schedules": 1,
+      "expected_primary": {
+        "p1": 0,
+        "p2": 0,
+        "resume": 90,
+        "cost": 0
+      },
+      "expected_balanced": {
+        "p1": 0,
+        "p2": 0,
+        "resume": 90,
+        "cost": 0
+      },
+      "solver_status": "optimal",
+      "primary": {
+        "p1": 0,
+        "p2": 0,
+        "resume": 90,
+        "cost": 0
+      },
+      "balanced": {
+        "p1": 0,
+        "p2": 0,
+        "resume": 90,
+        "cost": 0
+      },
+      "sgs": {
+        "status": "feasible",
+        "p1": 0,
+        "p2": 0,
+        "resume": 90,
+        "cost": 0
+      },
+      "ga": {
+        "status": "feasible",
+        "p1": 0,
+        "p2": 0,
+        "resume": 90,
+        "cost": 0
+      }
+    },
+    {
+      "seed": 16,
+      "window": 120,
+      "tolerance": 30,
+      "legal_schedules": 0,
+      "solver_status": "infeasible",
+      "sgs": {
+        "status": "unknown"
+      },
+      "ga": {
+        "status": "unknown"
+      }
+    },
+    {
+      "seed": 17,
+      "window": 150,
+      "tolerance": 60,
+      "legal_schedules": 26,
+      "expected_primary": {
+        "p1": 1,
+        "p2": 1,
+        "resume": 150,
+        "cost": 16
+      },
+      "expected_balanced": {
+        "p1": 1,
+        "p2": 1,
+        "resume": 150,
+        "cost": 16
+      },
+      "solver_status": "optimal",
+      "primary": {
+        "p1": 1,
+        "p2": 1,
+        "resume": 150,
+        "cost": 16
+      },
+      "balanced": {
+        "p1": 1,
+        "p2": 1,
+        "resume": 150,
+        "cost": 16
+      },
+      "sgs": {
+        "status": "feasible",
+        "p1": 0,
+        "p2": 2,
+        "resume": 150,
+        "cost": 13
+      },
+      "ga": {
+        "status": "feasible",
+        "p1": 0,
+        "p2": 2,
+        "resume": 150,
+        "cost": 13
+      }
+    },
+    {
+      "seed": 18,
+      "window": 180,
+      "tolerance": 0,
+      "legal_schedules": 110,
+      "expected_primary": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 11
+      },
+      "expected_balanced": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 11
+      },
+      "solver_status": "optimal",
+      "primary": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 11
+      },
+      "balanced": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 11
+      },
+      "sgs": {
+        "status": "feasible",
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 13
+      },
+      "ga": {
+        "status": "feasible",
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 13
+      }
+    },
+    {
+      "seed": 19,
+      "window": 210,
+      "tolerance": 30,
+      "legal_schedules": 276,
+      "expected_primary": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 150,
+        "cost": 8
+      },
+      "expected_balanced": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 150,
+        "cost": 8
+      },
+      "solver_status": "optimal",
+      "primary": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 150,
+        "cost": 8
+      },
+      "balanced": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 150,
+        "cost": 8
+      },
+      "sgs": {
+        "status": "feasible",
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 13
+      },
+      "ga": {
+        "status": "feasible",
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 13
+      }
+    },
+    {
+      "seed": 20,
+      "window": 90,
+      "tolerance": 60,
+      "legal_schedules": 0,
+      "solver_status": "infeasible",
+      "sgs": {
+        "status": "unknown"
+      },
+      "ga": {
+        "status": "unknown"
+      }
+    },
+    {
+      "seed": 21,
+      "window": 120,
+      "tolerance": 0,
+      "legal_schedules": 4,
+      "expected_primary": {
+        "p1": 0,
+        "p2": 1,
+        "resume": 120,
+        "cost": 5
+      },
+      "expected_balanced": {
+        "p1": 0,
+        "p2": 1,
+        "resume": 120,
+        "cost": 5
+      },
+      "solver_status": "optimal",
+      "primary": {
+        "p1": 0,
+        "p2": 1,
+        "resume": 120,
+        "cost": 5
+      },
+      "balanced": {
+        "p1": 0,
+        "p2": 1,
+        "resume": 120,
+        "cost": 5
+      },
+      "sgs": {
+        "status": "feasible",
+        "p1": 0,
+        "p2": 0,
+        "resume": 90,
+        "cost": 3
+      },
+      "ga": {
+        "status": "feasible",
+        "p1": 0,
+        "p2": 0,
+        "resume": 90,
+        "cost": 3
+      }
+    },
+    {
+      "seed": 22,
+      "window": 150,
+      "tolerance": 30,
+      "legal_schedules": 36,
+      "expected_primary": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 150,
+        "cost": 13
+      },
+      "expected_balanced": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 150,
+        "cost": 13
+      },
+      "solver_status": "optimal",
+      "primary": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 150,
+        "cost": 13
+      },
+      "balanced": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 150,
+        "cost": 13
+      },
+      "sgs": {
+        "status": "feasible",
+        "p1": 1,
+        "p2": 1,
+        "resume": 120,
+        "cost": 11
+      },
+      "ga": {
+        "status": "feasible",
+        "p1": 1,
+        "p2": 1,
+        "resume": 120,
+        "cost": 10
+      }
+    },
+    {
+      "seed": 23,
+      "window": 180,
+      "tolerance": 60,
+      "legal_schedules": 46,
+      "expected_primary": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 15
+      },
+      "expected_balanced": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 15
+      },
+      "solver_status": "optimal",
+      "primary": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 15
+      },
+      "balanced": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 15
+      },
+      "sgs": {
+        "status": "feasible",
+        "p1": 1,
+        "p2": 1,
+        "resume": 180,
+        "cost": 13
+      },
+      "ga": {
+        "status": "feasible",
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 15
+      }
+    },
+    {
+      "seed": 24,
+      "window": 210,
+      "tolerance": 0,
+      "legal_schedules": 104,
+      "expected_primary": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 6
+      },
+      "expected_balanced": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 6
+      },
+      "solver_status": "optimal",
+      "primary": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 6
+      },
+      "balanced": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 6
+      },
+      "sgs": {
+        "status": "feasible",
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 8
+      },
+      "ga": {
+        "status": "feasible",
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 8
+      }
+    },
+    {
+      "seed": 25,
+      "window": 90,
+      "tolerance": 30,
+      "legal_schedules": 0,
+      "solver_status": "infeasible",
+      "sgs": {
+        "status": "unknown"
+      },
+      "ga": {
+        "status": "unknown"
+      }
+    },
+    {
+      "seed": 26,
+      "window": 120,
+      "tolerance": 60,
+      "legal_schedules": 2,
+      "expected_primary": {
+        "p1": 0,
+        "p2": 1,
+        "resume": 120,
+        "cost": 8
+      },
+      "expected_balanced": {
+        "p1": 0,
+        "p2": 1,
+        "resume": 120,
+        "cost": 8
+      },
+      "solver_status": "optimal",
+      "primary": {
+        "p1": 0,
+        "p2": 1,
+        "resume": 120,
+        "cost": 8
+      },
+      "balanced": {
+        "p1": 0,
+        "p2": 1,
+        "resume": 120,
+        "cost": 8
+      },
+      "sgs": {
+        "status": "feasible",
+        "p1": 0,
+        "p2": 1,
+        "resume": 120,
+        "cost": 8
+      },
+      "ga": {
+        "status": "feasible",
+        "p1": 0,
+        "p2": 1,
+        "resume": 120,
+        "cost": 8
+      }
+    },
+    {
+      "seed": 27,
+      "window": 150,
+      "tolerance": 0,
+      "legal_schedules": 14,
+      "expected_primary": {
+        "p1": 1,
+        "p2": 1,
+        "resume": 150,
+        "cost": 0
+      },
+      "expected_balanced": {
+        "p1": 1,
+        "p2": 1,
+        "resume": 150,
+        "cost": 0
+      },
+      "solver_status": "optimal",
+      "primary": {
+        "p1": 1,
+        "p2": 1,
+        "resume": 150,
+        "cost": 0
+      },
+      "balanced": {
+        "p1": 1,
+        "p2": 1,
+        "resume": 150,
+        "cost": 0
+      },
+      "sgs": {
+        "status": "feasible",
+        "p1": 0,
+        "p2": 1,
+        "resume": 120,
+        "cost": 16
+      },
+      "ga": {
+        "status": "feasible",
+        "p1": 0,
+        "p2": 1,
+        "resume": 120,
+        "cost": 16
+      }
+    },
+    {
+      "seed": 28,
+      "window": 180,
+      "tolerance": 30,
+      "legal_schedules": 204,
+      "expected_primary": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 150,
+        "cost": 13
+      },
+      "expected_balanced": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 10
+      },
+      "solver_status": "optimal",
+      "primary": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 150,
+        "cost": 13
+      },
+      "balanced": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 10
+      },
+      "sgs": {
+        "status": "feasible",
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 19
+      },
+      "ga": {
+        "status": "feasible",
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 14
+      }
+    },
+    {
+      "seed": 29,
+      "window": 210,
+      "tolerance": 60,
+      "legal_schedules": 88,
+      "expected_primary": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 21
+      },
+      "expected_balanced": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 21
+      },
+      "solver_status": "optimal",
+      "primary": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 21
+      },
+      "balanced": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 21
+      },
+      "sgs": {
+        "status": "feasible",
+        "p1": 0,
+        "p2": 2,
+        "resume": 150,
+        "cost": 3
+      },
+      "ga": {
+        "status": "feasible",
+        "p1": 0,
+        "p2": 2,
+        "resume": 150,
+        "cost": 3
+      }
+    },
+    {
+      "seed": 30,
+      "window": 90,
+      "tolerance": 0,
+      "legal_schedules": 0,
+      "solver_status": "infeasible",
+      "sgs": {
+        "status": "unknown"
+      },
+      "ga": {
+        "status": "unknown"
+      }
+    },
+    {
+      "seed": 31,
+      "window": 120,
+      "tolerance": 30,
+      "legal_schedules": 19,
+      "expected_primary": {
+        "p1": 1,
+        "p2": 1,
+        "resume": 120,
+        "cost": 3
+      },
+      "expected_balanced": {
+        "p1": 1,
+        "p2": 1,
+        "resume": 120,
+        "cost": 3
+      },
+      "solver_status": "optimal",
+      "primary": {
+        "p1": 1,
+        "p2": 1,
+        "resume": 120,
+        "cost": 3
+      },
+      "balanced": {
+        "p1": 1,
+        "p2": 1,
+        "resume": 120,
+        "cost": 3
+      },
+      "sgs": {
+        "status": "feasible",
+        "p1": 0,
+        "p2": 2,
+        "resume": 120,
+        "cost": 16
+      },
+      "ga": {
+        "status": "feasible",
+        "p1": 0,
+        "p2": 2,
+        "resume": 120,
+        "cost": 16
+      }
+    },
+    {
+      "seed": 32,
+      "window": 150,
+      "tolerance": 60,
+      "legal_schedules": 80,
+      "expected_primary": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 150,
+        "cost": 8
+      },
+      "expected_balanced": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 150,
+        "cost": 8
+      },
+      "solver_status": "optimal",
+      "primary": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 150,
+        "cost": 8
+      },
+      "balanced": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 150,
+        "cost": 8
+      },
+      "sgs": {
+        "status": "feasible",
+        "p1": 1,
+        "p2": 2,
+        "resume": 150,
+        "cost": 18
+      },
+      "ga": {
+        "status": "feasible",
+        "p1": 1,
+        "p2": 2,
+        "resume": 150,
+        "cost": 18
+      }
+    },
+    {
+      "seed": 33,
+      "window": 180,
+      "tolerance": 0,
+      "legal_schedules": 189,
+      "expected_primary": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 9
+      },
+      "expected_balanced": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 9
+      },
+      "solver_status": "optimal",
+      "primary": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 9
+      },
+      "balanced": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 9
+      },
+      "sgs": {
+        "status": "feasible",
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 11
+      },
+      "ga": {
+        "status": "feasible",
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 11
+      }
+    },
+    {
+      "seed": 34,
+      "window": 210,
+      "tolerance": 30,
+      "legal_schedules": 14,
+      "expected_primary": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 11
+      },
+      "expected_balanced": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 11
+      },
+      "solver_status": "optimal",
+      "primary": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 11
+      },
+      "balanced": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 11
+      },
+      "sgs": {
+        "status": "feasible",
+        "p1": 1,
+        "p2": 1,
+        "resume": 180,
+        "cost": 14
+      },
+      "ga": {
+        "status": "feasible",
+        "p1": 1,
+        "p2": 1,
+        "resume": 180,
+        "cost": 14
+      }
+    },
+    {
+      "seed": 35,
+      "window": 90,
+      "tolerance": 60,
+      "legal_schedules": 0,
+      "solver_status": "infeasible",
+      "sgs": {
+        "status": "unknown"
+      },
+      "ga": {
+        "status": "unknown"
+      }
+    },
+    {
+      "seed": 36,
+      "window": 120,
+      "tolerance": 0,
+      "legal_schedules": 0,
+      "solver_status": "infeasible",
+      "sgs": {
+        "status": "unknown"
+      },
+      "ga": {
+        "status": "unknown"
+      }
+    },
+    {
+      "seed": 37,
+      "window": 150,
+      "tolerance": 30,
+      "legal_schedules": 41,
+      "expected_primary": {
+        "p1": 1,
+        "p2": 1,
+        "resume": 150,
+        "cost": 13
+      },
+      "expected_balanced": {
+        "p1": 1,
+        "p2": 1,
+        "resume": 150,
+        "cost": 13
+      },
+      "solver_status": "optimal",
+      "primary": {
+        "p1": 1,
+        "p2": 1,
+        "resume": 150,
+        "cost": 13
+      },
+      "balanced": {
+        "p1": 1,
+        "p2": 1,
+        "resume": 150,
+        "cost": 13
+      },
+      "sgs": {
+        "status": "feasible",
+        "p1": 0,
+        "p2": 2,
+        "resume": 150,
+        "cost": 13
+      },
+      "ga": {
+        "status": "feasible",
+        "p1": 0,
+        "p2": 2,
+        "resume": 150,
+        "cost": 13
+      }
+    },
+    {
+      "seed": 38,
+      "window": 180,
+      "tolerance": 60,
+      "legal_schedules": 8,
+      "expected_primary": {
+        "p1": 1,
+        "p2": 1,
+        "resume": 180,
+        "cost": 8
+      },
+      "expected_balanced": {
+        "p1": 1,
+        "p2": 1,
+        "resume": 180,
+        "cost": 8
+      },
+      "solver_status": "optimal",
+      "primary": {
+        "p1": 1,
+        "p2": 1,
+        "resume": 180,
+        "cost": 8
+      },
+      "balanced": {
+        "p1": 1,
+        "p2": 1,
+        "resume": 180,
+        "cost": 8
+      },
+      "sgs": {
+        "status": "feasible",
+        "p1": 1,
+        "p2": 1,
+        "resume": 180,
+        "cost": 11
+      },
+      "ga": {
+        "status": "feasible",
+        "p1": 1,
+        "p2": 1,
+        "resume": 180,
+        "cost": 11
+      }
+    },
+    {
+      "seed": 39,
+      "window": 210,
+      "tolerance": 0,
+      "legal_schedules": 189,
+      "expected_primary": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 13
+      },
+      "expected_balanced": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 13
+      },
+      "solver_status": "optimal",
+      "primary": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 13
+      },
+      "balanced": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 13
+      },
+      "sgs": {
+        "status": "feasible",
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 16
+      },
+      "ga": {
+        "status": "feasible",
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 16
+      }
+    },
+    {
+      "seed": 40,
+      "window": 90,
+      "tolerance": 30,
+      "legal_schedules": 0,
+      "solver_status": "infeasible",
+      "sgs": {
+        "status": "unknown"
+      },
+      "ga": {
+        "status": "unknown"
+      }
+    },
+    {
+      "seed": 41,
+      "window": 120,
+      "tolerance": 60,
+      "legal_schedules": 1,
+      "expected_primary": {
+        "p1": 0,
+        "p2": 0,
+        "resume": 120,
+        "cost": 3
+      },
+      "expected_balanced": {
+        "p1": 0,
+        "p2": 0,
+        "resume": 120,
+        "cost": 3
+      },
+      "solver_status": "optimal",
+      "primary": {
+        "p1": 0,
+        "p2": 0,
+        "resume": 120,
+        "cost": 3
+      },
+      "balanced": {
+        "p1": 0,
+        "p2": 0,
+        "resume": 120,
+        "cost": 3
+      },
+      "sgs": {
+        "status": "feasible",
+        "p1": 0,
+        "p2": 0,
+        "resume": 120,
+        "cost": 3
+      },
+      "ga": {
+        "status": "feasible",
+        "p1": 0,
+        "p2": 0,
+        "resume": 120,
+        "cost": 3
+      }
+    },
+    {
+      "seed": 42,
+      "window": 150,
+      "tolerance": 0,
+      "legal_schedules": 38,
+      "expected_primary": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 150,
+        "cost": 13
+      },
+      "expected_balanced": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 150,
+        "cost": 13
+      },
+      "solver_status": "optimal",
+      "primary": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 150,
+        "cost": 13
+      },
+      "balanced": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 150,
+        "cost": 13
+      },
+      "sgs": {
+        "status": "feasible",
+        "p1": 1,
+        "p2": 2,
+        "resume": 150,
+        "cost": 13
+      },
+      "ga": {
+        "status": "feasible",
+        "p1": 1,
+        "p2": 2,
+        "resume": 150,
+        "cost": 13
+      }
+    },
+    {
+      "seed": 43,
+      "window": 180,
+      "tolerance": 30,
+      "legal_schedules": 135,
+      "expected_primary": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 8
+      },
+      "expected_balanced": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 8
+      },
+      "solver_status": "optimal",
+      "primary": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 8
+      },
+      "balanced": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 8
+      },
+      "sgs": {
+        "status": "feasible",
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 8
+      },
+      "ga": {
+        "status": "feasible",
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 8
+      }
+    },
+    {
+      "seed": 44,
+      "window": 210,
+      "tolerance": 60,
+      "legal_schedules": 104,
+      "expected_primary": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 11
+      },
+      "expected_balanced": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 11
+      },
+      "solver_status": "optimal",
+      "primary": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 11
+      },
+      "balanced": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 11
+      },
+      "sgs": {
+        "status": "feasible",
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 11
+      },
+      "ga": {
+        "status": "feasible",
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 11
+      }
+    },
+    {
+      "seed": 45,
+      "window": 90,
+      "tolerance": 0,
+      "legal_schedules": 0,
+      "solver_status": "infeasible",
+      "sgs": {
+        "status": "unknown"
+      },
+      "ga": {
+        "status": "unknown"
+      }
+    },
+    {
+      "seed": 46,
+      "window": 120,
+      "tolerance": 30,
+      "legal_schedules": 4,
+      "expected_primary": {
+        "p1": 1,
+        "p2": 1,
+        "resume": 120,
+        "cost": 5
+      },
+      "expected_balanced": {
+        "p1": 1,
+        "p2": 1,
+        "resume": 120,
+        "cost": 5
+      },
+      "solver_status": "optimal",
+      "primary": {
+        "p1": 1,
+        "p2": 1,
+        "resume": 120,
+        "cost": 5
+      },
+      "balanced": {
+        "p1": 1,
+        "p2": 1,
+        "resume": 120,
+        "cost": 5
+      },
+      "sgs": {
+        "status": "feasible",
+        "p1": 1,
+        "p2": 1,
+        "resume": 120,
+        "cost": 5
+      },
+      "ga": {
+        "status": "feasible",
+        "p1": 1,
+        "p2": 1,
+        "resume": 120,
+        "cost": 5
+      }
+    },
+    {
+      "seed": 47,
+      "window": 150,
+      "tolerance": 60,
+      "legal_schedules": 7,
+      "expected_primary": {
+        "p1": 0,
+        "p2": 1,
+        "resume": 150,
+        "cost": 5
+      },
+      "expected_balanced": {
+        "p1": 0,
+        "p2": 1,
+        "resume": 150,
+        "cost": 5
+      },
+      "solver_status": "optimal",
+      "primary": {
+        "p1": 0,
+        "p2": 1,
+        "resume": 150,
+        "cost": 5
+      },
+      "balanced": {
+        "p1": 0,
+        "p2": 1,
+        "resume": 150,
+        "cost": 5
+      },
+      "sgs": {
+        "status": "feasible",
+        "p1": 0,
+        "p2": 1,
+        "resume": 150,
+        "cost": 5
+      },
+      "ga": {
+        "status": "feasible",
+        "p1": 0,
+        "p2": 1,
+        "resume": 150,
+        "cost": 5
+      }
+    },
+    {
+      "seed": 48,
+      "window": 180,
+      "tolerance": 0,
+      "legal_schedules": 9,
+      "expected_primary": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 16
+      },
+      "expected_balanced": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 16
+      },
+      "solver_status": "optimal",
+      "primary": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 16
+      },
+      "balanced": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 16
+      },
+      "sgs": {
+        "status": "feasible",
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 16
+      },
+      "ga": {
+        "status": "feasible",
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 16
+      }
+    },
+    {
+      "seed": 49,
+      "window": 210,
+      "tolerance": 30,
+      "legal_schedules": 174,
+      "expected_primary": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 10
+      },
+      "expected_balanced": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 10
+      },
+      "solver_status": "optimal",
+      "primary": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 10
+      },
+      "balanced": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 10
+      },
+      "sgs": {
+        "status": "feasible",
+        "p1": 0,
+        "p2": 2,
+        "resume": 150,
+        "cost": 14
+      },
+      "ga": {
+        "status": "feasible",
+        "p1": 0,
+        "p2": 2,
+        "resume": 150,
+        "cost": 14
+      }
+    },
+    {
+      "seed": 50,
+      "window": 90,
+      "tolerance": 60,
+      "legal_schedules": 0,
+      "solver_status": "infeasible",
+      "sgs": {
+        "status": "unknown"
+      },
+      "ga": {
+        "status": "unknown"
+      }
+    },
+    {
+      "seed": 51,
+      "window": 120,
+      "tolerance": 0,
+      "legal_schedules": 4,
+      "expected_primary": {
+        "p1": 0,
+        "p2": 1,
+        "resume": 120,
+        "cost": 11
+      },
+      "expected_balanced": {
+        "p1": 0,
+        "p2": 1,
+        "resume": 120,
+        "cost": 11
+      },
+      "solver_status": "optimal",
+      "primary": {
+        "p1": 0,
+        "p2": 1,
+        "resume": 120,
+        "cost": 11
+      },
+      "balanced": {
+        "p1": 0,
+        "p2": 1,
+        "resume": 120,
+        "cost": 11
+      },
+      "sgs": {
+        "status": "feasible",
+        "p1": 0,
+        "p2": 0,
+        "resume": 90,
+        "cost": 5
+      },
+      "ga": {
+        "status": "feasible",
+        "p1": 0,
+        "p2": 0,
+        "resume": 90,
+        "cost": 5
+      }
+    },
+    {
+      "seed": 52,
+      "window": 150,
+      "tolerance": 30,
+      "legal_schedules": 0,
+      "solver_status": "infeasible",
+      "sgs": {
+        "status": "unknown"
+      },
+      "ga": {
+        "status": "unknown"
+      }
+    },
+    {
+      "seed": 53,
+      "window": 180,
+      "tolerance": 60,
+      "legal_schedules": 174,
+      "expected_primary": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 5
+      },
+      "expected_balanced": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 5
+      },
+      "solver_status": "optimal",
+      "primary": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 5
+      },
+      "balanced": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 5
+      },
+      "sgs": {
+        "status": "feasible",
+        "p1": 0,
+        "p2": 2,
+        "resume": 150,
+        "cost": 11
+      },
+      "ga": {
+        "status": "feasible",
+        "p1": 0,
+        "p2": 2,
+        "resume": 150,
+        "cost": 11
+      }
+    },
+    {
+      "seed": 54,
+      "window": 210,
+      "tolerance": 0,
+      "legal_schedules": 69,
+      "expected_primary": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 11
+      },
+      "expected_balanced": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 11
+      },
+      "solver_status": "optimal",
+      "primary": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 11
+      },
+      "balanced": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 11
+      },
+      "sgs": {
+        "status": "feasible",
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 11
+      },
+      "ga": {
+        "status": "feasible",
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 11
+      }
+    },
+    {
+      "seed": 55,
+      "window": 90,
+      "tolerance": 30,
+      "legal_schedules": 1,
+      "expected_primary": {
+        "p1": 0,
+        "p2": 0,
+        "resume": 90,
+        "cost": 5
+      },
+      "expected_balanced": {
+        "p1": 0,
+        "p2": 0,
+        "resume": 90,
+        "cost": 5
+      },
+      "solver_status": "optimal",
+      "primary": {
+        "p1": 0,
+        "p2": 0,
+        "resume": 90,
+        "cost": 5
+      },
+      "balanced": {
+        "p1": 0,
+        "p2": 0,
+        "resume": 90,
+        "cost": 5
+      },
+      "sgs": {
+        "status": "feasible",
+        "p1": 0,
+        "p2": 0,
+        "resume": 90,
+        "cost": 5
+      },
+      "ga": {
+        "status": "feasible",
+        "p1": 0,
+        "p2": 0,
+        "resume": 90,
+        "cost": 5
+      }
+    },
+    {
+      "seed": 56,
+      "window": 120,
+      "tolerance": 60,
+      "legal_schedules": 2,
+      "expected_primary": {
+        "p1": 0,
+        "p2": 1,
+        "resume": 120,
+        "cost": 5
+      },
+      "expected_balanced": {
+        "p1": 0,
+        "p2": 1,
+        "resume": 120,
+        "cost": 5
+      },
+      "solver_status": "optimal",
+      "primary": {
+        "p1": 0,
+        "p2": 1,
+        "resume": 120,
+        "cost": 5
+      },
+      "balanced": {
+        "p1": 0,
+        "p2": 1,
+        "resume": 120,
+        "cost": 5
+      },
+      "sgs": {
+        "status": "feasible",
+        "p1": 0,
+        "p2": 1,
+        "resume": 120,
+        "cost": 5
+      },
+      "ga": {
+        "status": "feasible",
+        "p1": 0,
+        "p2": 1,
+        "resume": 120,
+        "cost": 5
+      }
+    },
+    {
+      "seed": 57,
+      "window": 150,
+      "tolerance": 0,
+      "legal_schedules": 25,
+      "expected_primary": {
+        "p1": 1,
+        "p2": 1,
+        "resume": 150,
+        "cost": 14
+      },
+      "expected_balanced": {
+        "p1": 1,
+        "p2": 1,
+        "resume": 150,
+        "cost": 14
+      },
+      "solver_status": "optimal",
+      "primary": {
+        "p1": 1,
+        "p2": 1,
+        "resume": 150,
+        "cost": 14
+      },
+      "balanced": {
+        "p1": 1,
+        "p2": 1,
+        "resume": 150,
+        "cost": 14
+      },
+      "sgs": {
+        "status": "feasible",
+        "p1": 0,
+        "p2": 2,
+        "resume": 150,
+        "cost": 6
+      },
+      "ga": {
+        "status": "feasible",
+        "p1": 0,
+        "p2": 2,
+        "resume": 150,
+        "cost": 6
+      }
+    },
+    {
+      "seed": 58,
+      "window": 180,
+      "tolerance": 30,
+      "legal_schedules": 204,
+      "expected_primary": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 150,
+        "cost": 16
+      },
+      "expected_balanced": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 8
+      },
+      "solver_status": "optimal",
+      "primary": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 150,
+        "cost": 16
+      },
+      "balanced": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 8
+      },
+      "sgs": {
+        "status": "feasible",
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 16
+      },
+      "ga": {
+        "status": "feasible",
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 16
+      }
+    },
+    {
+      "seed": 59,
+      "window": 210,
+      "tolerance": 60,
+      "legal_schedules": 385,
+      "expected_primary": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 150,
+        "cost": 19
+      },
+      "expected_balanced": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 5
+      },
+      "solver_status": "optimal",
+      "primary": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 150,
+        "cost": 19
+      },
+      "balanced": {
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 5
+      },
+      "sgs": {
+        "status": "feasible",
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 5
+      },
+      "ga": {
+        "status": "feasible",
+        "p1": 1,
+        "p2": 2,
+        "resume": 180,
+        "cost": 5
+      }
+    }
+  ]
+}

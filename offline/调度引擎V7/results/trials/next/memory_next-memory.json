@@ -1,0 +1,768 @@
+{
+  "status": "feasible",
+  "seed": 113,
+  "budget": 240,
+  "limit": 10,
+  "population": 24,
+  "origin": "08f8c9d244f4d9dca0d8f500924e3199ffe3c2408c9bc54b36b33cb1c199e26b",
+  "memory": {
+    "reason": "未提供记忆",
+    "hit": false,
+    "matched": 0,
+    "pinned": 0,
+    "restored_steps": 0,
+    "exact_reuse": false,
+    "used_for_search": false,
+    "winning_origin": "sgs"
+  },
+  "verified": true,
+  "optimality_proven": false,
+  "setup_seconds": 0.0006127000087872148,
+  "checks": 1,
+  "attempts": 240,
+  "crossovers": 216,
+  "milestones": {
+    "8": {
+      "seconds": 0.003285399987362325,
+      "rank": [
+        -2,
+        -3,
+        240,
+        6
+      ]
+    },
+    "60": {
+      "seconds": 0.007383499993011355,
+      "rank": [
+        -2,
+        -3,
+        240,
+        6
+      ]
+    },
+    "240": {
+      "seconds": 0.023663299973122776,
+      "rank": [
+        -2,
+        -3,
+        240,
+        6
+      ]
+    }
+  },
+  "improvements": [
+    {
+      "at": 1,
+      "seconds": 0.0027309999568387866,
+      "source": "sgs",
+      "count": 6,
+      "rank": [
+        -2,
+        -3,
+        240,
+        6
+      ],
+      "people": 6
+    }
+  ],
+  "first_seconds": 0.0027309999568387866,
+  "hours": "复核启用",
+  "strategies": {
+    "retain": false,
+    "diversify": true,
+    "layers": [],
+    "repairs": 0,
+    "repairs_decoded": 0,
+    "winning_fixed": 0
+  },
+  "score": {
+    "selected": [
+      "NA",
+      "NB",
+      "NC",
+      "ND",
+      "NE",
+      "NF"
+    ],
+    "deferred": [],
+    "p1": 2,
+    "p2": 3,
+    "resume": 240,
+    "peak": 5,
+    "people": 6,
+    "person_minutes": 600,
+    "cost": 6
+  },
+  "rows": [
+    {
+      "order": "NB",
+      "step": "1",
+      "begin": 30,
+      "finish": 120,
+      "crew": {
+        "钳工": [
+          "W01",
+          "W02"
+        ]
+      }
+    },
+    {
+      "order": "NB",
+      "step": "2",
+      "begin": 30,
+      "finish": 90,
+      "crew": {
+        "电工": [
+          "W06"
+        ]
+      }
+    },
+    {
+      "order": "ND",
+      "step": "1",
+      "begin": 30,
+      "finish": 90,
+      "crew": {
+        "钳工": [
+          "W09"
+        ]
+      }
+    },
+    {
+      "order": "NE",
+      "step": "1",
+      "begin": 30,
+      "finish": 90,
+      "crew": {
+        "仪表工": [
+          "W08"
+        ]
+      }
+    },
+    {
+      "order": "NC",
+      "step": "1",
+      "begin": 90,
+      "finish": 150,
+      "crew": {
+        "电工": [
+          "W06"
+        ]
+      }
+    },
+    {
+      "order": "NF",
+      "step": "1",
+      "begin": 90,
+      "finish": 120,
+      "crew": {
+        "仪表工": [
+          "W08"
+        ]
+      }
+    },
+    {
+      "order": "NA",
+      "step": "1",
+      "begin": 120,
+      "finish": 180,
+      "crew": {
+        "焊工": [
+          "W05"
+        ],
+        "钳工": [
+          "W01"
+        ]
+      }
+    },
+    {
+      "order": "NB",
+      "step": "3",
+      "begin": 120,
+      "finish": 180,
+      "crew": {}
+    },
+    {
+      "order": "NA",
+      "step": "2",
+      "begin": 180,
+      "finish": 210,
+      "crew": {
+        "钳工": [
+          "W01"
+        ]
+      }
+    }
+  ],
+  "seconds": 0.02391589991748333,
+  "comparison": {
+    "winner": "cold",
+    "budget_per_run": 240,
+    "seconds_per_run": 10,
+    "total_seconds": 0.04624549997970462,
+    "total_attempts": 480,
+    "tie": true,
+    "history_applied": true,
+    "policy": "必做全满足后，依次比较优先数、可延期数、复机时间、匹配罚分。平局用从头排。",
+    "runs": {
+      "cold": {
+        "status": "feasible",
+        "seed": 113,
+        "budget": 240,
+        "limit": 10,
+        "population": 24,
+        "origin": "08f8c9d244f4d9dca0d8f500924e3199ffe3c2408c9bc54b36b33cb1c199e26b",
+        "memory": {
+          "reason": "未提供记忆",
+          "hit": false,
+          "matched": 0,
+          "pinned": 0,
+          "restored_steps": 0,
+          "exact_reuse": false,
+          "used_for_search": false,
+          "winning_origin": "sgs"
+        },
+        "verified": true,
+        "optimality_proven": false,
+        "setup_seconds": 0.0006127000087872148,
+        "checks": 1,
+        "attempts": 240,
+        "crossovers": 216,
+        "milestones": {
+          "8": {
+            "seconds": 0.003285399987362325,
+            "rank": [
+              -2,
+              -3,
+              240,
+              6
+            ]
+          },
+          "60": {
+            "seconds": 0.007383499993011355,
+            "rank": [
+              -2,
+              -3,
+              240,
+              6
+            ]
+          },
+          "240": {
+            "seconds": 0.023663299973122776,
+            "rank": [
+              -2,
+              -3,
+              240,
+              6
+            ]
+          }
+        },
+        "improvements": [
+          {
+            "at": 1,
+            "seconds": 0.0027309999568387866,
+            "source": "sgs",
+            "count": 6,
+            "rank": [
+              -2,
+              -3,
+              240,
+              6
+            ],
+            "people": 6
+          }
+        ],
+        "first_seconds": 0.0027309999568387866,
+        "hours": "复核启用",
+        "strategies": {
+          "retain": false,
+          "diversify": true,
+          "layers": [],
+          "repairs": 0,
+          "repairs_decoded": 0,
+          "winning_fixed": 0
+        },
+        "score": {
+          "selected": [
+            "NA",
+            "NB",
+            "NC",
+            "ND",
+            "NE",
+            "NF"
+          ],
+          "deferred": [],
+          "p1": 2,
+          "p2": 3,
+          "resume": 240,
+          "peak": 5,
+          "people": 6,
+          "person_minutes": 600,
+          "cost": 6
+        },
+        "rows": [
+          {
+            "order": "NB",
+            "step": "1",
+            "begin": 30,
+            "finish": 120,
+            "crew": {
+              "钳工": [
+                "W01",
+                "W02"
+              ]
+            }
+          },
+          {
+            "order": "NB",
+            "step": "2",
+            "begin": 30,
+            "finish": 90,
+            "crew": {
+              "电工": [
+                "W06"
+              ]
+            }
+          },
+          {
+            "order": "ND",
+            "step": "1",
+            "begin": 30,
+            "finish": 90,
+            "crew": {
+              "钳工": [
+                "W09"
+              ]
+            }
+          },
+          {
+            "order": "NE",
+            "step": "1",
+            "begin": 30,
+            "finish": 90,
+            "crew": {
+              "仪表工": [
+                "W08"
+              ]
+            }
+          },
+          {
+            "order": "NC",
+            "step": "1",
+            "begin": 90,
+            "finish": 150,
+            "crew": {
+              "电工": [
+                "W06"
+              ]
+            }
+          },
+          {
+            "order": "NF",
+            "step": "1",
+            "begin": 90,
+            "finish": 120,
+            "crew": {
+              "仪表工": [
+                "W08"
+              ]
+            }
+          },
+          {
+            "order": "NA",
+            "step": "1",
+            "begin": 120,
+            "finish": 180,
+            "crew": {
+              "焊工": [
+                "W05"
+              ],
+              "钳工": [
+                "W01"
+              ]
+            }
+          },
+          {
+            "order": "NB",
+            "step": "3",
+            "begin": 120,
+            "finish": 180,
+            "crew": {}
+          },
+          {
+            "order": "NA",
+            "step": "2",
+            "begin": 180,
+            "finish": 210,
+            "crew": {
+              "钳工": [
+                "W01"
+              ]
+            }
+          }
+        ],
+        "seconds": 0.02391589991748333
+      },
+      "warm": {
+        "status": "feasible",
+        "seed": 113,
+        "budget": 240,
+        "limit": 10,
+        "population": 24,
+        "origin": "08f8c9d244f4d9dca0d8f500924e3199ffe3c2408c9bc54b36b33cb1c199e26b",
+        "memory": {
+          "reason": "已按标准项目、版本、节点和当前可用人员筛选",
+          "hit": false,
+          "matched": 5,
+          "pinned": 2,
+          "restored_steps": 4,
+          "exact_reuse": false,
+          "used_for_search": true,
+          "winning_origin": "repair"
+        },
+        "verified": true,
+        "optimality_proven": false,
+        "setup_seconds": 0.0008435000199824572,
+        "checks": 1,
+        "attempts": 240,
+        "crossovers": 216,
+        "milestones": {
+          "8": {
+            "seconds": 0.002053000032901764,
+            "rank": [
+              -2,
+              -3,
+              240,
+              6
+            ]
+          },
+          "60": {
+            "seconds": 0.006455700029619038,
+            "rank": [
+              -2,
+              -3,
+              240,
+              6
+            ]
+          },
+          "240": {
+            "seconds": 0.02065630001015961,
+            "rank": [
+              -2,
+              -3,
+              240,
+              6
+            ]
+          }
+        },
+        "improvements": [
+          {
+            "at": 1,
+            "seconds": 0.0014298999449238181,
+            "source": "repair",
+            "count": 6,
+            "rank": [
+              -2,
+              -3,
+              240,
+              6
+            ],
+            "people": 6
+          }
+        ],
+        "first_seconds": 0.0014298999449238181,
+        "hours": "复核启用",
+        "strategies": {
+          "retain": true,
+          "diversify": true,
+          "layers": [
+            2
+          ],
+          "repairs": 80,
+          "repairs_decoded": 80,
+          "winning_fixed": 2
+        },
+        "stable": {
+          "fixed": 2,
+          "rank": [
+            -2,
+            -3,
+            240,
+            6
+          ],
+          "at": 1,
+          "score": {
+            "selected": [
+              "NA",
+              "NB",
+              "NC",
+              "ND",
+              "NE",
+              "NF"
+            ],
+            "deferred": [],
+            "p1": 2,
+            "p2": 3,
+            "resume": 240,
+            "peak": 5,
+            "people": 6,
+            "person_minutes": 600,
+            "cost": 6
+          },
+          "rows": [
+            {
+              "order": "NB",
+              "step": "1",
+              "begin": 30,
+              "finish": 120,
+              "crew": {
+                "钳工": [
+                  "W01",
+                  "W02"
+                ]
+              }
+            },
+            {
+              "order": "NB",
+              "step": "2",
+              "begin": 30,
+              "finish": 90,
+              "crew": {
+                "电工": [
+                  "W06"
+                ]
+              }
+            },
+            {
+              "order": "ND",
+              "step": "1",
+              "begin": 30,
+              "finish": 90,
+              "crew": {
+                "钳工": [
+                  "W09"
+                ]
+              }
+            },
+            {
+              "order": "NE",
+              "step": "1",
+              "begin": 30,
+              "finish": 90,
+              "crew": {
+                "仪表工": [
+                  "W08"
+                ]
+              }
+            },
+            {
+              "order": "NC",
+              "step": "1",
+              "begin": 90,
+              "finish": 150,
+              "crew": {
+                "电工": [
+                  "W06"
+                ]
+              }
+            },
+            {
+              "order": "NF",
+              "step": "1",
+              "begin": 90,
+              "finish": 120,
+              "crew": {
+                "仪表工": [
+                  "W08"
+                ]
+              }
+            },
+            {
+              "order": "NA",
+              "step": "1",
+              "begin": 120,
+              "finish": 180,
+              "crew": {
+                "焊工": [
+                  "W05"
+                ],
+                "钳工": [
+                  "W01"
+                ]
+              }
+            },
+            {
+              "order": "NB",
+              "step": "3",
+              "begin": 120,
+              "finish": 180,
+              "crew": {}
+            },
+            {
+              "order": "NA",
+              "step": "2",
+              "begin": 180,
+              "finish": 210,
+              "crew": {
+                "钳工": [
+                  "W01"
+                ]
+              }
+            }
+          ],
+          "verified": true,
+          "priority_gap": {
+            "p1": 0,
+            "p2": 0
+          }
+        },
+        "score": {
+          "selected": [
+            "NA",
+            "NB",
+            "NC",
+            "ND",
+            "NE",
+            "NF"
+          ],
+          "deferred": [],
+          "p1": 2,
+          "p2": 3,
+          "resume": 240,
+          "peak": 5,
+          "people": 6,
+          "person_minutes": 600,
+          "cost": 6
+        },
+        "rows": [
+          {
+            "order": "NB",
+            "step": "1",
+            "begin": 30,
+            "finish": 120,
+            "crew": {
+              "钳工": [
+                "W01",
+                "W02"
+              ]
+            }
+          },
+          {
+            "order": "NB",
+            "step": "2",
+            "begin": 30,
+            "finish": 90,
+            "crew": {
+              "电工": [
+                "W06"
+              ]
+            }
+          },
+          {
+            "order": "ND",
+            "step": "1",
+            "begin": 30,
+            "finish": 90,
+            "crew": {
+              "钳工": [
+                "W09"
+              ]
+            }
+          },
+          {
+            "order": "NE",
+            "step": "1",
+            "begin": 30,
+            "finish": 90,
+            "crew": {
+              "仪表工": [
+                "W08"
+              ]
+            }
+          },
+          {
+            "order": "NC",
+            "step": "1",
+            "begin": 90,
+            "finish": 150,
+            "crew": {
+              "电工": [
+                "W06"
+              ]
+            }
+          },
+          {
+            "order": "NF",
+            "step": "1",
+            "begin": 90,
+            "finish": 120,
+            "crew": {
+              "仪表工": [
+                "W08"
+              ]
+            }
+          },
+          {
+            "order": "NA",
+            "step": "1",
+            "begin": 120,
+            "finish": 180,
+            "crew": {
+              "焊工": [
+                "W05"
+              ],
+              "钳工": [
+                "W01"
+              ]
+            }
+          },
+          {
+            "order": "NB",
+            "step": "3",
+            "begin": 120,
+            "finish": 180,
+            "crew": {}
+          },
+          {
+            "order": "NA",
+            "step": "2",
+            "begin": 180,
+            "finish": 210,
+            "crew": {
+              "钳工": [
+                "W01"
+              ]
+            }
+          }
+        ],
+        "seconds": 0.020895799971185625
+      }
+    }
+  },
+  "polish": {
+    "before": [
+      -2,
+      -3,
+      240,
+      6
+    ],
+    "after": [
+      -2,
+      -3,
+      240,
+      6
+    ],
+    "tried": 8,
+    "accepted": false,
+    "moved": 0,
+    "seconds": 0.001685399911366403,
+    "errors": []
+  },
+  "source": {
+    "file": "memory_next.json",
+    "sha256": "b27624a41199bb07eee7b8166a8444b42c64af3761eaa581a8b0b752403fa806",
+    "mode": "memory",
+    "write_back": false
+  },
+  "record_file": "memory_next-memory.record.json"
+}

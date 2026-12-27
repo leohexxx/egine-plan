@@ -1,0 +1,22 @@
+{
+  "tick": 15,
+  "min_segment": 30,
+  "rules": {"max_work": 480, "rolling": 600, "rest": 480, "night": [[0,360],[1320,1440]], "transfer": [15,30,60], "handover": 30},
+  "workers": [
+    {"id":"W1","company":"检修一","team":"甲组","main":"钳工","trades":{"钳工":3},"normal":[[540,720]]},
+    {"id":"W2","company":"检修一","team":"乙组","main":"焊工","trades":{"焊工":3},"normal":[[600,720]]}
+  ],
+  "plans": [{
+    "plan":"P1","plant":"一厂","unit":"U1","begin":540,"window":180,"delivery":0,"restart":30,"allow_night":false,
+    "orders":[
+      {"id":"A","standard":"SA","priority":"P0","company":"检修一","team":"甲组","equipment":"E1","has_briefing":true,
+       "steps":[{"id":"1","start":1,"end":2,"minutes":30,"crew":{"钳工":1},"latest_finish":600}]},
+      {"id":"B","standard":"SB","priority":"P0","company":"检修一","team":"甲组","equipment":"E1","has_briefing":true,
+       "requires":[{"order":"A","node":2,"at":1}],
+       "steps":[{"id":"1","start":1,"end":2,"minutes":30,"crew":{"钳工":1,"焊工":1},"earliest":630,"latest_finish":660}]}
+    ]
+  }],
+  "events":[{"event_id":"ARR-02","kind":"work","purpose":"arrival_preparation","worker":"W2","order":"PREP-02",
+             "plan":"P1","team":"甲组","plant":"一厂","unit":"U1","equipment":"E1","begin":600,"finish":630}],
+  "temporary_transfers":[{"plan":"P1","order":"B","worker":"W2","from_team":"乙组","team":"甲组","preparation_event":"ARR-02"}]
+}

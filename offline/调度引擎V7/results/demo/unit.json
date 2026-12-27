@@ -1,0 +1,12 @@
+{
+  "status": "unknown",
+  "verified": false,
+  "defects": [],
+  "message": "在当前次序下未构造出必做方案，不能据此断定无解",
+  "source": {
+    "file": "dispatch.json",
+    "sha256": "f6bfc657d55d7840275360ac130409a0ceca0ebd9512a36cef8edee289e236a7",
+    "mode": "unit",
+    "write_back": false
+  }
+}

@@ -1,0 +1,1086 @@
+{
+  "plan": {
+    "tolerance": 0,
+    "plan": "A06",
+    "date": "2026-06-08",
+    "unit": "酸轧A",
+    "plant": "冷轧",
+    "start_minute": 480,
+    "tick": 30,
+    "window": 300,
+    "delivery": 0,
+    "restart": 0,
+    "rules": {
+      "max_work": 720,
+      "rest": 480,
+      "rolling": 840,
+      "night": [
+        [
+          0,
+          360
+        ],
+        [
+          1320,
+          1440
+        ]
+      ],
+      "transfer": [
+        10,
+        20,
+        30
+      ]
+    },
+    "orders": [
+      {
+        "id": "O1",
+        "standard": "S1",
+        "version": "v2",
+        "equipment": "1号减速机",
+        "priority": "P0",
+        "team": "乙",
+        "unit": "酸轧A",
+        "steps": [
+          {
+            "id": "焊接",
+            "start": 1,
+            "end": 2,
+            "minutes": 60,
+            "crew": {
+              "焊": 1
+            }
+          }
+        ],
+        "plant": "冷轧",
+        "requires": []
+      },
+      {
+        "id": "O2",
+        "standard": "S2",
+        "version": "v1",
+        "equipment": "1号减速机",
+        "priority": "P0",
+        "team": "乙",
+        "unit": "酸轧A",
+        "steps": [
+          {
+            "id": "复装",
+            "start": 1,
+            "end": 3,
+            "minutes": 30,
+            "crew": {
+              "钳": 1
+            }
+          }
+        ],
+        "plant": "冷轧",
+        "requires": [
+          {
+            "order": "O1",
+            "node": 2,
+            "at": 1
+          }
+        ]
+      }
+    ],
+    "workers": [
+      {
+        "id": "W1",
+        "team": "甲",
+        "main": "焊",
+        "trades": {
+          "焊": 3
+        },
+        "validity": {
+          "焊": [
+            [
+              0,
+              300
+            ]
+          ]
+        },
+        "certificates": {
+          "焊接证": [
+            [
+              0,
+              240
+            ]
+          ]
+        },
+        "busy": [],
+        "unavailable": [],
+        "available": [
+          [
+            0,
+            300
+          ]
+        ],
+        "history": {},
+        "team_history": {
+          "S1": 1
+        }
+      },
+      {
+        "id": "W2",
+        "team": "甲",
+        "phone": "demo-2",
+        "main": "钳",
+        "trades": {
+          "钳": 2
+        },
+        "busy": [
+          [
+            -90,
+            30
+          ]
+        ],
+        "busy_locations": [
+          {
+            "plant": "冷轧",
+            "unit": "酸轧A",
+            "equipment": "1号减速机",
+            "begin": -90,
+            "finish": 0
+          },
+          {
+            "plant": "冷轧",
+            "unit": "酸轧A",
+            "equipment": "1号减速机",
+            "begin": 0,
+            "finish": 30
+          }
+        ],
+        "unavailable": [
+          [
+            30,
+            60
+          ]
+        ],
+        "available": [
+          [
+            60,
+            300
+          ]
+        ],
+        "history": {
+          "S1": 1
+        },
+        "team_history": {
+          "S1": 1
+        }
+      },
+      {
+        "id": "W3",
+        "team": "乙",
+        "main": "焊",
+        "trades": {
+          "焊": 3
+        },
+        "certificates": {
+          "焊接证": [
+            [
+              0,
+              300
+            ]
+          ]
+        },
+        "busy": [],
+        "unavailable": [],
+        "available": [
+          [
+            0,
+            300
+          ]
+        ],
+        "history": {},
+        "team_history": {}
+      }
+    ]
+  },
+  "binding": {
+    "O1": {
+      "plan": "A06",
+      "standard": "S1",
+      "version": "v2",
+      "standard_as_of": "2026-06-08",
+      "unit": "酸轧A",
+      "equipment": "1号减速机",
+      "original_links": [],
+      "current_links": []
+    },
+    "O2": {
+      "plan": "A06",
+      "standard": "S2",
+      "version": "v1",
+      "standard_as_of": "2026-06-08",
+      "unit": "酸轧A",
+      "equipment": "1号减速机",
+      "original_links": [
+        {
+          "at": 1,
+          "standard": "S1",
+          "node": "final"
+        }
+      ],
+      "current_links": [
+        {
+          "at": 1,
+          "standard": "S1",
+          "node": "final"
+        }
+      ]
+    }
+  },
+  "temporary_decisions": [],
+  "standard_requests": [
+    {
+      "plan": "A06",
+      "target": "O2",
+      "standard": "S2",
+      "version": "v1",
+      "action": "request_revision",
+      "link": {
+        "at": 1,
+        "standard": "S1",
+        "node": "final"
+      },
+      "confirmed_by": "点检甲",
+      "reason": "建议复核是否需要等整项完成",
+      "status": "待标准维护确认",
+      "applied": false
+    }
+  ],
+  "experience": {
+    "people": {
+      "W2": {
+        "S1": {
+          "visits": 1,
+          "days": 2
+        }
+      }
+    },
+    "teams": {
+      "甲": {
+        "S1": {
+          "visits": 1,
+          "days": 2
+        }
+      }
+    },
+    "profiles": {
+      "W1": {
+        "history": [],
+        "team_history": [
+          "S1"
+        ]
+      },
+      "W2": {
+        "history": [
+          "S1"
+        ],
+        "team_history": [
+          "S1"
+        ]
+      },
+      "W3": {
+        "history": [],
+        "team_history": []
+      }
+    },
+    "orders": {
+      "PREV": {
+        "plan": "A05",
+        "standard": "S1",
+        "workers": [
+          "W2"
+        ],
+        "day_ends": [],
+        "project_end": null
+      },
+      "O1": {
+        "plan": "A06",
+        "standard": "S1",
+        "workers": [],
+        "day_ends": [],
+        "project_end": null
+      },
+      "O2": {
+        "plan": "A06",
+        "standard": "S2",
+        "workers": [],
+        "day_ends": [],
+        "project_end": null
+      }
+    },
+    "plan_headcount": {
+      "A05": 1
+    }
+  },
+  "net": {
+    "W1": {
+      "input_available": [
+        [
+          0,
+          300
+        ]
+      ],
+      "busy": [],
+      "unavailable": [],
+      "blocked": [],
+      "available": [
+        [
+          0,
+          300
+        ]
+      ],
+      "available_minutes": 300,
+      "removed_minutes": 0
+    },
+    "W2": {
+      "input_available": [
+        [
+          0,
+          300
+        ]
+      ],
+      "busy": [
+        [
+          -90,
+          30
+        ]
+      ],
+      "unavailable": [
+        [
+          30,
+          60
+        ]
+      ],
+      "blocked": [
+        [
+          -90,
+          60
+        ]
+      ],
+      "available": [
+        [
+          60,
+          300
+        ]
+      ],
+      "available_minutes": 240,
+      "removed_minutes": 60
+    },
+    "W3": {
+      "input_available": [
+        [
+          0,
+          300
+        ]
+      ],
+      "busy": [],
+      "unavailable": [],
+      "blocked": [],
+      "available": [
+        [
+          0,
+          300
+        ]
+      ],
+      "available_minutes": 300,
+      "removed_minutes": 0
+    }
+  },
+  "scope": "company",
+  "inspection": {
+    "errors": [],
+    "blocked": [],
+    "required": [
+      "O1",
+      "O2"
+    ],
+    "ready": [
+      "O1",
+      "O2"
+    ],
+    "missing_required": [],
+    "patches": []
+  },
+  "rescue": {
+    "status": "recommended",
+    "begin": 600,
+    "finish": 660,
+    "selected": [
+      {
+        "worker": "W1",
+        "trade": "焊",
+        "grade": 3,
+        "score": 16.693147,
+        "reserve": false,
+        "team": "甲",
+        "personal_jobs": 0,
+        "team_jobs": 1,
+        "depart": 600,
+        "available_until": 660,
+        "minutes": 60,
+        "next_task": null,
+        "warnings": [],
+        "shift": "normal",
+        "tier": 0,
+        "release": [],
+        "needs_confirmation": false,
+        "min_grade": 3
+      }
+    ],
+    "shortage": {},
+    "unfilled": [],
+    "candidates": [
+      {
+        "worker": "W1",
+        "trade": "焊",
+        "grade": 3,
+        "score": 16.693147,
+        "reserve": false,
+        "team": "甲",
+        "personal_jobs": 0,
+        "team_jobs": 1,
+        "depart": 600,
+        "available_until": 660,
+        "minutes": 60,
+        "next_task": null,
+        "warnings": [],
+        "shift": "normal",
+        "tier": 0,
+        "release": [],
+        "needs_confirmation": false
+      },
+      {
+        "worker": "W3",
+        "trade": "焊",
+        "grade": 3,
+        "score": 16.0,
+        "reserve": false,
+        "team": "乙",
+        "personal_jobs": 0,
+        "team_jobs": 0,
+        "depart": 600,
+        "available_until": 660,
+        "minutes": 60,
+        "next_task": null,
+        "warnings": [],
+        "shift": "normal",
+        "tier": 0,
+        "release": [],
+        "needs_confirmation": false
+      }
+    ],
+    "rejected": [
+      {
+        "worker": "W2",
+        "trade": "焊",
+        "reasons": [
+          "工种或技能等级不符"
+        ],
+        "protected": []
+      }
+    ],
+    "protected": {
+      "O1": "P0 交管理组协调",
+      "O2": "P0 交管理组协调"
+    },
+    "release": [],
+    "impacted": [],
+    "warnings": [
+      "只作推荐，未占用人员。请核实未补单的临时调动、当前位置及实际到岗条件。"
+    ],
+    "errors": [],
+    "impact": {
+      "read_only": true,
+      "protected_overlaps": [],
+      "shortage_minutes": {},
+      "status": "intervals_only",
+      "reason": "未附未开工的定修基准，仅列已知占用和缺口人分钟"
+    }
+  },
+  "trial": {
+    "plan": "A06",
+    "window": 300,
+    "delivery": 0,
+    "restart": 0,
+    "tolerance": 0,
+    "errors": [],
+    "blocked": [],
+    "required": [
+      "O1",
+      "O2"
+    ],
+    "ready": [
+      "O1",
+      "O2"
+    ],
+    "missing_required": [],
+    "patches": [],
+    "mode": "select",
+    "decisions": [],
+    "solutions": [
+      {
+        "selected": [
+          "O1",
+          "O2"
+        ],
+        "deferred": [],
+        "p1": 0,
+        "p2": 0,
+        "resume": 90,
+        "peak": 1,
+        "people": 2,
+        "person_minutes": 90,
+        "cost": 5,
+        "overtime": 0,
+        "support": {},
+        "added": 0,
+        "by_trade": {},
+        "added_minutes": 0,
+        "to_confirm": [],
+        "suggest_defer": [],
+        "title": "主目标方案",
+        "status": "本模型已证最优",
+        "rows": [
+          {
+            "order": "O1",
+            "step": "焊接",
+            "begin": 0,
+            "finish": 60,
+            "crew": {
+              "焊": [
+                "W1"
+              ]
+            },
+            "label": "焊接",
+            "priority": "P0"
+          },
+          {
+            "order": "O2",
+            "step": "复装",
+            "begin": 60,
+            "finish": 90,
+            "crew": {
+              "钳": [
+                "W2"
+              ]
+            },
+            "label": "复装",
+            "priority": "P0"
+          }
+        ],
+        "verified": true,
+        "issues": [],
+        "timeline": {
+          "ok": true,
+          "errors": [],
+          "warnings": [],
+          "events": [
+            {
+              "worker": "W2",
+              "kind": "busy",
+              "begin": 390,
+              "finish": 480,
+              "plant": "冷轧",
+              "unit": "酸轧A",
+              "equipment": "1号减速机",
+              "minutes": 90,
+              "night_minutes": 0,
+              "normal_minutes": 0,
+              "overtime_minutes": 0
+            },
+            {
+              "order": "O1",
+              "step": "焊接",
+              "begin": 480,
+              "finish": 540,
+              "kind": "work",
+              "allow_night": true,
+              "plant": "冷轧",
+              "unit": "酸轧A",
+              "equipment": "1号减速机",
+              "worker": "W1",
+              "trade": "焊",
+              "handover": false,
+              "minutes": 60,
+              "night_minutes": 0,
+              "normal_minutes": 60,
+              "overtime_minutes": 0
+            },
+            {
+              "worker": "W2",
+              "kind": "busy",
+              "begin": 480,
+              "finish": 510,
+              "plant": "冷轧",
+              "unit": "酸轧A",
+              "equipment": "1号减速机",
+              "minutes": 30,
+              "night_minutes": 0,
+              "normal_minutes": 0,
+              "overtime_minutes": 0
+            },
+            {
+              "order": "O2",
+              "step": "复装",
+              "begin": 540,
+              "finish": 570,
+              "kind": "work",
+              "allow_night": true,
+              "plant": "冷轧",
+              "unit": "酸轧A",
+              "equipment": "1号减速机",
+              "worker": "W2",
+              "trade": "钳",
+              "handover": false,
+              "minutes": 30,
+              "night_minutes": 0,
+              "normal_minutes": 30,
+              "overtime_minutes": 0
+            }
+          ],
+          "workers": {
+            "W1": {
+              "shift": "normal",
+              "totals": {
+                "work": 60,
+                "briefing": 0,
+                "wait": 0,
+                "transfer": 0,
+                "busy": 0,
+                "total": 60,
+                "normal": 60,
+                "overtime": 0,
+                "night": 0
+              },
+              "peak_round": 60,
+              "peak_round_end": 540,
+              "peak_24": 60,
+              "peak_24_end": 540
+            },
+            "W2": {
+              "shift": "normal",
+              "totals": {
+                "work": 30,
+                "briefing": 0,
+                "wait": 0,
+                "transfer": 0,
+                "busy": 120,
+                "total": 150,
+                "normal": 30,
+                "overtime": 0,
+                "night": 0
+              },
+              "peak_round": 150,
+              "peak_round_end": 570,
+              "peak_24": 150,
+              "peak_24_end": 570
+            },
+            "W3": {
+              "shift": "normal",
+              "totals": {
+                "work": 0,
+                "briefing": 0,
+                "wait": 0,
+                "transfer": 0,
+                "busy": 0,
+                "total": 0,
+                "normal": 0,
+                "overtime": 0,
+                "night": 0
+              },
+              "peak_round": 0,
+              "peak_round_end": null,
+              "peak_24": 0,
+              "peak_24_end": null
+            }
+          },
+          "totals": {
+            "work": 90,
+            "briefing": 0,
+            "wait": 0,
+            "transfer": 0,
+            "busy": 120,
+            "total": 210,
+            "normal": 90,
+            "overtime": 0,
+            "night": 0
+          },
+          "curves": [
+            {
+              "begin": 390,
+              "finish": 480,
+              "construction": 0,
+              "occupied": 0,
+              "wait": 0,
+              "transfer": 0,
+              "briefing": 0,
+              "busy": 1
+            },
+            {
+              "begin": 480,
+              "finish": 510,
+              "construction": 1,
+              "occupied": 1,
+              "wait": 0,
+              "transfer": 0,
+              "briefing": 0,
+              "busy": 1
+            },
+            {
+              "begin": 510,
+              "finish": 540,
+              "construction": 1,
+              "occupied": 1,
+              "wait": 0,
+              "transfer": 0,
+              "briefing": 0,
+              "busy": 0
+            },
+            {
+              "begin": 540,
+              "finish": 570,
+              "construction": 1,
+              "occupied": 1,
+              "wait": 0,
+              "transfer": 0,
+              "briefing": 0,
+              "busy": 0
+            }
+          ],
+          "status": "valid",
+          "checked": true
+        },
+        "demand": {
+          "焊": {
+            "peak": 1,
+            "curve": [
+              [
+                0,
+                60,
+                1
+              ]
+            ],
+            "periods": [
+              [
+                0,
+                60
+              ]
+            ]
+          },
+          "钳": {
+            "peak": 1,
+            "curve": [
+              [
+                60,
+                90,
+                1
+              ]
+            ],
+            "periods": [
+              [
+                60,
+                90
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "selected": [
+          "O1",
+          "O2"
+        ],
+        "deferred": [],
+        "p1": 0,
+        "p2": 0,
+        "resume": 90,
+        "peak": 1,
+        "people": 2,
+        "person_minutes": 90,
+        "cost": 5,
+        "overtime": 0,
+        "support": {},
+        "added": 0,
+        "by_trade": {},
+        "added_minutes": 0,
+        "to_confirm": [],
+        "suggest_defer": [],
+        "title": "综合平衡方案",
+        "status": "本模型已证最优",
+        "rows": [
+          {
+            "order": "O1",
+            "step": "焊接",
+            "begin": 0,
+            "finish": 60,
+            "crew": {
+              "焊": [
+                "W1"
+              ]
+            },
+            "label": "焊接",
+            "priority": "P0"
+          },
+          {
+            "order": "O2",
+            "step": "复装",
+            "begin": 60,
+            "finish": 90,
+            "crew": {
+              "钳": [
+                "W2"
+              ]
+            },
+            "label": "复装",
+            "priority": "P0"
+          }
+        ],
+        "verified": true,
+        "issues": [],
+        "timeline": {
+          "ok": true,
+          "errors": [],
+          "warnings": [],
+          "events": [
+            {
+              "worker": "W2",
+              "kind": "busy",
+              "begin": 390,
+              "finish": 480,
+              "plant": "冷轧",
+              "unit": "酸轧A",
+              "equipment": "1号减速机",
+              "minutes": 90,
+              "night_minutes": 0,
+              "normal_minutes": 0,
+              "overtime_minutes": 0
+            },
+            {
+              "order": "O1",
+              "step": "焊接",
+              "begin": 480,
+              "finish": 540,
+              "kind": "work",
+              "allow_night": true,
+              "plant": "冷轧",
+              "unit": "酸轧A",
+              "equipment": "1号减速机",
+              "worker": "W1",
+              "trade": "焊",
+              "handover": false,
+              "minutes": 60,
+              "night_minutes": 0,
+              "normal_minutes": 60,
+              "overtime_minutes": 0
+            },
+            {
+              "worker": "W2",
+              "kind": "busy",
+              "begin": 480,
+              "finish": 510,
+              "plant": "冷轧",
+              "unit": "酸轧A",
+              "equipment": "1号减速机",
+              "minutes": 30,
+              "night_minutes": 0,
+              "normal_minutes": 0,
+              "overtime_minutes": 0
+            },
+            {
+              "order": "O2",
+              "step": "复装",
+              "begin": 540,
+              "finish": 570,
+              "kind": "work",
+              "allow_night": true,
+              "plant": "冷轧",
+              "unit": "酸轧A",
+              "equipment": "1号减速机",
+              "worker": "W2",
+              "trade": "钳",
+              "handover": false,
+              "minutes": 30,
+              "night_minutes": 0,
+              "normal_minutes": 30,
+              "overtime_minutes": 0
+            }
+          ],
+          "workers": {
+            "W1": {
+              "shift": "normal",
+              "totals": {
+                "work": 60,
+                "briefing": 0,
+                "wait": 0,
+                "transfer": 0,
+                "busy": 0,
+                "total": 60,
+                "normal": 60,
+                "overtime": 0,
+                "night": 0
+              },
+              "peak_round": 60,
+              "peak_round_end": 540,
+              "peak_24": 60,
+              "peak_24_end": 540
+            },
+            "W2": {
+              "shift": "normal",
+              "totals": {
+                "work": 30,
+                "briefing": 0,
+                "wait": 0,
+                "transfer": 0,
+                "busy": 120,
+                "total": 150,
+                "normal": 30,
+                "overtime": 0,
+                "night": 0
+              },
+              "peak_round": 150,
+              "peak_round_end": 570,
+              "peak_24": 150,
+              "peak_24_end": 570
+            },
+            "W3": {
+              "shift": "normal",
+              "totals": {
+                "work": 0,
+                "briefing": 0,
+                "wait": 0,
+                "transfer": 0,
+                "busy": 0,
+                "total": 0,
+                "normal": 0,
+                "overtime": 0,
+                "night": 0
+              },
+              "peak_round": 0,
+              "peak_round_end": null,
+              "peak_24": 0,
+              "peak_24_end": null
+            }
+          },
+          "totals": {
+            "work": 90,
+            "briefing": 0,
+            "wait": 0,
+            "transfer": 0,
+            "busy": 120,
+            "total": 210,
+            "normal": 90,
+            "overtime": 0,
+            "night": 0
+          },
+          "curves": [
+            {
+              "begin": 390,
+              "finish": 480,
+              "construction": 0,
+              "occupied": 0,
+              "wait": 0,
+              "transfer": 0,
+              "briefing": 0,
+              "busy": 1
+            },
+            {
+              "begin": 480,
+              "finish": 510,
+              "construction": 1,
+              "occupied": 1,
+              "wait": 0,
+              "transfer": 0,
+              "briefing": 0,
+              "busy": 1
+            },
+            {
+              "begin": 510,
+              "finish": 540,
+              "construction": 1,
+              "occupied": 1,
+              "wait": 0,
+              "transfer": 0,
+              "briefing": 0,
+              "busy": 0
+            },
+            {
+              "begin": 540,
+              "finish": 570,
+              "construction": 1,
+              "occupied": 1,
+              "wait": 0,
+              "transfer": 0,
+              "briefing": 0,
+              "busy": 0
+            }
+          ],
+          "status": "valid",
+          "checked": true
+        },
+        "demand": {
+          "焊": {
+            "peak": 1,
+            "curve": [
+              [
+                0,
+                60,
+                1
+              ]
+            ],
+            "periods": [
+              [
+                0,
+                60
+              ]
+            ]
+          },
+          "钳": {
+            "peak": 1,
+            "curve": [
+              [
+                60,
+                90,
+                1
+              ]
+            ],
+            "periods": [
+              [
+                60,
+                90
+              ]
+            ]
+          }
+        }
+      }
+    ],
+    "objective": "逐级选单后尽早复机",
+    "tolerance_unit": "分钟",
+    "scope": "短班离散模型，按授权时段、整道工序、同一作业地点试算。未含集中交底、人员接替及跨地点调度。",
+    "engine": "HiGHS MILP",
+    "solver": {
+      "variables": 48,
+      "constraints": 79,
+      "primary_seconds": 0.010527799953706563,
+      "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "status": "optimal",
+      "primary_gap": 0.0,
+      "balanced_seconds": 0.0019388999789953232,
+      "balanced_source": "solver",
+      "balanced_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "balanced_status": "optimal"
+    },
+    "eligible_deferrals": [],
+    "code": "optimal",
+    "status": "本模型已证最优"
+  },
+  "status": "optimal",
+  "source": {
+    "file": "source_confirmed.json",
+    "sha256": "d2d48f394cb0c434aac31ccc4f478933fccc9ee57ea92591e370485fb733cf1b",
+    "mode": "source",
+    "write_back": false
+  }
+}

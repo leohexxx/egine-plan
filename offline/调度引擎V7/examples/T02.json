@@ -1,0 +1,1833 @@
+{
+  "plan": "case-30-0",
+  "window": 240,
+  "tick": 30,
+  "delivery": 30,
+  "restart": 30,
+  "tolerance": 30,
+  "workers": [
+    {
+      "id": "W001",
+      "main": "焊工",
+      "trades": {
+        "焊工": 2
+      },
+      "available": [
+        [
+          0,
+          240
+        ]
+      ],
+      "history": [
+        "S014",
+        "S011",
+        "S020"
+      ]
+    },
+    {
+      "id": "W002",
+      "main": "电工",
+      "trades": {
+        "电工": 2
+      },
+      "available": [
+        [
+          0,
+          240
+        ]
+      ],
+      "history": [
+        "S018",
+        "S016"
+      ]
+    },
+    {
+      "id": "W003",
+      "main": "电工",
+      "trades": {
+        "电工": 1
+      },
+      "available": [
+        [
+          90,
+          240
+        ]
+      ],
+      "history": [
+        "S026"
+      ]
+    },
+    {
+      "id": "W004",
+      "main": "电工",
+      "trades": {
+        "电工": 2,
+        "钳工": 1
+      },
+      "available": [
+        [
+          0,
+          180
+        ]
+      ],
+      "history": [
+        "S024"
+      ]
+    },
+    {
+      "id": "W005",
+      "main": "钳工",
+      "trades": {
+        "钳工": 2
+      },
+      "available": [
+        [
+          0,
+          240
+        ]
+      ],
+      "history": [
+        "S023",
+        "S027",
+        "S026",
+        "S022"
+      ]
+    },
+    {
+      "id": "W006",
+      "main": "钳工",
+      "trades": {
+        "钳工": 2,
+        "焊工": 1
+      },
+      "available": [
+        [
+          0,
+          240
+        ]
+      ],
+      "history": [
+        "S020"
+      ]
+    },
+    {
+      "id": "W007",
+      "main": "钳工",
+      "trades": {
+        "钳工": 1
+      },
+      "available": [
+        [
+          90,
+          240
+        ]
+      ],
+      "history": [
+        "S024",
+        "S011"
+      ]
+    },
+    {
+      "id": "W008",
+      "main": "钳工",
+      "trades": {
+        "钳工": 2
+      },
+      "available": [
+        [
+          0,
+          180
+        ]
+      ],
+      "history": [
+        "S030",
+        "S019"
+      ]
+    },
+    {
+      "id": "W009",
+      "main": "钳工",
+      "trades": {
+        "钳工": 1
+      },
+      "available": [
+        [
+          60,
+          240
+        ]
+      ],
+      "history": [
+        "S026",
+        "S018"
+      ]
+    },
+    {
+      "id": "W010",
+      "main": "钳工",
+      "trades": {
+        "钳工": 1
+      },
+      "available": [
+        [
+          0,
+          180
+        ]
+      ],
+      "history": [
+        "S011"
+      ]
+    },
+    {
+      "id": "W011",
+      "main": "焊工",
+      "trades": {
+        "焊工": 2
+      },
+      "available": [
+        [
+          0,
+          240
+        ]
+      ],
+      "history": [
+        "S004",
+        "S010",
+        "S018",
+        "S023"
+      ]
+    },
+    {
+      "id": "W012",
+      "main": "电工",
+      "trades": {
+        "电工": 2
+      },
+      "available": [
+        [
+          0,
+          240
+        ]
+      ],
+      "history": [
+        "S018"
+      ]
+    },
+    {
+      "id": "W013",
+      "main": "电工",
+      "trades": {
+        "电工": 1
+      },
+      "available": [
+        [
+          60,
+          240
+        ]
+      ],
+      "history": [
+        "S015",
+        "S003",
+        "S020"
+      ]
+    },
+    {
+      "id": "W014",
+      "main": "电工",
+      "trades": {
+        "电工": 1,
+        "钳工": 1
+      },
+      "available": [
+        [
+          0,
+          150
+        ]
+      ],
+      "history": [
+        "S010",
+        "S006"
+      ]
+    },
+    {
+      "id": "W015",
+      "main": "钳工",
+      "trades": {
+        "钳工": 2
+      },
+      "available": [
+        [
+          0,
+          240
+        ]
+      ],
+      "history": [
+        "S027",
+        "S006"
+      ]
+    },
+    {
+      "id": "W016",
+      "main": "钳工",
+      "trades": {
+        "钳工": 1,
+        "焊工": 1
+      },
+      "available": [
+        [
+          0,
+          240
+        ]
+      ],
+      "history": [
+        "S016",
+        "S003",
+        "S022"
+      ]
+    },
+    {
+      "id": "W017",
+      "main": "钳工",
+      "trades": {
+        "钳工": 1
+      },
+      "available": [
+        [
+          60,
+          240
+        ]
+      ],
+      "history": [
+        "S027"
+      ]
+    },
+    {
+      "id": "W018",
+      "main": "钳工",
+      "trades": {
+        "钳工": 1
+      },
+      "available": [
+        [
+          0,
+          150
+        ]
+      ],
+      "history": [
+        "S017",
+        "S026",
+        "S008"
+      ]
+    },
+    {
+      "id": "W019",
+      "main": "钳工",
+      "trades": {
+        "钳工": 1
+      },
+      "available": [
+        [
+          90,
+          240
+        ]
+      ],
+      "history": [
+        "S015",
+        "S016",
+        "S022"
+      ]
+    },
+    {
+      "id": "W020",
+      "main": "钳工",
+      "trades": {
+        "钳工": 2
+      },
+      "available": [
+        [
+          0,
+          150
+        ]
+      ],
+      "history": [
+        "S011"
+      ]
+    },
+    {
+      "id": "W021",
+      "main": "焊工",
+      "trades": {
+        "焊工": 2
+      },
+      "available": [
+        [
+          0,
+          240
+        ]
+      ],
+      "history": [
+        "S016"
+      ]
+    },
+    {
+      "id": "W022",
+      "main": "电工",
+      "trades": {
+        "电工": 2
+      },
+      "available": [
+        [
+          0,
+          240
+        ]
+      ],
+      "history": [
+        "S028",
+        "S007",
+        "S008"
+      ]
+    },
+    {
+      "id": "W023",
+      "main": "电工",
+      "trades": {
+        "电工": 1
+      },
+      "available": [
+        [
+          90,
+          240
+        ]
+      ],
+      "history": [
+        "S023"
+      ]
+    },
+    {
+      "id": "W024",
+      "main": "电工",
+      "trades": {
+        "电工": 1,
+        "钳工": 1
+      },
+      "available": [
+        [
+          0,
+          150
+        ]
+      ],
+      "history": [
+        "S011",
+        "S014"
+      ]
+    },
+    {
+      "id": "W025",
+      "main": "钳工",
+      "trades": {
+        "钳工": 2
+      },
+      "available": [
+        [
+          0,
+          240
+        ]
+      ],
+      "history": [
+        "S004"
+      ]
+    },
+    {
+      "id": "W026",
+      "main": "钳工",
+      "trades": {
+        "钳工": 1,
+        "焊工": 1
+      },
+      "available": [
+        [
+          0,
+          240
+        ]
+      ],
+      "history": [
+        "S002",
+        "S027"
+      ]
+    },
+    {
+      "id": "W027",
+      "main": "钳工",
+      "trades": {
+        "钳工": 2
+      },
+      "available": [
+        [
+          60,
+          240
+        ]
+      ],
+      "history": [
+        "S004"
+      ]
+    },
+    {
+      "id": "W028",
+      "main": "钳工",
+      "trades": {
+        "钳工": 2
+      },
+      "available": [
+        [
+          0,
+          180
+        ]
+      ],
+      "history": [
+        "S013"
+      ]
+    },
+    {
+      "id": "W029",
+      "main": "钳工",
+      "trades": {
+        "钳工": 1
+      },
+      "available": [
+        [
+          90,
+          240
+        ]
+      ],
+      "history": [
+        "S002"
+      ]
+    },
+    {
+      "id": "W030",
+      "main": "钳工",
+      "trades": {
+        "钳工": 2
+      },
+      "available": [
+        [
+          0,
+          180
+        ]
+      ],
+      "history": [
+        "S006",
+        "S023"
+      ]
+    },
+    {
+      "id": "W031",
+      "main": "焊工",
+      "trades": {
+        "焊工": 2
+      },
+      "available": [
+        [
+          0,
+          240
+        ]
+      ],
+      "history": [
+        "S016"
+      ]
+    },
+    {
+      "id": "W032",
+      "main": "电工",
+      "trades": {
+        "电工": 2
+      },
+      "available": [
+        [
+          0,
+          240
+        ]
+      ],
+      "history": [
+        "S024",
+        "S026"
+      ]
+    },
+    {
+      "id": "W033",
+      "main": "电工",
+      "trades": {
+        "电工": 1
+      },
+      "available": [
+        [
+          60,
+          240
+        ]
+      ],
+      "history": [
+        "S020",
+        "S004",
+        "S027",
+        "S009"
+      ]
+    },
+    {
+      "id": "W034",
+      "main": "电工",
+      "trades": {
+        "电工": 1,
+        "钳工": 1
+      },
+      "available": [
+        [
+          0,
+          180
+        ]
+      ],
+      "history": [
+        "S021"
+      ]
+    },
+    {
+      "id": "W035",
+      "main": "钳工",
+      "trades": {
+        "钳工": 2
+      },
+      "available": [
+        [
+          0,
+          240
+        ]
+      ],
+      "history": [
+        "S012",
+        "S014",
+        "S006"
+      ]
+    },
+    {
+      "id": "W036",
+      "main": "钳工",
+      "trades": {
+        "钳工": 1,
+        "焊工": 1
+      },
+      "available": [
+        [
+          0,
+          240
+        ]
+      ],
+      "history": [
+        "S002",
+        "S020",
+        "S004",
+        "S023"
+      ]
+    },
+    {
+      "id": "W037",
+      "main": "钳工",
+      "trades": {
+        "钳工": 1
+      },
+      "available": [
+        [
+          60,
+          240
+        ]
+      ],
+      "history": [
+        "S012",
+        "S029",
+        "S024"
+      ]
+    },
+    {
+      "id": "W038",
+      "main": "钳工",
+      "trades": {
+        "钳工": 1
+      },
+      "available": [
+        [
+          0,
+          180
+        ]
+      ],
+      "history": [
+        "S025",
+        "S002"
+      ]
+    },
+    {
+      "id": "W039",
+      "main": "钳工",
+      "trades": {
+        "钳工": 2
+      },
+      "available": [
+        [
+          60,
+          240
+        ]
+      ],
+      "history": [
+        "S011",
+        "S017"
+      ]
+    },
+    {
+      "id": "W040",
+      "main": "钳工",
+      "trades": {
+        "钳工": 1
+      },
+      "available": [
+        [
+          0,
+          180
+        ]
+      ],
+      "history": [
+        "S022",
+        "S006",
+        "S001",
+        "S016"
+      ]
+    },
+    {
+      "id": "W041",
+      "main": "焊工",
+      "trades": {
+        "焊工": 2
+      },
+      "available": [
+        [
+          0,
+          240
+        ]
+      ],
+      "history": [
+        "S029",
+        "S019",
+        "S028",
+        "S017"
+      ]
+    },
+    {
+      "id": "W042",
+      "main": "电工",
+      "trades": {
+        "电工": 2
+      },
+      "available": [
+        [
+          0,
+          240
+        ]
+      ],
+      "history": [
+        "S021",
+        "S012",
+        "S013"
+      ]
+    },
+    {
+      "id": "W043",
+      "main": "电工",
+      "trades": {
+        "电工": 2
+      },
+      "available": [
+        [
+          90,
+          240
+        ]
+      ],
+      "history": [
+        "S018",
+        "S023"
+      ]
+    },
+    {
+      "id": "W044",
+      "main": "电工",
+      "trades": {
+        "电工": 1,
+        "钳工": 1
+      },
+      "available": [
+        [
+          0,
+          150
+        ]
+      ],
+      "history": [
+        "S011"
+      ]
+    },
+    {
+      "id": "W045",
+      "main": "钳工",
+      "trades": {
+        "钳工": 2
+      },
+      "available": [
+        [
+          0,
+          240
+        ]
+      ],
+      "history": [
+        "S018"
+      ]
+    },
+    {
+      "id": "W046",
+      "main": "钳工",
+      "trades": {
+        "钳工": 1,
+        "焊工": 1
+      },
+      "available": [
+        [
+          0,
+          240
+        ]
+      ],
+      "history": [
+        "S008",
+        "S025"
+      ]
+    },
+    {
+      "id": "W047",
+      "main": "钳工",
+      "trades": {
+        "钳工": 1
+      },
+      "available": [
+        [
+          90,
+          240
+        ]
+      ],
+      "history": [
+        "S022",
+        "S012",
+        "S019"
+      ]
+    },
+    {
+      "id": "W048",
+      "main": "钳工",
+      "trades": {
+        "钳工": 2
+      },
+      "available": [
+        [
+          0,
+          180
+        ]
+      ],
+      "history": [
+        "S013",
+        "S024",
+        "S014"
+      ]
+    },
+    {
+      "id": "W049",
+      "main": "钳工",
+      "trades": {
+        "钳工": 2
+      },
+      "available": [
+        [
+          60,
+          240
+        ]
+      ],
+      "history": [
+        "S020"
+      ]
+    },
+    {
+      "id": "W050",
+      "main": "钳工",
+      "trades": {
+        "钳工": 1
+      },
+      "available": [
+        [
+          0,
+          150
+        ]
+      ],
+      "history": [
+        "S008",
+        "S021"
+      ]
+    }
+  ],
+  "orders": [
+    {
+      "id": "O027",
+      "standard": "S008",
+      "priority": "P0",
+      "requires": [
+        {
+          "at": 1,
+          "order": "O008",
+          "node": 2
+        }
+      ],
+      "steps": [
+        {
+          "id": "1",
+          "start": 1,
+          "end": 2,
+          "minutes": 30,
+          "crew": {
+            "焊工": 1
+          },
+          "grades": {
+            "焊工": [
+              2,
+              1
+            ]
+          }
+        },
+        {
+          "id": "2",
+          "start": 2,
+          "end": 3,
+          "minutes": 30,
+          "crew": {
+            "钳工": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "O011",
+      "standard": "S002",
+      "priority": "P0",
+      "requires": [
+        {
+          "at": 1,
+          "order": "O004",
+          "node": 2
+        }
+      ],
+      "steps": [
+        {
+          "id": "1",
+          "start": 1,
+          "end": 2,
+          "minutes": 60,
+          "crew": {
+            "焊工": 1
+          },
+          "grades": {
+            "焊工": [
+              2,
+              1
+            ]
+          }
+        },
+        {
+          "id": "2",
+          "start": 2,
+          "end": 3,
+          "minutes": 30,
+          "crew": {
+            "钳工": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "O019",
+      "standard": "S003",
+      "priority": "P0",
+      "steps": [
+        {
+          "id": "1",
+          "start": 1,
+          "end": 2,
+          "minutes": 60,
+          "crew": {
+            "电工": 1
+          }
+        },
+        {
+          "id": "2",
+          "start": 1,
+          "end": 2,
+          "minutes": 30,
+          "crew": {
+            "钳工": 1
+          }
+        },
+        {
+          "id": "3",
+          "start": 2,
+          "end": 3,
+          "minutes": 60,
+          "crew": {
+            "电工": 1
+          },
+          "grades": {
+            "电工": [
+              2,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "O022",
+      "standard": "S013",
+      "priority": "P2",
+      "steps": [
+        {
+          "id": "1",
+          "start": 1,
+          "end": 2,
+          "minutes": 60,
+          "crew": {
+            "钳工": 2
+          },
+          "grades": {
+            "钳工": [
+              2,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "O008",
+      "standard": "S007",
+      "priority": "P2",
+      "steps": [
+        {
+          "id": "1",
+          "start": 1,
+          "end": 2,
+          "minutes": 60,
+          "crew": {
+            "钳工": 2
+          },
+          "grades": {
+            "钳工": [
+              2,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "O003",
+      "standard": "S014",
+      "priority": "P0",
+      "requires": [
+        {
+          "at": 1,
+          "order": "O022",
+          "node": 2
+        }
+      ],
+      "steps": [
+        {
+          "id": "1",
+          "start": 1,
+          "end": 2,
+          "minutes": 30,
+          "crew": {
+            "焊工": 1
+          },
+          "grades": {
+            "焊工": [
+              2,
+              1
+            ]
+          }
+        },
+        {
+          "id": "2",
+          "start": 2,
+          "end": 3,
+          "minutes": 30,
+          "crew": {
+            "钳工": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "O023",
+      "standard": "S020",
+      "priority": "P0",
+      "requires": [
+        {
+          "at": 1,
+          "order": "O012",
+          "node": 2
+        }
+      ],
+      "steps": [
+        {
+          "id": "1",
+          "start": 1,
+          "end": 2,
+          "minutes": 60,
+          "crew": {
+            "焊工": 1
+          },
+          "grades": {
+            "焊工": [
+              2,
+              1
+            ]
+          }
+        },
+        {
+          "id": "2",
+          "start": 2,
+          "end": 3,
+          "minutes": 30,
+          "crew": {
+            "钳工": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "O015",
+      "standard": "S010",
+      "priority": "P1",
+      "steps": [
+        {
+          "id": "1",
+          "start": 1,
+          "end": 2,
+          "minutes": 120,
+          "crew": {
+            "焊工": 1,
+            "钳工": 1
+          },
+          "grades": {
+            "焊工": [
+              2,
+              1
+            ]
+          }
+        },
+        {
+          "id": "2",
+          "start": 2,
+          "end": 3,
+          "minutes": 30,
+          "crew": {},
+          "kind": "wait"
+        }
+      ]
+    },
+    {
+      "id": "O001",
+      "standard": "S006",
+      "priority": "P2",
+      "steps": [
+        {
+          "id": "1",
+          "start": 1,
+          "end": 2,
+          "minutes": 60,
+          "crew": {
+            "焊工": 1
+          },
+          "grades": {
+            "焊工": [
+              2,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "O029",
+      "standard": "S022",
+      "priority": "P1",
+      "steps": [
+        {
+          "id": "1",
+          "start": 1,
+          "end": 2,
+          "minutes": 60,
+          "crew": {
+            "焊工": 1,
+            "钳工": 1
+          },
+          "grades": {
+            "焊工": [
+              2,
+              1
+            ]
+          }
+        },
+        {
+          "id": "2",
+          "start": 2,
+          "end": 3,
+          "minutes": 30,
+          "crew": {},
+          "kind": "wait"
+        }
+      ]
+    },
+    {
+      "id": "O007",
+      "standard": "S018",
+      "priority": "P2",
+      "steps": [
+        {
+          "id": "1",
+          "start": 1,
+          "end": 2,
+          "minutes": 120,
+          "crew": {
+            "焊工": 1
+          },
+          "grades": {
+            "焊工": [
+              2,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "O021",
+      "standard": "S011",
+      "priority": "P1",
+      "requires": [
+        {
+          "at": 2,
+          "order": "O030",
+          "node": 2
+        }
+      ],
+      "steps": [
+        {
+          "id": "1",
+          "start": 1,
+          "end": 2,
+          "minutes": 30,
+          "crew": {
+            "电工": 1,
+            "钳工": 1
+          }
+        },
+        {
+          "id": "2",
+          "start": 2,
+          "end": 3,
+          "minutes": 90,
+          "crew": {
+            "焊工": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "O012",
+      "standard": "S019",
+      "priority": "P2",
+      "steps": [
+        {
+          "id": "1",
+          "start": 1,
+          "end": 2,
+          "minutes": 60,
+          "crew": {
+            "钳工": 2
+          },
+          "grades": {
+            "钳工": [
+              2,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "O013",
+      "standard": "S029",
+      "priority": "P1",
+      "requires": [
+        {
+          "at": 2,
+          "order": "O014",
+          "node": 2
+        }
+      ],
+      "steps": [
+        {
+          "id": "1",
+          "start": 1,
+          "end": 2,
+          "minutes": 60,
+          "crew": {
+            "电工": 1,
+            "钳工": 1
+          }
+        },
+        {
+          "id": "2",
+          "start": 2,
+          "end": 3,
+          "minutes": 60,
+          "crew": {
+            "焊工": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "O005",
+      "standard": "S016",
+      "priority": "P1",
+      "steps": [
+        {
+          "id": "1",
+          "start": 1,
+          "end": 2,
+          "minutes": 120,
+          "crew": {
+            "焊工": 1,
+            "钳工": 1
+          },
+          "grades": {
+            "焊工": [
+              2,
+              1
+            ]
+          }
+        },
+        {
+          "id": "2",
+          "start": 2,
+          "end": 3,
+          "minutes": 30,
+          "crew": {},
+          "kind": "wait"
+        }
+      ]
+    },
+    {
+      "id": "O004",
+      "standard": "S001",
+      "priority": "P2",
+      "steps": [
+        {
+          "id": "1",
+          "start": 1,
+          "end": 2,
+          "minutes": 60,
+          "crew": {
+            "钳工": 2
+          },
+          "grades": {
+            "钳工": [
+              2,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "O009",
+      "standard": "S025",
+      "priority": "P2",
+      "steps": [
+        {
+          "id": "1",
+          "start": 1,
+          "end": 2,
+          "minutes": 30,
+          "crew": {
+            "钳工": 2
+          },
+          "grades": {
+            "钳工": [
+              2,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "O017",
+      "standard": "S024",
+      "priority": "P2",
+      "steps": [
+        {
+          "id": "1",
+          "start": 1,
+          "end": 2,
+          "minutes": 120,
+          "crew": {
+            "焊工": 1
+          },
+          "grades": {
+            "焊工": [
+              2,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "O014",
+      "standard": "S027",
+      "priority": "P0",
+      "steps": [
+        {
+          "id": "1",
+          "start": 1,
+          "end": 2,
+          "minutes": 60,
+          "crew": {
+            "电工": 1
+          }
+        },
+        {
+          "id": "2",
+          "start": 1,
+          "end": 2,
+          "minutes": 30,
+          "crew": {
+            "钳工": 1
+          }
+        },
+        {
+          "id": "3",
+          "start": 2,
+          "end": 3,
+          "minutes": 60,
+          "crew": {
+            "电工": 1
+          },
+          "grades": {
+            "电工": [
+              2,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "O026",
+      "standard": "S012",
+      "priority": "P2",
+      "steps": [
+        {
+          "id": "1",
+          "start": 1,
+          "end": 2,
+          "minutes": 90,
+          "crew": {
+            "焊工": 1
+          },
+          "grades": {
+            "焊工": [
+              2,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "O016",
+      "standard": "S023",
+      "priority": "P1",
+      "requires": [
+        {
+          "at": 2,
+          "order": "O010",
+          "node": 2
+        }
+      ],
+      "steps": [
+        {
+          "id": "1",
+          "start": 1,
+          "end": 2,
+          "minutes": 30,
+          "crew": {
+            "电工": 1,
+            "钳工": 1
+          }
+        },
+        {
+          "id": "2",
+          "start": 2,
+          "end": 3,
+          "minutes": 60,
+          "crew": {
+            "焊工": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "O024",
+      "standard": "S017",
+      "priority": "P1",
+      "requires": [
+        {
+          "at": 2,
+          "order": "O020",
+          "node": 2
+        }
+      ],
+      "steps": [
+        {
+          "id": "1",
+          "start": 1,
+          "end": 2,
+          "minutes": 30,
+          "crew": {
+            "电工": 1,
+            "钳工": 1
+          }
+        },
+        {
+          "id": "2",
+          "start": 2,
+          "end": 3,
+          "minutes": 60,
+          "crew": {
+            "焊工": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "O010",
+      "standard": "S021",
+      "priority": "P0",
+      "steps": [
+        {
+          "id": "1",
+          "start": 1,
+          "end": 2,
+          "minutes": 30,
+          "crew": {
+            "电工": 1
+          }
+        },
+        {
+          "id": "2",
+          "start": 1,
+          "end": 2,
+          "minutes": 30,
+          "crew": {
+            "钳工": 1
+          }
+        },
+        {
+          "id": "3",
+          "start": 2,
+          "end": 3,
+          "minutes": 30,
+          "crew": {
+            "电工": 1
+          },
+          "grades": {
+            "电工": [
+              2,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "O006",
+      "standard": "S005",
+      "priority": "P1",
+      "requires": [
+        {
+          "at": 2,
+          "order": "O019",
+          "node": 2
+        }
+      ],
+      "steps": [
+        {
+          "id": "1",
+          "start": 1,
+          "end": 2,
+          "minutes": 30,
+          "crew": {
+            "电工": 1,
+            "钳工": 1
+          }
+        },
+        {
+          "id": "2",
+          "start": 2,
+          "end": 3,
+          "minutes": 60,
+          "crew": {
+            "焊工": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "O030",
+      "standard": "S009",
+      "priority": "P0",
+      "steps": [
+        {
+          "id": "1",
+          "start": 1,
+          "end": 2,
+          "minutes": 60,
+          "crew": {
+            "电工": 1
+          }
+        },
+        {
+          "id": "2",
+          "start": 1,
+          "end": 2,
+          "minutes": 30,
+          "crew": {
+            "钳工": 1
+          }
+        },
+        {
+          "id": "3",
+          "start": 2,
+          "end": 3,
+          "minutes": 60,
+          "crew": {
+            "电工": 1
+          },
+          "grades": {
+            "电工": [
+              2,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "O018",
+      "standard": "S004",
+      "priority": "P1",
+      "steps": [
+        {
+          "id": "1",
+          "start": 1,
+          "end": 2,
+          "minutes": 90,
+          "crew": {
+            "焊工": 1,
+            "钳工": 1
+          },
+          "grades": {
+            "焊工": [
+              2,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "O025",
+      "standard": "S028",
+      "priority": "P1",
+      "steps": [
+        {
+          "id": "1",
+          "start": 1,
+          "end": 2,
+          "minutes": 60,
+          "crew": {
+            "焊工": 1,
+            "钳工": 1
+          },
+          "grades": {
+            "焊工": [
+              2,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "O002",
+      "standard": "S026",
+      "priority": "P0",
+      "requires": [
+        {
+          "at": 1,
+          "order": "O009",
+          "node": 2
+        }
+      ],
+      "steps": [
+        {
+          "id": "1",
+          "start": 1,
+          "end": 2,
+          "minutes": 60,
+          "crew": {
+            "焊工": 1
+          },
+          "grades": {
+            "焊工": [
+              2,
+              1
+            ]
+          }
+        },
+        {
+          "id": "2",
+          "start": 2,
+          "end": 3,
+          "minutes": 30,
+          "crew": {
+            "钳工": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "O020",
+      "standard": "S015",
+      "priority": "P0",
+      "steps": [
+        {
+          "id": "1",
+          "start": 1,
+          "end": 2,
+          "minutes": 60,
+          "crew": {
+            "电工": 1
+          }
+        },
+        {
+          "id": "2",
+          "start": 1,
+          "end": 2,
+          "minutes": 30,
+          "crew": {
+            "钳工": 1
+          }
+        },
+        {
+          "id": "3",
+          "start": 2,
+          "end": 3,
+          "minutes": 60,
+          "crew": {
+            "电工": 1
+          },
+          "grades": {
+            "电工": [
+              2,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "O028",
+      "standard": "S030",
+      "priority": "P2",
+      "steps": [
+        {
+          "id": "1",
+          "start": 1,
+          "end": 2,
+          "minutes": 90,
+          "crew": {
+            "焊工": 1
+          },
+          "grades": {
+            "焊工": [
+              2,
+              1
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "mutex": [
+    [
+      "O019",
+      "O018"
+    ],
+    [
+      "O001",
+      "O006"
+    ],
+    [
+      "O030",
+      "O015"
+    ],
+    [
+      "O026",
+      "O021"
+    ],
+    [
+      "O020",
+      "O005"
+    ],
+    [
+      "O007",
+      "O024"
+    ],
+    [
+      "O010",
+      "O029"
+    ],
+    [
+      "O017",
+      "O016"
+    ],
+    [
+      "O014",
+      "O025"
+    ],
+    [
+      "O028",
+      "O013"
+    ]
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "T01": {
+    "file": "T01填写示例.xlsx",
+    "seconds": 0.0841,
+    "status": "optimal"
+  },
+  "T01_invalid": {
+    "file": "T01_invalid.json",
+    "seconds": 0.0209,
+    "status": "partial"
+  },
+  "T01_patch": {
+    "file": "T01_invalid.json",
+    "seconds": 0.0584,
+    "status": "optimal"
+  },
+  "T01_people": {
+    "file": "T01_hours.json",
+    "seconds": 0.2852,
+    "status": "optimal"
+  },
+  "T01_time": {
+    "file": "T01_hours.json",
+    "seconds": 0.0384,
+    "status": "optimal"
+  },
+  "T01_overtime": {
+    "file": "T01_hours.json",
+    "seconds": 0.0537,
+    "status": "optimal"
+  },
+  "T02": {
+    "file": "T02.json",
+    "seconds": 0.7011,
+    "status": "optimal"
+  },
+  "T03": {
+    "file": "T03.json",
+    "seconds": 0.5414,
+    "status": "feasible"
+  },
+  "T04": {
+    "file": "T04.json",
+    "seconds": 6.3096,
+    "status": "feasible"
+  },
+  "T01_hours": {
+    "file": "T01_hours.json",
+    "seconds": 0.0584,
+    "status": "optimal"
+  },
+  "T02_joint": {
+    "file": "T02_joint.json",
+    "seconds": 0.1077,
+    "status": "feasible"
+  },
+  "timeline": {
+    "file": "timeline.json",
+    "seconds": 0.0014,
+    "status": true
+  },
+  "forecast": {
+    "file": "forecast.json",
+    "seconds": 0.0016,
+    "status": "已测算"
+  },
+  "rescue": {
+    "file": "rescue.json",
+    "seconds": 0.0018,
+    "status": "recommended"
+  },
+  "source": {
+    "file": "现场回放填写示例.xlsx",
+    "seconds": 0.0362,
+    "status": "review"
+  },
+  "joint_support": {
+    "file": "joint_support.json",
+    "seconds": 0.0081,
+    "status": "feasible"
+  },
+  "memory": {
+    "file": "memory.json",
+    "seconds": 0.0218,
+    "status": "feasible"
+  },
+  "multistart": {
+    "file": "T02_joint.json",
+    "seconds": 0.5127,
+    "status": "feasible"
+  },
+  "support_scale": {
+    "file": "joint_support.json",
+    "seconds": 0.0503,
+    "status": "feasible"
+  },
+  "alternatives": {
+    "file": "dispatch.json",
+    "seconds": 0.0336,
+    "status": "feasible"
+  },
+  "defer": {
+    "file": "defer.json",
+    "seconds": 0.0107,
+    "status": "simulation"
+  },
+  "gaps": {
+    "file": "gaps.json",
+    "seconds": 0.1064,
+    "status": "measured"
+  },
+  "dispatch": {
+    "file": "dispatch.json",
+    "seconds": 0.0075,
+    "status": "feasible"
+  },
+  "company": {
+    "file": "联合调度填写示例.xlsx",
+    "seconds": 0.1177,
+    "status": "suggested"
+  },
+  "unit": {
+    "file": "dispatch.json",
+    "seconds": 0.0038,
+    "status": "unknown"
+  },
+  "memory_next": {
+    "file": "memory_next.json",
+    "seconds": 0.0757,
+    "status": "feasible"
+  },
+  "forecast_routes": {
+    "file": "forecast_routes.json",
+    "seconds": 0.0022,
+    "status": "已测算"
+  },
+  "source_confirmed": {
+    "file": "source_confirmed.json",
+    "seconds": 0.0178,
+    "status": "optimal"
+  },
+  "loans": {
+    "file": "loans.json",
+    "seconds": 0.0114,
+    "status": "suggested"
+  },
+  "impact": {
+    "file": "impact.json",
+    "seconds": 0.0045,
+    "status": "shortage"
+  }
+}

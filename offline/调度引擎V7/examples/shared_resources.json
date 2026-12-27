@@ -1,0 +1,31 @@
+{
+  "description": "两条机组共享一台行车。人手可并行，设备须先避开已占用时段，再留出跨机组转场。",
+  "tick": 15,
+  "min_segment": 30,
+  "resource_mode": "joint",
+  "resources": [
+    {"id": "CR1", "pool": "行车", "units": ["U1", "U2"], "available": [[450, 900]],
+     "unavailable": [[780, 810]], "transfer": 15}
+  ],
+  "resource_bookings": [{"resource": "CR1", "unit": "U1", "begin": 450, "finish": 495}],
+  "rules": {"max_work": 600, "rest": 480, "rolling": 720, "transfer": [15, 30, 60],
+            "night": [[0, 360], [1320, 1440]]},
+  "workers": [
+    {"id": "W1", "company": "检修一部", "trades": {"起重工": 3}, "normal": [[450, 900]]},
+    {"id": "W2", "company": "检修二部", "trades": {"起重工": 3}, "normal": [[450, 900]]}
+  ],
+  "plans": [
+    {"plan": "P1", "plant": "厂区", "unit": "U1", "begin": 480, "window": 240,
+     "delivery": 0, "restart": 0, "allow_night": false, "orders": [
+      {"id": "A", "standard": "SA", "priority": "P0", "equipment": "减速机1", "company": "检修一部",
+       "steps": [{"id": "1", "start": 1, "end": 2, "minutes": 60, "crew": {"起重工": 1},
+                  "split": false, "change": false, "resource_needs": [{"resource": "CR1"}]}]}
+    ]},
+    {"plan": "P2", "plant": "厂区", "unit": "U2", "begin": 480, "window": 240,
+     "delivery": 0, "restart": 0, "allow_night": false, "orders": [
+      {"id": "B", "standard": "SB", "priority": "P0", "equipment": "减速机2", "company": "检修二部",
+       "steps": [{"id": "1", "start": 1, "end": 2, "minutes": 60, "crew": {"起重工": 1},
+                  "split": false, "change": false, "resource_needs": [{"pool": "行车", "count": 1}]}]}
+    ]}
+  ]
+}

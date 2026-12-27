@@ -1,0 +1,49 @@
+{
+  "description": "合成样例。停机前备料已在公司级扣除。甲组W2曾参与S1，本次焊工可由甲组W1或乙组W3承担。抢修查询独立于试排。",
+  "as_of": "2026-06-08",
+  "scope": "company",
+  "plan": {
+    "plan": "A06", "date": "2026-06-08", "unit": "酸轧A", "plant": "冷轧",
+    "start_minute": 480, "tick": 30, "window": 300, "delivery": 0, "restart": 0,
+    "rules": {"max_work": 720, "rest": 480, "rolling": 840, "night": [[0,360],[1320,1440]], "transfer": [10,20,30]},
+    "orders": [
+      {"id": "O1", "standard": "S1", "version": "v2", "equipment": "1号减速机", "priority": "P0", "team": "乙"},
+      {"id": "O2", "standard": "S2", "version": "v1", "equipment": "1号减速机", "priority": "P0", "team": "乙"}
+    ],
+    "workers": [
+      {"id": "W1", "team": "甲", "main": "焊", "trades": {"焊": 3}, "validity": {"焊": [[0,300]]}, "certificates": {"焊接证": [[0,240]]}},
+      {"id": "W2", "team": "甲", "phone": "demo-2", "main": "钳", "trades": {"钳": 2}, "busy": [[-90,0]]},
+      {"id": "W3", "team": "乙", "main": "焊", "trades": {"焊": 3}, "certificates": {"焊接证": [[0,300]]}}
+    ]
+  },
+  "catalog": [
+    {"id": "S1", "version": "v1", "unit": "酸轧A", "equipment": "1号减速机",
+     "valid_from": "2025-01-01", "valid_until": "2026-06-01",
+     "steps": [{"id": "焊接", "start": 1, "end": 2, "minutes": 90, "crew": {"焊": 1}}]},
+    {"id": "S1", "version": "v2", "unit": "酸轧A", "equipment": "1号减速机",
+     "valid_from": "2026-06-01",
+     "steps": [{"id": "焊接", "start": 1, "end": 2, "minutes": 60, "crew": {"焊": 1}}]},
+    {"id": "S2", "version": "v1", "unit": "酸轧A", "equipment": "1号减速机", "valid_from": "2025-01-01",
+     "steps": [{"id": "复装", "start": 1, "end": 3, "minutes": 30, "crew": {"钳": 1}}],
+     "requires": [{"at": 1, "standard": "S1", "node": "final"}]}
+  ],
+  "decisions": [
+    {"plan": "A06", "target": "O2", "standard": "S2", "version": "v1", "action": "request_revision",
+     "link": {"at": 1, "standard": "S1", "node": "final"}, "confirmed_by": "点检甲", "reason": "建议复核是否需要等整项完成"}
+  ],
+  "occupancies": [
+    {"worker": "W2", "begin": -90, "finish": 0, "kind": "备料", "counts_as_work": true},
+    {"worker": "W2", "begin": 0, "finish": 30, "kind": "外借施工", "counts_as_work": true},
+    {"worker": "W2", "begin": 30, "finish": 60, "kind": "请假", "counts_as_work": false}
+  ],
+  "scan_orders": [{"id": "PREV", "plan": "A05", "standard": "S1"}],
+  "scans": [
+    {"order": "PREV", "date": "2026-05-09", "event": "start", "phone": "demo-2"},
+    {"order": "PREV", "date": "2026-05-10", "event": "start", "worker": "W2"}
+  ],
+  "rescue": {
+    "request": {"begin": 600, "minutes": 60, "standard": "S1", "plant": "冷轧", "unit": "酸轧A",
+                "equipment": "1号减速机", "crew": {"焊": 1}, "grades": {"焊": [3,1]}, "certificates": {"焊": ["焊接证"]}},
+    "now": 540, "events": []
+  }
+}

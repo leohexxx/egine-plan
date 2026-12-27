@@ -1,0 +1,1538 @@
+{
+  "snapshot": "f65cefc9c3b094c853f80cd05edb232f3228a701ead3831efb733f6819087ea5",
+  "status": "feasible",
+  "verified": true,
+  "optimality_proven": false,
+  "trials": [
+    {
+      "sequence": "original",
+      "normal_only": false,
+      "pool": [],
+      "accepted": false,
+      "status": "unknown"
+    },
+    {
+      "sequence": "grade_first",
+      "normal_only": false,
+      "pool": [],
+      "accepted": false,
+      "status": "unknown"
+    },
+    {
+      "sequence": "scarcity_first",
+      "normal_only": false,
+      "pool": [],
+      "accepted": false,
+      "status": "unknown"
+    },
+    {
+      "sequence": "labor_first",
+      "normal_only": false,
+      "pool": [],
+      "accepted": false,
+      "status": "unknown"
+    },
+    {
+      "sequence": "original",
+      "normal_only": true,
+      "pool": [],
+      "accepted": false,
+      "status": "unknown"
+    },
+    {
+      "sequence": "grade_first",
+      "normal_only": true,
+      "pool": [],
+      "accepted": false,
+      "status": "unknown"
+    },
+    {
+      "sequence": "scarcity_first",
+      "normal_only": true,
+      "pool": [],
+      "accepted": false,
+      "status": "unknown"
+    },
+    {
+      "sequence": "labor_first",
+      "normal_only": true,
+      "pool": [],
+      "accepted": false,
+      "status": "unknown"
+    },
+    {
+      "sequence": "original",
+      "normal_only": false,
+      "pool": [
+        "S1",
+        "S2"
+      ],
+      "accepted": true,
+      "status": "feasible",
+      "key": [
+        2,
+        180,
+        480,
+        150,
+        0
+      ],
+      "actual": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "sequence": "grade_first",
+      "normal_only": false,
+      "pool": [
+        "S1",
+        "S2"
+      ],
+      "accepted": true,
+      "status": "feasible",
+      "key": [
+        2,
+        180,
+        480,
+        150,
+        0
+      ],
+      "actual": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "sequence": "scarcity_first",
+      "normal_only": false,
+      "pool": [
+        "S1",
+        "S2"
+      ],
+      "accepted": true,
+      "status": "feasible",
+      "key": [
+        2,
+        180,
+        480,
+        150,
+        0
+      ],
+      "actual": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "sequence": "labor_first",
+      "normal_only": false,
+      "pool": [
+        "S1",
+        "S2"
+      ],
+      "accepted": true,
+      "status": "feasible",
+      "key": [
+        2,
+        180,
+        480,
+        150,
+        0
+      ],
+      "actual": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "sequence": "original",
+      "normal_only": true,
+      "pool": [
+        "S1",
+        "S2"
+      ],
+      "accepted": true,
+      "status": "feasible",
+      "key": [
+        2,
+        180,
+        480,
+        150,
+        0
+      ],
+      "actual": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "sequence": "grade_first",
+      "normal_only": true,
+      "pool": [
+        "S1",
+        "S2"
+      ],
+      "accepted": true,
+      "status": "feasible",
+      "key": [
+        2,
+        180,
+        480,
+        150,
+        0
+      ],
+      "actual": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "sequence": "scarcity_first",
+      "normal_only": true,
+      "pool": [
+        "S1",
+        "S2"
+      ],
+      "accepted": true,
+      "status": "feasible",
+      "key": [
+        2,
+        180,
+        480,
+        150,
+        0
+      ],
+      "actual": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "sequence": "labor_first",
+      "normal_only": true,
+      "pool": [
+        "S1",
+        "S2"
+      ],
+      "accepted": true,
+      "status": "feasible",
+      "key": [
+        2,
+        180,
+        480,
+        150,
+        0
+      ],
+      "actual": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "sequence": "original",
+      "normal_only": false,
+      "pool": [
+        "S1"
+      ],
+      "accepted": true,
+      "status": "feasible",
+      "key": [
+        1,
+        150,
+        570,
+        150,
+        60
+      ],
+      "actual": [
+        "S1"
+      ]
+    },
+    {
+      "sequence": "grade_first",
+      "normal_only": false,
+      "pool": [
+        "S1"
+      ],
+      "accepted": true,
+      "status": "feasible",
+      "key": [
+        1,
+        150,
+        570,
+        150,
+        60
+      ],
+      "actual": [
+        "S1"
+      ]
+    },
+    {
+      "sequence": "scarcity_first",
+      "normal_only": false,
+      "pool": [
+        "S1"
+      ],
+      "accepted": true,
+      "status": "feasible",
+      "key": [
+        1,
+        150,
+        570,
+        150,
+        60
+      ],
+      "actual": [
+        "S1"
+      ]
+    },
+    {
+      "sequence": "labor_first",
+      "normal_only": false,
+      "pool": [
+        "S1"
+      ],
+      "accepted": true,
+      "status": "feasible",
+      "key": [
+        1,
+        150,
+        570,
+        150,
+        60
+      ],
+      "actual": [
+        "S1"
+      ]
+    },
+    {
+      "sequence": "original",
+      "normal_only": true,
+      "pool": [
+        "S1"
+      ],
+      "accepted": true,
+      "status": "feasible",
+      "key": [
+        1,
+        150,
+        450,
+        240,
+        0
+      ],
+      "actual": [
+        "S1"
+      ]
+    },
+    {
+      "sequence": "grade_first",
+      "normal_only": true,
+      "pool": [
+        "S1"
+      ],
+      "accepted": true,
+      "status": "feasible",
+      "key": [
+        1,
+        150,
+        450,
+        240,
+        0
+      ],
+      "actual": [
+        "S1"
+      ]
+    },
+    {
+      "sequence": "scarcity_first",
+      "normal_only": true,
+      "pool": [
+        "S1"
+      ],
+      "accepted": true,
+      "status": "feasible",
+      "key": [
+        1,
+        150,
+        450,
+        240,
+        0
+      ],
+      "actual": [
+        "S1"
+      ]
+    },
+    {
+      "sequence": "labor_first",
+      "normal_only": true,
+      "pool": [
+        "S1"
+      ],
+      "accepted": true,
+      "status": "feasible",
+      "key": [
+        1,
+        150,
+        450,
+        240,
+        0
+      ],
+      "actual": [
+        "S1"
+      ]
+    },
+    {
+      "sequence": "original",
+      "normal_only": false,
+      "pool": [
+        "S2"
+      ],
+      "accepted": true,
+      "status": "feasible",
+      "key": [
+        1,
+        180,
+        480,
+        150,
+        0
+      ],
+      "actual": [
+        "S2"
+      ]
+    },
+    {
+      "sequence": "grade_first",
+      "normal_only": false,
+      "pool": [
+        "S2"
+      ],
+      "accepted": true,
+      "status": "feasible",
+      "key": [
+        1,
+        180,
+        480,
+        150,
+        0
+      ],
+      "actual": [
+        "S2"
+      ]
+    },
+    {
+      "sequence": "scarcity_first",
+      "normal_only": false,
+      "pool": [
+        "S2"
+      ],
+      "accepted": true,
+      "status": "feasible",
+      "key": [
+        1,
+        180,
+        480,
+        150,
+        0
+      ],
+      "actual": [
+        "S2"
+      ]
+    },
+    {
+      "sequence": "labor_first",
+      "normal_only": false,
+      "pool": [
+        "S2"
+      ],
+      "accepted": true,
+      "status": "feasible",
+      "key": [
+        1,
+        180,
+        480,
+        150,
+        0
+      ],
+      "actual": [
+        "S2"
+      ]
+    },
+    {
+      "sequence": "original",
+      "normal_only": true,
+      "pool": [
+        "S2"
+      ],
+      "accepted": true,
+      "status": "feasible",
+      "key": [
+        1,
+        180,
+        480,
+        150,
+        0
+      ],
+      "actual": [
+        "S2"
+      ]
+    },
+    {
+      "sequence": "grade_first",
+      "normal_only": true,
+      "pool": [
+        "S2"
+      ],
+      "accepted": true,
+      "status": "feasible",
+      "key": [
+        1,
+        180,
+        480,
+        150,
+        0
+      ],
+      "actual": [
+        "S2"
+      ]
+    },
+    {
+      "sequence": "scarcity_first",
+      "normal_only": true,
+      "pool": [
+        "S2"
+      ],
+      "accepted": true,
+      "status": "feasible",
+      "key": [
+        1,
+        180,
+        480,
+        150,
+        0
+      ],
+      "actual": [
+        "S2"
+      ]
+    },
+    {
+      "sequence": "labor_first",
+      "normal_only": true,
+      "pool": [
+        "S2"
+      ],
+      "accepted": true,
+      "status": "feasible",
+      "key": [
+        1,
+        180,
+        480,
+        150,
+        0
+      ],
+      "actual": [
+        "S2"
+      ]
+    }
+  ],
+  "stop": "候选已检查",
+  "seconds": 0.04711030004546046,
+  "accepted": 24,
+  "scope_note": "固定清单，给定单工种候选池。人数是已证可行的补人上界，未找到不表示必然缺人。",
+  "comparison_support": [
+    "S1"
+  ],
+  "frontier": [
+    {
+      "added": 1,
+      "added_minutes": 150,
+      "makespan": 150,
+      "overtime": 60
+    },
+    {
+      "added": 1,
+      "added_minutes": 150,
+      "makespan": 240,
+      "overtime": 0
+    },
+    {
+      "added": 1,
+      "added_minutes": 180,
+      "makespan": 150,
+      "overtime": 0
+    }
+  ],
+  "support": {
+    "verified": true,
+    "selected": [
+      "A",
+      "B"
+    ],
+    "added": 1,
+    "by_trade": {
+      "电工": 1
+    },
+    "support": {
+      "S1": {
+        "trade": "电工",
+        "periods": [
+          {
+            "kind": "work",
+            "begin": 480,
+            "finish": 540,
+            "unit": "机组甲",
+            "plant": "冷轧",
+            "equipment": "减速机甲",
+            "order": "A",
+            "step": "1"
+          },
+          {
+            "kind": "transfer",
+            "begin": 630,
+            "finish": 660,
+            "unit": "机组乙",
+            "plant": "冷轧",
+            "equipment": "电控乙",
+            "order": "B",
+            "step": "1"
+          },
+          {
+            "kind": "work",
+            "begin": 660,
+            "finish": 720,
+            "unit": "机组乙",
+            "plant": "冷轧",
+            "equipment": "电控乙",
+            "order": "B",
+            "step": "1"
+          }
+        ],
+        "gaps": [
+          [
+            540,
+            630
+          ]
+        ],
+        "work": 120,
+        "briefing": 0,
+        "transfer": 30,
+        "wait": 0,
+        "total": 150
+      }
+    },
+    "added_minutes": 150,
+    "people": 3,
+    "resume": {
+      "J1": 540,
+      "J2": 720
+    },
+    "makespan": 240,
+    "overtime": 0,
+    "transfer": 30,
+    "wait": 0,
+    "match_cost": 420,
+    "soft_score": 450,
+    "rows": [
+      {
+        "order": "A",
+        "step": "1",
+        "begin": 480,
+        "finish": 540,
+        "crew": {
+          "焊工": [
+            "W1"
+          ],
+          "电工": [
+            "S1"
+          ],
+          "钳工": [
+            "W2"
+          ]
+        }
+      },
+      {
+        "order": "B",
+        "step": "1",
+        "begin": 660,
+        "finish": 720,
+        "crew": {
+          "电工": [
+            "S1"
+          ]
+        }
+      }
+    ],
+    "briefings": [],
+    "timeline": {
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "events": [
+        {
+          "kind": "work",
+          "worker": "S1",
+          "trade": "电工",
+          "order": "A",
+          "step": "1",
+          "unit": "机组甲",
+          "plant": "冷轧",
+          "equipment": "减速机甲",
+          "begin": 480,
+          "finish": 540,
+          "allow_night": false,
+          "handover": false,
+          "minutes": 60,
+          "night_minutes": 0,
+          "normal_minutes": 60,
+          "overtime_minutes": 0
+        },
+        {
+          "kind": "work",
+          "worker": "W1",
+          "trade": "焊工",
+          "order": "A",
+          "step": "1",
+          "unit": "机组甲",
+          "plant": "冷轧",
+          "equipment": "减速机甲",
+          "begin": 480,
+          "finish": 540,
+          "allow_night": false,
+          "handover": false,
+          "minutes": 60,
+          "night_minutes": 0,
+          "normal_minutes": 60,
+          "overtime_minutes": 0
+        },
+        {
+          "kind": "work",
+          "worker": "W2",
+          "trade": "钳工",
+          "order": "A",
+          "step": "1",
+          "unit": "机组甲",
+          "plant": "冷轧",
+          "equipment": "减速机甲",
+          "begin": 480,
+          "finish": 540,
+          "allow_night": false,
+          "handover": false,
+          "minutes": 60,
+          "night_minutes": 0,
+          "normal_minutes": 60,
+          "overtime_minutes": 0
+        },
+        {
+          "kind": "transfer",
+          "worker": "S1",
+          "trade": "电工",
+          "order": "B",
+          "step": "1",
+          "unit": "机组乙",
+          "plant": "冷轧",
+          "equipment": "电控乙",
+          "begin": 630,
+          "finish": 660,
+          "allow_night": false,
+          "handover": false,
+          "tier": "unit",
+          "from_order": "A",
+          "minutes": 30,
+          "night_minutes": 0,
+          "normal_minutes": 30,
+          "overtime_minutes": 0
+        },
+        {
+          "kind": "work",
+          "worker": "S1",
+          "trade": "电工",
+          "order": "B",
+          "step": "1",
+          "unit": "机组乙",
+          "plant": "冷轧",
+          "equipment": "电控乙",
+          "begin": 660,
+          "finish": 720,
+          "allow_night": false,
+          "handover": false,
+          "minutes": 60,
+          "night_minutes": 0,
+          "normal_minutes": 60,
+          "overtime_minutes": 0
+        }
+      ],
+      "workers": {
+        "W1": {
+          "shift": "normal",
+          "totals": {
+            "work": 60,
+            "briefing": 0,
+            "wait": 0,
+            "transfer": 0,
+            "busy": 0,
+            "total": 60,
+            "normal": 60,
+            "overtime": 0,
+            "night": 0
+          },
+          "peak_round": 60,
+          "peak_round_end": 540,
+          "peak_24": 60,
+          "peak_24_end": 540
+        },
+        "W2": {
+          "shift": "normal",
+          "totals": {
+            "work": 60,
+            "briefing": 0,
+            "wait": 0,
+            "transfer": 0,
+            "busy": 0,
+            "total": 60,
+            "normal": 60,
+            "overtime": 0,
+            "night": 0
+          },
+          "peak_round": 60,
+          "peak_round_end": 540,
+          "peak_24": 60,
+          "peak_24_end": 540
+        },
+        "S1": {
+          "shift": "normal",
+          "totals": {
+            "work": 120,
+            "briefing": 0,
+            "wait": 0,
+            "transfer": 30,
+            "busy": 0,
+            "total": 150,
+            "normal": 150,
+            "overtime": 0,
+            "night": 0
+          },
+          "peak_round": 150,
+          "peak_round_end": 720,
+          "peak_24": 150,
+          "peak_24_end": 720
+        },
+        "S2": {
+          "shift": "normal",
+          "totals": {
+            "work": 0,
+            "briefing": 0,
+            "wait": 0,
+            "transfer": 0,
+            "busy": 0,
+            "total": 0,
+            "normal": 0,
+            "overtime": 0,
+            "night": 0
+          },
+          "peak_round": 0,
+          "peak_round_end": null,
+          "peak_24": 0,
+          "peak_24_end": null
+        }
+      },
+      "totals": {
+        "work": 240,
+        "briefing": 0,
+        "wait": 0,
+        "transfer": 30,
+        "busy": 0,
+        "total": 270,
+        "normal": 270,
+        "overtime": 0,
+        "night": 0
+      },
+      "curves": [
+        {
+          "begin": 480,
+          "finish": 540,
+          "construction": 3,
+          "occupied": 3,
+          "wait": 0,
+          "transfer": 0,
+          "briefing": 0,
+          "busy": 0
+        },
+        {
+          "begin": 540,
+          "finish": 630,
+          "construction": 0,
+          "occupied": 0,
+          "wait": 0,
+          "transfer": 0,
+          "briefing": 0,
+          "busy": 0
+        },
+        {
+          "begin": 630,
+          "finish": 660,
+          "construction": 0,
+          "occupied": 1,
+          "wait": 0,
+          "transfer": 1,
+          "briefing": 0,
+          "busy": 0
+        },
+        {
+          "begin": 660,
+          "finish": 720,
+          "construction": 1,
+          "occupied": 1,
+          "wait": 0,
+          "transfer": 0,
+          "briefing": 0,
+          "busy": 0
+        }
+      ]
+    }
+  },
+  "time": {
+    "verified": true,
+    "selected": [
+      "A",
+      "B"
+    ],
+    "added": 1,
+    "by_trade": {
+      "电工": 1
+    },
+    "support": {
+      "S1": {
+        "trade": "电工",
+        "periods": [
+          {
+            "kind": "work",
+            "begin": 480,
+            "finish": 540,
+            "unit": "机组甲",
+            "plant": "冷轧",
+            "equipment": "减速机甲",
+            "order": "A",
+            "step": "1"
+          },
+          {
+            "kind": "transfer",
+            "begin": 540,
+            "finish": 570,
+            "unit": "机组乙",
+            "plant": "冷轧",
+            "equipment": "电控乙",
+            "order": "B",
+            "step": "1"
+          },
+          {
+            "kind": "work",
+            "begin": 570,
+            "finish": 630,
+            "unit": "机组乙",
+            "plant": "冷轧",
+            "equipment": "电控乙",
+            "order": "B",
+            "step": "1"
+          }
+        ],
+        "gaps": [],
+        "work": 120,
+        "briefing": 0,
+        "transfer": 30,
+        "wait": 0,
+        "total": 150
+      }
+    },
+    "added_minutes": 150,
+    "people": 3,
+    "resume": {
+      "J1": 540,
+      "J2": 630
+    },
+    "makespan": 150,
+    "overtime": 60,
+    "transfer": 30,
+    "wait": 0,
+    "match_cost": 420,
+    "soft_score": 570,
+    "rows": [
+      {
+        "order": "A",
+        "step": "1",
+        "begin": 480,
+        "finish": 540,
+        "crew": {
+          "焊工": [
+            "W1"
+          ],
+          "电工": [
+            "S1"
+          ],
+          "钳工": [
+            "W2"
+          ]
+        }
+      },
+      {
+        "order": "B",
+        "step": "1",
+        "begin": 570,
+        "finish": 630,
+        "crew": {
+          "电工": [
+            "S1"
+          ]
+        }
+      }
+    ],
+    "briefings": [],
+    "timeline": {
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "events": [
+        {
+          "kind": "work",
+          "worker": "S1",
+          "trade": "电工",
+          "order": "A",
+          "step": "1",
+          "unit": "机组甲",
+          "plant": "冷轧",
+          "equipment": "减速机甲",
+          "begin": 480,
+          "finish": 540,
+          "allow_night": false,
+          "handover": false,
+          "minutes": 60,
+          "night_minutes": 0,
+          "normal_minutes": 60,
+          "overtime_minutes": 0
+        },
+        {
+          "kind": "work",
+          "worker": "W1",
+          "trade": "焊工",
+          "order": "A",
+          "step": "1",
+          "unit": "机组甲",
+          "plant": "冷轧",
+          "equipment": "减速机甲",
+          "begin": 480,
+          "finish": 540,
+          "allow_night": false,
+          "handover": false,
+          "minutes": 60,
+          "night_minutes": 0,
+          "normal_minutes": 60,
+          "overtime_minutes": 0
+        },
+        {
+          "kind": "work",
+          "worker": "W2",
+          "trade": "钳工",
+          "order": "A",
+          "step": "1",
+          "unit": "机组甲",
+          "plant": "冷轧",
+          "equipment": "减速机甲",
+          "begin": 480,
+          "finish": 540,
+          "allow_night": false,
+          "handover": false,
+          "minutes": 60,
+          "night_minutes": 0,
+          "normal_minutes": 60,
+          "overtime_minutes": 0
+        },
+        {
+          "kind": "transfer",
+          "worker": "S1",
+          "trade": "电工",
+          "order": "B",
+          "step": "1",
+          "unit": "机组乙",
+          "plant": "冷轧",
+          "equipment": "电控乙",
+          "begin": 540,
+          "finish": 570,
+          "allow_night": false,
+          "handover": false,
+          "tier": "unit",
+          "from_order": "A",
+          "minutes": 30,
+          "night_minutes": 0,
+          "normal_minutes": 30,
+          "overtime_minutes": 0
+        },
+        {
+          "kind": "work",
+          "worker": "S1",
+          "trade": "电工",
+          "order": "B",
+          "step": "1",
+          "unit": "机组乙",
+          "plant": "冷轧",
+          "equipment": "电控乙",
+          "begin": 570,
+          "finish": 630,
+          "allow_night": false,
+          "handover": false,
+          "minutes": 60,
+          "night_minutes": 0,
+          "normal_minutes": 0,
+          "overtime_minutes": 60
+        }
+      ],
+      "workers": {
+        "W1": {
+          "shift": "normal",
+          "totals": {
+            "work": 60,
+            "briefing": 0,
+            "wait": 0,
+            "transfer": 0,
+            "busy": 0,
+            "total": 60,
+            "normal": 60,
+            "overtime": 0,
+            "night": 0
+          },
+          "peak_round": 60,
+          "peak_round_end": 540,
+          "peak_24": 60,
+          "peak_24_end": 540
+        },
+        "W2": {
+          "shift": "normal",
+          "totals": {
+            "work": 60,
+            "briefing": 0,
+            "wait": 0,
+            "transfer": 0,
+            "busy": 0,
+            "total": 60,
+            "normal": 60,
+            "overtime": 0,
+            "night": 0
+          },
+          "peak_round": 60,
+          "peak_round_end": 540,
+          "peak_24": 60,
+          "peak_24_end": 540
+        },
+        "S1": {
+          "shift": "normal",
+          "totals": {
+            "work": 120,
+            "briefing": 0,
+            "wait": 0,
+            "transfer": 30,
+            "busy": 0,
+            "total": 150,
+            "normal": 90,
+            "overtime": 60,
+            "night": 0
+          },
+          "peak_round": 150,
+          "peak_round_end": 630,
+          "peak_24": 150,
+          "peak_24_end": 630
+        },
+        "S2": {
+          "shift": "normal",
+          "totals": {
+            "work": 0,
+            "briefing": 0,
+            "wait": 0,
+            "transfer": 0,
+            "busy": 0,
+            "total": 0,
+            "normal": 0,
+            "overtime": 0,
+            "night": 0
+          },
+          "peak_round": 0,
+          "peak_round_end": null,
+          "peak_24": 0,
+          "peak_24_end": null
+        }
+      },
+      "totals": {
+        "work": 240,
+        "briefing": 0,
+        "wait": 0,
+        "transfer": 30,
+        "busy": 0,
+        "total": 270,
+        "normal": 210,
+        "overtime": 60,
+        "night": 0
+      },
+      "curves": [
+        {
+          "begin": 480,
+          "finish": 540,
+          "construction": 3,
+          "occupied": 3,
+          "wait": 0,
+          "transfer": 0,
+          "briefing": 0,
+          "busy": 0
+        },
+        {
+          "begin": 540,
+          "finish": 570,
+          "construction": 0,
+          "occupied": 1,
+          "wait": 0,
+          "transfer": 1,
+          "briefing": 0,
+          "busy": 0
+        },
+        {
+          "begin": 570,
+          "finish": 630,
+          "construction": 1,
+          "occupied": 1,
+          "wait": 0,
+          "transfer": 0,
+          "briefing": 0,
+          "busy": 0
+        }
+      ]
+    }
+  },
+  "overtime": {
+    "verified": true,
+    "selected": [
+      "A",
+      "B"
+    ],
+    "added": 1,
+    "by_trade": {
+      "电工": 1
+    },
+    "support": {
+      "S1": {
+        "trade": "电工",
+        "periods": [
+          {
+            "kind": "work",
+            "begin": 480,
+            "finish": 540,
+            "unit": "机组甲",
+            "plant": "冷轧",
+            "equipment": "减速机甲",
+            "order": "A",
+            "step": "1"
+          },
+          {
+            "kind": "transfer",
+            "begin": 630,
+            "finish": 660,
+            "unit": "机组乙",
+            "plant": "冷轧",
+            "equipment": "电控乙",
+            "order": "B",
+            "step": "1"
+          },
+          {
+            "kind": "work",
+            "begin": 660,
+            "finish": 720,
+            "unit": "机组乙",
+            "plant": "冷轧",
+            "equipment": "电控乙",
+            "order": "B",
+            "step": "1"
+          }
+        ],
+        "gaps": [
+          [
+            540,
+            630
+          ]
+        ],
+        "work": 120,
+        "briefing": 0,
+        "transfer": 30,
+        "wait": 0,
+        "total": 150
+      }
+    },
+    "added_minutes": 150,
+    "people": 3,
+    "resume": {
+      "J1": 540,
+      "J2": 720
+    },
+    "makespan": 240,
+    "overtime": 0,
+    "transfer": 30,
+    "wait": 0,
+    "match_cost": 420,
+    "soft_score": 450,
+    "rows": [
+      {
+        "order": "A",
+        "step": "1",
+        "begin": 480,
+        "finish": 540,
+        "crew": {
+          "焊工": [
+            "W1"
+          ],
+          "电工": [
+            "S1"
+          ],
+          "钳工": [
+            "W2"
+          ]
+        }
+      },
+      {
+        "order": "B",
+        "step": "1",
+        "begin": 660,
+        "finish": 720,
+        "crew": {
+          "电工": [
+            "S1"
+          ]
+        }
+      }
+    ],
+    "briefings": [],
+    "timeline": {
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "events": [
+        {
+          "kind": "work",
+          "worker": "S1",
+          "trade": "电工",
+          "order": "A",
+          "step": "1",
+          "unit": "机组甲",
+          "plant": "冷轧",
+          "equipment": "减速机甲",
+          "begin": 480,
+          "finish": 540,
+          "allow_night": false,
+          "handover": false,
+          "minutes": 60,
+          "night_minutes": 0,
+          "normal_minutes": 60,
+          "overtime_minutes": 0
+        },
+        {
+          "kind": "work",
+          "worker": "W1",
+          "trade": "焊工",
+          "order": "A",
+          "step": "1",
+          "unit": "机组甲",
+          "plant": "冷轧",
+          "equipment": "减速机甲",
+          "begin": 480,
+          "finish": 540,
+          "allow_night": false,
+          "handover": false,
+          "minutes": 60,
+          "night_minutes": 0,
+          "normal_minutes": 60,
+          "overtime_minutes": 0
+        },
+        {
+          "kind": "work",
+          "worker": "W2",
+          "trade": "钳工",
+          "order": "A",
+          "step": "1",
+          "unit": "机组甲",
+          "plant": "冷轧",
+          "equipment": "减速机甲",
+          "begin": 480,
+          "finish": 540,
+          "allow_night": false,
+          "handover": false,
+          "minutes": 60,
+          "night_minutes": 0,
+          "normal_minutes": 60,
+          "overtime_minutes": 0
+        },
+        {
+          "kind": "transfer",
+          "worker": "S1",
+          "trade": "电工",
+          "order": "B",
+          "step": "1",
+          "unit": "机组乙",
+          "plant": "冷轧",
+          "equipment": "电控乙",
+          "begin": 630,
+          "finish": 660,
+          "allow_night": false,
+          "handover": false,
+          "tier": "unit",
+          "from_order": "A",
+          "minutes": 30,
+          "night_minutes": 0,
+          "normal_minutes": 30,
+          "overtime_minutes": 0
+        },
+        {
+          "kind": "work",
+          "worker": "S1",
+          "trade": "电工",
+          "order": "B",
+          "step": "1",
+          "unit": "机组乙",
+          "plant": "冷轧",
+          "equipment": "电控乙",
+          "begin": 660,
+          "finish": 720,
+          "allow_night": false,
+          "handover": false,
+          "minutes": 60,
+          "night_minutes": 0,
+          "normal_minutes": 60,
+          "overtime_minutes": 0
+        }
+      ],
+      "workers": {
+        "W1": {
+          "shift": "normal",
+          "totals": {
+            "work": 60,
+            "briefing": 0,
+            "wait": 0,
+            "transfer": 0,
+            "busy": 0,
+            "total": 60,
+            "normal": 60,
+            "overtime": 0,
+            "night": 0
+          },
+          "peak_round": 60,
+          "peak_round_end": 540,
+          "peak_24": 60,
+          "peak_24_end": 540
+        },
+        "W2": {
+          "shift": "normal",
+          "totals": {
+            "work": 60,
+            "briefing": 0,
+            "wait": 0,
+            "transfer": 0,
+            "busy": 0,
+            "total": 60,
+            "normal": 60,
+            "overtime": 0,
+            "night": 0
+          },
+          "peak_round": 60,
+          "peak_round_end": 540,
+          "peak_24": 60,
+          "peak_24_end": 540
+        },
+        "S1": {
+          "shift": "normal",
+          "totals": {
+            "work": 120,
+            "briefing": 0,
+            "wait": 0,
+            "transfer": 30,
+            "busy": 0,
+            "total": 150,
+            "normal": 150,
+            "overtime": 0,
+            "night": 0
+          },
+          "peak_round": 150,
+          "peak_round_end": 720,
+          "peak_24": 150,
+          "peak_24_end": 720
+        },
+        "S2": {
+          "shift": "normal",
+          "totals": {
+            "work": 0,
+            "briefing": 0,
+            "wait": 0,
+            "transfer": 0,
+            "busy": 0,
+            "total": 0,
+            "normal": 0,
+            "overtime": 0,
+            "night": 0
+          },
+          "peak_round": 0,
+          "peak_round_end": null,
+          "peak_24": 0,
+          "peak_24_end": null
+        }
+      },
+      "totals": {
+        "work": 240,
+        "briefing": 0,
+        "wait": 0,
+        "transfer": 30,
+        "busy": 0,
+        "total": 270,
+        "normal": 270,
+        "overtime": 0,
+        "night": 0
+      },
+      "curves": [
+        {
+          "begin": 480,
+          "finish": 540,
+          "construction": 3,
+          "occupied": 3,
+          "wait": 0,
+          "transfer": 0,
+          "briefing": 0,
+          "busy": 0
+        },
+        {
+          "begin": 540,
+          "finish": 630,
+          "construction": 0,
+          "occupied": 0,
+          "wait": 0,
+          "transfer": 0,
+          "briefing": 0,
+          "busy": 0
+        },
+        {
+          "begin": 630,
+          "finish": 660,
+          "construction": 0,
+          "occupied": 1,
+          "wait": 0,
+          "transfer": 1,
+          "briefing": 0,
+          "busy": 0
+        },
+        {
+          "begin": 660,
+          "finish": 720,
+          "construction": 1,
+          "occupied": 1,
+          "wait": 0,
+          "transfer": 0,
+          "briefing": 0,
+          "busy": 0
+        }
+      ]
+    }
+  },
+  "source": {
+    "file": "joint_support.json",
+    "sha256": "85097b94088af915c7a4118cb594b8cd365ccc79486981b0bd07ddad7ed5386f",
+    "mode": "support_scale",
+    "write_back": false
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "description": "合成情形。酸轧A有经确认的替代关系，酸轧B原计划撤销，三张委托单分别承接、归档和待核实。模拟移期与正式记录分列。",
+  "as_of": "2026-06-08",
+  "plans": [
+    {"plan": "A16", "unit": "酸轧A", "type": "16H", "category": "定修", "date": "2026-06-15",
+     "start_minute": 480, "window": 960, "next_short_date": "2026-07-15",
+     "orders": [{"id": "A1", "standard": "S1", "priority": "P0"}]},
+    {"plan": "A20", "unit": "酸轧A", "type": "20H", "category": "定修", "date": "2026-06-15",
+     "start_minute": 480, "window": 1200},
+    {"plan": "B06", "unit": "酸轧B", "type": "16H", "category": "定修", "date": "2026-06-17",
+     "start_minute": 480, "window": 960,
+     "orders": [{"id": "B1", "standard": "S2", "priority": "P2"},
+                {"id": "B2", "standard": "S3", "priority": "P1"},
+                {"id": "B3", "standard": "S4", "priority": "P2"}],
+     "changes": [{"effective":"2026-06-08", "cancelled":true}]},
+    {"plan": "B07", "unit": "酸轧B", "type": "16H", "category": "定修", "date": "2026-07-03",
+     "start_minute": 480, "window": 960, "proposal": {"date": "2026-07-05"}}
+  ],
+  "standards": [
+    {"id": "S1", "unit": "酸轧A", "category": "定修", "kind": "其他"},
+    {"id": "S2", "unit": "酸轧B", "category": "定修", "kind": "周期", "last_done": "2026-05-20", "cycle_days": 30},
+    {"id": "S3", "unit": "酸轧B", "category": "定修", "kind": "其他"},
+    {"id": "S4", "unit": "酸轧B", "category": "定修", "kind": "恢复"}
+  ],
+  "replacement_rules": [
+    {"unit": "酸轧A", "longer_type": "20H", "shorter_type": "16H", "criterion": "contains", "confirmed_by": "测试管理组"}
+  ],
+  "transfers": [
+    {"action": "move", "from_plan": "A16", "to_plan": "A20", "orders": ["A1"], "confirmed_by": "点检甲"},
+    {"action": "move", "from_plan": "B06", "to_plan": "B07", "orders": ["B1"], "same_occurrence": true, "confirmed_by": "点检乙"},
+    {"action": "archive", "from_plan": "B06", "orders": ["B2"], "confirmed_by": "点检乙"}
+  ]
+}

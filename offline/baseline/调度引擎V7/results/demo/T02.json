@@ -1,0 +1,1697 @@
+{
+  "plan": "case-30-0",
+  "window": 240,
+  "delivery": 30,
+  "restart": 30,
+  "tolerance": 30,
+  "errors": [],
+  "blocked": [],
+  "required": [
+    "O002",
+    "O003",
+    "O004",
+    "O008",
+    "O009",
+    "O010",
+    "O011",
+    "O012",
+    "O014",
+    "O019",
+    "O020",
+    "O022",
+    "O023",
+    "O027",
+    "O030"
+  ],
+  "ready": [
+    "O027",
+    "O011",
+    "O019",
+    "O022",
+    "O008",
+    "O003",
+    "O023",
+    "O015",
+    "O001",
+    "O029",
+    "O007",
+    "O021",
+    "O012",
+    "O013",
+    "O005",
+    "O004",
+    "O009",
+    "O017",
+    "O014",
+    "O026",
+    "O016",
+    "O024",
+    "O010",
+    "O006",
+    "O030",
+    "O018",
+    "O025",
+    "O002",
+    "O020",
+    "O028"
+  ],
+  "missing_required": [],
+  "patches": [],
+  "mode": "select",
+  "decisions": [],
+  "solutions": [
+    {
+      "selected": [
+        "O001",
+        "O002",
+        "O003",
+        "O004",
+        "O006",
+        "O008",
+        "O009",
+        "O010",
+        "O011",
+        "O012",
+        "O013",
+        "O014",
+        "O016",
+        "O019",
+        "O020",
+        "O021",
+        "O022",
+        "O023",
+        "O024",
+        "O025",
+        "O027",
+        "O029",
+        "O030"
+      ],
+      "deferred": [
+        "O005",
+        "O007",
+        "O015",
+        "O017",
+        "O018",
+        "O026",
+        "O028"
+      ],
+      "p1": 7,
+      "p2": 6,
+      "resume": 240,
+      "peak": 19,
+      "people": 38,
+      "person_minutes": 2610,
+      "cost": 50,
+      "overtime": 0,
+      "support": {},
+      "added": 0,
+      "by_trade": {},
+      "added_minutes": 0,
+      "to_confirm": [
+        "O005",
+        "O015",
+        "O018"
+      ],
+      "suggest_defer": [
+        "O007",
+        "O017",
+        "O026",
+        "O028"
+      ],
+      "title": "主目标方案",
+      "status": "本模型已证最优",
+      "rows": [
+        {
+          "order": "O001",
+          "step": "1",
+          "begin": 30,
+          "finish": 90,
+          "crew": {
+            "焊工": [
+              "W011"
+            ]
+          },
+          "label": "1",
+          "priority": "P2"
+        },
+        {
+          "order": "O004",
+          "step": "1",
+          "begin": 30,
+          "finish": 90,
+          "crew": {
+            "钳工": [
+              "W005",
+              "W040"
+            ]
+          },
+          "label": "1",
+          "priority": "P2"
+        },
+        {
+          "order": "O008",
+          "step": "1",
+          "begin": 30,
+          "finish": 90,
+          "crew": {
+            "钳工": [
+              "W035",
+              "W036"
+            ]
+          },
+          "label": "1",
+          "priority": "P2"
+        },
+        {
+          "order": "O009",
+          "step": "1",
+          "begin": 30,
+          "finish": 60,
+          "crew": {
+            "钳工": [
+              "W006",
+              "W046"
+            ]
+          },
+          "label": "1",
+          "priority": "P2"
+        },
+        {
+          "order": "O012",
+          "step": "1",
+          "begin": 30,
+          "finish": 90,
+          "crew": {
+            "钳工": [
+              "W008",
+              "W020"
+            ]
+          },
+          "label": "1",
+          "priority": "P2"
+        },
+        {
+          "order": "O021",
+          "step": "1",
+          "begin": 30,
+          "finish": 60,
+          "crew": {
+            "电工": [
+              "W044"
+            ],
+            "钳工": [
+              "W010"
+            ]
+          },
+          "label": "1",
+          "priority": "P1"
+        },
+        {
+          "order": "O022",
+          "step": "1",
+          "begin": 30,
+          "finish": 90,
+          "crew": {
+            "钳工": [
+              "W028",
+              "W048"
+            ]
+          },
+          "label": "1",
+          "priority": "P2"
+        },
+        {
+          "order": "O024",
+          "step": "1",
+          "begin": 30,
+          "finish": 60,
+          "crew": {
+            "电工": [
+              "W034"
+            ],
+            "钳工": [
+              "W018"
+            ]
+          },
+          "label": "1",
+          "priority": "P1"
+        },
+        {
+          "order": "O025",
+          "step": "1",
+          "begin": 30,
+          "finish": 90,
+          "crew": {
+            "焊工": [
+              "W041"
+            ],
+            "钳工": [
+              "W030"
+            ]
+          },
+          "label": "1",
+          "priority": "P1"
+        },
+        {
+          "order": "O029",
+          "step": "1",
+          "begin": 30,
+          "finish": 90,
+          "crew": {
+            "焊工": [
+              "W001"
+            ],
+            "钳工": [
+              "W016"
+            ]
+          },
+          "label": "1",
+          "priority": "P1"
+        },
+        {
+          "order": "O002",
+          "step": "1",
+          "begin": 60,
+          "finish": 120,
+          "crew": {
+            "焊工": [
+              "W021"
+            ]
+          },
+          "label": "1",
+          "priority": "P0"
+        },
+        {
+          "order": "O019",
+          "step": "1",
+          "begin": 60,
+          "finish": 120,
+          "crew": {
+            "电工": [
+              "W013"
+            ]
+          },
+          "label": "1",
+          "priority": "P0"
+        },
+        {
+          "order": "O030",
+          "step": "1",
+          "begin": 60,
+          "finish": 120,
+          "crew": {
+            "电工": [
+              "W033"
+            ]
+          },
+          "label": "1",
+          "priority": "P0"
+        },
+        {
+          "order": "O003",
+          "step": "1",
+          "begin": 90,
+          "finish": 120,
+          "crew": {
+            "焊工": [
+              "W001"
+            ]
+          },
+          "label": "1",
+          "priority": "P0"
+        },
+        {
+          "order": "O006",
+          "step": "1",
+          "begin": 90,
+          "finish": 120,
+          "crew": {
+            "电工": [
+              "W003"
+            ],
+            "钳工": [
+              "W009"
+            ]
+          },
+          "label": "1",
+          "priority": "P1"
+        },
+        {
+          "order": "O011",
+          "step": "1",
+          "begin": 90,
+          "finish": 150,
+          "crew": {
+            "焊工": [
+              "W011"
+            ]
+          },
+          "label": "1",
+          "priority": "P0"
+        },
+        {
+          "order": "O013",
+          "step": "1",
+          "begin": 90,
+          "finish": 150,
+          "crew": {
+            "电工": [
+              "W022"
+            ],
+            "钳工": [
+              "W037"
+            ]
+          },
+          "label": "1",
+          "priority": "P1"
+        },
+        {
+          "order": "O014",
+          "step": "1",
+          "begin": 90,
+          "finish": 150,
+          "crew": {
+            "电工": [
+              "W014"
+            ]
+          },
+          "label": "1",
+          "priority": "P0"
+        },
+        {
+          "order": "O014",
+          "step": "2",
+          "begin": 90,
+          "finish": 120,
+          "crew": {
+            "钳工": [
+              "W015"
+            ]
+          },
+          "label": "2",
+          "priority": "P0"
+        },
+        {
+          "order": "O016",
+          "step": "1",
+          "begin": 90,
+          "finish": 120,
+          "crew": {
+            "电工": [
+              "W043"
+            ],
+            "钳工": [
+              "W030"
+            ]
+          },
+          "label": "1",
+          "priority": "P1"
+        },
+        {
+          "order": "O019",
+          "step": "2",
+          "begin": 90,
+          "finish": 120,
+          "crew": {
+            "钳工": [
+              "W016"
+            ]
+          },
+          "label": "2",
+          "priority": "P0"
+        },
+        {
+          "order": "O020",
+          "step": "1",
+          "begin": 90,
+          "finish": 150,
+          "crew": {
+            "电工": [
+              "W023"
+            ]
+          },
+          "label": "1",
+          "priority": "P0"
+        },
+        {
+          "order": "O023",
+          "step": "1",
+          "begin": 90,
+          "finish": 150,
+          "crew": {
+            "焊工": [
+              "W041"
+            ]
+          },
+          "label": "1",
+          "priority": "P0"
+        },
+        {
+          "order": "O027",
+          "step": "1",
+          "begin": 90,
+          "finish": 120,
+          "crew": {
+            "焊工": [
+              "W031"
+            ]
+          },
+          "label": "1",
+          "priority": "P0"
+        },
+        {
+          "order": "O029",
+          "step": "2",
+          "begin": 90,
+          "finish": 120,
+          "crew": {},
+          "label": "2",
+          "priority": "P1"
+        },
+        {
+          "order": "O030",
+          "step": "2",
+          "begin": 90,
+          "finish": 120,
+          "crew": {
+            "钳工": [
+              "W007"
+            ]
+          },
+          "label": "2",
+          "priority": "P0"
+        },
+        {
+          "order": "O003",
+          "step": "2",
+          "begin": 120,
+          "finish": 150,
+          "crew": {
+            "钳工": [
+              "W035"
+            ]
+          },
+          "label": "2",
+          "priority": "P0"
+        },
+        {
+          "order": "O006",
+          "step": "2",
+          "begin": 120,
+          "finish": 180,
+          "crew": {
+            "焊工": [
+              "W021"
+            ]
+          },
+          "label": "2",
+          "priority": "P1"
+        },
+        {
+          "order": "O010",
+          "step": "1",
+          "begin": 120,
+          "finish": 150,
+          "crew": {
+            "电工": [
+              "W034"
+            ]
+          },
+          "label": "1",
+          "priority": "P0"
+        },
+        {
+          "order": "O010",
+          "step": "2",
+          "begin": 120,
+          "finish": 150,
+          "crew": {
+            "钳工": [
+              "W050"
+            ]
+          },
+          "label": "2",
+          "priority": "P0"
+        },
+        {
+          "order": "O019",
+          "step": "3",
+          "begin": 120,
+          "finish": 180,
+          "crew": {
+            "电工": [
+              "W012"
+            ]
+          },
+          "label": "3",
+          "priority": "P0"
+        },
+        {
+          "order": "O020",
+          "step": "2",
+          "begin": 120,
+          "finish": 150,
+          "crew": {
+            "钳工": [
+              "W019"
+            ]
+          },
+          "label": "2",
+          "priority": "P0"
+        },
+        {
+          "order": "O021",
+          "step": "2",
+          "begin": 120,
+          "finish": 210,
+          "crew": {
+            "焊工": [
+              "W001"
+            ]
+          },
+          "label": "2",
+          "priority": "P1"
+        },
+        {
+          "order": "O030",
+          "step": "3",
+          "begin": 120,
+          "finish": 180,
+          "crew": {
+            "电工": [
+              "W043"
+            ]
+          },
+          "label": "3",
+          "priority": "P0"
+        },
+        {
+          "order": "O010",
+          "step": "3",
+          "begin": 150,
+          "finish": 180,
+          "crew": {
+            "电工": [
+              "W042"
+            ]
+          },
+          "label": "3",
+          "priority": "P0"
+        },
+        {
+          "order": "O013",
+          "step": "2",
+          "begin": 150,
+          "finish": 210,
+          "crew": {
+            "焊工": [
+              "W041"
+            ]
+          },
+          "label": "2",
+          "priority": "P1"
+        },
+        {
+          "order": "O014",
+          "step": "3",
+          "begin": 150,
+          "finish": 210,
+          "crew": {
+            "电工": [
+              "W032"
+            ]
+          },
+          "label": "3",
+          "priority": "P0"
+        },
+        {
+          "order": "O016",
+          "step": "2",
+          "begin": 150,
+          "finish": 210,
+          "crew": {
+            "焊工": [
+              "W011"
+            ]
+          },
+          "label": "2",
+          "priority": "P1"
+        },
+        {
+          "order": "O020",
+          "step": "3",
+          "begin": 150,
+          "finish": 210,
+          "crew": {
+            "电工": [
+              "W022"
+            ]
+          },
+          "label": "3",
+          "priority": "P0"
+        },
+        {
+          "order": "O024",
+          "step": "2",
+          "begin": 150,
+          "finish": 210,
+          "crew": {
+            "焊工": [
+              "W031"
+            ]
+          },
+          "label": "2",
+          "priority": "P1"
+        },
+        {
+          "order": "O027",
+          "step": "2",
+          "begin": 150,
+          "finish": 180,
+          "crew": {
+            "钳工": [
+              "W046"
+            ]
+          },
+          "label": "2",
+          "priority": "P0"
+        },
+        {
+          "order": "O002",
+          "step": "2",
+          "begin": 180,
+          "finish": 210,
+          "crew": {
+            "钳工": [
+              "W009"
+            ]
+          },
+          "label": "2",
+          "priority": "P0"
+        },
+        {
+          "order": "O011",
+          "step": "2",
+          "begin": 180,
+          "finish": 210,
+          "crew": {
+            "钳工": [
+              "W029"
+            ]
+          },
+          "label": "2",
+          "priority": "P0"
+        },
+        {
+          "order": "O023",
+          "step": "2",
+          "begin": 180,
+          "finish": 210,
+          "crew": {
+            "钳工": [
+              "W036"
+            ]
+          },
+          "label": "2",
+          "priority": "P0"
+        }
+      ],
+      "verified": true,
+      "issues": [],
+      "timeline": {
+        "status": "missing_rules",
+        "checked": false,
+        "ok": false,
+        "errors": [
+          "missing_rules 缺少个人工时与转场配置"
+        ],
+        "warnings": [],
+        "events": [],
+        "workers": {},
+        "totals": {},
+        "curves": []
+      },
+      "demand": {
+        "焊工": {
+          "peak": 5,
+          "curve": [
+            [
+              30,
+              60,
+              3
+            ],
+            [
+              60,
+              90,
+              4
+            ],
+            [
+              90,
+              120,
+              5
+            ],
+            [
+              120,
+              150,
+              4
+            ],
+            [
+              150,
+              180,
+              5
+            ],
+            [
+              180,
+              210,
+              4
+            ]
+          ],
+          "periods": [
+            [
+              90,
+              120
+            ],
+            [
+              150,
+              180
+            ]
+          ]
+        },
+        "钳工": {
+          "peak": 14,
+          "curve": [
+            [
+              30,
+              60,
+              14
+            ],
+            [
+              60,
+              90,
+              10
+            ],
+            [
+              90,
+              120,
+              6
+            ],
+            [
+              120,
+              150,
+              4
+            ],
+            [
+              150,
+              180,
+              1
+            ],
+            [
+              180,
+              210,
+              3
+            ]
+          ],
+          "periods": [
+            [
+              30,
+              60
+            ]
+          ]
+        },
+        "电工": {
+          "peak": 7,
+          "curve": [
+            [
+              30,
+              60,
+              2
+            ],
+            [
+              60,
+              90,
+              2
+            ],
+            [
+              90,
+              120,
+              7
+            ],
+            [
+              120,
+              150,
+              6
+            ],
+            [
+              150,
+              180,
+              5
+            ],
+            [
+              180,
+              210,
+              2
+            ]
+          ],
+          "periods": [
+            [
+              90,
+              120
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "selected": [
+        "O001",
+        "O002",
+        "O003",
+        "O004",
+        "O006",
+        "O008",
+        "O009",
+        "O010",
+        "O011",
+        "O012",
+        "O013",
+        "O014",
+        "O016",
+        "O019",
+        "O020",
+        "O021",
+        "O022",
+        "O023",
+        "O024",
+        "O025",
+        "O027",
+        "O029",
+        "O030"
+      ],
+      "deferred": [
+        "O005",
+        "O007",
+        "O015",
+        "O017",
+        "O018",
+        "O026",
+        "O028"
+      ],
+      "p1": 7,
+      "p2": 6,
+      "resume": 240,
+      "peak": 19,
+      "people": 38,
+      "person_minutes": 2610,
+      "cost": 50,
+      "overtime": 0,
+      "support": {},
+      "added": 0,
+      "by_trade": {},
+      "added_minutes": 0,
+      "to_confirm": [
+        "O005",
+        "O015",
+        "O018"
+      ],
+      "suggest_defer": [
+        "O007",
+        "O017",
+        "O026",
+        "O028"
+      ],
+      "title": "综合平衡方案",
+      "status": "本模型已证最优",
+      "rows": [
+        {
+          "order": "O001",
+          "step": "1",
+          "begin": 30,
+          "finish": 90,
+          "crew": {
+            "焊工": [
+              "W011"
+            ]
+          },
+          "label": "1",
+          "priority": "P2"
+        },
+        {
+          "order": "O004",
+          "step": "1",
+          "begin": 30,
+          "finish": 90,
+          "crew": {
+            "钳工": [
+              "W005",
+              "W040"
+            ]
+          },
+          "label": "1",
+          "priority": "P2"
+        },
+        {
+          "order": "O008",
+          "step": "1",
+          "begin": 30,
+          "finish": 90,
+          "crew": {
+            "钳工": [
+              "W035",
+              "W036"
+            ]
+          },
+          "label": "1",
+          "priority": "P2"
+        },
+        {
+          "order": "O009",
+          "step": "1",
+          "begin": 30,
+          "finish": 60,
+          "crew": {
+            "钳工": [
+              "W006",
+              "W046"
+            ]
+          },
+          "label": "1",
+          "priority": "P2"
+        },
+        {
+          "order": "O012",
+          "step": "1",
+          "begin": 30,
+          "finish": 90,
+          "crew": {
+            "钳工": [
+              "W008",
+              "W020"
+            ]
+          },
+          "label": "1",
+          "priority": "P2"
+        },
+        {
+          "order": "O021",
+          "step": "1",
+          "begin": 30,
+          "finish": 60,
+          "crew": {
+            "电工": [
+              "W044"
+            ],
+            "钳工": [
+              "W010"
+            ]
+          },
+          "label": "1",
+          "priority": "P1"
+        },
+        {
+          "order": "O022",
+          "step": "1",
+          "begin": 30,
+          "finish": 90,
+          "crew": {
+            "钳工": [
+              "W028",
+              "W048"
+            ]
+          },
+          "label": "1",
+          "priority": "P2"
+        },
+        {
+          "order": "O024",
+          "step": "1",
+          "begin": 30,
+          "finish": 60,
+          "crew": {
+            "电工": [
+              "W034"
+            ],
+            "钳工": [
+              "W018"
+            ]
+          },
+          "label": "1",
+          "priority": "P1"
+        },
+        {
+          "order": "O025",
+          "step": "1",
+          "begin": 30,
+          "finish": 90,
+          "crew": {
+            "焊工": [
+              "W041"
+            ],
+            "钳工": [
+              "W030"
+            ]
+          },
+          "label": "1",
+          "priority": "P1"
+        },
+        {
+          "order": "O029",
+          "step": "1",
+          "begin": 30,
+          "finish": 90,
+          "crew": {
+            "焊工": [
+              "W001"
+            ],
+            "钳工": [
+              "W016"
+            ]
+          },
+          "label": "1",
+          "priority": "P1"
+        },
+        {
+          "order": "O002",
+          "step": "1",
+          "begin": 60,
+          "finish": 120,
+          "crew": {
+            "焊工": [
+              "W021"
+            ]
+          },
+          "label": "1",
+          "priority": "P0"
+        },
+        {
+          "order": "O019",
+          "step": "1",
+          "begin": 60,
+          "finish": 120,
+          "crew": {
+            "电工": [
+              "W013"
+            ]
+          },
+          "label": "1",
+          "priority": "P0"
+        },
+        {
+          "order": "O030",
+          "step": "1",
+          "begin": 60,
+          "finish": 120,
+          "crew": {
+            "电工": [
+              "W033"
+            ]
+          },
+          "label": "1",
+          "priority": "P0"
+        },
+        {
+          "order": "O003",
+          "step": "1",
+          "begin": 90,
+          "finish": 120,
+          "crew": {
+            "焊工": [
+              "W001"
+            ]
+          },
+          "label": "1",
+          "priority": "P0"
+        },
+        {
+          "order": "O006",
+          "step": "1",
+          "begin": 90,
+          "finish": 120,
+          "crew": {
+            "电工": [
+              "W003"
+            ],
+            "钳工": [
+              "W009"
+            ]
+          },
+          "label": "1",
+          "priority": "P1"
+        },
+        {
+          "order": "O011",
+          "step": "1",
+          "begin": 90,
+          "finish": 150,
+          "crew": {
+            "焊工": [
+              "W011"
+            ]
+          },
+          "label": "1",
+          "priority": "P0"
+        },
+        {
+          "order": "O013",
+          "step": "1",
+          "begin": 90,
+          "finish": 150,
+          "crew": {
+            "电工": [
+              "W022"
+            ],
+            "钳工": [
+              "W037"
+            ]
+          },
+          "label": "1",
+          "priority": "P1"
+        },
+        {
+          "order": "O014",
+          "step": "1",
+          "begin": 90,
+          "finish": 150,
+          "crew": {
+            "电工": [
+              "W014"
+            ]
+          },
+          "label": "1",
+          "priority": "P0"
+        },
+        {
+          "order": "O014",
+          "step": "2",
+          "begin": 90,
+          "finish": 120,
+          "crew": {
+            "钳工": [
+              "W015"
+            ]
+          },
+          "label": "2",
+          "priority": "P0"
+        },
+        {
+          "order": "O016",
+          "step": "1",
+          "begin": 90,
+          "finish": 120,
+          "crew": {
+            "电工": [
+              "W043"
+            ],
+            "钳工": [
+              "W030"
+            ]
+          },
+          "label": "1",
+          "priority": "P1"
+        },
+        {
+          "order": "O019",
+          "step": "2",
+          "begin": 90,
+          "finish": 120,
+          "crew": {
+            "钳工": [
+              "W016"
+            ]
+          },
+          "label": "2",
+          "priority": "P0"
+        },
+        {
+          "order": "O020",
+          "step": "1",
+          "begin": 90,
+          "finish": 150,
+          "crew": {
+            "电工": [
+              "W023"
+            ]
+          },
+          "label": "1",
+          "priority": "P0"
+        },
+        {
+          "order": "O023",
+          "step": "1",
+          "begin": 90,
+          "finish": 150,
+          "crew": {
+            "焊工": [
+              "W041"
+            ]
+          },
+          "label": "1",
+          "priority": "P0"
+        },
+        {
+          "order": "O027",
+          "step": "1",
+          "begin": 90,
+          "finish": 120,
+          "crew": {
+            "焊工": [
+              "W031"
+            ]
+          },
+          "label": "1",
+          "priority": "P0"
+        },
+        {
+          "order": "O029",
+          "step": "2",
+          "begin": 90,
+          "finish": 120,
+          "crew": {},
+          "label": "2",
+          "priority": "P1"
+        },
+        {
+          "order": "O030",
+          "step": "2",
+          "begin": 90,
+          "finish": 120,
+          "crew": {
+            "钳工": [
+              "W007"
+            ]
+          },
+          "label": "2",
+          "priority": "P0"
+        },
+        {
+          "order": "O003",
+          "step": "2",
+          "begin": 120,
+          "finish": 150,
+          "crew": {
+            "钳工": [
+              "W035"
+            ]
+          },
+          "label": "2",
+          "priority": "P0"
+        },
+        {
+          "order": "O006",
+          "step": "2",
+          "begin": 120,
+          "finish": 180,
+          "crew": {
+            "焊工": [
+              "W021"
+            ]
+          },
+          "label": "2",
+          "priority": "P1"
+        },
+        {
+          "order": "O010",
+          "step": "1",
+          "begin": 120,
+          "finish": 150,
+          "crew": {
+            "电工": [
+              "W034"
+            ]
+          },
+          "label": "1",
+          "priority": "P0"
+        },
+        {
+          "order": "O010",
+          "step": "2",
+          "begin": 120,
+          "finish": 150,
+          "crew": {
+            "钳工": [
+              "W050"
+            ]
+          },
+          "label": "2",
+          "priority": "P0"
+        },
+        {
+          "order": "O019",
+          "step": "3",
+          "begin": 120,
+          "finish": 180,
+          "crew": {
+            "电工": [
+              "W012"
+            ]
+          },
+          "label": "3",
+          "priority": "P0"
+        },
+        {
+          "order": "O020",
+          "step": "2",
+          "begin": 120,
+          "finish": 150,
+          "crew": {
+            "钳工": [
+              "W019"
+            ]
+          },
+          "label": "2",
+          "priority": "P0"
+        },
+        {
+          "order": "O021",
+          "step": "2",
+          "begin": 120,
+          "finish": 210,
+          "crew": {
+            "焊工": [
+              "W001"
+            ]
+          },
+          "label": "2",
+          "priority": "P1"
+        },
+        {
+          "order": "O030",
+          "step": "3",
+          "begin": 120,
+          "finish": 180,
+          "crew": {
+            "电工": [
+              "W043"
+            ]
+          },
+          "label": "3",
+          "priority": "P0"
+        },
+        {
+          "order": "O010",
+          "step": "3",
+          "begin": 150,
+          "finish": 180,
+          "crew": {
+            "电工": [
+              "W042"
+            ]
+          },
+          "label": "3",
+          "priority": "P0"
+        },
+        {
+          "order": "O013",
+          "step": "2",
+          "begin": 150,
+          "finish": 210,
+          "crew": {
+            "焊工": [
+              "W041"
+            ]
+          },
+          "label": "2",
+          "priority": "P1"
+        },
+        {
+          "order": "O014",
+          "step": "3",
+          "begin": 150,
+          "finish": 210,
+          "crew": {
+            "电工": [
+              "W032"
+            ]
+          },
+          "label": "3",
+          "priority": "P0"
+        },
+        {
+          "order": "O016",
+          "step": "2",
+          "begin": 150,
+          "finish": 210,
+          "crew": {
+            "焊工": [
+              "W011"
+            ]
+          },
+          "label": "2",
+          "priority": "P1"
+        },
+        {
+          "order": "O020",
+          "step": "3",
+          "begin": 150,
+          "finish": 210,
+          "crew": {
+            "电工": [
+              "W022"
+            ]
+          },
+          "label": "3",
+          "priority": "P0"
+        },
+        {
+          "order": "O024",
+          "step": "2",
+          "begin": 150,
+          "finish": 210,
+          "crew": {
+            "焊工": [
+              "W031"
+            ]
+          },
+          "label": "2",
+          "priority": "P1"
+        },
+        {
+          "order": "O027",
+          "step": "2",
+          "begin": 150,
+          "finish": 180,
+          "crew": {
+            "钳工": [
+              "W046"
+            ]
+          },
+          "label": "2",
+          "priority": "P0"
+        },
+        {
+          "order": "O002",
+          "step": "2",
+          "begin": 180,
+          "finish": 210,
+          "crew": {
+            "钳工": [
+              "W009"
+            ]
+          },
+          "label": "2",
+          "priority": "P0"
+        },
+        {
+          "order": "O011",
+          "step": "2",
+          "begin": 180,
+          "finish": 210,
+          "crew": {
+            "钳工": [
+              "W029"
+            ]
+          },
+          "label": "2",
+          "priority": "P0"
+        },
+        {
+          "order": "O023",
+          "step": "2",
+          "begin": 180,
+          "finish": 210,
+          "crew": {
+            "钳工": [
+              "W036"
+            ]
+          },
+          "label": "2",
+          "priority": "P0"
+        }
+      ],
+      "verified": true,
+      "issues": [],
+      "timeline": {
+        "status": "missing_rules",
+        "checked": false,
+        "ok": false,
+        "errors": [
+          "missing_rules 缺少个人工时与转场配置"
+        ],
+        "warnings": [],
+        "events": [],
+        "workers": {},
+        "totals": {},
+        "curves": []
+      },
+      "demand": {
+        "焊工": {
+          "peak": 5,
+          "curve": [
+            [
+              30,
+              60,
+              3
+            ],
+            [
+              60,
+              90,
+              4
+            ],
+            [
+              90,
+              120,
+              5
+            ],
+            [
+              120,
+              150,
+              4
+            ],
+            [
+              150,
+              180,
+              5
+            ],
+            [
+              180,
+              210,
+              4
+            ]
+          ],
+          "periods": [
+            [
+              90,
+              120
+            ],
+            [
+              150,
+              180
+            ]
+          ]
+        },
+        "钳工": {
+          "peak": 14,
+          "curve": [
+            [
+              30,
+              60,
+              14
+            ],
+            [
+              60,
+              90,
+              10
+            ],
+            [
+              90,
+              120,
+              6
+            ],
+            [
+              120,
+              150,
+              4
+            ],
+            [
+              150,
+              180,
+              1
+            ],
+            [
+              180,
+              210,
+              3
+            ]
+          ],
+          "periods": [
+            [
+              30,
+              60
+            ]
+          ]
+        },
+        "电工": {
+          "peak": 7,
+          "curve": [
+            [
+              30,
+              60,
+              2
+            ],
+            [
+              60,
+              90,
+              2
+            ],
+            [
+              90,
+              120,
+              7
+            ],
+            [
+              120,
+              150,
+              6
+            ],
+            [
+              150,
+              180,
+              5
+            ],
+            [
+              180,
+              210,
+              2
+            ]
+          ],
+          "periods": [
+            [
+              90,
+              120
+            ]
+          ]
+        }
+      }
+    }
+  ],
+  "objective": "逐级选单后尽早复机",
+  "tolerance_unit": "分钟",
+  "scope": "短班离散模型，按授权时段、整道工序、同一作业地点试算。未含集中交底、人员接替及跨地点调度。未提供个人工时参数，未核验连续工时、滚动工时等规则。",
+  "engine": "HiGHS MILP",
+  "solver": {
+    "variables": 6151,
+    "constraints": 1618,
+    "primary_seconds": 0.37124640005640686,
+    "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "status": "optimal",
+    "primary_gap": 0.0,
+    "balanced_seconds": 0.3218709999928251,
+    "balanced_source": "solver",
+    "balanced_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "balanced_status": "optimal"
+  },
+  "eligible_deferrals": [
+    "O001",
+    "O007",
+    "O017",
+    "O026",
+    "O028"
+  ],
+  "code": "optimal",
+  "status": "本模型已证最优",
+  "source": {
+    "file": "T02.json",
+    "sha256": "edf082c2f0200d213078c854d77186b0e31c8335443ceaa301a4fd6abb50f40e",
+    "mode": "select",
+    "write_back": false
+  }
+}

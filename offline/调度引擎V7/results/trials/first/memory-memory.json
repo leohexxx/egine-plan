@@ -1,0 +1,197 @@
+{
+  "status": "feasible",
+  "seed": 113,
+  "budget": 240,
+  "limit": 10,
+  "population": 24,
+  "origin": "5d4929f2bc6ab9476a957f2a2fa7802ac2ec2b8abc498bb55658842cc16e5e47",
+  "memory": {
+    "reason": "未提供记忆",
+    "hit": false,
+    "matched": 0,
+    "pinned": 0,
+    "restored_steps": 0,
+    "exact_reuse": false,
+    "used_for_search": false,
+    "winning_origin": "sgs"
+  },
+  "verified": true,
+  "optimality_proven": false,
+  "setup_seconds": 0.0008847999852150679,
+  "checks": 1,
+  "attempts": 240,
+  "crossovers": 216,
+  "milestones": {
+    "8": {
+      "seconds": 0.0026735999854281545,
+      "rank": [
+        -2,
+        -3,
+        240,
+        2
+      ]
+    },
+    "60": {
+      "seconds": 0.008150000008754432,
+      "rank": [
+        -2,
+        -3,
+        240,
+        2
+      ]
+    },
+    "240": {
+      "seconds": 0.031104500056244433,
+      "rank": [
+        -2,
+        -3,
+        240,
+        2
+      ]
+    }
+  },
+  "improvements": [
+    {
+      "at": 1,
+      "seconds": 0.0017822999507188797,
+      "source": "sgs",
+      "count": 6,
+      "rank": [
+        -2,
+        -3,
+        240,
+        2
+      ],
+      "people": 6
+    }
+  ],
+  "first_seconds": 0.0017822999507188797,
+  "hours": "复核启用",
+  "score": {
+    "selected": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "deferred": [],
+    "p1": 2,
+    "p2": 3,
+    "resume": 240,
+    "peak": 5,
+    "people": 6,
+    "person_minutes": 600,
+    "cost": 2
+  },
+  "rows": [
+    {
+      "order": "B",
+      "step": "1",
+      "begin": 30,
+      "finish": 120,
+      "crew": {
+        "钳工": [
+          "W01",
+          "W02"
+        ]
+      }
+    },
+    {
+      "order": "B",
+      "step": "2",
+      "begin": 30,
+      "finish": 90,
+      "crew": {
+        "电工": [
+          "W06"
+        ]
+      }
+    },
+    {
+      "order": "D",
+      "step": "1",
+      "begin": 30,
+      "finish": 90,
+      "crew": {
+        "钳工": [
+          "W03"
+        ]
+      }
+    },
+    {
+      "order": "E",
+      "step": "1",
+      "begin": 30,
+      "finish": 90,
+      "crew": {
+        "仪表工": [
+          "W08"
+        ]
+      }
+    },
+    {
+      "order": "C",
+      "step": "1",
+      "begin": 90,
+      "finish": 150,
+      "crew": {
+        "电工": [
+          "W06"
+        ]
+      }
+    },
+    {
+      "order": "F",
+      "step": "1",
+      "begin": 90,
+      "finish": 120,
+      "crew": {
+        "仪表工": [
+          "W08"
+        ]
+      }
+    },
+    {
+      "order": "A",
+      "step": "1",
+      "begin": 120,
+      "finish": 180,
+      "crew": {
+        "焊工": [
+          "W05"
+        ],
+        "钳工": [
+          "W01"
+        ]
+      }
+    },
+    {
+      "order": "B",
+      "step": "3",
+      "begin": 120,
+      "finish": 180,
+      "crew": {}
+    },
+    {
+      "order": "A",
+      "step": "2",
+      "begin": 180,
+      "finish": 210,
+      "crew": {
+        "钳工": [
+          "W01"
+        ]
+      }
+    }
+  ],
+  "seconds": 0.031422700034454465,
+  "source": {
+    "file": "memory.json",
+    "sha256": "d21e40d8a3d8b82f1a405879e289b167d482a6f55e9bd66137235ddb60f2e7fb",
+    "mode": "memory",
+    "write_back": false
+  },
+  "record_file": "memory-memory.record.json"
+}

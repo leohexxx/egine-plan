@@ -1,0 +1,165 @@
+{
+  "workers": [
+    {
+      "id": "A",
+      "company": "乙",
+      "normal": [
+        [
+          480,
+          1080
+        ]
+      ],
+      "trades": {
+        "焊工": 2
+      }
+    }
+  ],
+  "rules": {
+    "max_work": 600,
+    "rest": 480,
+    "rolling": 840,
+    "transfer": [
+      15,
+      30,
+      60
+    ],
+    "handover": 30,
+    "night": [
+      [
+        0,
+        360
+      ],
+      [
+        1320,
+        1440
+      ]
+    ]
+  },
+  "events": [
+    {
+      "order": "OU",
+      "worker": "A",
+      "kind": "work",
+      "trade": "焊工",
+      "begin": 480,
+      "finish": 540,
+      "plant": "厂",
+      "unit": "U",
+      "equipment": "E"
+    }
+  ],
+  "now": 480,
+  "orders": [
+    {
+      "id": "OU",
+      "priority": "P0",
+      "company": "乙",
+      "standard": "SOU",
+      "equipment": "E",
+      "team": "一班",
+      "steps": [
+        {
+          "id": "1",
+          "start": 1,
+          "end": 2,
+          "minutes": 60,
+          "crew": {
+            "焊工": 1
+          }
+        }
+      ]
+    }
+  ],
+  "request": {
+    "begin": 480,
+    "minutes": 30,
+    "plant": "厂",
+    "unit": "U",
+    "equipment": "E",
+    "crew": {
+      "焊工": 1
+    }
+  },
+  "impact_case": {
+    "tick": 30,
+    "min_segment": 60,
+    "workers": [
+      {
+        "id": "A",
+        "company": "乙",
+        "normal": [
+          [
+            480,
+            1080
+          ]
+        ],
+        "trades": {
+          "焊工": 2
+        }
+      }
+    ],
+    "plans": [
+      {
+        "plan": "U",
+        "plant": "厂",
+        "unit": "U",
+        "begin": 480,
+        "delivery": 0,
+        "restart": 0,
+        "window": 60,
+        "orders": [
+          {
+            "id": "OU",
+            "priority": "P0",
+            "company": "乙",
+            "standard": "SOU",
+            "equipment": "E",
+            "team": "一班",
+            "steps": [
+              {
+                "id": "1",
+                "start": 1,
+                "end": 2,
+                "minutes": 60,
+                "crew": {
+                  "焊工": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": {
+      "max_work": 600,
+      "rest": 480,
+      "rolling": 840,
+      "transfer": [
+        15,
+        30,
+        60
+      ],
+      "handover": 30,
+      "night": [
+        [
+          0,
+          360
+        ],
+        [
+          1320,
+          1440
+        ]
+      ]
+    },
+    "events": [],
+    "proposals": [],
+    "extensions": [
+      30
+    ]
+  },
+  "impact_workers": {
+    "焊工": [
+      "A"
+    ]
+  }
+}

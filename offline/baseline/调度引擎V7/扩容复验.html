@@ -1,0 +1,215 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>V7 扩容复验与记忆排程</title><style>
+:root{--ink:#122f36;--blue:#006963;--muted:#50666f;--line:#d8e2e4}*{box-sizing:border-box}
+body{margin:0;background:#f1f5f5;color:var(--ink);font:15px/1.75 "Microsoft YaHei",system-ui,sans-serif}
+main,header>div,nav>div{margin:auto;max-width:1180px;padding:0 28px}
+header{color:white;background:#102f38;padding:36px 0 50px;border-top:5px solid #39c5a9}
+header small{color:#94d8cc;letter-spacing:1px}h1{font-size:clamp(27px,4vw,46px);margin:9px 0;line-height:1.35}
+header p{margin:0;color:#c0d4d9}h2{font-size:24px;line-height:1.4;margin:0 0 16px}
+h3{margin:22px 0 8px;font-size:17px}p{margin:9px 0}a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+nav{background:white;border-bottom:1px solid var(--line)}nav div,.links{display:flex;flex-wrap:wrap;gap:9px 24px}
+nav div{padding:15px 28px}nav a{text-decoration:none;font-weight:700}
+section{margin:22px 0;background:white;padding:26px 30px;border:1px solid var(--line);border-radius:12px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0}
+.cards div{background:white;border:1px solid var(--line);padding:15px 22px;border-radius:10px}
+.cards b{display:block;font:600 33px/1.3 system-ui;color:var(--blue)}
+.tab{overflow:auto;margin:12px 0 14px}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:9px 11px;border-bottom:1px solid #e1e9e9;white-space:nowrap}
+th{background:#edf4f4;font-weight:600}tbody tr:hover{background:#f3faf9}
+.warn{background:#fff5df;color:#784a0c;border-left:4px solid #dfa64a;padding:12px 16px;margin:16px 0}
+button,select,input{font:inherit;padding:6px 12px;background:white;color:var(--ink);border:1px solid #99afb4;border-radius:6px;max-width:100%}
+#matrix td:nth-child(2),#matrix td:last-child{white-space:normal;min-width:180px}#matrix td:last-child{min-width:290px}
+#matrix tr[data-scope="部分覆盖"] td:nth-child(3){color:#995209}
+#matrix tr[data-scope="样例覆盖"] td:nth-child(3){color:#006963}
+details summary{cursor:pointer;color:var(--blue);font-weight:600}small,footer{color:var(--muted)}footer{margin:28px 0 50px}
+@media(max-width:730px){.cards{grid-template-columns:1fr 1fr}.cards div{padding:12px}main,header>div,nav>div{padding-left:14px;padding-right:14px}section{padding:18px 14px}}
+@media print{nav,input,select{display:none}.tab{overflow:visible}body{background:white}th,td{white-space:normal;font-size:10px;padding:3px}tr{break-inside:avoid}}
+
+article{display:grid;grid-template-columns:50px 1fr 1fr 1.13fr;gap:18px;padding:21px 6px;border-bottom:1px solid #d7e2e1;align-items:start}
+article[hidden]{display:none}article b{display:block;font-size:13px;color:#46736d;letter-spacing:.05em}
+article b:not(:first-child){margin-top:7px}.question strong{font-size:16px;line-height:1.5}
+article span,article em{font-size:13px;color:#416167;font-style:normal}
+article em{color:#006963;font-weight:bold}article[data-scope="部分覆盖"] em{color:#a05205}
+.id{font-size:18px;font-weight:700;color:var(--blue);font-variant-numeric:tabular-nums}
+.toolbar{position:sticky;top:0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:#f4f8f8;padding:12px;border-block:1px solid #c4d8d8;z-index:2}
+.evi{margin-top:8px;font-size:13px}.chart{display:block;width:100%;min-width:560px;max-height:254px}
+.chart text{fill:#174752;text-anchor:middle;font-weight:bold;font-size:17px}button{cursor:pointer}
+@media(max-width:850px){article{grid-template-columns:50px 1fr}article>div:nth-child(n+3){grid-column:2}.toolbar{position:static}}
+@media print{article{display:block;break-inside:avoid}article[hidden]{display:block}.toolbar,button{display:none}}
+</style></head>
+    <body><header><div><small>钢铁设备检修　 /　 调度引擎 V7　 /　 2026-12-27</small>
+    <h1>22 项复核与千单排程实测</h1>
+    <p>合成数据　·　结果独立复核　·　不写回生产系统</p></div></header>
+    <nav><div><a href="验收报告.html">← 验收总表</a><a href="#review">原 22 项</a><a href="#ga">速度</a>
+    <a href="#pairs">记忆对照</a><a href="#long">20 分钟搜索</a><a href="#retain">保留原安排</a><a href="#company">四机组</a><a href="#field">现场验证</a></div></nav>
+    <main><div class="cards"><div>原 22 项转样例覆盖<b>15</b></div><div>仍部分覆盖<b>7</b></div><div>等预算对照组数<b>30</b></div><div>本轮自动化测试<b>394</b></div></div><section><h2>什么时候该用上次的排班</h2>
+    <p>输入完全相同，先读档复核。项目或人员变化时，用上一轮作为候选，同时保留从头排的结果。30 对同预算试验中，记忆组 13 胜、3 平、14 负。两路都运行，预算约为单路的两倍。</p>
+    <p>原 22 项里仍部分覆盖的题号为 <strong>11、18、67、68、77、87、113</strong>。现场接口、用户确认和真实负载验证分别列明。</p></section>
+    <section id="review"><h2>上次标记为部分覆盖的 22 项</h2>
+    <p>两者都有 5 项　现场数据或口径 5 项　验证不足 3 项　代码缺口 9 项。主因按原报告归类，每项只算一次。右侧分别列明数据要求和实现范围。</p>
+    <div class="toolbar"><input placeholder="搜题号、工种或业务词" id="q" aria-label="搜索22项">
+    <select id="filter" aria-label="原缺口"><option value="">全部原缺口</option><option>两者都有</option><option>现场数据或口径</option><option>验证不足</option><option>代码缺口</option></select>
+    <select id="scope" aria-label="复验状态"><option value="">全部复验状态</option><option>部分覆盖</option><option>样例覆盖</option></select>
+    <button id="clear">清除筛选</button><output aria-live="polite" id="shown">22 项</output></div>
+    <div id="rows"><article data-scope="样例覆盖" data-reason="两者都有">
+        <div class="id">#3</div><div class="question"><strong>委托单引用指定设备的维标</strong>
+        <div><span>两者都有</span>　<em>样例覆盖</em></div><small>原记录　保留标准项目和当次版本，重复和缺引用可识别，未接维标版本库自动取数。</small></div>
+        <div><b>本次核查</b>从导出库按设备、机组、标准号和有效期选版。错设备、重号和重叠版本拦截。<div class="evi"><a href="planner/source.py">代码</a> · <a href="tests/test_source.py" title="test_q03_version_equipment_binding">测试用例</a></div></div>
+        <div><b>现场所需</b>提供维标版本、有效日期和设备对应表。<b>仍有限制</b>已支持离线导入，实时版本库接口另接。</div></article><article data-scope="部分覆盖" data-reason="两者都有">
+        <div class="id">#11</div><div class="question"><strong>维标搭接与本次调整分开保存</strong>
+        <div><span>两者都有</span>　<em>部分覆盖</em></div><small>原记录　本次解除可追踪且原关系不改，长期修订只生成请求，未持久化至标准库。</small></div>
+        <div><b>本次核查</b>本次解除和长期修订分开留档。可核验业务侧已发布版本，后续按指定生效版本读取。<div class="evi"><a href="planner/change_log.py">代码</a> · <a href="tests/test_change_log.py" title="test_confirmed_release_exact_version_and_future_plan">测试用例</a></div></div>
+        <div><b>现场所需</b>需正式审批记录、批准人和新维标生效版本。<b>仍有限制</b>本地留档已验证，未接生产标准库的审批、发布和回写。</div></article><article data-scope="样例覆盖" data-reason="现场数据或口径">
+        <div class="id">#16</div><div class="question"><strong>单机组使用净可用人员，公司占用只扣一次</strong>
+        <div><span>现场数据或口径</span>　<em>样例覆盖</em></div><small>原记录　人员已知不可用和占用可按并集扣除，准备工作的实际占用需明确输入。</small></div>
+        <div><b>本次核查</b>净名单和全量名单分开。占用取并集，另计实际工时。前序地点缺失提示核实，补齐后再验。<div class="evi"><a href="planner/source.py">代码</a> · <a href="tests/test_source.py" title="test_q16_net_calendar_union">测试用例</a></div></div>
+        <div><b>现场所需</b>需人号、占用起止、是否计工、前后地点。<b>仍有限制</b>未知占用不会自动推断，净名单须明确口径。</div></article><article data-scope="部分覆盖" data-reason="现场数据或口径">
+        <div class="id">#18</div><div class="question"><strong>允许跨班组选人并保留班组经验</strong>
+        <div><span>现场数据或口径</span>　<em>部分覆盖</em></div><small>原记录　班组履历可补充个人经历，跨组优先权及现场权重仍待校准。</small></div>
+        <div><b>本次核查</b>扫码累计到个人和班组，跨组可选，验证个人经历优先以及冲突时替补。<div class="evi"><a href="planner/experience.py">代码</a> · <a href="tests/test_experience.py" title="test_q18_q77_sensitivity_by_dimension">测试用例</a></div></div>
+        <div><b>现场所需</b>需历次班组归属、标准号、扫码明细及调配评价。<b>仍有限制</b>常规试排可选次数、天数及跨组权重，未完成现场标定。记忆搜索仍按有无履历。</div></article><article data-scope="样例覆盖" data-reason="验证不足">
+        <div class="id">#21</div><div class="question"><strong>合格为先，主工种适度优先，保护稀缺人选</strong>
+        <div><span>验证不足</span>　<em>样例覆盖</em></div><small>原记录　合格人员可兼顾主工种和稀缺岗位，尚未证明跨整次检修的组合代价最优。</small></div>
+        <div><b>本次核查</b>同岗及跨机组示例保护唯一合格焊工，主工种偏好不能挤掉必需资质。<div class="evi"><a href="planner/joint_support.py">代码</a> · <a href="tests/test_joint_support.py" title="test_q21_prior_work_keeps_sole_welder_available_for_next_plan">测试用例</a></div></div>
+        <div><b>现场所需</b>需主工种、多证有效期、岗位和特殊等级要求。<b>仍有限制</b>给定小样验证资格及稀缺人员保护，未证明公司范围组合最优。</div></article><article data-scope="样例覆盖" data-reason="代码缺口">
+        <div class="id">#30</div><div class="question"><strong>可选最短工期或按期最少加班，比较两案</strong>
+        <div><span>代码缺口</span>　<em>样例覆盖</em></div><small>原记录　固定清单可分别选最早复机和最少加班，精确比较限定短班模型。</small></div>
+        <div><b>本次核查</b>固定同一人选和窗口，最短总跨度 150 分钟、加班 60 分钟，最少加班案 240 分钟、加班为零。<div class="evi"><a href="planner/joint_support.py">代码</a> · <a href="tests/test_joint_support.py" title="test_q30_time_and_overtime_comparable_roster_and_original_windows">测试用例</a></div></div>
+        <div><b>现场所需</b>需自然班、允许加班时段及实际停机窗口。<b>仍有限制</b>整道对照限 24 工序、40 人，另有 240 工序分段换人启发式对照，两个目标可能同解。</div></article><article data-scope="样例覆盖" data-reason="代码缺口">
+        <div class="id">#34</div><div class="question"><strong>两班或三班模板可按施工需求调节</strong>
+        <div><span>代码缺口</span>　<em>样例覆盖</em></div><small>原记录　支持多个给定班次模板，未实现任意连续时刻的自由班次优化。</small></div>
+        <div><b>本次核查</b>班次可按授权步长提前或延后，保留午休。验证固定班、换班到场与请假。<div class="evi"><a href="planner/timeline.py">代码</a> · <a href="tests/test_joint_policy.py" title="test_q34_two_shifts_and_hard_boundaries">测试用例</a></div></div>
+        <div><b>现场所需</b>需各单位模板、可调幅度和固定班人员。<b>仍有限制</b>按模板整体平移，不独立拉伸各段。</div></article><article data-scope="样例覆盖" data-reason="验证不足">
+        <div class="id">#36</div><div class="question"><strong>两个开关缺省允许，纯工艺等待连续且不占人</strong>
+        <div><span>验证不足</span>　<em>样例覆盖</em></div><small>原记录　无人等待不占人且按自然时间，缺省两开关允许，维标自动识别在上游。</small></div>
+        <div><b>本次核查</b>默认可中断、可换人。连续无人等待期间允许人员做其他单，伪造的中断会被拒绝。<div class="evi"><a href="planner/dispatch.py">代码</a> · <a href="tests/test_joint_policy.py" title="test_q36_wait_is_continuous_and_unmanned">测试用例</a></div></div>
+        <div><b>现场所需</b>维标需标注纯等待、是否用人及两个开关。<b>仍有限制</b>按标注执行。名称自动识别留在上游。</div></article><article data-scope="样例覆盖" data-reason="代码缺口">
+        <div class="id">#43</div><div class="question"><strong>允许中断时可主动分段穿插</strong>
+        <div><span>代码缺口</span>　<em>样例覆盖</em></div><small>原记录　允许中断时可以跨可用间隙分段，未验证主动插活的整体最优安排。</small></div>
+        <div><b>本次核查</b>验证施工 120 分钟后插入 30 分钟紧窗口任务，再完成 60 分钟。另验往返与禁拆。<div class="evi"><a href="planner/dispatch.py">代码</a> · <a href="tests/test_joint_policy.py" title="test_q43_active_insertion_retains_mandatory">测试用例</a></div></div>
+        <div><b>现场所需</b>需可中断标记、最短分段时长和任务窗口。<b>仍有限制</b>按候选时间窗主动穿插，未穷尽全部拆法。</div></article><article data-scope="样例覆盖" data-reason="代码缺口">
+        <div class="id">#63</div><div class="question"><strong>模拟人可跨时段复用，必须满足完整个人约束</strong>
+        <div><span>代码缺口</span>　<em>样例覆盖</em></div><small>原记录　复核模拟人跨单复用、滚动和连续工时。尚未联排跨机组的模拟调动。</small></div>
+        <div><b>本次核查</b>验证模拟人员的跨厂往返、接续与三条工时约束。240 工序试算中，6 名模拟人有 5 人跨单、4 人跨机组。<div class="evi"><a href="planner/support_scale.py">代码</a> · <a href="tests/test_support_scale.py" title="test_q63_shared_pool_replay">测试用例</a></div></div>
+        <div><b>现场所需</b>需各层级转场参数和模拟人员可用班次。<b>仍有限制</b>增援按给定单工种池联排，实名可调配性需再核。</div></article><article data-scope="样例覆盖" data-reason="代码缺口">
+        <div class="id">#64</div><div class="question"><strong>先少补人，再少占用增援人时</strong>
+        <div><span>代码缺口</span>　<em>样例覆盖</em></div><small>原记录　固定同地点样例先少补人再少占人时，跨区移动和等待成本未纳入比较。</small></div>
+        <div><b>本次核查</b>先少补人，同人数再少占用。样例共 900 人分钟，施工 450、交底 270、转场 180，另验待命与空档。<div class="evi"><a href="planner/support_scale.py">代码</a> · <a href="tests/test_support_scale.py" title="test_q64_people_then_minutes">测试用例</a></div></div>
+        <div><b>现场所需</b>需明确待命时间、地点与可释放条件。<b>仍有限制</b>有限候选最优，未证明全局最小。增援人时与加班成本交换后续再做。</div></article><article data-scope="部分覆盖" data-reason="两者都有">
+        <div class="id">#67</div><div class="question"><strong>日修、定年修、抢修优先级及锁定边界</strong>
+        <div><span>两者都有</span>　<em>部分覆盖</em></div><small>原记录　日修限明确可动、未开工、非关键任务移位，锁定或已开始不挪动，抢修另走只读推荐。</small></div>
+        <div><b>本次核查</b>验证未开工日修整组调整、已开工保留实绩、获确认后暂停或合格换人，锁定不动。<div class="evi"><a href="planner/coordination.py">代码</a> · <a href="tests/test_joint_policy.py" title="test_q67_started_pause_only_after_confirmation">测试用例</a></div></div>
+        <div><b>现场所需</b>需开工状态、已做及剩余分钟、允许暂停换人和锁定记录。<b>仍有限制</b>多段未完且依赖不清时保留原安排，不能凭扫码猜测剩余工序。</div></article><article data-scope="部分覆盖" data-reason="两者都有">
+        <div class="id">#68</div><div class="question"><strong>抢修优先，影响必做时只给建议并交管理组（102–104）</strong>
+        <div><span>两者都有</span>　<em>部分覆盖</em></div><small>原记录　列出抽调关联影响，重要项目保护交管理组，未自动测算所有后续复机变化。</small></div>
+        <div><b>本次核查</b>假设抽调唯一焊工，复机从 09:00 推至 09:30。仍报缺人，保护必做项目，待管理组确认。<div class="evi"><a href="planner/disruption.py">代码</a> · <a href="tests/test_joint_policy.py" title="test_q68_protected_delay_measured_on_copy">测试用例</a></div></div>
+        <div><b>现场所需</b>需基准排班、占用时段、可试延长量及管理组指定人选。<b>仍有限制</b>基准未开工才测算延时。已开工或时长不明仅核实已知影响。</div></article><article data-scope="部分覆盖" data-reason="现场数据或口径">
+        <div class="id">#77</div><div class="question"><strong>抢修先核资格与时段，再比技能履历及班组协作</strong>
+        <div><span>现场数据或口径</span>　<em>部分覆盖</em></div><small>原记录　资格与等级先满足，再按技能履历和协作因素排序，参数尚待现场校准。</small></div>
+        <div><b>本次核查</b>先筛时段、工种、等级和资质，再用个人、班组履历排序。扫码状态改变可延期项目释放顺序。<div class="evi"><a href="planner/rescue.py">代码</a> · <a href="tests/test_experience.py" title="test_q77_direct_team_days_with_no_duplicate_credit">测试用例</a></div></div>
+        <div><b>现场所需</b>需抢修调用记录、拒选原因及合格候选人的实际反馈。<b>仍有限制</b>建议次序可复现，尚不能证明现场最优匹配。无单时不预占人员。</div></article><article data-scope="样例覆盖" data-reason="代码缺口">
+        <div class="id">#81</div><div class="question"><strong>跨机组共享人员，先调项目再建议移窗</strong>
+        <div><span>代码缺口</span>　<em>样例覆盖</em></div><small>原记录　原窗口内优先协调，比较一次调整一个机组的候选，未穷尽多机组联动。</small></div>
+        <div><b>本次核查</b>先在原窗口协调或建议暂缓，再联动移动、延长多台机组。锁定窗口不动，保留搜索停止原因。<div class="evi"><a href="planner/movements.py">代码</a> · <a href="tests/test_joint_policy.py" title="test_q81_multi_window_and_budget">测试用例</a></div></div>
+        <div><b>现场所需</b>需不可动窗口、已维护的调节范围及厂部确认。<b>仍有限制</b>在候选预算内提建议，不替生产端确认可行性。</div></article><article data-scope="部分覆盖" data-reason="现场数据或口径">
+        <div class="id">#87</div><div class="question"><strong>长短定修重合时暂按较长定修</strong>
+        <div><span>现场数据或口径</span>　<em>部分覆盖</em></div><small>原记录　同机组不同类型重叠暂留长定修，项目承接和下次周期仍待核实。</small></div>
+        <div><b>本次核查</b>重合时可配置长修替短修。保留短修原单，只有确认的项目转入，歧义不自动处理。<div class="evi"><a href="planner/forecast.py">代码</a> · <a href="tests/test_source.py" title="test_q87_configured_replacement">测试用例</a></div></div>
+        <div><b>现场所需</b>待确认各机组重合定义、项目承接及下次短修日期。<b>仍有限制</b>未确认不自动重置周期，按现有暂定口径演示。</div></article><article data-scope="样例覆盖" data-reason="现场数据或口径">
+        <div class="id">#92</div><div class="question"><strong>区分跨月迁移、模拟移期与实际撤销</strong>
+        <div><span>现场数据或口径</span>　<em>样例覆盖</em></div><small>原记录　区分试算、正式移期和真正取消，原号变更及无承接单后续处置需业务方确认。</small></div>
+        <div><b>本次核查</b>区分模拟移期、沿号改期、正式撤销。确认承接后逐单移动，未实施不重算周期。<div class="evi"><a href="planner/forecast.py">代码</a> · <a href="tests/test_source.py" title="test_q92_confirmed_successor">测试用例</a></div></div>
+        <div><b>现场所需</b>改号须给同次标记、新计划号、逐单去向和确认人。<b>仍有限制</b>处理外部已确认结果。无去向仍列待确认，不替业务归档。</div></article><article data-scope="样例覆盖" data-reason="代码缺口">
+        <div class="id">#97</div><div class="question"><strong>空闲先借，再评估调出单位内部调整</strong>
+        <div><span>代码缺口</span>　<em>样例覆盖</em></div><small>原记录　可试排独立日修任务后再调人，未全面覆盖调出方定年修重排与两步可借总量。</small></div>
+        <div><b>本次核查</b>甲缺 5 人，乙直接可借 2 人，保护乙必做并调整后共可借 4 人，甲还缺 1 人。<div class="evi"><a href="planner/loans.py">代码</a> · <a href="tests/test_joint_policy.py" title="test_q97_direct_two_adjusted_four">测试用例</a></div></div>
+        <div><b>现场所需</b>需调出方基准和调入方分时岗位需求。<b>仍有限制</b>有限组合内试借，调入方完整网络需联合复核。两次结果不相加。</div></article><article data-scope="样例覆盖" data-reason="代码缺口">
+        <div class="id">#99</div><div class="question"><strong>复用历史并区分首解速度与方案质量</strong>
+        <div><span>代码缺口</span>　<em>样例覆盖</em></div><small>原记录　数据变化时旧顺序可作为提示，仍按新人员重排。命中与实际复用分列，提速幅度仍待对照。</small></div>
+        <div><b>本次核查</b>保存最佳排班及对应基因。原样复核、改号部分复用、两路择优均有实跑记录。<div class="evi"><a href="planner/memory_ga.py">代码</a> · <a href="tests/test_ga_memory.py" title="test_q99_renumber_partial_and_genetic_search">测试用例</a></div></div>
+        <div><b>现场所需</b>需同机组同类型的连续两次维标、排班及可用名单。<b>仍有限制</b>遗传记忆限单作业面编制期。多机组保留原方案提示，不承诺提速。</div></article><article data-scope="样例覆盖" data-reason="两者都有">
+        <div class="id">#100</div><div class="question"><strong>编制、下发、在施阶段分别保护既有安排</strong>
+        <div><span>两者都有</span>　<em>样例覆盖</em></div><small>原记录　下发后比较改动，剔除统一平移，施工阶段仅提示核实，实绩仍依赖上游。</small></div>
+        <div><b>本次核查</b>编制、下发、在施分别处理。下发后统计变化，已有实绩时只读，漏填阶段也不重排。<div class="evi"><a href="planner/protection.py">代码</a> · <a href="tests/test_joint_policy.py" title="test_q100_prepared_issued_executing">测试用例</a></div></div>
+        <div><b>现场所需</b>需已下发版本和实名工序实绩。只有委托单扫码时需人核实。<b>仍有限制</b>不推算个人工序，不更改实际派工。</div></article><article data-scope="样例覆盖" data-reason="代码缺口">
+        <div class="id">#109</div><div class="question"><strong>按次设置重点机组，未设置则推荐整体影响小的方案</strong>
+        <div><span>代码缺口</span>　<em>样例覆盖</em></div><small>原记录　在给定候选中保护本次重点机组，尚未穷尽多台机组联动方案。</small></div>
+        <div><b>本次核查</b>联动另外两台以保护重点机组。无重点时按变更台数、时移及工期等排序并列备选。<div class="evi"><a href="planner/coordination.py">代码</a> · <a href="tests/test_joint_policy.py" title="test_q109_two_other_moves_can_protect_key">测试用例</a></div></div>
+        <div><b>现场所需</b>重点保障计划可选，厂部核实移动建议。<b>仍有限制</b>影响最小限已检查候选，保留搜索预算和停止原因。</div></article><article data-scope="部分覆盖" data-reason="验证不足">
+        <div class="id">#113</div><div class="question"><strong>保留 V6，按六阶段及 T01–T07 独立交付 V7</strong>
+        <div><span>验证不足</span>　<em>部分覆盖</em></div><small>原记录　V7 独立样例可复现，阶段与七套规模验收须结合全套报告，不代表现场验收。</small></div>
+        <div><b>本次核查</b>保留原版，补 500、1000 单遗传搜索、四机组分组联合排程及故意破坏结果的反例。<div class="evi"><a href="tools/large_joint.py">代码</a> · <a href="tests/test_large_joint.py" title="test_q113_replay_saved_500_and_1000_globally">测试用例</a></div></div>
+        <div><b>现场所需</b>需真实历史计划、原人工排班、完工结果和现场验收阈值。<b>仍有限制</b>结构化大样可复算。尚无真实全公司负载回放或业务签收。</div></article></div>
+    <div class="links"><a href="results/expansion/22项复核.csv">22 项表格</a><a href="docs/原22项逐条复核.md">逐项说明</a>
+    <a href="results/expansion/before.json">旧记录</a><a href="results/逐项核查.csv">全部 116 条</a>
+    <a href="results/tests.txt">回归日志</a></div></section><section id="ga"><h2>100 多张为什么跑得很快</h2>
+    <p>原先 150 单的快速试排只解码了 <strong>8 个候选</strong>，其中 6 次交叉。每张单 5 道工序，时间粒度 30 分钟，停机 8 小时，交付和试车各占 30 分钟。150 单的已排量为 122，余下的单没有纳入该方案。</p>
+    <div class="tab"><table><thead><tr><th>输入单数</th><th>工序</th><th>旧版8次·秒</th><th>已排</th><th>旧版60次·秒</th><th>已排</th><th>新版1200次·秒</th><th>已排</th><th>原样读盘复核·秒</th></tr></thead><tbody><tr><td>150</td><td>750</td><td>0.32</td><td>122</td><td>2.641</td><td>121</td><td>9.656</td><td>124</td><td>0.045</td></tr><tr><td>500</td><td>2500</td><td>4.441</td><td>395</td><td>30.339</td><td>391</td><td>40.008</td><td>398</td><td>0.147</td></tr><tr><td>1000</td><td>5000</td><td>20.785</td><td>785</td><td>128.613</td><td>791</td><td>92.514</td><td>803</td><td>0.415</td></tr></tbody></table></div>
+    <p>原 V7 的 8 次和 60 次共享输入与随机种子，种群大小不同。新版按工种和时段预先筛选可用人员，用整数位集合快速排除冲突。训练阶段每次评估 1200 个候选，含 1176 次交叉，种子不同，不能据此分离单项改动的提速倍数。原样复核含读入方案、读入记忆与再验，取三次中位数，不跑遗传搜索。</p>
+    <p class="warn">“输入 1000 单”表示参与取舍的清单。必做及其前置须全部满足。先最多排优先实施单，再最多排允许延期单，然后比复机时间与匹配罚分。单作业面实验不含跨区、交底及拆分换班。结果没有全局最优保证。</p>
+    <div class="links"><a href="results/ga/control.json">原始对照</a><a href="results/ga/paired/1000/input-0.json">千单输入</a>
+    <a href="results/ga/paired/1000/parent_checked.json">可复验记忆</a><a href="docs/记忆排程与复算.md">复算说明</a></div></section>
+    <section id="pairs"><h2>把上次结果带到下一次定修</h2>
+    <p>同一清单、种子与预算逐对比较。从头排和带记忆各评估 1200 个候选。每行 5 个种子。前 60 次时，记忆胜 / 平 / 负为 <strong>19 / 3 / 8</strong>，搜满 1200 次时为 <strong>13 / 3 / 14</strong>。平局按完整目标判定，其余数据取中位数。</p><div class="tab"><table><thead><tr><th>单数</th><th>变动</th><th>记忆胜/平/负</th><th>从头排入</th><th>带记忆排入</th><th>从头秒数</th><th>带记忆秒数</th><th>可匹配</th><th>可先固定</th><th>最终完全相同</th></tr></thead><tbody><tr><td>150</td><td>10%</td><td>1 / 0 / 4</td><td>124</td><td>124</td><td>10.47</td><td>10.51</td><td>131</td><td>82</td><td>2</td></tr><tr><td>150</td><td>40%</td><td>2 / 1 / 2</td><td>127</td><td>127</td><td>10.4</td><td>10.48</td><td>78</td><td>29</td><td>2</td></tr><tr><td>500</td><td>10%</td><td>3 / 0 / 2</td><td>402</td><td>403</td><td>46.73</td><td>45.22</td><td>429</td><td>266</td><td>14</td></tr><tr><td>500</td><td>40%</td><td>2 / 1 / 2</td><td>401</td><td>401</td><td>46.85</td><td>46.03</td><td>254</td><td>87</td><td>4</td></tr><tr><td>1000</td><td>10%</td><td>4 / 0 / 1</td><td>795</td><td>801</td><td>110.9</td><td>108.0</td><td>861</td><td>518</td><td>30</td></tr><tr><td>1000</td><td>40%</td><td>1 / 1 / 3</td><td>796</td><td>790</td><td>110.21</td><td>110.47</td><td>516</td><td>151</td><td>5</td></tr></tbody></table></div>
+    <p>每张委托单都改号。10% 或 40% 的项目更换标准号或版本并改工时，另有约 5% 或 20% 的人员替换或临时不可用。可匹配按标准及依赖核对，可先固定还要满足人员、时段和前置要求。最终完全相同按整单每道工序的开始、结束及实名分工逐一复算。</p>
+    <p>早期方案有时能保留大部分旧班表，继续搜索可能重新分工。同一输入的五次运行只改变随机种子，不能代表五次独立现场定修。</p>
+    <div class="links"><a href="results/ga/pairs.csv">30 对原始胜负</a><a href="results/ga/runs.csv">60 次运行与逐档目标</a><a href="results/ga/summary.json">算法汇总</a></div></section><section id="long"><h2>连续运行 3 小时，1000 单在各时点能排进多少</h2>
+    <p>首轮历史计划从第 1 分钟的 792 张增至第 20 分钟的 828 张。图上纵轴聚焦单量变化，标签为当时已验证的排入数量。</p><div class="tab"><svg class="chart" viewBox="0 0 938 220" aria-label="首轮历史搜索在各个时间点的已排单量" role="img">
+    <path d="M50 170 H891" stroke="#bfcece"/><polyline points="62.0,151.4 231.3,101.8 442.8,65.9 866.0,52.1" fill="none" stroke="#007e70" stroke-width="3"/><circle cx="62.0" cy="151.44" r="6" fill="#006963"/><text x="62.0" y="135.44">792 单</text><text x="62.0" y="199">1 分</text><circle cx="231.26315789473685" cy="101.76" r="6" fill="#006963"/><text x="231.26315789473685" y="85.76">810 单</text><text x="231.26315789473685" y="199">5 分</text><circle cx="442.8421052631579" cy="65.88" r="6" fill="#006963"/><text x="442.8421052631579" y="49.879999999999995">823 单</text><text x="442.8421052631579" y="199">10 分</text><circle cx="866.0" cy="52.08" r="6" fill="#006963"/><text x="866.0" y="36.08">828 单</text><text x="866.0" y="199">20 分</text></svg></div>
+    <div class="tab"><table><thead><tr><th>变动</th><th>种子</th><th>启动方式</th><th>1分钟</th><th>5分钟</th><th>10分钟</th><th>20分钟</th><th>最终优先/可延期</th><th>评估次数</th><th>交叉次数</th></tr></thead><tbody><tr><td>0%</td><td>18031</td><td>历史</td><td>792</td><td>810</td><td>823</td><td>828</td><td>298 / 330</td><td>15699</td><td>15675</td></tr><tr><td>10%</td><td>131</td><td>从头</td><td>785</td><td>804</td><td>810</td><td>816</td><td>296 / 320</td><td>14457</td><td>14433</td></tr><tr><td>10%</td><td>131</td><td>记忆</td><td>804</td><td>815</td><td>823</td><td>828</td><td>296 / 332</td><td>15227</td><td>15203</td></tr><tr><td>40%</td><td>371</td><td>记忆</td><td>789</td><td>810</td><td>807</td><td>814</td><td>307 / 307</td><td>15221</td><td>15197</td></tr><tr><td>40%</td><td>371</td><td>从头</td><td>786</td><td>801</td><td>808</td><td>812</td><td>306 / 306</td><td>16138</td><td>16114</td></tr><tr><td>10%</td><td>631</td><td>从头</td><td>791</td><td>799</td><td>802</td><td>809</td><td>296 / 313</td><td>16807</td><td>16783</td></tr><tr><td>10%</td><td>631</td><td>记忆</td><td>811</td><td>819</td><td>822</td><td>832</td><td>296 / 336</td><td>16165</td><td>16141</td></tr><tr><td>40%</td><td>997</td><td>记忆</td><td>795</td><td>811</td><td>812</td><td>817</td><td>307 / 310</td><td>16048</td><td>16024</td></tr><tr><td>40%</td><td>997</td><td>从头</td><td>787</td><td>799</td><td>803</td><td>808</td><td>305 / 303</td><td>16586</td><td>16562</td></tr></tbody></table></div><p class="warn">40% 变动、种子 371 的记忆组，第 5 到 10 分钟从 810 张降到 807 张。多排 1 张优先单，少排 4 张允许延期单，按业务优先级属于改进。</p>
+    <p>共 9 次单进程串行搜索，每次限时 20 分钟。首轮建立记忆，再做四对同种子比较。各点均保留了排班明细，验收时按输入和时间戳重放。10% 组先跑从头，40% 组先跑记忆，部分时段另有测试并行。耗时受进程负载影响。</p>
+    <a href="results/ga/endurance/history-marks.json">首轮检查点与摘要</a> · <a href="results/ga/endurance/finished.json">完整任务清单及完成时间</a></section><section id="retain"><h2>只改动一部分，原班表能保留多少</h2>
+    <p>首轮发现两类问题。保留旧单后，新增必做项目可能排不进来。多能工如果先做钳工，还可能导致唯一的焊工岗位无人可用。新增的做法会逐批放开原有安排，并交替尝试优先使用专职人员等配人方式。</p>
+    <p>另造 20 组变动输入，每组比较三种做法，每路 1200 次。三路启用相同的配人策略。按完整业务目标，分批放开对从头排为 <strong>14 / 0 / 6</strong>，对原记忆为 <strong>11 / 0 / 9</strong>。数字顺序均为胜、平、负。</p><div class="tab"><table><thead><tr><th>单数</th><th>变动</th><th>从头排入</th><th>原记忆排入</th><th>分批放开排入</th><th>稳定案可得</th><th>稳定案实际保留</th><th>稳定案排入</th><th>分批与从头胜/平/负</th></tr></thead><tbody><tr><td>500</td><td>10%</td><td>397</td><td>400</td><td>400</td><td>5/5</td><td>255</td><td>397</td><td>4 / 0 / 1</td></tr><tr><td>500</td><td>40%</td><td>398</td><td>400</td><td>401</td><td>5/5</td><td>22</td><td>400</td><td>3 / 0 / 2</td></tr><tr><td>1000</td><td>10%</td><td>797</td><td>797</td><td>804</td><td>5/5</td><td>213</td><td>800</td><td>4 / 0 / 1</td></tr><tr><td>1000</td><td>40%</td><td>792</td><td>794</td><td>796</td><td>5/5</td><td>49</td><td>793</td><td>3 / 0 / 2</td></tr></tbody></table></div>
+    <p>分批放开在 18 / 20 组用时更短。配对节省时间中位数为 4.60 秒。这里的计算时间包含新一轮读取历史，不含上一次建立历史的费用。</p><div class="tab"><table><thead><tr><th>单数</th><th>变动</th><th>从头·秒</th><th>原记忆·秒</th><th>分批放开·秒</th><th>可尝试固定</th><th>实际固定</th><th>主案同人同时段</th><th>稳定案同人同时段</th></tr></thead><tbody><tr><td>500</td><td>10%</td><td>42.57</td><td>41.57</td><td>39.83</td><td>256</td><td>255</td><td>74</td><td>255</td></tr><tr><td>500</td><td>40%</td><td>41.52</td><td>41.33</td><td>38.54</td><td>76</td><td>19</td><td>5</td><td>22</td></tr><tr><td>1000</td><td>10%</td><td>97.62</td><td>97.93</td><td>86.53</td><td>544</td><td>198</td><td>31</td><td>213</td></tr><tr><td>1000</td><td>40%</td><td>97.7</td><td>97.78</td><td>95.53</td><td>163</td><td>47</td><td>0</td><td>49</td></tr></tbody></table></div>
+    <p>每行 5 组分别取中位数。实际固定与同人同时段的计数单位都是整张委托单。固定部分不再搜索，其余部分仍可能重新排成同人同时段。主案按履约目标选，稳定案优先固定更多经验证的旧安排。稳定案有 6 组比对应主案少排优先项目，因此仅供比较。新变动数据仍沿用相同的合成机组与历史计划。</p>
+    <p><a href="results/ga/retention/runs.csv">20 组三路比较</a> · <a href="results/ga/retention/summary.json">分组汇总</a></p>
+    <h3>实例　保留更多旧安排会少排哪些项目</h3>
+    <div class="tab"><table><thead><tr><th>1000单复跑</th><th>已排</th><th>优先</th><th>可延期</th><th>整单人和时段未变</th><th>复机分钟</th><th>匹配罚分</th></tr></thead><tbody><tr><td>从头排</td><td>789</td><td>299</td><td>290</td><td>0</td><td>480</td><td>11091</td></tr><tr><td>分批放开旧安排</td><td>802</td><td>299</td><td>303</td><td>27</td><td>480</td><td>5857</td></tr><tr><td>保留更多旧安排</td><td>793</td><td>297</td><td>296</td><td>509</td><td>480</td><td>6008</td></tr><tr><td>主案微调后</td><td>802</td><td>299</td><td>303</td><td>27</td><td>480</td><td>5690</td></tr></tbody></table></div>
+    <p>取千单变动 10% 的第一份新样本，种子 1021。双路顺序运行共 177.73 秒，微调另外 0.53 秒。稳定案尝试固定 505 单，最终有 509 单沿用原人、原工序和时段，但比主案少排 2 张优先单和 7 张可延期单。主案保持工期和清单不变，在可用空档中改善匹配。该例已计入上方 20 组，不重复计胜负。</p>
+    <a href="results/ga/hybrid/summary.json">四种结果对照</a> · <a href="results/ga/hybrid/input-memory.record.json">新记忆文件</a>
+    <h3>多能工反例用穷举再验</h3>
+    <p>39 组小样穷举出 50,431 个合法排布。其中 6 组无解。另 33 组中，原始搜索完整目标命中 29 组，交替调整配人顺序后命中 32 组，最后在原工期内微调开工时间，命中 33 组。已知反例用于改进和回归，不能当作未见数据的准确率。</p>
+    <a href="docs/小样记忆对照.md">原反例</a> · <a href="results/ga/adapted.json">修正后的实际排班</a></section><section id="company"><h2>四机组共同用人，时间花在哪里</h2>
+    <h3>一台高炉，500 张单、700 人</h3>
+    <p>默认把交底安排在 08:30，四种顺序均未找到合格解。乙区 13:30 才能开工，改为优先尝试 13:00 交底，晚班电工就能参与。全员交底、资格、三条工时硬约束都保留。下表为专项对照计时。</p>
+    <div class="tab"><table><thead><tr><th>窗口</th><th>原顺序</th><th>改交底候选后</th><th>全部必做含前置</th><th>实际施工人数</th><th>首案秒数</th><th>四轮秒数</th></tr></thead><tbody><tr><td>16 小时</td><td>unknown</td><td>491</td><td>239</td><td>581</td><td>48.02</td><td>201.31</td></tr><tr><td>20 小时</td><td>unknown</td><td>491</td><td>239</td><td>581</td><td>48.65</td><td>208.22</td></tr></tbody></table></div>
+    <p>两档都包含所有必做和优先项目，预计 22:00 复机。延长 4 小时没有让该批候选多排一张。剩余 9 张是本次未选中，不能据此自动延期。</p>
+    <a href="docs/单机组五百单.md">交底反例和验证</a> · <a href="results/furnace_probe/summary.json">16 与 20 小时对照</a>
+    <h3>共用人员池，不按班组预先切分</h3>
+    <p>100 单、180 人，其中 50 人有前序日修占用。原顺序没找到合格排班，优先安排证照要求高的单后排进 97 张，包含全部 48 张必做及前置单。指定精轧为重点后排入 98 张，转场增加 1395 人分钟，加班增加 990 人分钟。</p>
+    <div class="tab"><table><thead><tr><th>订单数</th><th>人员库</th><th>必做含前置</th><th>状态</th><th>已排</th><th>跨机组人数</th><th>跨厂人数</th><th>试排次数</th><th>合格候选</th><th>实测秒</th></tr></thead><tbody><tr><td>500</td><td>1000</td><td>237</td><td>有可行解</td><td>500</td><td>487</td><td>359</td><td>4</td><td>4</td><td>82.23</td></tr><tr><td>1000</td><td>2000</td><td>503</td><td>有可行解</td><td>1000</td><td>949</td><td>686</td><td>4</td><td>4</td><td>348.49</td></tr></tbody></table></div><p>500 单和 1000 单的首轮候选分别用了 19.88 秒和 80.34 秒。表内是四轮合计。1000 单共 5000 道工序，2000 人中 1990 人实际施工，施工、交底及转场等占用峰值的口径详见共享大样。</p>
+    <p>此处变换委托单的构造顺序，共用同一份人员库和硬约束。未知表示在给定候选中没找到合格排班。不能据此断言缺人，更不能直接取消项目。</p>
+    <a href="docs/共享池实测.md">100 单共池</a> · <a href="docs/共享大样.md">共池扩容</a> · <a href="results/shared_probe/summary.json">原序、重点与紧缺反例</a>
+    <h3>先交付合格初案</h3>
+    <p>单独复测主程序的中间文件输出。千单共池在 81.06 秒形成首份合格结果，四轮合计 353.30 秒。16 小时高炉在 67.68 秒形成 490 张的首案，最终 491 张。计时截至每次核验，落盘另计。两份初案已从磁盘重新打开，核对了最终记录与全体人员时段。</p>
+    <a href="results/progress_probe/summary.json">主入口首案与终版</a> · <a href="docs/记忆排程与复算.md">使用步骤</a>
+    <h3>三级焊工资格不足时怎样补</h3>
+    <p>在另一个 100 单反例中，必做部分需要 570 个三级焊工人分钟，现有合格时间至多 390 人分钟，必然差至少 180 人分钟。仅保留 48 张必做及其前置，仍需排 240 道工序。给定 8 名不同日历的模拟焊工，尝试 176 种组合及次序，22 次合格。找到补 6 人的可行方案，其中 5 人跨单、4 人跨机组。</p>
+    <p>模拟增援共占用 900 人分钟，含施工 450、交底 270、转场 180。资格缺口的下界与实际占用的计算范围不同。6 人是已验证可行的上界，未证明再少一个人一定排不出。</p>
+    <div class="links"><a href="results/support_probe/input.json">实际输入</a><a href="results/support_probe/solution.json">增援个人明细</a><a href="docs/跨机组增援与工期对照.md">小样工期对照</a><a href="docs/联合调度九项复核.md">借人与抢修</a></div>
+    <h3>预分组快速构造</h3><div class="tab"><table><thead><tr><th>订单数</th><th>机组</th><th>工序</th><th>在册</th><th>实际投入</th><th>联排调用</th><th>冲突搭档</th><th>拆分</th><th>换人</th><th>实测秒</th></tr></thead><tbody><tr><td>500</td><td>4</td><td>2500</td><td>1000</td><td>950</td><td>140</td><td>40</td><td>90</td><td>100</td><td>1.29</td></tr><tr><td>1000</td><td>4</td><td>5000</td><td>2000</td><td>1900</td><td>280</td><td>80</td><td>180</td><td>200</td><td>2.7322</td></tr></tbody></table></div><p>这里每 5 张单划为一组，先分组求解，再修复共享人员冲突，最后统一验算。与上面的不分区试算、单作业面遗传搜索是三种不同问题，不能直接按秒数排名。</p>
+    <a href="docs/多机组扩容.md">分组构造与反例</a></section>
+    <section id="field"><h2>换现场数据复核</h2>
+    <p>先对照同一机组相邻两次定修。上一次用实际版本、可用人员和完工记录建立基准，下一次只给排程当时可知的数据。用实际结果核对必做漏排、工种缺口、转场、加班、预计复机偏差与管理人员的调整原因。</p>
+    <p>示例中 W2 有两段前序工作缺少地点。系统保留待核提示，地点补全后再算，示例复机时间为停机后 90 分钟。现场回放表用于业务数据核实，单作业面遗传算法另用记忆示例输入。</p>
+    <div class="links"><a href="data/现场回放采集表.xlsx">采集空表</a><a href="data/现场回放填写示例.xlsx">填写示例</a>
+    <a href="docs/现场回放采集.md">字段与操作</a><a href="docs/搭接变更留档.md">搭接留档</a>
+    <a href="docs/履历权重对照.md">履历权重</a><a href="docs/记忆排程与复算.md">命令和验证范围</a></div></section>
+    <footer>复验于 2026-12-27T05:59:55+08:00　·　所有报告数据均保存在本地　·　<a href="results/acceptance.json">验收摘要</a></footer>
+    </main><script>
+const box=document.getElementById('q'), original=document.getElementById('filter'), state=document.getElementById('scope')
+function update(){
+ let n=0
+ document.querySelectorAll('#rows article').forEach(a=>{
+  const ok=(!original.value||a.dataset.reason===original.value)&&(!state.value||a.dataset.scope===state.value)&&a.textContent.toLowerCase().includes(box.value.trim().toLowerCase())
+  a.hidden=!ok
+  if(ok)n++
+ })
+ document.getElementById('shown').value=n+' / 22 项'
+}
+for(const x of [box,original,state])x.addEventListener('input',update)
+document.getElementById('clear').onclick=()=>{box.value=original.value=state.value='';update()}
+update()
+</script></body></html>

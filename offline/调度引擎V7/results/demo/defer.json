@@ -1,0 +1,479 @@
+{
+  "status": "simulation",
+  "source": {
+    "file": "defer.json",
+    "sha256": "9ca7838507a138d0ad9f5e5cc29066294737e99f49c45fd065c07b6592875612",
+    "mode": "defer",
+    "write_back": false
+  },
+  "excluded": [
+    "E"
+  ],
+  "affected": [
+    {
+      "order": "E",
+      "step": "1",
+      "begin": 540,
+      "finish": 600,
+      "crew": {
+        "焊工": [
+          "W3"
+        ]
+      }
+    }
+  ],
+  "affected_known": true,
+  "additional_deferred": [],
+  "result": {
+    "status": "feasible",
+    "scope": "company",
+    "verified": true,
+    "selected": [
+      "A",
+      "B",
+      "D"
+    ],
+    "deferred": [],
+    "required": [
+      "A",
+      "B",
+      "D"
+    ],
+    "eligible_deferrals": [],
+    "rows": [
+      {
+        "order": "A",
+        "step": "1",
+        "begin": 510,
+        "finish": 570,
+        "crew": {
+          "钳工": [
+            "W1"
+          ]
+        }
+      },
+      {
+        "order": "A",
+        "step": "1",
+        "begin": 570,
+        "finish": 660,
+        "crew": {
+          "钳工": [
+            "W2"
+          ]
+        }
+      },
+      {
+        "order": "B",
+        "step": "1",
+        "begin": 660,
+        "finish": 720,
+        "crew": {
+          "焊工": [
+            "W3"
+          ]
+        }
+      },
+      {
+        "order": "D",
+        "step": "1",
+        "begin": 510,
+        "finish": 600,
+        "crew": {
+          "电工": [
+            "W4"
+          ]
+        }
+      }
+    ],
+    "briefings": [
+      {
+        "plan": "J1",
+        "team": "甲一",
+        "begin": 480,
+        "finish": 510,
+        "workers": [
+          "W1",
+          "W2",
+          "W3"
+        ]
+      },
+      {
+        "plan": "J2",
+        "team": "乙二",
+        "begin": 480,
+        "finish": 510,
+        "workers": [
+          "W4"
+        ]
+      }
+    ],
+    "borrowed": [
+      {
+        "worker": "W3",
+        "target": "甲",
+        "source": "乙",
+        "order": "B",
+        "begin": 660,
+        "finish": 720
+      }
+    ],
+    "people": 4,
+    "resume": {
+      "J1": 750,
+      "J2": 630
+    },
+    "ok": true,
+    "errors": [],
+    "defects": [],
+    "timeline": {
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "events": [
+        {
+          "kind": "briefing",
+          "worker": "W1",
+          "order": "交底-J1-甲一",
+          "step": "交底",
+          "plant": "冷轧",
+          "unit": "机组1",
+          "equipment": "*",
+          "begin": 480,
+          "finish": 510,
+          "allow_night": false,
+          "minutes": 30,
+          "night_minutes": 0,
+          "normal_minutes": 30,
+          "overtime_minutes": 0
+        },
+        {
+          "kind": "briefing",
+          "worker": "W2",
+          "order": "交底-J1-甲一",
+          "step": "交底",
+          "plant": "冷轧",
+          "unit": "机组1",
+          "equipment": "*",
+          "begin": 480,
+          "finish": 510,
+          "allow_night": false,
+          "minutes": 30,
+          "night_minutes": 0,
+          "normal_minutes": 30,
+          "overtime_minutes": 0
+        },
+        {
+          "kind": "briefing",
+          "worker": "W3",
+          "order": "交底-J1-甲一",
+          "step": "交底",
+          "plant": "冷轧",
+          "unit": "机组1",
+          "equipment": "*",
+          "begin": 480,
+          "finish": 510,
+          "allow_night": false,
+          "minutes": 30,
+          "night_minutes": 0,
+          "normal_minutes": 30,
+          "overtime_minutes": 0
+        },
+        {
+          "kind": "briefing",
+          "worker": "W4",
+          "order": "交底-J2-乙二",
+          "step": "交底",
+          "plant": "冷轧",
+          "unit": "机组2",
+          "equipment": "*",
+          "begin": 480,
+          "finish": 510,
+          "allow_night": false,
+          "minutes": 30,
+          "night_minutes": 0,
+          "normal_minutes": 30,
+          "overtime_minutes": 0
+        },
+        {
+          "kind": "work",
+          "worker": "W1",
+          "trade": "钳工",
+          "order": "A",
+          "step": "1",
+          "unit": "机组1",
+          "plant": "冷轧",
+          "equipment": "减速机",
+          "begin": 510,
+          "finish": 570,
+          "allow_night": false,
+          "handover": false,
+          "minutes": 60,
+          "night_minutes": 0,
+          "normal_minutes": 60,
+          "overtime_minutes": 0
+        },
+        {
+          "kind": "work",
+          "worker": "W4",
+          "trade": "电工",
+          "order": "D",
+          "step": "1",
+          "unit": "机组2",
+          "plant": "冷轧",
+          "equipment": "电控",
+          "begin": 510,
+          "finish": 600,
+          "allow_night": false,
+          "handover": false,
+          "minutes": 90,
+          "night_minutes": 0,
+          "normal_minutes": 90,
+          "overtime_minutes": 0
+        },
+        {
+          "kind": "transfer",
+          "worker": "W2",
+          "trade": "钳工",
+          "order": "A",
+          "step": "1",
+          "unit": "机组1",
+          "plant": "冷轧",
+          "equipment": "减速机",
+          "begin": 540,
+          "finish": 570,
+          "allow_night": false,
+          "handover": true,
+          "tier": "handover",
+          "from_order": "交底-J1-甲一",
+          "minutes": 30,
+          "night_minutes": 0,
+          "normal_minutes": 30,
+          "overtime_minutes": 0
+        },
+        {
+          "kind": "work",
+          "worker": "W2",
+          "trade": "钳工",
+          "order": "A",
+          "step": "1",
+          "unit": "机组1",
+          "plant": "冷轧",
+          "equipment": "减速机",
+          "begin": 570,
+          "finish": 660,
+          "allow_night": false,
+          "handover": true,
+          "minutes": 90,
+          "night_minutes": 0,
+          "normal_minutes": 90,
+          "overtime_minutes": 0
+        },
+        {
+          "kind": "work",
+          "worker": "W3",
+          "trade": "焊工",
+          "order": "B",
+          "step": "1",
+          "unit": "机组1",
+          "plant": "冷轧",
+          "equipment": "电机",
+          "begin": 660,
+          "finish": 720,
+          "allow_night": false,
+          "handover": false,
+          "minutes": 60,
+          "night_minutes": 0,
+          "normal_minutes": 60,
+          "overtime_minutes": 0
+        }
+      ],
+      "workers": {
+        "W1": {
+          "shift": "normal",
+          "totals": {
+            "work": 60,
+            "briefing": 30,
+            "wait": 0,
+            "transfer": 0,
+            "busy": 0,
+            "total": 90,
+            "normal": 90,
+            "overtime": 0,
+            "night": 0
+          },
+          "peak_round": 90,
+          "peak_round_end": 570,
+          "peak_24": 90,
+          "peak_24_end": 570
+        },
+        "W2": {
+          "shift": "normal",
+          "totals": {
+            "work": 90,
+            "briefing": 30,
+            "wait": 0,
+            "transfer": 30,
+            "busy": 0,
+            "total": 150,
+            "normal": 150,
+            "overtime": 0,
+            "night": 0
+          },
+          "peak_round": 150,
+          "peak_round_end": 660,
+          "peak_24": 150,
+          "peak_24_end": 660
+        },
+        "W3": {
+          "shift": "normal",
+          "totals": {
+            "work": 60,
+            "briefing": 30,
+            "wait": 0,
+            "transfer": 0,
+            "busy": 0,
+            "total": 90,
+            "normal": 90,
+            "overtime": 0,
+            "night": 0
+          },
+          "peak_round": 90,
+          "peak_round_end": 720,
+          "peak_24": 90,
+          "peak_24_end": 720
+        },
+        "W4": {
+          "shift": "normal",
+          "totals": {
+            "work": 90,
+            "briefing": 30,
+            "wait": 0,
+            "transfer": 0,
+            "busy": 0,
+            "total": 120,
+            "normal": 120,
+            "overtime": 0,
+            "night": 0
+          },
+          "peak_round": 120,
+          "peak_round_end": 600,
+          "peak_24": 120,
+          "peak_24_end": 600
+        },
+        "W5": {
+          "shift": "normal",
+          "totals": {
+            "work": 0,
+            "briefing": 0,
+            "wait": 0,
+            "transfer": 0,
+            "busy": 0,
+            "total": 0,
+            "normal": 0,
+            "overtime": 0,
+            "night": 0
+          },
+          "peak_round": 0,
+          "peak_round_end": null,
+          "peak_24": 0,
+          "peak_24_end": null
+        },
+        "W6": {
+          "shift": "normal",
+          "totals": {
+            "work": 0,
+            "briefing": 0,
+            "wait": 0,
+            "transfer": 0,
+            "busy": 0,
+            "total": 0,
+            "normal": 0,
+            "overtime": 0,
+            "night": 0
+          },
+          "peak_round": 0,
+          "peak_round_end": null,
+          "peak_24": 0,
+          "peak_24_end": null
+        }
+      },
+      "totals": {
+        "work": 300,
+        "briefing": 120,
+        "wait": 0,
+        "transfer": 30,
+        "busy": 0,
+        "total": 450,
+        "normal": 450,
+        "overtime": 0,
+        "night": 0
+      },
+      "curves": [
+        {
+          "begin": 480,
+          "finish": 510,
+          "construction": 4,
+          "occupied": 4,
+          "wait": 0,
+          "transfer": 0,
+          "briefing": 4,
+          "busy": 0
+        },
+        {
+          "begin": 510,
+          "finish": 540,
+          "construction": 2,
+          "occupied": 2,
+          "wait": 0,
+          "transfer": 0,
+          "briefing": 0,
+          "busy": 0
+        },
+        {
+          "begin": 540,
+          "finish": 570,
+          "construction": 2,
+          "occupied": 3,
+          "wait": 0,
+          "transfer": 1,
+          "briefing": 0,
+          "busy": 0
+        },
+        {
+          "begin": 570,
+          "finish": 600,
+          "construction": 2,
+          "occupied": 2,
+          "wait": 0,
+          "transfer": 0,
+          "briefing": 0,
+          "busy": 0
+        },
+        {
+          "begin": 600,
+          "finish": 660,
+          "construction": 1,
+          "occupied": 1,
+          "wait": 0,
+          "transfer": 0,
+          "briefing": 0,
+          "busy": 0
+        },
+        {
+          "begin": 660,
+          "finish": 720,
+          "construction": 1,
+          "occupied": 1,
+          "wait": 0,
+          "transfer": 0,
+          "briefing": 0,
+          "busy": 0
+        }
+      ]
+    },
+    "splits": 0,
+    "replacements": 1
+  },
+  "notice": "仅作调整建议，不改变委托单。原占用时段须结合新方案判断可用性。"
+}

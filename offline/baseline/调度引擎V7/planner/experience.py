@@ -1,0 +1,117 @@
+"""Optional count-based experience scoring. No planner imports on the scoring path."""
+from __future__ import annotations
+
+from copy import deepcopy
+
+COUNTS = ("personal_visits", "personal_days", "team_visits", "team_days")
+FIELDS = (*COUNTS, "cross_team")
+SCOPE = "适用于常规试排和抢修查询。记忆遗传算法及快速位掩码解码器不支持此配置。"
+
+
+def checked(weights):
+    if (not isinstance(weights, dict) or not weights or set(weights) - set(FIELDS)
+            or any(type(v) is not int or not 0 <= v <= 10000 for v in weights.values())):
+        raise ValueError("experience_weights 须给出合法维度和 0 到 10000 的整数权重")
+    return {k: weights.get(k, 0) for k in FIELDS}
+
+
+def _count(table, standard, label):
+    if standard is None:
+        return 0
+    if isinstance(table, list) and label.endswith("history"):
+        return table.count(standard)
+    if not isinstance(table, dict):
+        raise ValueError(f"{label} 应按标准项目提供统计值")
+    n = table.get(standard, 0)
+    if type(n) is not int or n < 0:
+        raise ValueError(f"{label} 统计值须为非负整数")
+    return n
+
+
+def _team(data, worker, field, standard):
+    # Prepared snapshots already include the full team aggregates. Never add them twice.
+    if worker.get("team_" + field) is not None:
+        return _count(worker["team_" + field], standard, "team_" + field)
+    team = worker.get("team")
+    if not team:
+        return 0
+    return sum(_count(peer.get(field, {}), standard, field)
+               for peer in data.get("workers", [worker]) if peer.get("team") == team)
+
+
+def explain(data, order, worker):
+    """Non-negative integer cost with decreasing marginal benefit of more history."""
+    weights = checked(data["experience_weights"])
+    sid = order.get("standard")
+    if not sid and any(weights[k] for k in COUNTS):
+        raise ValueError("启用履历评分需指定标准项目号")
+    counts = dict(personal_visits=_count(worker.get("history", {}), sid, "history"),
+                  personal_days=_count(worker.get("history_days", {}), sid, "history_days"),
+                  team_visits=_team(data, worker, "history", sid),
+                  team_days=_team(data, worker, "history_days", sid))
+    cross = None
+    if worker.get("team") and order.get("team"):
+        cross = order["team"] != worker["team"]
+    costs = {k: weights[k] // (1 + counts[k]) for k in COUNTS}
+    costs["cross_team"] = weights["cross_team"] if cross else 0
+    return dict(counts=counts, cross_team=cross, costs=costs, penalty=sum(costs.values()))
+
+
+def _evaluate(data):
+    from .service import trial
+    from .source import prepare_source
+
+    snapshot = prepare_source(data)
+    plan = snapshot["plan"]
+    if snapshot["inspection"]["errors"]:
+        raise ValueError("对照前请先处理预检异常")
+    if any(o.get("scanned") or o.get("started") or o.get("completed") for o in plan["orders"]):
+        raise ValueError("履历权重对照请使用尚未开工的计划快照")
+    result = trial(plan, engine="exact")
+    primary = next(iter(result["solutions"]), None)
+    selection = []
+    if primary and primary["verified"]:
+        orders = {o["id"]: o for o in plan["orders"]}
+        workers = {w["id"]: w for w in plan["workers"]}
+        for row in primary["rows"]:
+            o = orders[row["order"]]
+            for trade, ids in row["crew"].items():
+                for wid in ids:
+                    item = dict(order=o["id"], step=row["step"], trade=trade, worker=wid)
+                    if "experience_weights" in plan:
+                        item["preference"] = explain(plan, o, workers[wid])
+                    selection.append(item)
+    verified = bool(primary and primary["verified"])
+    answer = dict(status=result["code"], assignments=selection, verified=verified,
+                  p1=primary["p1"] if verified else None, p2=primary["p2"] if verified else None,
+                  resume=primary["resume"] if verified else None)
+    if "rescue" in snapshot:
+        q = snapshot["rescue"]
+        answer["rescue"] = dict(status=q["status"], selected=q["selected"], errors=q.get("errors", []),
+                                shortage=q["shortage"])
+    return answer
+
+
+def compare_weights(data, profiles):
+    """Paired sensitivity check on one short-trial input. Does not infer a winning profile."""
+    if not isinstance(profiles, dict) or not profiles or "default" in profiles:
+        raise ValueError("请提供对照权重组，default 保留给原有评分")
+    policies = {name: checked(raw) for name, raw in profiles.items()}
+    source = deepcopy(data)
+    source["plan"].pop("experience_weights", None)
+    baseline = _evaluate(source)
+    reports = {"default": baseline}
+    for name, weights in policies.items():
+        source["plan"]["experience_weights"] = weights
+        report = _evaluate(source)
+        report["weights"] = weights
+        if baseline["verified"] and report["verified"]:
+            keys = ("order", "step", "trade", "worker")
+            old, new = ({tuple(a[k] for k in keys) for a in row["assignments"]}
+                        for row in (baseline, report))
+            report.update(added_assignments=sorted(map(list, new - old)),
+                          removed_assignments=sorted(map(list, old - new)))
+        reports[name] = report
+    return dict(calibrated=False, scope=SCOPE,
+                note="同一输入的权重敏感性对照，未使用现场采纳结果，不推断最佳权重。",
+                profiles=reports)

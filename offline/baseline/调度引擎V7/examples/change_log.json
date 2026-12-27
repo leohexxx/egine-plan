@@ -1,0 +1,31 @@
+{
+  "description": "合成示例，只有单次决定和修订申请，没有正式审批或发布凭据。",
+  "as_of": "2026-06-08",
+  "scope": "unit",
+  "plan": {
+    "plan": "DEMO-J06", "date": "2026-06-08", "unit": "演示机组",
+    "tick": 30, "window": 120, "delivery": 0, "restart": 0,
+    "orders": [
+      {"id":"D1","standard":"S1","equipment":"演示设备","priority":"P0","team":"甲"},
+      {"id":"D2","standard":"S2","equipment":"演示设备","priority":"P0","team":"甲"},
+      {"id":"D3","standard":"S3","equipment":"演示设备","priority":"P1","team":"甲"}
+    ],
+    "workers":[{"id":"D-W1","team":"甲","main":"钳","trades":{"钳":2}}]
+  },
+  "catalog": [
+    {"id":"S1","version":"v1","unit":"演示机组","equipment":"演示设备","valid_from":"2026-01-01",
+     "steps":[{"id":"拆检","start":1,"end":2,"minutes":30,"crew":{"钳":1}}]},
+    {"id":"S2","version":"v1","unit":"演示机组","equipment":"演示设备","valid_from":"2026-01-01",
+     "steps":[{"id":"复装","start":1,"end":2,"minutes":30,"crew":{"钳":1}}],
+     "requires":[{"at":1,"standard":"S1","node":"final"}]},
+    {"id":"S3","version":"v1","unit":"演示机组","equipment":"演示设备","valid_from":"2026-01-01",
+     "steps":[{"id":"检查","start":1,"end":2,"minutes":30,"crew":{"钳":1}}],
+     "requires":[{"at":1,"standard":"S1","node":"final"}]}
+  ],
+  "decisions": [
+    {"plan":"DEMO-J06","target":"D3","standard":"S3","version":"v1","action":"exclude_once",
+     "link":{"at":1,"standard":"S1","node":"final"},"confirmed_by":"示例代号甲","reason":"本次检查位置独立"},
+    {"plan":"DEMO-J06","target":"D2","standard":"S2","version":"v1","action":"request_revision",
+     "link":{"at":1,"standard":"S1","node":"final"},"confirmed_by":"示例代号乙","reason":"请维标维护方核实该前置范围"}
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "tick": 30,
+  "min_segment": 60,
+  "workers": [
+    {
+      "id": "A",
+      "company": "乙",
+      "normal": [
+        [
+          480,
+          1080
+        ]
+      ],
+      "trades": {
+        "焊工": 2
+      }
+    },
+    {
+      "id": "B",
+      "company": "乙",
+      "normal": [
+        [
+          480,
+          1080
+        ]
+      ],
+      "trades": {
+        "焊工": 2
+      }
+    },
+    {
+      "id": "C",
+      "company": "乙",
+      "normal": [
+        [
+          480,
+          1080
+        ]
+      ],
+      "trades": {
+        "焊工": 2
+      }
+    },
+    {
+      "id": "D",
+      "company": "乙",
+      "normal": [
+        [
+          480,
+          1080
+        ]
+      ],
+      "trades": {
+        "焊工": 2
+      }
+    },
+    {
+      "id": "E",
+      "company": "乙",
+      "normal": [
+        [
+          480,
+          1080
+        ]
+      ],
+      "trades": {
+        "焊工": 2
+      }
+    }
+  ],
+  "plans": [
+    {
+      "plan": "U",
+      "plant": "厂",
+      "unit": "U",
+      "begin": 480,
+      "delivery": 0,
+      "restart": 0,
+      "window": 120,
+      "orders": [
+        {
+          "id": "A1",
+          "priority": "P0",
+          "company": "乙",
+          "standard": "SA1",
+          "equipment": "E",
+          "team": "一班",
+          "steps": [
+            {
+              "id": "1",
+              "start": 1,
+              "end": 2,
+              "minutes": 60,
+              "crew": {
+                "焊工": 1
+              },
+              "latest_finish": 540
+            }
+          ]
+        },
+        {
+          "id": "A2",
+          "priority": "P0",
+          "company": "乙",
+          "standard": "SA2",
+          "equipment": "E",
+          "team": "一班",
+          "steps": [
+            {
+              "id": "1",
+              "start": 1,
+              "end": 2,
+              "minutes": 60,
+              "crew": {
+                "焊工": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "A3",
+          "priority": "P0",
+          "company": "乙",
+          "standard": "SA3",
+          "equipment": "E",
+          "team": "一班",
+          "steps": [
+            {
+              "id": "1",
+              "start": 1,
+              "end": 2,
+              "minutes": 60,
+              "crew": {
+                "焊工": 1
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "rules": {
+    "max_work": 600,
+    "rest": 480,
+    "rolling": 840,
+    "transfer": [
+      15,
+      30,
+      60
+    ],
+    "handover": 30,
+    "night": [
+      [
+        0,
+        360
+      ],
+      [
+        1320,
+        1440
+      ]
+    ]
+  },
+  "events": [],
+  "proposals": [],
+  "extensions": [],
+  "loan_requests": [
+    {
+      "id": "甲需焊工",
+      "source": "乙",
+      "target": "甲",
+      "trade": "焊工",
+      "count": 5,
+      "begin": 480,
+      "finish": 540,
+      "plant": "厂",
+      "unit": "U",
+      "equipment": "E"
+    }
+  ]
+}

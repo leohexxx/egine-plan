@@ -1,0 +1,585 @@
+{
+  "as_of": "2026-06-08",
+  "plans": {
+    "A06": {
+      "plan": "A06",
+      "unit": "酸轧A",
+      "type": "A16",
+      "category": "定修",
+      "date": "2026-06-25",
+      "start_minute": 480,
+      "window": 960,
+      "phase": "预测",
+      "actual_only": false,
+      "opening": "2026-06-13",
+      "released": [],
+      "errors": [],
+      "notes": [
+        "距上次 41 天，超出历史参考范围",
+        "O01 暂缓后可能超周期，请点检员核对优先级"
+      ],
+      "orders": [
+        {
+          "id": "O01",
+          "standard": "S01",
+          "priority": "P2",
+          "kind": "周期",
+          "equipment": "1号减速机",
+          "version": "v2"
+        },
+        {
+          "id": "O02",
+          "standard": "R01",
+          "priority": "P0",
+          "kind": "恢复",
+          "equipment": "辊道",
+          "version": null
+        }
+      ],
+      "reference": {
+        "quarter": 2,
+        "expected_orders": 4,
+        "expected_staff": 8,
+        "seasonal_order_mean": 5.5,
+        "seasonal_staff_mean": 3,
+        "restoration_mean": 2,
+        "actual_minus_expected": -2,
+        "interval_days": [
+          28,
+          35
+        ],
+        "type_cycle_months": 1,
+        "type_due": "2026-06-15"
+      },
+      "gaps": {
+        "previous": 41,
+        "following": null
+      },
+      "cycles": [
+        {
+          "standard": "S01",
+          "earliest": "2026-05-18",
+          "due": "2026-06-01",
+          "latest": "2026-06-30",
+          "actual": "O01"
+        },
+        {
+          "standard": "S02",
+          "earliest": "2026-06-13",
+          "due": "2026-06-27",
+          "latest": "2026-07-26",
+          "actual": null
+        }
+      ],
+      "periodic_candidates": [
+        "S02"
+      ],
+      "deferral_checks": [
+        {
+          "order": "O01",
+          "latest": "2026-06-30",
+          "next_window": "2026-07-20",
+          "status": "可能超周期"
+        }
+      ],
+      "usable": true,
+      "actual_count": 2,
+      "restoration_remaining": 1,
+      "basis": "实单与预测余量",
+      "demand_count": 4
+    },
+    "B06": {
+      "plan": "B06",
+      "unit": "酸轧B",
+      "type": "B20",
+      "category": "定修",
+      "date": "2026-07-18",
+      "start_minute": 480,
+      "window": 1200,
+      "phase": "实单",
+      "actual_only": true,
+      "opening": "2026-07-08",
+      "released": [
+        [
+          "2026-06-18T08:00",
+          "2026-06-19T04:00"
+        ]
+      ],
+      "errors": [],
+      "notes": [],
+      "orders": [
+        {
+          "id": "O03",
+          "standard": "S03",
+          "priority": "P1",
+          "kind": "其他",
+          "equipment": "出口辊",
+          "version": null
+        }
+      ],
+      "reference": {
+        "quarter": 3,
+        "expected_orders": null,
+        "expected_staff": null,
+        "seasonal_order_mean": null,
+        "seasonal_staff_mean": null,
+        "restoration_mean": 9,
+        "interval_days": null
+      },
+      "gaps": {
+        "previous": 62,
+        "following": null
+      },
+      "cycles": [],
+      "periodic_candidates": [],
+      "deferral_checks": [],
+      "usable": true,
+      "actual_count": 1,
+      "restoration_remaining": 0,
+      "basis": "实单",
+      "demand_count": 1
+    },
+    "A12": {
+      "plan": "A12",
+      "unit": "酸轧A",
+      "type": "A年",
+      "category": "年修",
+      "date": "2026-12-31",
+      "start_minute": 480,
+      "window": 10080,
+      "phase": "预测",
+      "actual_only": false,
+      "opening": "2026-10-31",
+      "released": [],
+      "errors": [],
+      "notes": [
+        "无同类恢复项目样本，仅列已知数量"
+      ],
+      "orders": [],
+      "reference": {
+        "quarter": 4,
+        "expected_orders": 120,
+        "expected_staff": 150,
+        "seasonal_order_mean": null,
+        "seasonal_staff_mean": null,
+        "restoration_mean": null,
+        "actual_minus_expected": -120
+      },
+      "cycles": [
+        {
+          "standard": "Y01",
+          "earliest": "2026-07-02",
+          "due": "2026-12-31",
+          "latest": "2027-12-30",
+          "actual": null
+        }
+      ],
+      "periodic_candidates": [
+        "Y01"
+      ],
+      "deferral_checks": [],
+      "usable": true,
+      "actual_count": 0,
+      "restoration_remaining": 0,
+      "basis": "仅已知需求，未估算恢复余量",
+      "demand_count": 1
+    },
+    "D01": {
+      "plan": "D01",
+      "unit": "酸轧A",
+      "type": "日常",
+      "category": "日修",
+      "date": "2026-06-09",
+      "start_minute": 480,
+      "window": 120,
+      "phase": "实单",
+      "actual_only": true,
+      "opening": "2026-06-04",
+      "released": [],
+      "errors": [],
+      "notes": [],
+      "orders": [
+        {
+          "id": "O04",
+          "standard": "D04",
+          "priority": "P1",
+          "kind": "其他",
+          "equipment": "油站",
+          "version": null
+        }
+      ],
+      "reference": {
+        "quarter": 2,
+        "expected_orders": null,
+        "expected_staff": null,
+        "seasonal_order_mean": null,
+        "seasonal_staff_mean": null,
+        "restoration_mean": null
+      },
+      "cycles": [],
+      "periodic_candidates": [],
+      "deferral_checks": [],
+      "usable": true,
+      "actual_count": 1,
+      "restoration_remaining": 0,
+      "basis": "实单",
+      "demand_count": 1
+    }
+  },
+  "experience": {
+    "people": {
+      "W01": {
+        "S02": {
+          "visits": 1,
+          "days": 1
+        },
+        "R01": {
+          "visits": 1,
+          "days": 2
+        }
+      },
+      "W02": {
+        "R01": {
+          "visits": 1,
+          "days": 1
+        }
+      },
+      "W03": {
+        "R01": {
+          "visits": 1,
+          "days": 1
+        }
+      }
+    },
+    "teams": {
+      "甲": {
+        "S02": {
+          "visits": 1,
+          "days": 1
+        },
+        "R01": {
+          "visits": 2,
+          "days": 3
+        }
+      },
+      "乙": {
+        "R01": {
+          "visits": 1,
+          "days": 1
+        }
+      }
+    },
+    "profiles": {
+      "W01": {
+        "history": [
+          "R01",
+          "S02"
+        ],
+        "team_history": [
+          "R01",
+          "S02"
+        ]
+      },
+      "W02": {
+        "history": [
+          "R01"
+        ],
+        "team_history": [
+          "R01",
+          "S02"
+        ]
+      },
+      "W03": {
+        "history": [
+          "R01"
+        ],
+        "team_history": [
+          "R01"
+        ]
+      }
+    },
+    "orders": {
+      "R05": {
+        "plan": "A05",
+        "standard": "R01",
+        "workers": [
+          "W01",
+          "W02",
+          "W03"
+        ],
+        "day_ends": [
+          "2026-05-15"
+        ],
+        "project_end": "2026-05-16"
+      },
+      "O05": {
+        "plan": "A05",
+        "standard": "S02",
+        "workers": [
+          "W01"
+        ],
+        "day_ends": [],
+        "project_end": null
+      },
+      "O01": {
+        "plan": "A06",
+        "standard": "S01",
+        "workers": [],
+        "day_ends": [],
+        "project_end": null
+      },
+      "O02": {
+        "plan": "A06",
+        "standard": "R01",
+        "workers": [],
+        "day_ends": [],
+        "project_end": null
+      },
+      "O03": {
+        "plan": "B06",
+        "standard": "S03",
+        "workers": [],
+        "day_ends": [],
+        "project_end": null
+      },
+      "O04": {
+        "plan": "D01",
+        "standard": "D04",
+        "workers": [],
+        "day_ends": [],
+        "project_end": null
+      }
+    },
+    "plan_headcount": {
+      "A05": 3
+    }
+  },
+  "simulation": {
+    "A06": {
+      "plan": "A06",
+      "unit": "酸轧A",
+      "type": "A16",
+      "category": "定修",
+      "date": "2026-06-18",
+      "start_minute": 480,
+      "window": 960,
+      "phase": "实单",
+      "actual_only": true,
+      "opening": "2026-06-08",
+      "released": [
+        [
+          "2026-06-25T08:00",
+          "2026-06-26T00:00"
+        ]
+      ],
+      "errors": [],
+      "notes": [
+        "模拟窗口待协调",
+        "O01 暂缓后可能超周期，请点检员核对优先级"
+      ],
+      "orders": [
+        {
+          "id": "O01",
+          "standard": "S01",
+          "priority": "P2",
+          "kind": "周期",
+          "equipment": "1号减速机",
+          "version": "v2"
+        },
+        {
+          "id": "O02",
+          "standard": "R01",
+          "priority": "P0",
+          "kind": "恢复",
+          "equipment": "辊道",
+          "version": null
+        }
+      ],
+      "reference": {
+        "quarter": 2,
+        "expected_orders": 4,
+        "expected_staff": 8,
+        "seasonal_order_mean": 5.5,
+        "seasonal_staff_mean": 3,
+        "restoration_mean": 2,
+        "actual_minus_expected": -2,
+        "interval_days": [
+          28,
+          35
+        ],
+        "type_cycle_months": 1,
+        "type_due": "2026-06-15"
+      },
+      "gaps": {
+        "previous": 34,
+        "following": null
+      },
+      "cycles": [
+        {
+          "standard": "S01",
+          "earliest": "2026-05-18",
+          "due": "2026-06-01",
+          "latest": "2026-06-30",
+          "actual": "O01"
+        }
+      ],
+      "periodic_candidates": [],
+      "deferral_checks": [
+        {
+          "order": "O01",
+          "latest": "2026-06-30",
+          "next_window": "2026-07-20",
+          "status": "可能超周期"
+        }
+      ],
+      "usable": true,
+      "actual_count": 2,
+      "restoration_remaining": 0,
+      "basis": "实单",
+      "demand_count": 2
+    },
+    "B06": {
+      "plan": "B06",
+      "unit": "酸轧B",
+      "type": "B20",
+      "category": "定修",
+      "date": "2026-07-18",
+      "start_minute": 480,
+      "window": 1200,
+      "phase": "实单",
+      "actual_only": true,
+      "opening": "2026-07-08",
+      "released": [
+        [
+          "2026-06-18T08:00",
+          "2026-06-19T04:00"
+        ]
+      ],
+      "errors": [],
+      "notes": [],
+      "orders": [
+        {
+          "id": "O03",
+          "standard": "S03",
+          "priority": "P1",
+          "kind": "其他",
+          "equipment": "出口辊",
+          "version": null
+        }
+      ],
+      "reference": {
+        "quarter": 3,
+        "expected_orders": null,
+        "expected_staff": null,
+        "seasonal_order_mean": null,
+        "seasonal_staff_mean": null,
+        "restoration_mean": 9,
+        "interval_days": null
+      },
+      "gaps": {
+        "previous": 62,
+        "following": null
+      },
+      "cycles": [],
+      "periodic_candidates": [],
+      "deferral_checks": [],
+      "usable": true,
+      "actual_count": 1,
+      "restoration_remaining": 0,
+      "basis": "实单",
+      "demand_count": 1
+    },
+    "A12": {
+      "plan": "A12",
+      "unit": "酸轧A",
+      "type": "A年",
+      "category": "年修",
+      "date": "2026-12-31",
+      "start_minute": 480,
+      "window": 10080,
+      "phase": "预测",
+      "actual_only": false,
+      "opening": "2026-10-31",
+      "released": [],
+      "errors": [],
+      "notes": [
+        "无同类恢复项目样本，仅列已知数量"
+      ],
+      "orders": [],
+      "reference": {
+        "quarter": 4,
+        "expected_orders": 120,
+        "expected_staff": 150,
+        "seasonal_order_mean": null,
+        "seasonal_staff_mean": null,
+        "restoration_mean": null,
+        "actual_minus_expected": -120
+      },
+      "cycles": [
+        {
+          "standard": "Y01",
+          "earliest": "2026-07-02",
+          "due": "2026-12-31",
+          "latest": "2027-12-30",
+          "actual": null
+        }
+      ],
+      "periodic_candidates": [
+        "Y01"
+      ],
+      "deferral_checks": [],
+      "usable": true,
+      "actual_count": 0,
+      "restoration_remaining": 0,
+      "basis": "仅已知需求，未估算恢复余量",
+      "demand_count": 1
+    },
+    "D01": {
+      "plan": "D01",
+      "unit": "酸轧A",
+      "type": "日常",
+      "category": "日修",
+      "date": "2026-06-09",
+      "start_minute": 480,
+      "window": 120,
+      "phase": "实单",
+      "actual_only": true,
+      "opening": "2026-06-04",
+      "released": [],
+      "errors": [],
+      "notes": [],
+      "orders": [
+        {
+          "id": "O04",
+          "standard": "D04",
+          "priority": "P1",
+          "kind": "其他",
+          "equipment": "油站",
+          "version": null
+        }
+      ],
+      "reference": {
+        "quarter": 2,
+        "expected_orders": null,
+        "expected_staff": null,
+        "seasonal_order_mean": null,
+        "seasonal_staff_mean": null,
+        "restoration_mean": null
+      },
+      "cycles": [],
+      "periodic_candidates": [],
+      "deferral_checks": [],
+      "usable": true,
+      "actual_count": 1,
+      "restoration_remaining": 0,
+      "basis": "实单",
+      "demand_count": 1
+    }
+  },
+  "source": {
+    "file": "forecast.json",
+    "sha256": "1eed29cc6369e40694473b27fc44a9d4b072eba93bd0b066b389b185814a5b6f",
+    "mode": "forecast",
+    "write_back": false
+  }
+}

@@ -1,0 +1,305 @@
+{
+  "description": "合成抢修样例。现在 09:30，要求 10:00 起 4 名焊工支援一小时，至少 1 名三级。分钟数与权重仅供测试。",
+  "rules": {
+    "max_work": 720,
+    "rest": 480,
+    "rolling": 840,
+    "night": [
+      [0, 360],
+      [1320, 1440]
+    ],
+    "transfer": [
+      10,
+      30,
+      60
+    ]
+  },
+  "now": 570,
+  "request": {
+    "begin": 600,
+    "minutes": 60,
+    "standard": "S",
+    "team": "甲",
+    "plant": "一厂",
+    "unit": "U1",
+    "equipment": "E1",
+    "crew": {
+      "焊工": 4
+    },
+    "grades": {
+      "焊工": [3, 1]
+    },
+    "certificates": {
+      "焊工": [
+        "焊接证"
+      ]
+    }
+  },
+  "workers": [
+    {
+      "id": "A",
+      "team": "甲",
+      "trades": {
+        "焊工": 3
+      },
+      "main": "焊工",
+      "history": {
+        "S": 3
+      },
+      "normal": [
+        [480, 1080]
+      ],
+      "certificates": {
+        "焊接证": [
+          [-1440, 1440]
+        ]
+      },
+      "reserve": true
+    },
+    {
+      "id": "B",
+      "team": "甲",
+      "trades": {
+        "焊工": 2
+      },
+      "main": "焊工",
+      "history": {
+        "S": 1
+      },
+      "normal": [
+        [480, 1080]
+      ],
+      "certificates": {
+        "焊接证": [
+          [-1440, 1440]
+        ]
+      }
+    },
+    {
+      "id": "C",
+      "team": "乙",
+      "trades": {
+        "焊工": 2
+      },
+      "main": "焊工",
+      "history": {
+        "S": 2
+      },
+      "normal": [
+        [480, 1080]
+      ],
+      "certificates": {
+        "焊接证": [
+          [-1440, 1440]
+        ]
+      }
+    },
+    {
+      "id": "D",
+      "team": "乙",
+      "trades": {
+        "焊工": 2
+      },
+      "main": "焊工",
+      "history": {
+        "S": 7
+      },
+      "normal": [
+        [480, 1080]
+      ],
+      "certificates": {
+        "焊接证": [
+          [-1440, 1440]
+        ]
+      }
+    },
+    {
+      "id": "E",
+      "team": "乙",
+      "trades": {
+        "焊工": 2
+      },
+      "main": "焊工",
+      "history": {
+        "S": 3
+      },
+      "normal": [
+        [480, 1080]
+      ],
+      "certificates": {
+        "焊接证": [
+          [-1440, 1440]
+        ]
+      }
+    },
+    {
+      "id": "F",
+      "team": "乙",
+      "trades": {
+        "焊工": 2
+      },
+      "main": "焊工",
+      "history": {
+        "S": 4
+      },
+      "normal": [
+        [480, 1080]
+      ],
+      "certificates": {
+        "焊接证": [
+          [-1440, 1440]
+        ]
+      }
+    },
+    {
+      "id": "G",
+      "team": "乙",
+      "trades": {
+        "焊工": 2
+      },
+      "main": "焊工",
+      "history": {
+        "S": 5
+      },
+      "normal": [
+        [480, 1080]
+      ],
+      "certificates": {
+        "焊接证": [
+          [-1440, 1440]
+        ]
+      }
+    },
+    {
+      "id": "H",
+      "team": "乙",
+      "trades": {
+        "焊工": 2
+      },
+      "main": "焊工",
+      "history": {
+        "S": 1
+      },
+      "normal": [
+        [480, 1080]
+      ],
+      "certificates": {
+        "焊接证": [
+          [-1440, 659]
+        ]
+      }
+    }
+  ],
+  "orders": [
+    {
+      "id": "P",
+      "priority": "P0",
+      "requires": [
+        {
+          "order": "PRE",
+          "at": 1,
+          "node": 2
+        }
+      ]
+    },
+    {
+      "id": "NEXT",
+      "priority": "P1"
+    },
+    {
+      "id": "WAIT",
+      "priority": "P2",
+      "scanned": false
+    },
+    {
+      "id": "ACTIVE",
+      "priority": "P2",
+      "scanned": true
+    },
+    {
+      "id": "PRE",
+      "priority": "P2",
+      "scanned": false
+    },
+    {
+      "id": "LOCK",
+      "priority": "P2",
+      "scanned": false,
+      "locked": true
+    },
+    {
+      "id": "STOP",
+      "priority": "P2",
+      "scanned": true,
+      "interruptible": false
+    }
+  ],
+  "events": [
+    {
+      "worker": "B",
+      "order": "NEXT",
+      "kind": "work",
+      "plant": "一厂",
+      "unit": "U2",
+      "equipment": "E2",
+      "step": "1",
+      "begin": 690,
+      "finish": 780
+    },
+    {
+      "worker": "C",
+      "order": "WAIT",
+      "kind": "work",
+      "plant": "一厂",
+      "unit": "U2",
+      "equipment": "E2",
+      "step": "1",
+      "begin": 600,
+      "finish": 720
+    },
+    {
+      "worker": "D",
+      "order": "ACTIVE",
+      "kind": "work",
+      "plant": "一厂",
+      "unit": "U2",
+      "equipment": "E2",
+      "step": "1",
+      "begin": 480,
+      "finish": 720
+    },
+    {
+      "worker": "E",
+      "order": "PRE",
+      "kind": "work",
+      "plant": "一厂",
+      "unit": "U2",
+      "equipment": "E2",
+      "step": "1",
+      "begin": 600,
+      "finish": 720
+    },
+    {
+      "worker": "F",
+      "order": "LOCK",
+      "kind": "work",
+      "plant": "一厂",
+      "unit": "U2",
+      "equipment": "E2",
+      "step": "1",
+      "begin": 600,
+      "finish": 720
+    },
+    {
+      "worker": "G",
+      "order": "STOP",
+      "kind": "work",
+      "plant": "一厂",
+      "unit": "U2",
+      "equipment": "E2",
+      "step": "1",
+      "begin": 480,
+      "finish": 720
+    }
+  ]
+}

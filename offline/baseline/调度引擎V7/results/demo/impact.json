@@ -1,0 +1,112 @@
+{
+  "status": "shortage",
+  "begin": 480,
+  "finish": 510,
+  "selected": [],
+  "shortage": {
+    "焊工": 1
+  },
+  "unfilled": [
+    {
+      "trade": "焊工",
+      "min_grade": 0
+    }
+  ],
+  "candidates": [],
+  "rejected": [
+    {
+      "worker": "A",
+      "trade": "焊工",
+      "reasons": [
+        "A OVERLAP work 至 510 与 work 自 480 重叠"
+      ],
+      "protected": [
+        "OU"
+      ]
+    }
+  ],
+  "protected": {
+    "OU": "P0 交管理组协调"
+  },
+  "release": [],
+  "impacted": [],
+  "warnings": [
+    "只作推荐，未占用人员。请核实未补单的临时调动、当前位置及实际到岗条件。",
+    "尚有缺口，请管理组协调。不得自行抽调 P0、P1 或受保护的前置项目。"
+  ],
+  "errors": [],
+  "impact": {
+    "read_only": true,
+    "protected_overlaps": [
+      {
+        "worker": "A",
+        "order": "OU",
+        "begin": 480,
+        "finish": 510,
+        "minutes": 30,
+        "reason": "P0 交管理组协调"
+      }
+    ],
+    "shortage_minutes": {
+      "焊工": 30
+    },
+    "status": "measured",
+    "plans": [
+      {
+        "plan": "U",
+        "deadline": 540,
+        "previous": 540,
+        "estimated": 570,
+        "change": 30,
+        "extension": 30,
+        "required_resume": 570,
+        "required_extension": 30
+      }
+    ],
+    "assumed": [
+      {
+        "plant": "厂",
+        "unit": "U",
+        "equipment": "E",
+        "worker": "A",
+        "trade": "焊工",
+        "kind": "work",
+        "order": "假设抢修占用",
+        "step": "抢修",
+        "begin": 480,
+        "finish": 510
+      }
+    ],
+    "attempts": 2,
+    "origin": "management",
+    "tested_extension": {
+      "U": {
+        "offset": 0,
+        "extend": 30
+      }
+    },
+    "rows": [
+      {
+        "order": "OU",
+        "step": "1",
+        "begin": 510,
+        "finish": 570,
+        "crew": {
+          "焊工": [
+            "A"
+          ]
+        }
+      }
+    ],
+    "briefings": [],
+    "deferred": [],
+    "management_required": true,
+    "optimality_proven": false
+  },
+  "source": {
+    "file": "impact.json",
+    "sha256": "679d8943322d1b4feb98ea83bb9de27733c90df9249a572d52a6626251bb5d65",
+    "mode": "rescue",
+    "write_back": false
+  }
+}

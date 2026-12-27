@@ -1,0 +1,134 @@
+{
+  "3": [
+    "planner/forecast.py",
+    "test_q03_versioned_standard_and_duplicate_rejection",
+    "部分覆盖",
+    "保留标准项目和当次版本，重复和缺引用可识别，未接维标版本库自动取数。"
+  ],
+  "11": [
+    "planner/service.py",
+    "test_one_use_link",
+    "部分覆盖",
+    "本次解除可追踪且原关系不改，长期修订只生成请求，未持久化至标准库。"
+  ],
+  "16": [
+    "planner/inputs.py",
+    "test_default_available",
+    "部分覆盖",
+    "人员已知不可用和占用可按并集扣除，准备工作的实际占用需明确输入。"
+  ],
+  "18": [
+    "planner/rescue.py",
+    "test_team_history_as_supplement",
+    "部分覆盖",
+    "班组履历可补充个人经历，跨组优先权及现场权重仍待校准。"
+  ],
+  "21": [
+    "planner/rescue.py",
+    "test_grade_slot_and_multitrade_matching",
+    "部分覆盖",
+    "合格人员可兼顾主工种和稀缺岗位，尚未证明跨整次检修的组合代价最优。"
+  ],
+  "30": [
+    "planner/fixed.py",
+    "test_fixed",
+    "部分覆盖",
+    "固定清单可分别选最早复机和最少加班，精确比较限定短班模型。"
+  ],
+  "34": [
+    "planner/timeline.py",
+    "test_rows_flexible_shift_and_travel",
+    "部分覆盖",
+    "支持多个给定班次模板，未实现任意连续时刻的自由班次优化。"
+  ],
+  "36": [
+    "planner/dispatch.py",
+    "test_night_and_wait",
+    "部分覆盖",
+    "无人等待不占人且按自然时间，缺省两开关允许，维标自动识别在上游。"
+  ],
+  "43": [
+    "planner/dispatch.py",
+    "test_split_short_tail",
+    "部分覆盖",
+    "允许中断时可以跨可用间隙分段，未验证主动插活的整体最优安排。"
+  ],
+  "63": [
+    "planner/fixed.py",
+    "test_one_support_id_for_two_orders_and_absolute_timeline",
+    "部分覆盖",
+    "复核模拟人跨单复用、滚动和连续工时。尚未联排跨机组的模拟调动。"
+  ],
+  "64": [
+    "planner/fixed.py",
+    "test_gaps",
+    "部分覆盖",
+    "固定同地点样例先少补人再少占人时，跨区移动和等待成本未纳入比较。"
+  ],
+  "67": [
+    "planner/coordination.py",
+    "test_daily",
+    "部分覆盖",
+    "日修限明确可动、未开工、非关键任务移位，锁定或已开始不挪动，抢修另走只读推荐。"
+  ],
+  "68": [
+    "planner/rescue.py",
+    "test_unneeded_orders_restored_and_impact_listed",
+    "部分覆盖",
+    "列出抽调关联影响，重要项目保护交管理组，未自动测算所有后续复机变化。"
+  ],
+  "77": [
+    "planner/rescue.py",
+    "test_grade_slot_and_multitrade_matching",
+    "部分覆盖",
+    "资格与等级先满足，再按技能履历和协作因素排序，参数尚待现场校准。"
+  ],
+  "81": [
+    "planner/coordination.py",
+    "test_protected_unit",
+    "部分覆盖",
+    "原窗口内优先协调，比较一次调整一个机组的候选，未穷尽多机组联动。"
+  ],
+  "87": [
+    "planner/forecast.py",
+    "test_q87_longer_maintenance_retains_short_plan_orders",
+    "部分覆盖",
+    "同机组不同类型重叠暂留长定修，项目承接和下次周期仍待核实。"
+  ],
+  "92": [
+    "planner/forecast.py",
+    "test_q92_trial_cross_month_vs_cancellation",
+    "部分覆盖",
+    "区分试算、正式移期和真正取消，原号变更及无承接单后续处置需业务方确认。"
+  ],
+  "97": [
+    "planner/coordination.py",
+    "test_daily",
+    "部分覆盖",
+    "可试排独立日修任务后再调人，未全面覆盖调出方定年修重排与两步可借总量。"
+  ],
+  "99": [
+    "planner/coordination.py",
+    "test_only_order_hint_is_reused_when_cold_order_misses_short_window",
+    "部分覆盖",
+    "数据变化时旧顺序可作为提示，仍按新人员重排。命中与实际复用分列，提速幅度仍待对照。"
+  ],
+  "100": [
+    "planner/coordination.py",
+    "test_stage",
+    "部分覆盖",
+    "下发后比较改动，剔除统一平移，施工阶段仅提示核实，实绩仍依赖上游。"
+  ],
+  "109": [
+    "planner/coordination.py",
+    "test_protected_unit",
+    "部分覆盖",
+    "在给定候选中保护本次重点机组，尚未穷尽多台机组联动方案。"
+  ],
+  "113": [
+    "tools/extended_cases.py",
+    "test_q113_disk_snapshots_pass_dispatch_verifier",
+    "部分覆盖",
+    "V7 独立样例可复现，阶段与七套规模验收须结合全套报告，不代表现场验收。"
+  ]
+}

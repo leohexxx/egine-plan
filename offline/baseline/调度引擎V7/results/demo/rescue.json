@@ -1,0 +1,284 @@
+{
+  "status": "recommended",
+  "begin": 600,
+  "finish": 660,
+  "selected": [
+    {
+      "worker": "A",
+      "trade": "焊工",
+      "grade": 3,
+      "score": 24.154615,
+      "reserve": true,
+      "team": "甲",
+      "personal_jobs": 3,
+      "team_jobs": 4,
+      "depart": 600,
+      "available_until": 660,
+      "minutes": 60,
+      "next_task": null,
+      "warnings": [],
+      "shift": "normal",
+      "tier": 0,
+      "release": [],
+      "needs_confirmation": false,
+      "min_grade": 3
+    },
+    {
+      "worker": "B",
+      "trade": "焊工",
+      "grade": 2,
+      "score": 16.382027,
+      "reserve": false,
+      "team": "甲",
+      "personal_jobs": 1,
+      "team_jobs": 4,
+      "depart": 600,
+      "available_until": 660,
+      "minutes": 60,
+      "next_task": {
+        "order": "NEXT",
+        "step": "1",
+        "begin": 690,
+        "finish": 780,
+        "kind": "work",
+        "depart": 660
+      },
+      "warnings": [],
+      "shift": "normal",
+      "tier": 0,
+      "release": [],
+      "needs_confirmation": false,
+      "min_grade": 0
+    },
+    {
+      "worker": "C",
+      "trade": "焊工",
+      "grade": 2,
+      "score": 18.529943,
+      "reserve": false,
+      "team": "乙",
+      "personal_jobs": 2,
+      "team_jobs": 22,
+      "depart": 600,
+      "available_until": 660,
+      "minutes": 60,
+      "next_task": null,
+      "warnings": [],
+      "shift": "normal",
+      "tier": 1,
+      "release": [
+        "WAIT"
+      ],
+      "needs_confirmation": true,
+      "min_grade": 0
+    },
+    {
+      "worker": "D",
+      "trade": "焊工",
+      "grade": 2,
+      "score": 22.45326,
+      "reserve": false,
+      "team": "乙",
+      "personal_jobs": 7,
+      "team_jobs": 22,
+      "depart": 570,
+      "available_until": 660,
+      "minutes": 60,
+      "next_task": null,
+      "warnings": [],
+      "shift": "normal",
+      "tier": 2,
+      "release": [
+        "ACTIVE"
+      ],
+      "needs_confirmation": true,
+      "min_grade": 0
+    }
+  ],
+  "shortage": {},
+  "unfilled": [],
+  "candidates": [
+    {
+      "worker": "A",
+      "trade": "焊工",
+      "grade": 3,
+      "score": 24.154615,
+      "reserve": true,
+      "team": "甲",
+      "personal_jobs": 3,
+      "team_jobs": 4,
+      "depart": 600,
+      "available_until": 660,
+      "minutes": 60,
+      "next_task": null,
+      "warnings": [],
+      "shift": "normal",
+      "tier": 0,
+      "release": [],
+      "needs_confirmation": false
+    },
+    {
+      "worker": "B",
+      "trade": "焊工",
+      "grade": 2,
+      "score": 16.382027,
+      "reserve": false,
+      "team": "甲",
+      "personal_jobs": 1,
+      "team_jobs": 4,
+      "depart": 600,
+      "available_until": 660,
+      "minutes": 60,
+      "next_task": {
+        "order": "NEXT",
+        "step": "1",
+        "begin": 690,
+        "finish": 780,
+        "kind": "work",
+        "depart": 660
+      },
+      "warnings": [],
+      "shift": "normal",
+      "tier": 0,
+      "release": [],
+      "needs_confirmation": false
+    },
+    {
+      "worker": "C",
+      "trade": "焊工",
+      "grade": 2,
+      "score": 18.529943,
+      "reserve": false,
+      "team": "乙",
+      "personal_jobs": 2,
+      "team_jobs": 22,
+      "depart": 600,
+      "available_until": 660,
+      "minutes": 60,
+      "next_task": null,
+      "warnings": [],
+      "shift": "normal",
+      "tier": 1,
+      "release": [
+        "WAIT"
+      ],
+      "needs_confirmation": true
+    },
+    {
+      "worker": "D",
+      "trade": "焊工",
+      "grade": 2,
+      "score": 22.45326,
+      "reserve": false,
+      "team": "乙",
+      "personal_jobs": 7,
+      "team_jobs": 22,
+      "depart": 570,
+      "available_until": 660,
+      "minutes": 60,
+      "next_task": null,
+      "warnings": [],
+      "shift": "normal",
+      "tier": 2,
+      "release": [
+        "ACTIVE"
+      ],
+      "needs_confirmation": true
+    }
+  ],
+  "rejected": [
+    {
+      "worker": "E",
+      "trade": "焊工",
+      "reasons": [
+        "E OVERLAP work 至 660 与 work 自 600 重叠"
+      ],
+      "protected": [
+        "PRE"
+      ]
+    },
+    {
+      "worker": "F",
+      "trade": "焊工",
+      "reasons": [
+        "F OVERLAP work 至 660 与 work 自 600 重叠"
+      ],
+      "protected": [
+        "LOCK"
+      ]
+    },
+    {
+      "worker": "G",
+      "trade": "焊工",
+      "reasons": [
+        "G OVERLAP work 至 720 与 transfer 自 570 重叠"
+      ],
+      "protected": [
+        "STOP"
+      ]
+    },
+    {
+      "worker": "H",
+      "trade": "焊工",
+      "reasons": [
+        "需要的工作时长超过工时上限或证书有效期"
+      ],
+      "protected": []
+    }
+  ],
+  "protected": {
+    "P": "P0 交管理组协调",
+    "NEXT": "P1 交管理组协调",
+    "LOCK": "人工锁定",
+    "STOP": "在施工序不可中断或不可换人",
+    "PRE": "P 的必要前置"
+  },
+  "release": [
+    "ACTIVE",
+    "WAIT"
+  ],
+  "impacted": [],
+  "warnings": [
+    "只作推荐，未占用人员。请核实未补单的临时调动、当前位置及实际到岗条件。",
+    "有已扫码开工的 P2，请现场确认能否停工及接替条件。"
+  ],
+  "errors": [],
+  "impact": {
+    "read_only": true,
+    "protected_overlaps": [
+      {
+        "worker": "E",
+        "order": "PRE",
+        "begin": 600,
+        "finish": 660,
+        "minutes": 60,
+        "reason": "P 的必要前置"
+      },
+      {
+        "worker": "F",
+        "order": "LOCK",
+        "begin": 600,
+        "finish": 660,
+        "minutes": 60,
+        "reason": "人工锁定"
+      },
+      {
+        "worker": "G",
+        "order": "STOP",
+        "begin": 600,
+        "finish": 660,
+        "minutes": 60,
+        "reason": "在施工序不可中断或不可换人"
+      }
+    ],
+    "shortage_minutes": {},
+    "status": "intervals_only",
+    "reason": "未附未开工的定修基准，仅列已知占用和缺口人分钟"
+  },
+  "source": {
+    "file": "rescue.json",
+    "sha256": "21d01bb1f7ebb0838aff6560a0cd4bc30fc807c8ef9db0169d24a8dc8aa44cab",
+    "mode": "rescue",
+    "write_back": false
+  }
+}
