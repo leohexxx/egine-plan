@@ -1,0 +1,11 @@
+{
+  "method": "file:// 检查选择器 API，独立本机测试源用 Chromium 临时文件句柄代替手选文件，测试真实读写、回读及防覆盖，未自动操作系统选择框",
+  "localFilePicker": true,
+  "localOpenPicker": true,
+  "browser_picker_api": true,
+  "initial": 2160,
+  "change": 2159,
+  "readback": 2159,
+  "after_external": 2160,
+  "protected": true
+}
