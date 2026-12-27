@@ -1,0 +1,66 @@
+test_wait (test_coord87.Curves.test_wait) ... ok
+test_dual_role (test_coord87.Links.test_dual_role) ... ok
+test_local (test_coord87.Links.test_local) ... ok
+test_reject (test_coord87.Links.test_reject) ... ok
+test_version (test_coord87.Links.test_version) ... ok
+test_bounds (test_coord87.Windows.test_bounds) ... ok
+test_extension (test_coord87.Windows.test_extension) ... ok
+test_external (test_coord87.Windows.test_external) ... ok
+test_multi (test_coord87.Windows.test_multi)
+同一焊工四线错峰，三台必须联合移动 ... ok
+test_protect (test_coord87.Windows.test_protect) ... ok
+test_relative (test_coord87.Windows.test_relative) ... ok
+test_safety (test_coord87.Windows.test_safety) ... ok
+test_same_unit (test_coord87.Windows.test_same_unit) ... ok
+test_skip (test_coord87.Windows.test_skip) ... ok
+test_bound (test_exact87.Exact87.test_bound) ... ok
+test_loan (test_exact87.Exact87.test_loan) ... ok
+test_multitrade (test_exact87.Exact87.test_multitrade) ... ok
+test_priorities (test_exact87.Exact87.test_priorities) ... ok
+test_staff (test_exact87.Exact87.test_staff) ... ok
+test_travel_rejected (test_exact87.Exact87.test_travel_rejected) ... ok
+test_unknown (test_exact87.Exact87.test_unknown) ... ok
+test_briefing (test_live87.Live.test_briefing) ... ok
+test_daily (test_live87.Live.test_daily) ... ok
+test_delayed_maintenance (test_live87.Live.test_delayed_maintenance) ... ok
+test_earlier_daily (test_live87.Live.test_earlier_daily) ... ok
+test_early_maintenance (test_live87.Live.test_early_maintenance) ... ok
+test_external_anchor (test_live87.Live.test_external_anchor) ... ok
+test_external_limits (test_live87.Live.test_external_limits) ... ok
+test_external_version (test_live87.Live.test_external_version) ... ok
+test_handover (test_live87.Live.test_handover) ... ok
+test_hours (test_live87.Live.test_hours) ... ok
+test_in_progress_daily (test_live87.Live.test_in_progress_daily) ... ok
+test_joint_daily (test_live87.Live.test_joint_daily) ... ok
+test_locked (test_live87.Live.test_locked) ... ok
+test_no_change (test_live87.Live.test_no_change) ... ok
+test_parallel (test_live87.Live.test_parallel) ... ok
+test_preferred (test_live87.Live.test_preferred) ... ok
+test_protected (test_live87.Live.test_protected) ... ok
+test_qualification (test_live87.Live.test_qualification) ... ok
+test_real_progress (test_live87.Live.test_real_progress) ... ok
+test_same_unit_extension (test_live87.Live.test_same_unit_extension) ... ok
+test_snapshot (test_live87.Live.test_snapshot) ... ok
+test_altered_order (test_memory87.Memory87.test_altered_order) ... ok
+test_concurrent_repair (test_memory87.Memory87.test_concurrent_repair) ... ok
+test_edge_and_history (test_memory87.Memory87.test_edge_and_history) ... ok
+test_isolation (test_memory87.Memory87.test_isolation) ... ok
+test_metadata_repair (test_memory87.Memory87.test_metadata_repair) ... ok
+test_modified_cache (test_memory87.Memory87.test_modified_cache) ... ok
+test_persistence (test_memory87.Memory87.test_persistence)
+Close the connection and load the same witness in another Python process. ... ok
+test_previous_work (test_memory87.Memory87.test_previous_work) ... ok
+test_protected (test_memory87.Memory87.test_protected) ... ok
+test_qualification (test_memory87.Memory87.test_qualification) ... ok
+test_refine (test_memory87.Memory87.test_refine) ... ok
+test_shift_plan (test_memory87.Memory87.test_shift_plan) ... ok
+test_staff_shift (test_memory87.Memory87.test_staff_shift) ... ok
+test_two_plants (test_memory87.Memory87.test_two_plants) ... ok
+test_bridge (test_pipeline87.Joined.test_bridge) ... ok
+test_lifecycle (test_pipeline87.Joined.test_lifecycle) ... ok
+test_priority_dependency (test_pipeline87.Joined.test_priority_dependency) ... ok
+
+----------------------------------------------------------------------
+Ran 59 tests in 4.819s
+
+OK

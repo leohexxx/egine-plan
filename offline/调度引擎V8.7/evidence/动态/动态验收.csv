@@ -1,0 +1,4 @@
+﻿题号,验收范围,测试,结果,限制
+67,定修与抢修挪动已排日修，在施日修按已确认进度和可拆属性续作。人工锁定、交接、证书、连续和滚动工时保护。,test_joint_daily / test_daily / test_in_progress_daily / test_delayed_maintenance / test_earlier_daily / test_locked / test_handover / test_no_change / test_qualification / test_hours,样例通过,支持单人事件和名单齐全的未开工独立整组平移。多人在施或关联工序需完整计划，否则保持原占用。
+68,空闲与保驾优先，再按未扫码、已扫码的可延期单推荐。保护必做与前置。双机组抢修试算 P1 延长 60 分钟，P2 不延。,test_parallel / test_preferred / test_protected / test_qualification / test_external_anchor / test_external_limits / test_external_version,样例通过,仅测算明确定时抢修。未知时长转管理确认。延长按给定范围与粒度搜索，结果不保证全局最短。
+100,下发后能沿用先沿用，施工中冻结实绩、在途转场与已交底名单。提前、滞后、迟到和锁定分别复核。,test_snapshot / test_early_maintenance / test_real_progress / test_locked / test_briefing / test_handover,样例通过,实绩须由业务确认。未接现场接口，不从扫码推算进度。未对齐时间粒度、在交底中、原始班表无效均转确认。

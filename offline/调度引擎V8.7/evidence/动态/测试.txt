@@ -1,0 +1,26 @@
+test_briefing (__main__.Live.test_briefing) ... ok
+test_daily (__main__.Live.test_daily) ... ok
+test_delayed_maintenance (__main__.Live.test_delayed_maintenance) ... ok
+test_earlier_daily (__main__.Live.test_earlier_daily) ... ok
+test_early_maintenance (__main__.Live.test_early_maintenance) ... ok
+test_external_anchor (__main__.Live.test_external_anchor) ... ok
+test_external_limits (__main__.Live.test_external_limits) ... ok
+test_external_version (__main__.Live.test_external_version) ... ok
+test_handover (__main__.Live.test_handover) ... ok
+test_hours (__main__.Live.test_hours) ... ok
+test_in_progress_daily (__main__.Live.test_in_progress_daily) ... ok
+test_joint_daily (__main__.Live.test_joint_daily) ... ok
+test_locked (__main__.Live.test_locked) ... ok
+test_no_change (__main__.Live.test_no_change) ... ok
+test_parallel (__main__.Live.test_parallel) ... ok
+test_preferred (__main__.Live.test_preferred) ... ok
+test_protected (__main__.Live.test_protected) ... ok
+test_qualification (__main__.Live.test_qualification) ... ok
+test_real_progress (__main__.Live.test_real_progress) ... ok
+test_same_unit_extension (__main__.Live.test_same_unit_extension) ... ok
+test_snapshot (__main__.Live.test_snapshot) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.187s
+
+OK

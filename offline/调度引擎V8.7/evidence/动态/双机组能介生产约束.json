@@ -1,0 +1,924 @@
+{
+  "case": {
+    "tick": 30,
+    "min_segment": 90,
+    "workers": [
+      {
+        "id": "W1",
+        "company": "一部",
+        "main": "钳工",
+        "trades": {
+          "钳工": 2
+        },
+        "history": [],
+        "normal": [
+          [
+            420,
+            1020
+          ]
+        ]
+      },
+      {
+        "id": "W2",
+        "company": "一部",
+        "main": "钳工",
+        "trades": {
+          "钳工": 2
+        },
+        "history": [],
+        "normal": [
+          [
+            420,
+            1020
+          ]
+        ]
+      }
+    ],
+    "events": [],
+    "plans": [
+      {
+        "plan": "P1",
+        "plant": "热轧",
+        "unit": "精轧",
+        "begin": 480,
+        "window": 180,
+        "delivery": 0,
+        "restart": 0,
+        "orders": [
+          {
+            "id": "A",
+            "company": "一部",
+            "standard": "标准-A",
+            "equipment": "设备-A",
+            "priority": "P0",
+            "team": "一部甲班",
+            "steps": [
+              {
+                "id": "主作业",
+                "start": 1,
+                "end": 2,
+                "minutes": 180,
+                "crew": {
+                  "钳工": 1
+                },
+                "split": true,
+                "change": false
+              }
+            ]
+          }
+        ],
+        "allow_night": true
+      },
+      {
+        "plan": "P2",
+        "plant": "热轧",
+        "unit": "卷取",
+        "begin": 480,
+        "window": 180,
+        "delivery": 0,
+        "restart": 0,
+        "orders": [
+          {
+            "id": "B",
+            "company": "一部",
+            "standard": "标准-B",
+            "equipment": "设备-B",
+            "priority": "P0",
+            "team": "一部甲班",
+            "steps": [
+              {
+                "id": "主作业",
+                "start": 1,
+                "end": 2,
+                "minutes": 180,
+                "crew": {
+                  "钳工": 1
+                },
+                "split": false,
+                "change": false
+              }
+            ]
+          }
+        ],
+        "allow_night": true
+      }
+    ],
+    "rules": {
+      "max_work": 600,
+      "rest": 480,
+      "rolling": 720,
+      "night": [
+        [
+          0,
+          360
+        ],
+        [
+          1320,
+          1440
+        ]
+      ],
+      "transfer": [
+        15,
+        30,
+        60
+      ],
+      "handover": 30
+    },
+    "stage": "executing",
+    "now": 570,
+    "published_rows": [
+      {
+        "order": "A",
+        "step": "主作业",
+        "begin": 480,
+        "finish": 660,
+        "crew": {
+          "钳工": [
+            "W1"
+          ]
+        }
+      },
+      {
+        "order": "B",
+        "step": "主作业",
+        "begin": 480,
+        "finish": 660,
+        "crew": {
+          "钳工": [
+            "W2"
+          ]
+        }
+      }
+    ],
+    "published_briefings": [],
+    "actual_rows": [
+      {
+        "order": "A",
+        "step": "主作业",
+        "begin": 480,
+        "finish": 570,
+        "crew": {
+          "钳工": [
+            "W1"
+          ]
+        }
+      },
+      {
+        "order": "B",
+        "step": "主作业",
+        "begin": 480,
+        "finish": 570,
+        "crew": {
+          "钳工": [
+            "W2"
+          ]
+        }
+      }
+    ],
+    "external": {
+      "sources": [
+        "生产",
+        "能介"
+      ],
+      "as_of": 570,
+      "records": [
+        {
+          "plan": "P1",
+          "source": "生产",
+          "status": "confirmed",
+          "version": 1,
+          "hard": true,
+          "max_extend": 60,
+          "valid_from": 480,
+          "valid_until": 660,
+          "offset_range": [
+            0,
+            0
+          ]
+        },
+        {
+          "plan": "P1",
+          "source": "能介",
+          "status": "confirmed",
+          "version": 1,
+          "hard": true,
+          "max_extend": 60,
+          "valid_from": 480,
+          "valid_until": 660,
+          "offset_range": [
+            0,
+            0
+          ]
+        },
+        {
+          "plan": "P2",
+          "source": "生产",
+          "status": "confirmed",
+          "version": 1,
+          "hard": true,
+          "max_extend": 60,
+          "valid_from": 480,
+          "valid_until": 660,
+          "offset_range": [
+            0,
+            0
+          ]
+        },
+        {
+          "plan": "P2",
+          "source": "能介",
+          "status": "confirmed",
+          "version": 1,
+          "hard": true,
+          "max_extend": 60,
+          "valid_from": 480,
+          "valid_until": 660,
+          "offset_range": [
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  "request": {
+    "snapshot_confirmed": true,
+    "assignment": [
+      {
+        "worker": "W1",
+        "order": "R",
+        "step": "抢修",
+        "trade": "钳工",
+        "plant": "热轧",
+        "unit": "精轧",
+        "equipment": "设备-A",
+        "begin": 570,
+        "finish": 630
+      }
+    ],
+    "max_extension": {
+      "P1": 90,
+      "P2": 0
+    }
+  },
+  "result": {
+    "status": "proposal",
+    "read_only": true,
+    "write_back": false,
+    "management_confirmation": true,
+    "verified": true,
+    "source": "d478ff92466b00d38db50a4c23d0f784704591295d5397eaab1d90c1f926dcdc",
+    "request_hash": "53fc4a17abf58ddf8562f8810d6c8d30f458276d7b2e308a428e8e409ccc255f",
+    "external_before": {
+      "ok": true,
+      "ready": true,
+      "errors": [],
+      "plans": {
+        "P1": {
+          "unit": "精轧",
+          "sources": {
+            "生产": {
+              "state": "confirmed",
+              "version": 1,
+              "ignored": [],
+              "applied_version": 1
+            },
+            "能介": {
+              "state": "confirmed",
+              "version": 1,
+              "ignored": [],
+              "applied_version": 1
+            }
+          },
+          "ok": true,
+          "ready": true,
+          "errors": [],
+          "allowed_windows": [
+            [
+              0,
+              2147483647
+            ]
+          ],
+          "offset_range": [
+            0,
+            0
+          ],
+          "max_extend": 60,
+          "locked": false,
+          "proposed": [
+            480,
+            660
+          ],
+          "offset": 0,
+          "extension": 0
+        },
+        "P2": {
+          "unit": "卷取",
+          "sources": {
+            "生产": {
+              "state": "confirmed",
+              "version": 1,
+              "ignored": [],
+              "applied_version": 1
+            },
+            "能介": {
+              "state": "confirmed",
+              "version": 1,
+              "ignored": [],
+              "applied_version": 1
+            }
+          },
+          "ok": true,
+          "ready": true,
+          "errors": [],
+          "allowed_windows": [
+            [
+              0,
+              2147483647
+            ]
+          ],
+          "offset_range": [
+            0,
+            0
+          ],
+          "max_extend": 60,
+          "locked": false,
+          "proposed": [
+            480,
+            660
+          ],
+          "offset": 0,
+          "extension": 0
+        }
+      },
+      "factory_status": "待厂部确认"
+    },
+    "now": 570,
+    "original": {
+      "loans": 0,
+      "borrowed": [],
+      "loanPeak": 0,
+      "loanWork": 0,
+      "people": 2,
+      "peak": 2,
+      "work": 360,
+      "count": 2,
+      "travel": 0,
+      "brief": 0,
+      "overtime": 0,
+      "stop": 360,
+      "finish": 660,
+      "resume": {
+        "P1": 660,
+        "P2": 660
+      },
+      "night": 0,
+      "wait": 0,
+      "splits": 0,
+      "changes": 0,
+      "handover": 0,
+      "tradePeak": {
+        "钳工": 2
+      },
+      "shifts": {
+        "W1": "normal",
+        "W2": "normal"
+      },
+      "levels": [
+        2,
+        0,
+        0
+      ],
+      "revised": 0,
+      "postponed": []
+    },
+    "confirmed": [
+      {
+        "order": "A",
+        "step": "主作业",
+        "begin": 480,
+        "finish": 570,
+        "crew": {
+          "钳工": [
+            "W1"
+          ]
+        }
+      },
+      {
+        "order": "B",
+        "step": "主作业",
+        "begin": 480,
+        "finish": 570,
+        "crew": {
+          "钳工": [
+            "W2"
+          ]
+        }
+      }
+    ],
+    "protected": [
+      "A",
+      "B"
+    ],
+    "attempts": 8,
+    "reason": "整份候选已重建复核，需由现场管理人员决定",
+    "strategy": "均衡",
+    "rows": [
+      {
+        "order": "A",
+        "step": "主作业",
+        "begin": 480,
+        "finish": 570,
+        "crew": {
+          "钳工": [
+            "W1"
+          ]
+        }
+      },
+      {
+        "order": "B",
+        "step": "主作业",
+        "begin": 480,
+        "finish": 570,
+        "crew": {
+          "钳工": [
+            "W2"
+          ]
+        }
+      },
+      {
+        "order": "B",
+        "step": "主作业",
+        "begin": 570,
+        "finish": 660,
+        "crew": {
+          "钳工": [
+            "W2"
+          ]
+        }
+      },
+      {
+        "order": "A",
+        "step": "主作业",
+        "begin": 630,
+        "finish": 720,
+        "crew": {
+          "钳工": [
+            "W1"
+          ]
+        }
+      }
+    ],
+    "briefings": [],
+    "remaining": [
+      {
+        "order": "B",
+        "step": "主作业",
+        "begin": 570,
+        "finish": 660,
+        "crew": {
+          "钳工": [
+            "W2"
+          ]
+        }
+      },
+      {
+        "order": "A",
+        "step": "主作业",
+        "begin": 630,
+        "finish": 720,
+        "crew": {
+          "钳工": [
+            "W1"
+          ]
+        }
+      }
+    ],
+    "metrics": {
+      "loans": 0,
+      "borrowed": [],
+      "loanPeak": 0,
+      "loanWork": 0,
+      "people": 2,
+      "peak": 2,
+      "work": 360,
+      "count": 2,
+      "travel": 0,
+      "brief": 0,
+      "overtime": 0,
+      "stop": 420,
+      "finish": 720,
+      "resume": {
+        "P1": 720,
+        "P2": 660
+      },
+      "night": 0,
+      "wait": 0,
+      "splits": 1,
+      "changes": 0,
+      "handover": 0,
+      "tradePeak": {
+        "钳工": 2
+      },
+      "shifts": {
+        "W1": "normal",
+        "W2": "normal"
+      },
+      "levels": [
+        2,
+        0,
+        0
+      ],
+      "revised": 2,
+      "postponed": []
+    },
+    "extension": {
+      "P1": 60,
+      "P2": 0
+    },
+    "finish_delta": {
+      "P1": 60,
+      "P2": 0
+    },
+    "transfer": [],
+    "required": [
+      "A",
+      "B"
+    ],
+    "daily_changes": [],
+    "release": [],
+    "assignment": [
+      {
+        "worker": "W1",
+        "order": "R",
+        "step": "抢修",
+        "trade": "钳工",
+        "plant": "热轧",
+        "unit": "精轧",
+        "equipment": "设备-A",
+        "begin": 570,
+        "finish": 630,
+        "kind": "work",
+        "locked": true,
+        "category": "抢修",
+        "allow_night": false
+      }
+    ],
+    "assignment_tier": null,
+    "shadow_input": {
+      "tick": 30,
+      "min_segment": 90,
+      "workers": [
+        {
+          "id": "W1",
+          "company": "一部",
+          "main": "钳工",
+          "trades": {
+            "钳工": 2
+          },
+          "history": [],
+          "normal": [
+            [
+              420,
+              1020
+            ]
+          ]
+        },
+        {
+          "id": "W2",
+          "company": "一部",
+          "main": "钳工",
+          "trades": {
+            "钳工": 2
+          },
+          "history": [],
+          "normal": [
+            [
+              420,
+              1020
+            ]
+          ]
+        }
+      ],
+      "events": [
+        {
+          "worker": "W1",
+          "order": "R",
+          "step": "抢修",
+          "trade": "钳工",
+          "plant": "热轧",
+          "unit": "精轧",
+          "equipment": "设备-A",
+          "begin": 570,
+          "finish": 630,
+          "kind": "work",
+          "locked": true,
+          "category": "抢修",
+          "allow_night": false
+        }
+      ],
+      "plans": [
+        {
+          "plan": "P1",
+          "plant": "热轧",
+          "unit": "精轧",
+          "begin": 480,
+          "window": 240,
+          "delivery": 0,
+          "restart": 0,
+          "orders": [
+            {
+              "id": "A",
+              "company": "一部",
+              "standard": "标准-A",
+              "equipment": "设备-A",
+              "priority": "P0",
+              "team": "一部甲班",
+              "steps": [
+                {
+                  "id": "主作业",
+                  "start": 1,
+                  "end": 2,
+                  "minutes": 180,
+                  "crew": {
+                    "钳工": 1
+                  },
+                  "split": true,
+                  "change": false
+                }
+              ]
+            }
+          ],
+          "allow_night": true,
+          "allowed_windows": [
+            [
+              0,
+              2147483647
+            ]
+          ],
+          "offset_range": [
+            0,
+            0
+          ],
+          "max_extend": 60,
+          "mutex": []
+        },
+        {
+          "plan": "P2",
+          "plant": "热轧",
+          "unit": "卷取",
+          "begin": 480,
+          "window": 180,
+          "delivery": 0,
+          "restart": 0,
+          "orders": [
+            {
+              "id": "B",
+              "company": "一部",
+              "standard": "标准-B",
+              "equipment": "设备-B",
+              "priority": "P0",
+              "team": "一部甲班",
+              "steps": [
+                {
+                  "id": "主作业",
+                  "start": 1,
+                  "end": 2,
+                  "minutes": 180,
+                  "crew": {
+                    "钳工": 1
+                  },
+                  "split": false,
+                  "change": false
+                }
+              ]
+            }
+          ],
+          "allow_night": true,
+          "allowed_windows": [
+            [
+              0,
+              2147483647
+            ]
+          ],
+          "offset_range": [
+            0,
+            0
+          ],
+          "max_extend": 60,
+          "mutex": []
+        }
+      ],
+      "rules": {
+        "max_work": 600,
+        "rest": 480,
+        "rolling": 720,
+        "night": [
+          [
+            0,
+            360
+          ],
+          [
+            1320,
+            1440
+          ]
+        ],
+        "transfer": [
+          15,
+          30,
+          60
+        ],
+        "handover": 30
+      },
+      "published_rows": [
+        {
+          "order": "A",
+          "step": "主作业",
+          "begin": 480,
+          "finish": 660,
+          "crew": {
+            "钳工": [
+              "W1"
+            ]
+          }
+        },
+        {
+          "order": "B",
+          "step": "主作业",
+          "begin": 480,
+          "finish": 660,
+          "crew": {
+            "钳工": [
+              "W2"
+            ]
+          }
+        }
+      ],
+      "published_briefings": [],
+      "external": {
+        "sources": [
+          "生产",
+          "能介"
+        ],
+        "as_of": 570,
+        "records": [
+          {
+            "plan": "P1",
+            "source": "生产",
+            "status": "confirmed",
+            "version": 1,
+            "hard": true,
+            "max_extend": 60,
+            "valid_from": 480,
+            "valid_until": 660,
+            "offset_range": [
+              0,
+              0
+            ]
+          },
+          {
+            "plan": "P1",
+            "source": "能介",
+            "status": "confirmed",
+            "version": 1,
+            "hard": true,
+            "max_extend": 60,
+            "valid_from": 480,
+            "valid_until": 660,
+            "offset_range": [
+              0,
+              0
+            ]
+          },
+          {
+            "plan": "P2",
+            "source": "生产",
+            "status": "confirmed",
+            "version": 1,
+            "hard": true,
+            "max_extend": 60,
+            "valid_from": 480,
+            "valid_until": 660,
+            "offset_range": [
+              0,
+              0
+            ]
+          },
+          {
+            "plan": "P2",
+            "source": "能介",
+            "status": "confirmed",
+            "version": 1,
+            "hard": true,
+            "max_extend": 60,
+            "valid_from": 480,
+            "valid_until": 660,
+            "offset_range": [
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "_external_baseline": {
+        "P1": {
+          "begin": 480,
+          "window": 180,
+          "unit": "精轧"
+        },
+        "P2": {
+          "begin": 480,
+          "window": 180,
+          "unit": "卷取"
+        }
+      },
+      "stage": "issued"
+    },
+    "edges": [],
+    "cap": 2,
+    "external_after": {
+      "ok": true,
+      "ready": true,
+      "errors": [],
+      "plans": {
+        "P1": {
+          "unit": "精轧",
+          "sources": {
+            "生产": {
+              "state": "confirmed",
+              "version": 1,
+              "ignored": [],
+              "applied_version": 1
+            },
+            "能介": {
+              "state": "confirmed",
+              "version": 1,
+              "ignored": [],
+              "applied_version": 1
+            }
+          },
+          "ok": true,
+          "ready": true,
+          "errors": [],
+          "allowed_windows": [
+            [
+              0,
+              2147483647
+            ]
+          ],
+          "offset_range": [
+            0,
+            0
+          ],
+          "max_extend": 60,
+          "locked": false,
+          "proposed": [
+            480,
+            720
+          ],
+          "offset": 0,
+          "extension": 60
+        },
+        "P2": {
+          "unit": "卷取",
+          "sources": {
+            "生产": {
+              "state": "confirmed",
+              "version": 1,
+              "ignored": [],
+              "applied_version": 1
+            },
+            "能介": {
+              "state": "confirmed",
+              "version": 1,
+              "ignored": [],
+              "applied_version": 1
+            }
+          },
+          "ok": true,
+          "ready": true,
+          "errors": [],
+          "allowed_windows": [
+            [
+              0,
+              2147483647
+            ]
+          ],
+          "offset_range": [
+            0,
+            0
+          ],
+          "max_extend": 60,
+          "locked": false,
+          "proposed": [
+            480,
+            660
+          ],
+          "offset": 0,
+          "extension": 0
+        }
+      },
+      "factory_status": "待厂部确认"
+    }
+  }
+}

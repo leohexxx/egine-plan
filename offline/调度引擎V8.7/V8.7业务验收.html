@@ -1,0 +1,600 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>定年修 V8.7 · 逐条验收</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f8;color:#173448;font:15px/1.65 "Microsoft YaHei",system-ui}main,nav{max-width:1060px;margin:auto;padding:0 18px}nav,.flex,.filters,summary{display:flex;align-items:center;gap:12px}header{background:#102e40;color:#fff}nav{height:59px}nav a{color:#fff;margin-left:auto}a{color:#116960;text-underline-offset:4px}h1{font-size:25px;margin:24px 0 4px}p{margin:6px 0 10px}.flex{flex-wrap:wrap}aside{border-left:4px solid #de902d;padding:9px 14px;background:#fff4df;color:#76490e;margin:14px 0}input,select,button{color:inherit;border:1px solid #bed0d8;background:#fff;border-radius:6px;font:inherit;padding:7px 10px}button,select,summary{cursor:pointer}button.active{background:#116960;color:white}input{width:205px}.filters{flex-wrap:wrap;background:#f3f6f8;position:sticky;top:0;padding:15px 0 13px}#counter{margin-left:auto;font-size:14px}details{border-radius:7px;background:white;border:1px solid #dce5eb;margin-bottom:7px}summary{padding:11px 17px}summary:hover,details[open] summary{background:#edf5f8}summary b{width:42px;flex:none;color:#276287}summary span{flex:1}summary:after{content:'＋';color:#598095}details[open] summary:after{content:'−'}i{font:13px/1.8 "Microsoft YaHei",sans-serif;white-space:nowrap;background:#eef2f5;color:#455a6b;padding:2px 8px;border-radius:5px}.pending{color:#8e4e00;background:#fff0d3}.seen{background:#d5f4ec;color:#0b604c}section{padding:11px 26px;overflow-wrap:anywhere}small{color:#536475}footer{padding:22px 0}.flex{font-size:14px}
+@media(max-width:690px){.filters{position:static;gap:6px}nav,.flex{font-size:13px}main{padding:0 9px}summary{padding:8px;gap:4px;font-size:13px}summary b{width:29px}summary i{font-size:11px;padding:2px 4px}input{width:100%}h1{font-size:21px}section{padding:10px}#counter{margin-left:0}}</style>
+<header><nav><b>定年修　/　业务验收</b> V8.7<a href="V8.7联合调度.html">返回调度演练 ↗</a></nav></header>
+<main><h1>11 条遗留要求，逐项核查</h1>
+<p>本轮新增 59 个软件测试。原 116 条的代表用例、补充用例与旧模块复验分别留档。点击条目查看验证范围和限制。</p>
+<aside>11 条中，7 条在本轮样例验证，3 条仍有实现或证明范围限制，1 条待维标系统联调。原第 83 条还需生产、物流、能介实际接口。全部使用合成数据，现场验收待办。</aside>
+<div class="flex"><a href="evidence/11条逐项处置.csv">11 条处置表</a><a href="evidence/116条合并复核.csv">116 条明细</a><a href="evidence/V8.7专项验收.csv">V8.7 专项</a><a href="evidence/回归/regression/原18项专项复验.csv">18 项人效</a><a href="evidence/回归/regression/原39项联合专项复验.csv">39 项联合</a><a href="evidence/回归/regression/原借调专题128条复核.csv">128 条借调</a></div>
+<div class="filters"><button id="focus11" class="active">聚焦 11 条</button><button id="all">全部 116 条</button><input id="q" placeholder="输入题号或关键词" aria-label="搜索"><select id="status" aria-label="按结论筛选"><option value="">所有结论</option><option value="既有样例复验">既有样例复验　103</option><option value="待外部联调">待外部联调　2</option><option value="仍部分覆盖">仍部分覆盖　3</option><option value="本轮样例验证">本轮样例验证　7</option><option value="历史交付复核">历史交付复核　1</option></select><button id="openall">展开</button><span id="counter"></span></div>
+<div id="box"><details data-id="1" data-status="既有样例复验" data-focus="0">
+<summary><b>1</b><span>按已确认计划和实际委托单测算</span><i class="">既有样例复验</i></summary>
+<section><p>正式计划和移期试算分列，保留最新单据，未接审批系统。</p><aside>正式计划和移期试算分列，保留最新单据，未接审批系统。</aside>
+<p>V8.6　原29条直接证据与回归　·　—<br>原用例 test_q01_read_only_confirmed_plan　通过</p>
+<small>V8.6 归档相对路径　回归/regression/原116项逐条复验.csv / test_q01_read_only_confirmed_plan</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="2a" data-status="既有样例复验" data-focus="0">
+<summary><b>2a</b><span>按停机窗口及当次项目优先级选单</span><i class="">既有样例复验</i></summary>
+<section><p>选单独立于固定清单，保留必做及递归前置，可在副本重新给出取舍。</p><aside>在短班可穷举案例中按停机窗口验证入选单及优先级。</aside>
+<p>V8.6　样例已验证　·　—<br>原用例 test_optimize_against_all_legal_schedules　通过</p>
+<small>V8.6 归档相对路径　本轮测试.txt / test_priority</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="2b" data-status="既有样例复验" data-focus="0">
+<summary><b>2b</b><span>区分机组、计划号和委托单</span><i class="">既有样例复验</i></summary>
+<section><p>校验计划号唯一、委托单与机组一致，单量按次分开。</p><aside>校验计划号唯一、委托单与机组一致，单量按次分开。</aside>
+<p>V8.6　原29条直接证据与回归　·　—<br>原用例 test_q02_unique_ids_and_units　通过</p>
+<small>V8.6 归档相对路径　回归/regression/原116项逐条复验.csv / test_q02_unique_ids_and_units</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="3" data-status="既有样例复验" data-focus="0">
+<summary><b>3</b><span>委托单引用指定设备的维标</span><i class="">既有样例复验</i></summary>
+<section><p>版本与设备校验。版本错误拒收，维标具体工序仍须业务方提供</p><aside>从导出库按设备、机组、标准号和有效期选版。错设备、重号和重叠版本拦截。提供维标版本、有效日期和设备对应表。已支持离线导入，实时版本库接口另接。</aside>
+<p>V8.6　样例已验证　·　—<br>原用例 test_q03_version_equipment_binding　通过</p>
+<small>V8.6 归档相对路径　计划/计划扫码验收.csv / test_workflow86.Bridge.test_review / 切换前.json</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="4" data-status="既有样例复验" data-focus="0">
+<summary><b>4</b><span>固定维标的工种、人数与时长</span><i class="">既有样例复验</i></summary>
+<section><p>复核工种和人数，错误人数或无人等待派人被拒绝，工时按原维标。</p><aside>复核工种和人数，错误人数或无人等待派人被拒绝，工时按原维标。</aside>
+<p>V8.6　原29条直接证据与回归　·　—<br>原用例 test_wrong_headcount_unknown_worker_and_artificial_wait_crew　通过</p>
+<small>V8.6 归档相对路径　回归/regression/原116项逐条复验.csv / test_wrong_headcount_unknown_worker_and_artificial_wait_crew</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="5" data-status="既有样例复验" data-focus="0">
+<summary><b>5</b><span>同起点工序可并行</span><i class="">既有样例复验</i></summary>
+<section><p>同起点可并行，人员能否兼用另查时间轴。</p><aside>同起点可并行，人员能否兼用另查时间轴。</aside>
+<p>V8.6　原29条直接证据与回归　·　—<br>原用例 test_q09_t02_join_and_two_orders　通过</p>
+<small>V8.6 归档相对路径　回归/regression/原116项逐条复验.csv / test_q09_t02_join_and_two_orders</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="6" data-status="既有样例复验" data-focus="0">
+<summary><b>6</b><span>同一终点须等待全部入边</span><i class="">既有样例复验</i></summary>
+<section><p>多入边取最晚完工，任何出边提前都会报错。</p><aside>多入边取最晚完工，任何出边提前都会报错。</aside>
+<p>V8.6　原29条直接证据与回归　·　—<br>原用例 test_all_outgoing_steps_wait_for_last_incoming　通过</p>
+<small>V8.6 归档相对路径　回归/regression/原116项逐条复验.csv / test_all_outgoing_steps_wait_for_last_incoming</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="7" data-status="既有样例复验" data-focus="0">
+<summary><b>7</b><span>不同单之间遵守硬性先后</span><i class="">既有样例复验</i></summary>
+<section><p>按跨委托单前置节点核时，逆序反例被拒。</p><aside>按跨委托单前置节点核时，逆序反例被拒。</aside>
+<p>V8.6　原29条直接证据与回归　·　—<br>原用例 test_dependency_and_mutex　通过</p>
+<small>V8.6 归档相对路径　回归/regression/原116项逐条复验.csv / test_dependency_and_mutex</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="8" data-status="既有样例复验" data-focus="0">
+<summary><b>8</b><span>用指定节点或最终汇合表达搭接</span><i class="">既有样例复验</i></summary>
+<section><p>节点可指定整数，JSON 的 final 取全部终点，最大编号先结束也不能提前开工。</p><aside>节点可指定整数，JSON 的 final 取全部终点，最大编号先结束也不能提前开工。</aside>
+<p>V8.6　原29条直接证据与回归　·　—<br>原用例 test_final_waits_all_ends　通过</p>
+<small>V8.6 归档相对路径　回归/regression/原116项逐条复验.csv / test_final_waits_all_ends</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="9" data-status="既有样例复验" data-focus="0">
+<summary><b>9</b><span>一个节点可同时依赖多张单</span><i class="">既有样例复验</i></summary>
+<section><p>识别前置环、只隔离直接异常和下游，补全后按最长前置放行多条出边。</p><aside>同一节点同时等待两单前置和内部汇合。</aside>
+<p>V8.6　样例已验证　·　—<br>原用例 test_q09_t02_join_and_two_orders　通过</p>
+<small>V8.6 归档相对路径　开单/V86开单验收.csv / test_cycle</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="10" data-status="既有样例复验" data-focus="0">
+<summary><b>10</b><span>同一起点的全部出边受搭接约束</span><i class="">既有样例复验</i></summary>
+<section><p>识别前置环、只隔离直接异常和下游，补全后按最长前置放行多条出边。</p><aside>搭接检查覆盖同一节点的全部出边，未缩小为单一工序。</aside>
+<p>V8.6　样例已验证　·　—<br>原用例 test_all_outgoing_steps_wait_for_last_incoming　通过</p>
+<small>V8.6 归档相对路径　开单/V86开单验收.csv / test_cycle</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="11" data-status="待外部联调" data-focus="1">
+<summary><b>11</b><span>维标搭接与本次调整分开保存</span><i class="pending">待外部联调</i></summary>
+<section><p>临时边只进本次。标准关系由点检提交、另一角色批准，按设备和版本复用，可撤销、追溯。试排工期 60 → 120 → 60 分。</p><aside>正式授权名单、维标发布和写回要与维护系统联调。</aside>
+<p>V8.6　仍部分覆盖　·　本地标准修订与审批缺口<br>原用例 test_q11_revision_lifecycle_and_later_binding　通过</p>
+<small>test_coord87.Links.test_dual_role / test_coord87.Links.test_local / test_coord87.Links.test_reject / test_coord87.Links.test_version</small><p><a href="evidence/搭接/历史.json">查看本轮证据 ↗</a></p></section></details>
+<details data-id="12" data-status="既有样例复验" data-focus="0">
+<summary><b>12</b><span>同计划同标准项目不得重复开单</span><i class="">既有样例复验</i></summary>
+<section><p>同一计划同标准号两单均隔离，第三单继续计算。</p><aside>同计划标准项目重复引用触发异常。</aside>
+<p>V8.6　样例已验证　·　—<br>原用例 test_duplicate_standard_step_and_self_loop　通过</p>
+<small>V8.6 归档相对路径　开单/V86开单验收.csv / test_12</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="13" data-status="既有样例复验" data-focus="0">
+<summary><b>13</b><span>前置单缺失时提示点检员确认</span><i class="">既有样例复验</i></summary>
+<section><p>区分保留、临时授权解除及申请修订，不自动删除维标。</p><aside>保留、仅当次解除、申请修订分别处理，永久修订仍归业务系统。</aside>
+<p>V8.6　样例已验证　·　—<br>原用例 test_one_use_link　通过</p>
+<small>V8.6 归档相对路径　开单/V86开单验收.csv / test_13</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="14" data-status="既有样例复验" data-focus="0">
+<summary><b>14</b><span>已提前完成的整单或部分工序不再排</span><i class="">既有样例复验</i></summary>
+<section><p>已提前完成整单及单道工序均保留追溯，后续施工不重复排。</p><aside>明确标注已提前完成的整单和工序不再占用本次短班窗口，保留原始输入。</aside>
+<p>V8.6　样例已验证　·　—<br>原用例 test_pre_completed　通过</p>
+<small>V8.6 归档相对路径　开单/V86开单验收.csv / test_14</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="15a" data-status="既有样例复验" data-focus="0">
+<summary><b>15a</b><span>准备工作提前量不设统一时长</span><i class="">既有样例复验</i></summary>
+<section><p>30 和 90 分钟准备均不计入停机，交付施工试车共 90 分钟。</p><aside>输入给定准备工时，已完成时不再统一追加提前量。</aside>
+<p>V8.6　样例已验证　·　—<br>原用例 test_pre_completed　通过</p>
+<small>V8.6 归档相对路径　开单/V86开单验收.csv / test_15</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="15b" data-status="既有样例复验" data-focus="0">
+<summary><b>15b</b><span>停机前准备时间不计入停机</span><i class="">既有样例复验</i></summary>
+<section><p>30 和 90 分钟准备均不计入停机，交付施工试车共 90 分钟。</p><aside>已完成的 120 分钟准备工作不延长停机窗口，仍保留当次处理记录。</aside>
+<p>V8.6　样例已验证　·　—<br>原用例 test_pre_completed　通过</p>
+<small>V8.6 归档相对路径　开单/V86开单验收.csv / test_15</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="16" data-status="既有样例复验" data-focus="0">
+<summary><b>16</b><span>单机组使用净可用人员，公司占用只扣一次</span><i class="">既有样例复验</i></summary>
+<section><p>净名单和全量名单分开。占用取并集，另计实际工时。前序地点缺失提示核实，补齐后再验。需人号、占用起止、是否计工、前后地点。未知占用不会自动推断，净名单须明确口径。</p><aside>净名单和全量名单分开。占用取并集，另计实际工时。前序地点缺失提示核实，补齐后再验。需人号、占用起止、是否计工、前后地点。未知占用不会自动推断，净名单须明确口径。</aside>
+<p>V8.6　原29条直接证据与回归　·　—<br>原用例 test_q16_net_calendar_union　通过</p>
+<small>V8.6 归档相对路径　回归/regression/原116项逐条复验.csv / test_q16_net_calendar_union</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="17" data-status="既有样例复验" data-focus="0">
+<summary><b>17</b><span>按工序岗位从可用库实名选人</span><i class="">既有样例复验</i></summary>
+<section><p>按工序工种人数和指定等级组合实名派人，反例拒绝降级。</p><aside>按工序工种人数和指定等级组合实名派人，反例拒绝降级。</aside>
+<p>V8.6　原29条直接证据与回归　·　—<br>原用例 test_concurrent_crew_and_grade　通过</p>
+<small>V8.6 归档相对路径　回归/regression/原116项逐条复验.csv / test_concurrent_crew_and_grade</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="18" data-status="既有样例复验" data-focus="0">
+<summary><b>18</b><span>允许跨班组选人并保留班组经验</span><i class="">既有样例复验</i></summary>
+<section><p>按标准项目记录经历，保留个人及班组统计，同等条件下再择优。</p><aside>历史班组表按扫码日期核算人次和人天，缺历史显示提示。次数、天数和跨组偏好在常规与记忆搜索回放中核对。待核历史调组、扫码和标准号。缺失归属按当前组暂计并标记，未作现场标定。</aside>
+<p>V8.6　样例已验证　·　—<br>原用例 test_q18_memory_matches_regular_and_replays　通过</p>
+<small>V8.6 归档相对路径　计划/计划扫码验收.csv / 抢修/抢修验收.csv / 单日补测/V85单日逐条补测.csv</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="19" data-status="既有样例复验" data-focus="0">
+<summary><b>19</b><span>扫码只证明参加过委托单</span><i class="">既有样例复验</i></summary>
+<section><p>项目履历参与候选比较。扫码只到项目，不推断工序及岗位</p><aside>手机号或人员号关联委托单和标准项目，身份矛盾或未知单号报错。</aside>
+<p>V8.6　样例已验证　·　—<br>原用例 test_q19_phone_lookup_and_unknown_order　通过</p>
+<small>V8.6 归档相对路径　计划/计划扫码验收.csv / test_workflow86.Bridge.test_scans / 切换前.json</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="20" data-status="既有样例复验" data-focus="0">
+<summary><b>20</b><span>多证可换岗，同一时段只占一个岗位</span><i class="">既有样例复验</i></summary>
+<section><p>多证人员承担稀缺岗位，多工种同一时刻按不同人员匹配。</p><aside>多证人员承担稀缺岗位，多工种同一时刻按不同人员匹配。</aside>
+<p>V8.6　原29条直接证据与回归　·　—<br>原用例 test_grade_slot_and_multitrade_matching　通过</p>
+<small>V8.6 归档相对路径　回归/regression/原116项逐条复验.csv / test_grade_slot_and_multitrade_matching</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="21" data-status="既有样例复验" data-focus="0">
+<summary><b>21</b><span>合格为先，主工种适度优先，保护稀缺人选</span><i class="">既有样例复验</i></summary>
+<section><p>唯一兼证人 W001 分配施焊，另选钳工同时开工。</p><aside>同岗及跨机组示例保护唯一合格焊工，主工种偏好不能挤掉必需资质。需主工种、多证有效期、岗位和特殊等级要求。给定小样验证资格及稀缺人员保护，未证明公司范围组合最优。</aside>
+<p>V8.6　样例已验证　·　—<br>原用例 test_q21_prior_work_keeps_sole_welder_available_for_next_plan　通过</p>
+<small>V8.6 归档相对路径　87条原始缺口.csv / audit_old86.py</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="22" data-status="既有样例复验" data-focus="0">
+<summary><b>22</b><span>按本次委托单优先级选择项目</span><i class="">既有样例复验</i></summary>
+<section><p>选单独立于固定清单，保留必做及递归前置，可在副本重新给出取舍。</p><aside>按本次委托单优先级选单，小例与独立穷举对比。</aside>
+<p>V8.6　样例已验证　·　—<br>原用例 test_optimize_against_all_legal_schedules　通过</p>
+<small>V8.6 归档相对路径　本轮测试.txt / test_priority</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="23a" data-status="既有样例复验" data-focus="0">
+<summary><b>23a</b><span>委托单分必做、优先、允许延期三级</span><i class="">既有样例复验</i></summary>
+<section><p>P0、P1、P2 均可输入，P3 无合格输出。</p><aside>对照包含三级优先级的入选组合，优先级随本次委托单输入。</aside>
+<p>V8.6　样例已验证　·　—<br>原用例 test_optimize_against_all_legal_schedules　通过</p>
+<small>V8.6 归档相对路径　87条原始缺口.csv / audit_old86.py</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="23b" data-status="仍部分覆盖" data-focus="1">
+<summary><b>23b</b><span>P0 保底，再依次最大化 P1 与 P2 完成数</span><i class="pending">仍部分覆盖</i></summary>
+<section><p>先固定 P0 与必要前置，依次求 P1、P2 件数和最少人数。50 单筛选得到 1、10、9 单，5 人，三个目标界均闭合。7 单与穷举比对。</p><aside>精确模型只适用受支持的时间网格。大规模联合选单仍在有限候选中比较。</aside>
+<p>V8.6　仍部分覆盖　·　缺分级最优性证据<br>原用例 test_optimize_against_all_legal_schedules　通过</p>
+<small>test_exact87.Exact87.test_priorities / test_pipeline87.Joined.test_priority_dependency</small><p><a href="evidence/精确/分层及人数界.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="24" data-status="既有样例复验" data-focus="0">
+<summary><b>24</b><span>正常工作时间可按检修单位配置</span><i class="">既有样例复验</i></summary>
+<section><p>移除个人正常班，按09:00起的单位日历开始。</p><aside>单位正常班、午休和个人覆盖按实际日历核对，另测弹性班次及抢修窗口。未连接考勤或人事系统。</aside>
+<p>V8.6　样例已验证　·　—<br>原用例 test_eligible_shift_with_least_overtime　通过</p>
+<small>V8.6 归档相对路径　87条原始缺口.csv / audit_old86.py</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="25" data-status="既有样例复验" data-focus="0">
+<summary><b>25</b><span>单轮累计工作上限可配且绝不能连干 24 小时</span><i class="">既有样例复验</i></summary>
+<section><p>单轮上限须小于 1440 分钟，独立于滚动窗口。</p><aside>单轮上限须小于 1440 分钟，独立于滚动窗口。</aside>
+<p>V8.6　原29条直接证据与回归　·　—<br>原用例 test_maximum_below_day　通过</p>
+<small>V8.6 归档相对路径　回归/regression/原116项逐条复验.csv / test_maximum_below_day</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="26" data-status="既有样例复验" data-focus="0">
+<summary><b>26</b><span>达到最短有效连续休息时间才重置</span><i class="">既有样例复验</i></summary>
+<section><p>满足有效连续休息才重置，明确不可用时段单独核实。</p><aside>满足有效连续休息才重置，明确不可用时段单独核实。</aside>
+<p>V8.6　原29条直接证据与回归　·　—<br>原用例 test_rest_must_be_effective　通过</p>
+<small>V8.6 归档相对路径　回归/regression/原116项逐条复验.csv / test_rest_must_be_effective</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="27" data-status="既有样例复验" data-focus="0">
+<summary><b>27</b><span>短休暂停累计，不清零</span><i class="">既有样例复验</i></summary>
+<section><p>短休不算施工，也不能拼接为一次有效休息。</p><aside>短休不算施工，也不能拼接为一次有效休息。</aside>
+<p>V8.6　原29条直接证据与回归　·　—<br>原用例 test_short_breaks_never_pool　通过</p>
+<small>V8.6 归档相对路径　回归/regression/原116项逐条复验.csv / test_short_breaks_never_pool</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="28" data-status="既有样例复验" data-focus="0">
+<summary><b>28</b><span>校验滚动 24 小时累计工作量</span><i class="">既有样例复验</i></summary>
+<section><p>滚动累计与逐分钟独立计算对照，跨零点不清零。</p><aside>滚动累计与逐分钟独立计算对照，跨零点不清零。</aside>
+<p>V8.6　原29条直接证据与回归　·　—<br>原用例 test_rolling_against_minute_oracle　通过</p>
+<small>V8.6 归档相对路径　回归/regression/原116项逐条复验.csv / test_rolling_against_minute_oracle</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="29" data-status="既有样例复验" data-focus="0">
+<summary><b>29</b><span>加班须落在当次允许时段</span><i class="">既有样例复验</i></summary>
+<section><p>核对正常班次外的人员及计划级加班授权，越界报错。</p><aside>核对正常班次外的人员及计划级加班授权，越界报错。</aside>
+<p>V8.6　原29条直接证据与回归　·　—<br>原用例 test_rows_origin_and_missing_rules　通过</p>
+<small>V8.6 归档相对路径　回归/regression/原116项逐条复验.csv / test_rows_origin_and_missing_rules</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="30" data-status="既有样例复验" data-focus="0">
+<summary><b>30</b><span>可选最短工期或按期最少加班，比较两案</span><i class="">既有样例复验</i></summary>
+<section><p>输出工期、允许窗口内低加班、容差内加权平衡选择。实测容差改变借调选择，尚未做现场权重标定。</p><aside>固定同一人选和窗口，最短总跨度 150 分钟、加班 60 分钟，最少加班案 240 分钟、加班为零。需自然班、允许加班时段及实际停机窗口。整道对照限 24 工序、40 人，另有 240 工序分段换人启发式对照，两个目标可能同解。</aside>
+<p>V8.6　样例已验证　·　—<br>原用例 test_q30_time_and_overtime_comparable_roster_and_original_windows　通过</p>
+<small>V8.6 归档相对路径　本轮测试.txt / test_tolerance、test_choices、test_night</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="31" data-status="既有样例复验" data-focus="0">
+<summary><b>31</b><span>计划级夜间施工开关</span><i class="">既有样例复验</i></summary>
+<section><p>禁夜主动避让；允许夜间施工时，夜班与额外加班分钟各自核对。</p><aside>按计划禁止或开放夜间施工，纯工艺等待可跨夜。</aside>
+<p>V8.6　样例已验证　·　—<br>原用例 test_night_and_wait　通过</p>
+<small>V8.6 归档相对路径　本轮测试.txt / test_night</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="32" data-status="既有样例复验" data-focus="0">
+<summary><b>32</b><span>正常夜班与加班分别计时</span><i class="">既有样例复验</i></summary>
+<section><p>禁夜主动避让；允许夜间施工时，夜班与额外加班分钟各自核对。</p><aside>夜间工作与加班分别归集，两者重叠不重复增加总工时。</aside>
+<p>V8.6　样例已验证　·　—<br>原用例 test_overtime_and_night_are_independent　通过</p>
+<small>V8.6 归档相对路径　本轮测试.txt / test_night</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="33" data-status="既有样例复验" data-focus="0">
+<summary><b>33</b><span>指定白夜班与自动选班并存</span><i class="">既有样例复验</i></summary>
+<section><p>两班或三班模板、指定及自由选择和授权平移。班次按个人日历整体选择，跨日轮换可预先列明。</p><aside>允许指定班次，未指定时从符合条件的模板中择优。</aside>
+<p>V8.6　样例已验证　·　—<br>原用例 test_eligible_shift_with_least_overtime　通过</p>
+<small>V8.6 归档相对路径　本轮测试.txt / test_flex、test_annual</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="34" data-status="既有样例复验" data-focus="0">
+<summary><b>34</b><span>两班或三班模板可按施工需求调节</span><i class="">既有样例复验</i></summary>
+<section><p>两班或三班模板、指定及自由选择和授权平移。班次按个人日历整体选择，跨日轮换可预先列明。</p><aside>班次可按授权步长提前或延后，保留午休。验证固定班、换班到场与请假。需各单位模板、可调幅度和固定班人员。按模板整体平移，不独立拉伸各段。</aside>
+<p>V8.6　样例已验证　·　—<br>原用例 test_q34_two_shifts_and_hard_boundaries　通过</p>
+<small>V8.6 归档相对路径　本轮测试.txt / test_flex、test_annual</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="35" data-status="既有样例复验" data-focus="0">
+<summary><b>35</b><span>工序中断与中途换人分别控制</span><i class="">既有样例复验</i></summary>
+<section><p>中断、替换四种组合各验证；无人等待连续不派人。</p><aside>不可中断工序可无缝换人，禁换开关独立校验。</aside>
+<p>V8.6　样例已验证　·　—<br>原用例 test_no_split_individual_relief　通过</p>
+<small>V8.6 归档相对路径　本轮测试.txt / test_switches、test_segments</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="36" data-status="既有样例复验" data-focus="0">
+<summary><b>36</b><span>两个开关缺省允许，纯工艺等待连续且不占人</span><i class="">既有样例复验</i></summary>
+<section><p>中断、替换四种组合各验证；无人等待连续不派人。</p><aside>默认可中断、可换人。连续无人等待期间允许人员做其他单，伪造的中断会被拒绝。维标需标注纯等待、是否用人及两个开关。按标注执行。名称自动识别留在上游。</aside>
+<p>V8.6　样例已验证　·　—<br>原用例 test_q36_wait_is_continuous_and_unmanned　通过</p>
+<small>V8.6 归档相对路径　本轮测试.txt / test_switches、test_segments</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="37" data-status="既有样例复验" data-focus="0">
+<summary><b>37</b><span>交接占用接班人的到场时间</span><i class="">既有样例复验</i></summary>
+<section><p>首次开工、同岗接班、跨厂接班和有效休息后再接班分别核算，已转场不叠加。</p><aside>接班人倒排到场，已算的赶路不重复增加交接占用。</aside>
+<p>V8.6　样例已验证　·　—<br>原用例 test_handover_first_arrival_and_travel_feasibility　通过</p>
+<small>V8.6 归档相对路径　本轮测试.txt / test_single_relief、test_travel_once、test_after_rest_arrival、test_annual</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="38" data-status="既有样例复验" data-focus="0">
+<summary><b>38</b><span>转场按同机组、同厂部不同机组、跨厂部三档计</span><i class="">既有样例复验</i></summary>
+<section><p>同机组不同设备、同厂跨机组、跨厂分别核算。</p><aside>同机组不同设备、同厂跨机组、跨厂分别核算。</aside>
+<p>V8.6　原29条直接证据与回归　·　—<br>原用例 test_three_travel_tiers_and_order_exemption　通过</p>
+<small>V8.6 归档相对路径　回归/regression/原116项逐条复验.csv / test_three_travel_tiers_and_order_exemption</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="39" data-status="既有样例复验" data-focus="0">
+<summary><b>39</b><span>转场计入个人工时，明细与施工分开</span><i class="">既有样例复验</i></summary>
+<section><p>记录施工、转场和待命，转场进入个人总工时。</p><aside>记录施工、转场和待命，转场进入个人总工时。</aside>
+<p>V8.6　原29条直接证据与回归　·　—<br>原用例 test_wait_replaced_by_outbound_work_and_return　通过</p>
+<small>V8.6 归档相对路径　回归/regression/原116项逐条复验.csv / test_wait_replaced_by_outbound_work_and_return</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="40" data-status="既有样例复验" data-focus="0">
+<summary><b>40</b><span>同单或同设备内部连续施工免转场</span><i class="">既有样例复验</i></summary>
+<section><p>同一委托单或同设备连续作业免计转场。</p><aside>同一委托单或同设备连续作业免计转场。</aside>
+<p>V8.6　原29条直接证据与回归　·　—<br>原用例 test_three_travel_tiers_and_order_exemption　通过</p>
+<small>V8.6 归档相对路径　回归/regression/原116项逐条复验.csv / test_three_travel_tiers_and_order_exemption</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="41" data-status="既有样例复验" data-focus="0">
+<summary><b>41</b><span>首次开工已到场，中途接班需预留赶路</span><i class="">既有样例复验</i></summary>
+<section><p>首次开工、同岗接班、跨厂接班和有效休息后再接班分别核算，已转场不叠加。</p><aside>首次开工可按已到场，明确中途接班仍须留出赶路时间。</aside>
+<p>V8.6　样例已验证　·　—<br>原用例 test_handover_first_arrival_and_travel_feasibility　通过</p>
+<small>V8.6 归档相对路径　本轮测试.txt / test_single_relief、test_travel_once、test_after_rest_arrival、test_annual</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="42" data-status="既有样例复验" data-focus="0">
+<summary><b>42</b><span>待命计工时，穿插时不得重复计算（107）</span><i class="">既有样例复验</i></summary>
+<section><p>扣除穿插工作后剩余的显式待命计工时，不能重置连续计时。</p><aside>待命被穿插作业和往返转场覆盖的部分只计一次。</aside>
+<p>V8.6　样例已验证　·　—<br>原用例 test_wait_replaced_by_outbound_work_and_return　通过</p>
+<small>V8.6 归档相对路径　本轮测试.txt / test_wait</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="43" data-status="既有样例复验" data-focus="0">
+<summary><b>43</b><span>允许中断时可主动分段穿插</span><i class="">既有样例复验</i></summary>
+<section><p>检验中断复工、等待期别单穿插及完工节点。</p><aside>验证施工 120 分钟后插入 30 分钟紧窗口任务，再完成 60 分钟。另验往返与禁拆。需可中断标记、最短分段时长和任务窗口。按候选时间窗主动穿插，未穷尽全部拆法。</aside>
+<p>V8.6　样例已验证　·　—<br>原用例 test_q43_active_insertion_retains_mandatory　通过</p>
+<small>V8.6 归档相对路径　本轮测试.txt / test_pause、test_switches</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="44" data-status="既有样例复验" data-focus="0">
+<summary><b>44</b><span>最短片段为硬限制，拆分次数为软偏好</span><i class="">既有样例复验</i></summary>
+<section><p>最小段硬限与可调拆分罚分并用。相同30分钟容差下，罚分从0调至20可切换为无中断班表。</p><aside>拆分惩罚另计软分，短于下限的中间片段必须被拒绝。现场最短片段和惩罚权重仍需标定。</aside>
+<p>V8.6　样例已验证　·　—<br>原用例 test_split_weight　通过</p>
+<small>V8.6 归档相对路径　本轮测试.txt / test_segments、test_split_penalty</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="45" data-status="既有样例复验" data-focus="0">
+<summary><b>45</b><span>仅最后余量可短，原本短的工序一次完成</span><i class="">既有样例复验</i></summary>
+<section><p>末段可短；首段不足拒收；本就短的工序整段施工。</p><aside>可在合格首段后一次完成短尾，禁拆时拒绝分段。</aside>
+<p>V8.6　样例已验证　·　—<br>原用例 test_split_short_tail　通过</p>
+<small>V8.6 归档相对路径　本轮测试.txt / test_segments</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="46" data-status="既有样例复验" data-focus="0">
+<summary><b>46</b><span>可只换一人，持续满足工种和等级组合（108）</span><i class="">既有样例复验</i></summary>
+<section><p>两人连续施工只替换一人，每段工种人数及等级均须符合；换人代价参与综合评分。</p><aside>两人同时作业时保留原钳工，仅更换三级仪表工，关闭换人开关则拒绝该排班。</aside>
+<p>V8.6　样例已验证　·　—<br>原用例 test_q46_t02_single_relief　通过</p>
+<small>V8.6 归档相对路径　本轮测试.txt / test_single_relief、test_switches</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="47" data-status="既有样例复验" data-focus="0">
+<summary><b>47</b><span>同单同工种优先沿用原施工人员</span><i class="">既有样例复验</i></summary>
+<section><p>相同工种的两道连续工序沿用原人。</p><aside>同单同工种优先沿用原施工者，原人班次结束后可换人。</aside>
+<p>V8.6　样例已验证　·　—<br>原用例 test_q47_same_order_continuity　通过</p>
+<small>V8.6 归档相对路径　87条原始缺口.csv / audit_old86.py</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="48" data-status="既有样例复验" data-focus="0">
+<summary><b>48</b><span>在条件相近者之间平衡负荷</span><i class="">既有样例复验</i></summary>
+<section><p>按相似可用期及技能分组，在同工种条件相同的样例轮派。</p><aside>条件相同时优先已派工时较少者，资格失效时不能为均衡换人，未证明全局均衡最优。</aside>
+<p>V8.6　样例已验证　·　—<br>原用例 test_q48_balance_comparable_workers　通过</p>
+<small>V8.6 归档相对路径　本轮测试.txt / test_priority_pressure</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="49" data-status="既有样例复验" data-focus="0">
+<summary><b>49</b><span>首版仅排人员，预留共享设备扩展</span><i class="">既有样例复验</i></summary>
+<section><p>关闭共享资源可排，开启联合且缺台账拒绝，补吊车后可排。</p><aside>设备核验和联合排程可选。台账缺失仅供人员试排，冲突时可另测增调同型设备。需现场核准服务范围与日历。</aside>
+<p>V8.6　样例已验证　·　—<br>原用例 test_q49_check_missing_joint_and_renegotiation　通过</p>
+<small>V8.6 归档相对路径　87条原始缺口.csv / audit_old86.py</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="50" data-status="仍部分覆盖" data-focus="1">
+<summary><b>50</b><span>固定窗口最少施工去重人数</span><i class="pending">仍部分覆盖</i></summary>
+<section><p>固定 8 单证实最少 2 人。核验大例班表并计算独立下界。500 单原窗为 209–742 人，1000 单为 414–1440 人。</p><aside>大例上下界尚未闭合，不能承诺区间差均可释放。</aside>
+<p>V8.6　仍部分覆盖　·　缺人数下界<br>原用例 test_fixed　通过</p>
+<small>test_exact87.Exact87.test_bound / test_exact87.Exact87.test_staff</small><p><a href="evidence/精确/分层及人数界.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="51" data-status="本轮样例验证" data-focus="1">
+<summary><b>51</b><span>三条人数曲线、分工种峰值和时段</span><i class="seen">本轮样例验证</i></summary>
+<section><p>三套排程均按人员事件切片。施工含交底、占用含转场、待命三条曲线可查时段、工种峰值和个人安排。样例施工 960、转场 90、待命 150 人分。</p><aside>已登记的待命单列，空白时段不自动认作待命。工种峰值只统计实际施工。</aside>
+<p>V8.6　仍部分覆盖　·　缺联动展示与对账<br>原用例 test_curves_are_not_additive　通过</p>
+<small>test_coord87.Curves.test_wait / test_pipeline87.Joined.test_lifecycle</small><p><a href="evidence/移窗/逐时人数.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="52" data-status="既有样例复验" data-focus="0">
+<summary><b>52</b><span>交底默认半小时，不据此确定统一步长</span><i class="">既有样例复验</i></summary>
+<section><p>标志有交底即默认30分钟，15分钟网格独立，按实际名单合并。</p><aside>已标交底而未给时长时取 30 分钟。不标交底就不生成，时间粒度由 tick 输入。</aside>
+<p>V8.6　样例已验证　·　—<br>原用例 test_default_marked_briefing　通过</p>
+<small>V8.6 归档相对路径　本轮测试.txt / test_brief</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="53" data-status="既有样例复验" data-focus="0">
+<summary><b>53</b><span>同计划同派工班组合并已有交底</span><i class="">既有样例复验</i></summary>
+<section><p>同计划、同派工班组的关联单共用一场交底。</p><aside>同计划、同派工班组的关联单共用一场交底。</aside>
+<p>V8.6　原29条直接证据与回归　·　—<br>原用例 test_q53_t02_briefings　通过</p>
+<small>V8.6 归档相对路径　回归/regression/原116项逐条复验.csv / test_q53_t02_briefings</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="54" data-status="既有样例复验" data-focus="0">
+<summary><b>54</b><span>交底覆盖相关单实际施工人员并集</span><i class="">既有样例复验</i></summary>
+<section><p>实际施工人选取并集，删一人即不能通过复核。</p><aside>实际施工人选取并集，删一人即不能通过复核。</aside>
+<p>V8.6　原29条直接证据与回归　·　—<br>原用例 test_shared_briefing　通过</p>
+<small>V8.6 归档相对路径　回归/regression/原116项逐条复验.csv / test_shared_briefing</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="55" data-status="既有样例复验" data-focus="0">
+<summary><b>55</b><span>交底须在停机窗口内且计参与者工时</span><i class="">既有样例复验</i></summary>
+<section><p>在交付检修后排交底，参与人累计 120 分钟交底工时。</p><aside>在交付检修后排交底，参与人累计 120 分钟交底工时。</aside>
+<p>V8.6　原29条直接证据与回归　·　—<br>原用例 test_shared_briefing　通过</p>
+<small>V8.6 归档相对路径　回归/regression/原116项逐条复验.csv / test_shared_briefing</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="56" data-status="既有样例复验" data-focus="0">
+<summary><b>56</b><span>临时跨组补交底由现场并入已有到岗准备</span><i class="">既有样例复验</i></summary>
+<section><p>临时跨组只复用已存在且地点正确的到岗准备段；缺记录不得凭空假设。</p><aside>临时跨组关联已留准备或转场，新增占时为零。准备不足待核，不代替现场补交底确认。</aside>
+<p>V8.6　样例已验证　·　—<br>原用例 test_q56_temporary_with_shared_resource_and_three_sources　通过</p>
+<small>V8.6 归档相对路径　本轮测试.txt / test_temporary</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="57" data-status="既有样例复验" data-focus="0">
+<summary><b>57</b><span>各组可独立交底，人员无冲突时允许并行</span><i class="">既有样例复验</i></summary>
+<section><p>不同组无人员冲突时可同刻交底，不要求全厂统一交底。</p><aside>不同组无人员冲突时可同刻交底，不要求全厂统一交底。</aside>
+<p>V8.6　原29条直接证据与回归　·　—<br>原用例 test_shared_briefing　通过</p>
+<small>V8.6 归档相对路径　回归/regression/原116项逐条复验.csv / test_shared_briefing</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="58" data-status="既有样例复验" data-focus="0">
+<summary><b>58</b><span>沿用维标交底记录，保持各单后续依赖</span><i class="">既有样例复验</i></summary>
+<section><p>带交底标记的首工序在同班组合并为一次，复核人员并集和后续正式作业，不从工序名称推断。</p><aside>带交底标记的首工序在同班组合并为一次，复核人员并集和后续正式作业，不从工序名称推断。</aside>
+<p>V8.6　原29条直接证据与回归　·　—<br>原用例 test_marked_step_merged_once　通过</p>
+<small>V8.6 归档相对路径　回归/regression/原116项逐条复验.csv / test_marked_step_merged_once</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="59" data-status="既有样例复验" data-focus="0">
+<summary><b>59</b><span>固定工期测补人，固定人手测停机延长</span><i class="">既有样例复验</i></summary>
+<section><p>接入单计划三档缺口、模拟单工种增援、分段复用、补人及占用分钟、原班与授权加班延期；未找到解不当作零缺口。</p><aside>同一清单校验增援与延时两条路径，同时复验不可行、未判定和跨班施工。</aside>
+<p>V8.6　样例已验证　·　—<br>原用例 test_unextendible　通过</p>
+<small>V8.6 归档相对路径　本轮测试.txt / test_thresholds、test_support_again</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="60" data-status="既有样例复验" data-focus="0">
+<summary><b>60</b><span>三个优先级范围分别测算缺口</span><i class="">既有样例复验</i></summary>
+<section><p>接入单计划三档缺口、模拟单工种增援、分段复用、补人及占用分钟、原班与授权加班延期；未找到解不当作零缺口。</p><aside>三种范围独立求解，每层均保留必要前置，结果不跨层相加。</aside>
+<p>V8.6　样例已验证　·　—<br>原用例 test_gaps　通过</p>
+<small>V8.6 归档相对路径　本轮测试.txt / test_thresholds、test_support_again</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="61" data-status="既有样例复验" data-focus="0">
+<summary><b>61</b><span>按单一合格工种模拟增援</span><i class="">既有样例复验</i></summary>
+<section><p>接入单计划三档缺口、模拟单工种增援、分段复用、补人及占用分钟、原班与授权加班延期；未找到解不当作零缺口。</p><aside>按工种生成单工种模拟人，输出分工种人数，不能抵作实名增援。</aside>
+<p>V8.6　样例已验证　·　—<br>原用例 test_gaps　通过</p>
+<small>V8.6 归档相对路径　本轮测试.txt / test_thresholds、test_support_again</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="62" data-status="既有样例复验" data-focus="0">
+<summary><b>62</b><span>给出分工种、分时段的增援明细</span><i class="">既有样例复验</i></summary>
+<section><p>接入单计划三档缺口、模拟单工种增援、分段复用、补人及占用分钟、原班与授权加班延期；未找到解不当作零缺口。</p><aside>150 单结构化场景核对每个模拟编号的增援时段、工种人数和总人分钟。异地往返须另用实名联合试算。</aside>
+<p>V8.6　样例已验证　·　—<br>原用例 test_q62_t03_support_periods　通过</p>
+<small>V8.6 归档相对路径　本轮测试.txt / test_thresholds、test_support_again</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="63" data-status="既有样例复验" data-focus="0">
+<summary><b>63</b><span>模拟人可跨时段复用，必须满足完整个人约束</span><i class="">既有样例复验</i></summary>
+<section><p>接入单计划三档缺口、模拟单工种增援、分段复用、补人及占用分钟、原班与授权加班延期；未找到解不当作零缺口。</p><aside>验证模拟人员的跨厂往返、接续与三条工时约束。240 工序试算中，6 名模拟人有 5 人跨单、4 人跨机组。需各层级转场参数和模拟人员可用班次。增援按给定单工种池联排，实名可调配性需再核。</aside>
+<p>V8.6　样例已验证　·　—<br>原用例 test_q63_shared_pool_replay　通过</p>
+<small>V8.6 归档相对路径　本轮测试.txt / test_thresholds、test_support_again</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="64" data-status="既有样例复验" data-focus="0">
+<summary><b>64</b><span>先少补人，再少占用增援人时</span><i class="">既有样例复验</i></summary>
+<section><p>接入单计划三档缺口、模拟单工种增援、分段复用、补人及占用分钟、原班与授权加班延期；未找到解不当作零缺口。</p><aside>先少补人，同人数再少占用。样例共 900 人分钟，施工 450、交底 270、转场 180，另验待命与空档。需明确待命时间、地点与可释放条件。有限候选最优，未证明全局最小。增援人时与加班成本交换后续再做。</aside>
+<p>V8.6　样例已验证　·　—<br>原用例 test_q64_people_then_minutes　通过</p>
+<small>V8.6 归档相对路径　本轮测试.txt / test_thresholds、test_support_again</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="65" data-status="既有样例复验" data-focus="0">
+<summary><b>65</b><span>对照原日历和调整加班的自然停机延长量</span><i class="">既有样例复验</i></summary>
+<section><p>接入单计划三档缺口、模拟单工种增援、分段复用、补人及占用分钟、原班与授权加班延期；未找到解不当作零缺口。</p><aside>对照两种日历的延长量，限定已给的最大停机窗口和许可加班时段。</aside>
+<p>V8.6　样例已验证　·　—<br>原用例 test_gaps　通过</p>
+<small>V8.6 归档相对路径　本轮测试.txt / test_thresholds、test_support_again</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="66" data-status="既有样例复验" data-focus="0">
+<summary><b>66</b><span>同人跨任务承接工时并保护后续安排</span><i class="">既有样例复验</i></summary>
+<section><p>同一人员跨既往和将来任务累计，过零点后继续复核。</p><aside>同一人员跨既往和将来任务累计，过零点后继续复核。</aside>
+<p>V8.6　原29条直接证据与回归　·　—<br>原用例 test_past_future_and_midnight　通过</p>
+<small>V8.6 归档相对路径　回归/regression/原116项逐条复验.csv / test_past_future_and_midnight</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="67" data-status="仍部分覆盖" data-focus="1">
+<summary><b>67</b><span>日修、定年修、抢修优先级及锁定边界</span><i class="pending">仍部分覆盖</i></summary>
+<section><p>单人独立日修可调时或换人，在施按已确认实绩、可中断和换人属性试排。未开工的整组日修可整体平移，锁定一人则整组不动。</p><aside>整组平移需声明全员名单。多人在施或有关联工序时需提供完整计划，无法从简单占用还原。</aside>
+<p>V8.6　仍部分覆盖　·　日修冲突处理缺口<br>原用例 test_q67_p2_chain_after_adjustment　通过</p>
+<small>test_live87.Live.test_daily / test_live87.Live.test_hours / test_live87.Live.test_in_progress_daily / test_live87.Live.test_joint_daily / test_live87.Live.test_locked / test_live87.Live.test_no_change</small><p><a href="evidence/动态/日修移位.json">查看本轮证据 ↗</a></p></section></details>
+<details data-id="68" data-status="本轮样例验证" data-focus="1">
+<summary><b>68</b><span>抢修优先，影响必做时只给建议并交管理组（102–104）</span><i class="seen">本轮样例验证</i></summary>
+<section><p>允许空闲与保驾优先，保留必做前置。双机组实绩后调人抢修 60 分钟，精轧延后 60 分钟，卷取不延。原停机基准和外部限制重新校验。</p><aside>已知时长才给定量影响。未知时长或无法续排需人工协调。任何延长都只出建议。</aside>
+<p>V8.6　仍部分覆盖　·　缺在施抢修影响试算<br>原用例 test_q68_extension_against_original_window　通过</p>
+<small>test_live87.Live.test_external_limits / test_live87.Live.test_parallel / test_live87.Live.test_preferred / test_live87.Live.test_protected / test_live87.Live.test_same_unit_extension / test_memory87.Memory87.test_protected</small><p><a href="evidence/动态/双机组抢修.json">查看本轮证据 ↗</a></p></section></details>
+<details data-id="69" data-status="既有样例复验" data-focus="0">
+<summary><b>69</b><span>已定项目延期仅提示，由管理组决定</span><i class="">既有样例复验</i></summary>
+<section><p>在副本列出延期推荐、其他备选与依赖链，管理人员可保留或排除后重算。</p><aside>候选单排不全则撤回试排并列为延期建议，原始业务数据不改。</aside>
+<p>V8.6　样例已验证　·　—<br>原用例 test_optional_rollback　通过</p>
+<small>V8.6 归档相对路径　本轮测试.txt / test_priority</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="70" data-status="既有样例复验" data-focus="0">
+<summary><b>70</b><span>推荐延期组合并支持人工换选后重算</span><i class="">既有样例复验</i></summary>
+<section><p>在副本列出延期推荐、其他备选与依赖链，管理人员可保留或排除后重算。</p><aside>给出暂缓建议，按人工选定的可延期清单重新试算，列出原受影响工序和人员，不回写。</aside>
+<p>V8.6　样例已验证　·　—<br>原用例 test_review　通过</p>
+<small>V8.6 归档相对路径　本轮测试.txt / test_priority</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="71" data-status="既有样例复验" data-focus="0">
+<summary><b>71</b><span>按人记录日开工，区分当日完工和项目完工</span><i class="">既有样例复验</i></summary>
+<section><p>按人开工并区分两种完工。不由完工扫码推算个人工时，未对接扫码设备</p><aside>逐人开工，代表当日完工与整单完工分开记。</aside>
+<p>V8.6　样例已验证　·　—<br>原用例 test_q71_separate_day_and_project_completion　通过</p>
+<small>V8.6 归档相对路径　计划/计划扫码验收.csv / test_workflow86.Bridge.test_scans / 切换前.json</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="72" data-status="既有样例复验" data-focus="0">
+<summary><b>72</b><span>保留同日多单参与，返回原单不要求再扫</span><i class="">既有样例复验</i></summary>
+<section><p>同日多单与重复开工去重。按人、单、日去重，未补造中途状态</p><aside>同日多单分别保留，同人同单同日重复不加次数。</aside>
+<p>V8.6　样例已验证　·　—<br>原用例 test_q72_two_orders_same_day_no_double_credit　通过</p>
+<small>V8.6 归档相对路径　计划/计划扫码验收.csv / test_workflow86.Bridge.test_scans / 切换前.json</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="73" data-status="既有样例复验" data-focus="0">
+<summary><b>73</b><span>维标和实名排程核算工时，扫码只作对照</span><i class="">既有样例复验</i></summary>
+<section><p>按维标岗位时长计算人分。预测样例两道60分钟、各1人，合计120人分</p><aside>扫码只作参与依据，未直接换算个人工时，排班工时另按实名时段核算。</aside>
+<p>V8.6　样例已验证　·　—<br>原用例 test_q73_no_hours_from_scan_or_future_entries　通过</p>
+<small>V8.6 归档相对路径　计划/计划扫码验收.csv / test_workflow86.Bridge.test_scans / 切换前.json</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="74" data-status="既有样例复验" data-focus="0">
+<summary><b>74</b><span>有单读业务数据，无单可报抢修人力需求</span><i class="">既有样例复验</i></summary>
+<section><p>已有抢修单按指定工序和证书，未开单按人员需求。。由调用方提供工单，不对接开单系统。</p><aside>有单取对应工序，未开单可直接给需求，多工序未指明时提示核对。</aside>
+<p>V8.6　样例已验证　·　—<br>原用例 test_order_or_direct_request　通过</p>
+<small>V8.6 归档相对路径　抢修/抢修验收.csv / test_ticket_cert / test_cutoff</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="75" data-status="既有样例复验" data-focus="0">
+<summary><b>75</b><span>已知抢修时长查全段，未知时长报可用截止</span><i class="">既有样例复验</i></summary>
+<section><p>定长按整段检查，不定长显示截止、后续责任和回程。。截止以给定日历、任务和证书为准。</p><aside>已知时长校验完整时段，未知时长列最晚可用时刻及后续任务。</aside>
+<p>V8.6　样例已验证　·　—<br>原用例 test_unknown_duration_and_return_trip　通过</p>
+<small>V8.6 归档相对路径　抢修/抢修验收.csv / test_cutoff / test_ticket_cert</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="76" data-status="既有样例复验" data-focus="0">
+<summary><b>76</b><span>先通知后补单，推荐不自动占用</span><i class="">既有样例复验</i></summary>
+<section><p>班表只读、建议不预占。。不登记临时调动或补开委托。</p><aside>只读推荐并提醒无单占用需核实，无自动占人操作。</aside>
+<p>V8.6　样例已验证　·　—<br>原用例 test_tiers_and_no_write　通过</p>
+<small>V8.6 归档相对路径　抢修/抢修验收.csv / test_release</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="77" data-status="既有样例复验" data-focus="0">
+<summary><b>77</b><span>抢修先核资格与时段，再比技能履历及班组协作</span><i class="">既有样例复验</i></summary>
+<section><p>技能等级、资格、可用时段先行，再比个人和班组履历。。使用已提供履历，无位置追踪。</p><aside>核实资格、分层和保护后试验五项归一化评分。反馈复演保留采纳、拒绝及原因。待核实际抢修与拒选反馈。试验权重须选择 trial，未据此改变实际派工。</aside>
+<p>V8.6　样例已验证　·　—<br>原用例 test_q77_trial_contributions_and_hard_limits　通过</p>
+<small>V8.6 归档相对路径　抢修/抢修验收.csv / test_experience / test_ticket_cert</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="78" data-status="既有样例复验" data-focus="0">
+<summary><b>78</b><span>个人履历优先，班组经历作为补充</span><i class="">既有样例复验</i></summary>
+<section><p>个人经历优先，同档班组补充。同停机、复机、实借和人数下择优，未校准权重</p><aside>个人记录优先，班组经历补足，允许调权测试。</aside>
+<p>V8.6　样例已验证　·　—<br>原用例 test_team_history_as_supplement　通过</p>
+<small>V8.6 归档相对路径　计划/计划扫码验收.csv / test_workflow86.Bridge.test_scans / 切换前.json</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="79" data-status="既有样例复验" data-focus="0">
+<summary><b>79</b><span>按参与人员所属班组累计人次</span><i class="">既有样例复验</i></summary>
+<section><p>甲班同项目两人参与记2人次。同人同单多日只算1次参与</p><aside>支援者按个人所属班组记人次，不全计给派工班组。</aside>
+<p>V8.6　样例已验证　·　—<br>原用例 test_q79_team_is_worker_affiliation　通过</p>
+<small>V8.6 归档相对路径　计划/计划扫码验收.csv / test_workflow86.Bridge.test_scans / 切换前.json</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="80" data-status="既有样例复验" data-focus="0">
+<summary><b>80</b><span>个人及班组均保留参与次数和实际施工天数</span><i class="">既有样例复验</i></summary>
+<section><p>个人与班组人次人天分别入表。履历使用开工扫码确认参与日</p><aside>同人跨日参与同单记一次多天，个人与班组指标分别统计。</aside>
+<p>V8.6　样例已验证　·　—<br>原用例 test_q80_visits_and_days_across_orders　通过</p>
+<small>V8.6 归档相对路径　计划/计划扫码验收.csv / test_workflow86.Bridge.test_scans / 切换前.json</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="81" data-status="本轮样例验证" data-focus="1">
+<summary><b>81</b><span>跨机组共享人员，先调项目再建议移窗</span><i class="seen">本轮样例验证</i></summary>
+<section><p>先试原窗口、再试可延期选单，仍放不下才联动多台。四机组固定一台、另三台错峰，16 单保留，转场 90 人分。</p><aside>按时间步、搜索时域和试排预算给出可行建议。达到预算仍找不到，不判定无解。</aside>
+<p>V8.6　仍部分覆盖　·　缺多机组联合移窗<br>原用例 test_q81_multi_window_and_budget　通过</p>
+<small>test_coord87.Windows.test_extension / test_coord87.Windows.test_multi / test_coord87.Windows.test_skip / test_pipeline87.Joined.test_priority_dependency</small><p><a href="evidence/移窗/机组逐案对照.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="82" data-status="本轮样例验证" data-focus="1">
+<summary><b>82</b><span>区分禁移、限移和待协调窗口</span><i class="seen">本轮样例验证</i></summary>
+<section><p>禁移、限移、允许及禁止区间、外部有效版本、相对工序时间、同机组冲突均核对。未维护范围时按可配置时域试算。</p><aside>无明确范围时默认在前后各 24 小时探索。试算范围不代表厂部许可。</aside>
+<p>V8.6　仍部分覆盖　·　缺联合窗口边界<br>原用例 test_allowed_window　通过</p>
+<small>test_coord87.Windows.test_bounds / test_coord87.Windows.test_external / test_coord87.Windows.test_relative / test_coord87.Windows.test_safety / test_coord87.Windows.test_same_unit</small><p><a href="evidence/移窗/联合排程.json">查看本轮证据 ↗</a></p></section></details>
+<details data-id="83" data-status="待外部联调" data-focus="0">
+<summary><b>83</b><span>与生产、物流、能介系统交换约束结果</span><i class="pending">待外部联调</i></summary>
+<section><p>保留已有外部结果校验和异常拦截。未接生产、物流、能介系统的实际 API，需测接口时效、权限及回传。</p><aside>已确认的有效限制跨快照保留。核验全量和增量、重复、待核、过期及本机模拟更新。生产、物流、能介实际接口及审批待联调。</aside>
+<p>V8.6　待外部联调　·　—<br>原用例 test_q83_cli_inherits_pending　通过</p>
+<small>V8.6 归档相对路径　单日补测/V85单日逐条补测.csv / test_83_external</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="84" data-status="既有样例复验" data-focus="0">
+<summary><b>84</b><span>按检修类别和开单节奏预测规模</span><i class="">既有样例复验</i></summary>
+<section><p>开单节点与类别校验。年修提前两月提示，切实单以原业务标志为准</p><aside>年修提前两个月开单，分类例外需明确，年修转实单时点待业务输入。</aside>
+<p>V8.6　样例已验证　·　—<br>原用例 test_q84_opening_and_classification　通过</p>
+<small>V8.6 归档相对路径　计划/计划扫码验收.csv / test_workflow86.Bridge.test_annual_daily / test_advisory_category / 计划测试.txt</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="85" data-status="既有样例复验" data-focus="0">
+<summary><b>85</b><span>按上次实际实施刷新项目周期，日修周排日调</span><i class="">既有样例复验</i></summary>
+<section><p>周期只按实际实施日滚动。日修核对上周四，未接日计划下发</p><aside>项目周期只随实际实施刷新。日修周计划按上周四前制定，执行期按实际增减调整。</aside>
+<p>V8.6　样例已验证　·　—<br>原用例 test_q85_only_last_actual_resets_cycle　通过</p>
+<small>V8.6 归档相对路径　计划/计划扫码验收.csv / test_workflow86.Bridge.test_cycle / test_annual_daily / 计划测试.txt</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="86" data-status="既有样例复验" data-focus="0">
+<summary><b>86</b><span>年修次数、定修类型与参考规模</span><i class="">既有样例复验</i></summary>
+<section><p>年修次数与规模参考。参考规模不作为派工上限</p><aside>年修频次和定修类型独立核对，历史和年度规模作参考，不截断实单。</aside>
+<p>V8.6　样例已验证　·　—<br>原用例 test_q86_scale_is_advisory_and_history_is_grouped　通过</p>
+<small>V8.6 归档相对路径　计划/计划扫码验收.csv / test_workflow86.Bridge.test_annual_daily / test_history_soft_limits_hard / 切换前.json</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="87" data-status="既有样例复验" data-focus="0">
+<summary><b>87</b><span>长短定修重合时暂按较长定修</span><i class="">既有样例复验</i></summary>
+<section><p>长修覆盖短修且保留原单。未确认去向时停止试排，不自动迁单</p><aside>完整覆盖、逐单承接、明确下次窗口并复核期限。按实际实施和管理确认区分机组替代周期与项目实绩。需真实机组周期、替代授权和完工单。未决与越期阻止确认，模拟不更新正式周期。</aside>
+<p>V8.6　样例已验证　·　—<br>原用例 test_q87_machine_and_order_dates_are_separate　通过</p>
+<small>V8.6 归档相对路径　计划/计划扫码验收.csv / test_workflow86.Bridge.test_overlap / 计划测试.txt</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="88" data-status="既有样例复验" data-focus="0">
+<summary><b>88</b><span>区分历史间隔与明确限制</span><i class="">既有样例复验</i></summary>
+<section><p>历史区间软提示，明示限制硬拦截。沿用原预测模块区间口径</p><aside>历史间隔只提示，明示禁移、日期范围和间隔限制会阻止越界候选。</aside>
+<p>V8.6　样例已验证　·　—<br>原用例 test_q88_history_range_advisory_explicit_limits_binding　通过</p>
+<small>V8.6 归档相对路径　计划/计划扫码验收.csv / test_workflow86.Bridge.test_history_soft_limits_hard / 切换前.json</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="89" data-status="既有样例复验" data-focus="0">
+<summary><b>89</b><span>预测期改期重算，实单由点检员维护</span><i class="">既有样例复验</i></summary>
+<section><p>调整日期后重新生成预测工序。模拟草案不改正式窗口</p><aside>调整预测窗口重算周期候选，恢复实单抵扣估算量且不出现负余量。</aside>
+<p>V8.6　样例已验证　·　—<br>原用例 test_q89_forecast_recalculated_before_cutover　通过</p>
+<small>V8.6 归档相对路径　计划/计划扫码验收.csv / test_workflow86.Bridge.test_early_move_recomputes / 计划测试.txt</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="90" data-status="既有样例复验" data-focus="0">
+<summary><b>90</b><span>滚动替换，到第 8 个工作日转实单</span><i class="">既有样例复验</i></summary>
+<section><p>切换前实单加周期预测，切换后仅实单。无标准号的恢复均值只展示数量，不生成虚假派工</p><aside>按工作日历切换，含节假日和补班。示例 150 项预测切至 126 张实单。现场日历仍需提供。</aside>
+<p>V8.6　样例已验证　·　—<br>原用例 test_q90_exact_cutover_and_rolling_substitution　通过</p>
+<small>V8.6 归档相对路径　计划/计划扫码验收.csv / test_workflow86.Bridge.test_cutover / 切换前.json / 实单排程.json</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="91" data-status="既有样例复验" data-focus="0">
+<summary><b>91</b><span>改期保留原计划关联及已开委托单</span><i class="">既有样例复验</i></summary>
+<section><p>实际改期后计划与单号保留。只排指定计划，人员日历须覆盖新窗口</p><aside>正式改期释放原窗口，计划号和实单身份保留。</aside>
+<p>V8.6　样例已验证　·　—<br>原用例 test_q91_order_identity_retained_during_move　通过</p>
+<small>V8.6 归档相对路径　计划/计划扫码验收.csv / test_workflow86.Bridge.test_move / 跨月试排.json</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="92" data-status="既有样例复验" data-focus="0">
+<summary><b>92</b><span>区分跨月迁移、模拟移期与实际撤销</span><i class="">既有样例复验</i></summary>
+<section><p>模拟跨月、正式改期与正式撤销分流。撤销不排，释放区间仅用于提示，不修改资源台账</p><aside>区分模拟移期、沿号改期、正式撤销。确认承接后逐单移动，未实施不重算周期。改号须给同次标记、新计划号、逐单去向和确认人。处理外部已确认结果。无去向仍列待确认，不替业务归档。</aside>
+<p>V8.6　样例已验证　·　—<br>原用例 test_q92_confirmed_successor　通过</p>
+<small>V8.6 归档相对路径　计划/计划扫码验收.csv / test_workflow86.Bridge.test_move / 跨月试排.json</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="93" data-status="既有样例复验" data-focus="0">
+<summary><b>93</b><span>常规排程排除专门保驾，不强制预留</span><i class="">既有样例复验</i></summary>
+<section><p>常规排程排除专门保驾人员，未标记者不强制预留。</p><aside>常规排程排除专门保驾人员，未标记者不强制预留。</aside>
+<p>V8.6　原29条直接证据与回归　·　—<br>原用例 test_grade_reserve_and_unavailable　通过</p>
+<small>V8.6 归档相对路径　回归/regression/原116项逐条复验.csv / test_grade_reserve_and_unavailable</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="94" data-status="既有样例复验" data-focus="0">
+<summary><b>94</b><span>抢修时保驾与空闲同批，属性空白按常规</span><i class="">既有样例复验</i></summary>
+<section><p>保驾和常规空闲同层，停用人不派，日修排除保驾。。需正确维护保驾例外。</p><aside>专门保驾与空闲人员同批，调换履历次数可改变推荐顺序。</aside>
+<p>V8.6　样例已验证　·　—<br>原用例 test_reserve_has_same_rank　通过</p>
+<small>V8.6 归档相对路径　抢修/抢修验收.csv / test_reserve</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="95" data-status="既有样例复验" data-focus="0">
+<summary><b>95</b><span>按具体区间扣除已知不可用时段</span><i class="">既有样例复验</i></summary>
+<section><p>明确不可用区间禁止派工，重叠时段不重复扣除。</p><aside>明确不可用区间禁止派工，重叠时段不重复扣除。</aside>
+<p>V8.6　原29条直接证据与回归　·　—<br>原用例 test_unavailable_and_duplicate_duty　通过</p>
+<small>V8.6 归档相对路径　回归/regression/原116项逐条复验.csv / test_unavailable_and_duplicate_duty</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="96" data-status="既有样例复验" data-focus="0">
+<summary><b>96</b><span>同一需求比较单位自排与公司统筹</span><i class="">既有样例复验</i></summary>
+<section><p>相同需求并列单位与公司结果，单位未找到方案不等于证明无解。</p><aside>相同需求并列单位与公司结果，单位未找到方案不等于证明无解。</aside>
+<p>V8.6　原29条直接证据与回归　·　—<br>原用例 test_company_vs_unit　通过</p>
+<small>V8.6 归档相对路径　回归/regression/原116项逐条复验.csv / test_company_vs_unit</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="97" data-status="既有样例复验" data-focus="0">
+<summary><b>97</b><span>空闲先借，再评估调出单位内部调整</span><i class="">既有样例复验</i></summary>
+<section><p>锁住调出方班表先试空闲支援，再评估内部调整。原必做单始终保留，两个场景不相加。</p><aside>甲缺 5 人，乙直接可借 2 人，保护乙必做并调整后共可借 4 人，甲还缺 1 人。需调出方基准和调入方分时岗位需求。有限组合内试借，调入方完整网络需联合复核。两次结果不相加。</aside>
+<p>V8.6　样例已验证　·　—<br>原用例 test_q97_direct_two_adjusted_four　通过</p>
+<small>V8.6 归档相对路径　本轮测试.txt / test_donor</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="98" data-status="既有样例复验" data-focus="0">
+<summary><b>98</b><span>以真实规模分档验证，含多日年修和多机组</span><i class="">既有样例复验</i></summary>
+<section><p>单日四机组500/1000单独立复跑，年修按7天、405人实排并独立验算，仍为合成规模。</p><aside>已复验八天年修、四机组与十二机组等合成排班。历史大样只回放原结果，本轮不重计生产性能。</aside>
+<p>V8.6　样例已验证　·　—<br>原用例 test_q113_disk_snapshots_pass_dispatch_verifier　通过</p>
+<small>V8.6 归档相对路径　年修审计/独立核算.csv / 扩量/500.json / 扩量/1000.json</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="99" data-status="本轮样例验证" data-focus="1">
+<summary><b>99</b><span>复用历史并区分首解速度与方案质量</span><i class="seen">本轮样例验证</i></summary>
+<section><p>跨进程保存。逐次重验资质、工时和转场。500 单人员停用后保留 499 单。两轮冷热顺序互换，另测 3 组人员变更，共回放 18 份结果。</p><aside>冷热比较针对相同输入，变化大时修复加重算可能更慢。固定清单且未下发才允许自动复用。</aside>
+<p>V8.6　仍部分覆盖　·　缺持久化、变更修复和成对实测<br>原用例 test_q99_renumber_partial_and_genetic_search　通过</p>
+<small>test_memory87.Memory87.test_altered_order / test_memory87.Memory87.test_metadata_repair / test_memory87.Memory87.test_persistence / test_memory87.Memory87.test_previous_work / test_memory87.Memory87.test_two_plants</small><p><a href="evidence/记忆/冷热实测.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="100" data-status="本轮样例验证" data-focus="1">
+<summary><b>100</b><span>编制、下发、在施阶段分别保护既有安排</span><i class="seen">本轮样例验证</i></summary>
+<section><p>编制可复用历史，下发保留原安排，施工后冻结实绩、转场和已交底人员，按实际进度安排余量。早完、延误、临时抽调均复核。</p><aside>需要已确认的实绩片段。现场接口未接入，扫码不推算工序工时。</aside>
+<p>V8.6　仍部分覆盖　·　缺在施进度保护<br>原用例 test_q100_prepared_issued_executing　通过</p>
+<small>test_live87.Live.test_handover / test_live87.Live.test_real_progress / test_live87.Live.test_snapshot / test_pipeline87.Joined.test_lifecycle</small><p><a href="evidence/动态/动态验收.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="101" data-status="既有样例复验" data-focus="0">
+<summary><b>101</b><span>按交付至试车的完整停机窗口计算复机</span><i class="">既有样例复验</i></summary>
+<section><p>交付与试车各自去重，已含于维标的环节不重复占窗。</p><aside>交付与试车各自去重，已含于维标的环节不重复占窗。</aside>
+<p>V8.6　原29条直接证据与回归　·　—<br>原用例 test_dedup_buffers　通过</p>
+<small>V8.6 归档相对路径　回归/regression/原116项逐条复验.csv / test_dedup_buffers</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="102" data-status="既有样例复验" data-focus="0">
+<summary><b>102</b><span>按项目扫码状态只读推荐抢修人选</span><i class="">既有样例复验</i></summary>
+<section><p>先无冲突人，再未扫码 P2，再可换人可停工的已扫码 P2。。缺扫码状态按受保护处理，实际开工由现场确认。</p><aside>空闲及保驾优先，再未开工 P2、已开工 P2，已开工仍须确认。</aside>
+<p>V8.6　样例已验证　·　—<br>原用例 test_tiers_and_no_write　通过</p>
+<small>V8.6 归档相对路径　抢修/抢修验收.csv / test_release / test_shift_guard</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="103" data-status="既有样例复验" data-focus="0">
+<summary><b>103</b><span>仅允许延期项目可列为抢修抽调候选</span><i class="">既有样例复验</i></summary>
+<section><p>仅 P2 可抽调，锁定、P1、P0 和受保护必要前置不抽调。。不擅自更改原项目。</p><aside>P0、P1、锁定与必做前置不自动抽调，状态未知者也不直接推荐。</aside>
+<p>V8.6　样例已验证　·　—<br>原用例 test_priority_lock_unknown_and_transitive_protection　通过</p>
+<small>V8.6 归档相对路径　抢修/抢修验收.csv / test_predecessor / test_extra_edge_and_p1</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="104" data-status="既有样例复验" data-focus="0">
+<summary><b>104</b><span>沿前置递归保留整单，按指定节点放行</span><i class="">既有样例复验</i></summary>
+<section><p>选单独立于固定清单，保留必做及递归前置，可在副本重新给出取舍。</p><aside>必做前置递归整单保留，节点放行无需等待独立后续工序。</aside>
+<p>V8.6　样例已验证　·　—<br>原用例 test_join_and_multiple_required_predecessors　通过</p>
+<small>V8.6 归档相对路径　本轮测试.txt / test_priority</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="105" data-status="既有样例复验" data-focus="0">
+<summary><b>105</b><span>延期可能超周期时提示点检员确认</span><i class="">既有样例复验</i></summary>
+<section><p>超周期风险提醒，保留原优先级。</p><aside>暂缓可能越限或下次窗口未知时提示核实，不改优先级，不越明确限制。</aside>
+<p>V8.6　样例已验证　·　—<br>原用例 test_q105_late_or_unknown_following_window_flags_risk　通过</p>
+<small>V8.6 归档相对路径　计划/计划扫码验收.csv / test_workflow86.Bridge.test_cutover / 实单排程.json</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="106" data-status="既有样例复验" data-focus="0">
+<summary><b>106</b><span>同设备默认可并行，明确干涉时互斥</span><i class="">既有样例复验</i></summary>
+<section><p>同设备并行与明确互斥后自动调整先后均验证。</p><aside>明示干涉关系时禁止重叠，不能从同设备直接推导先后。</aside>
+<p>V8.6　样例已验证　·　—<br>原用例 test_q106_t02_mutex　通过</p>
+<small>V8.6 归档相对路径　本轮测试.txt / test_mutex</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="107" data-status="既有样例复验" data-focus="0">
+<summary><b>107</b><span>待命计入工时，不能用来重置连续工作</span><i class="">既有样例复验</i></summary>
+<section><p>扣除穿插工作后剩余的显式待命计工时，不能重置连续计时。</p><aside>待命进入单轮工时，不能用作有效休息重置。</aside>
+<p>V8.6　样例已验证　·　—<br>原用例 test_wait_counts_despite_length　通过</p>
+<small>V8.6 归档相对路径　本轮测试.txt / test_wait</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="108" data-status="既有样例复验" data-focus="0">
+<summary><b>108</b><span>指定技能组合按人数硬校验，未填时择优</span><i class="">既有样例复验</i></summary>
+<section><p>显式最低等级和达标人数为硬条件。没有等级要求时再比较人员偏好，不能牺牲岗位覆盖。</p><aside>显式最低等级和达标人数为硬条件。没有等级要求时再比较人员偏好，不能牺牲岗位覆盖。</aside>
+<p>V8.6　原29条直接证据与回归　·　—<br>原用例 test_grade_as_preference　通过</p>
+<small>V8.6 归档相对路径　回归/regression/原116项逐条复验.csv / test_grade_as_preference</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="109" data-status="本轮样例验证" data-focus="1">
+<summary><b>109</b><span>按次设置重点机组，未设置则推荐整体影响小的方案</span><i class="seen">本轮样例验证</i></summary>
+<section><p>支持逐次重点保障。按提前、推迟、延长和单次移动设置影响分，保留多方案。示例得分 450、540、540，另验无重点和重点可保留情形。</p><aside>权重为试算参数，并非损失金额。需厂部给出权重与最终决策。</aside>
+<p>V8.6　仍部分覆盖　·　缺调整影响比较<br>原用例 test_q109_two_other_moves_can_protect_key　通过</p>
+<small>test_coord87.Windows.test_multi / test_coord87.Windows.test_protect</small><p><a href="evidence/移窗/机组逐案对照.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="110" data-status="既有样例复验" data-focus="0">
+<summary><b>110</b><span>切入实单后不因提前或延期恢复预测</span><i class="">既有样例复验</i></summary>
+<section><p>切实单后跨月不恢复预测。依赖已生效的变更时间与开单阶段</p><aside>已切到实单即使提前或跨月也不回退，增二撤一后为 127 张。</aside>
+<p>V8.6　样例已验证　·　—<br>原用例 test_q110_cutover_sticks_when_retimed_then_orders_change　通过</p>
+<small>V8.6 归档相对路径　计划/计划扫码验收.csv / test_workflow86.Bridge.test_move / 跨月试排.json</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="111" data-status="既有样例复验" data-focus="0">
+<summary><b>111</b><span>隔离异常、提示影响，仅本次临时补值</span><i class="">既有样例复验</i></summary>
+<section><p>按单隔离，前置异常递归阻断下游，临时补缺工时与人数后试算，拒改非空字段。</p><aside>异常及后继受阻可见，临时补值后重查且不修改原始输入。</aside>
+<p>V8.6　样例已验证　·　—<br>原用例 test_partial_then_patch　通过</p>
+<small>V8.6 归档相对路径　开单/V86开单验收.csv / test_111</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="112" data-status="既有样例复验" data-focus="0">
+<summary><b>112</b><span>同一输入输出主目标与容差内综合平衡两案</span><i class="">既有样例复验</i></summary>
+<section><p>输出工期、允许窗口内低加班、容差内加权平衡选择。实测容差改变借调选择，尚未做现场权重标定。</p><aside>同一短班输入输出主目标与容差内平衡案，分开核对履约。</aside>
+<p>V8.6　样例已验证　·　—<br>原用例 test_two_plans　通过</p>
+<small>V8.6 归档相对路径　本轮测试.txt / test_tolerance、test_choices、test_night</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details>
+<details data-id="113" data-status="历史交付复核" data-focus="0">
+<summary><b>113</b><span>保留 V6，按六阶段及 T01–T07 独立交付 V7</span><i class="">历史交付复核</i></summary>
+<section><p>既有交付记录核实。本轮另存 V8.6，独立开发 V8.7。</p><aside>独立复验 T01 至 T07、含工时的 T03/T04 见证排班和历史大样。未重新执行两个 300 秒计时试验。</aside>
+<p>V8.6　历史交付复核　·　—<br>原用例 test_q113_hours_controls_and_roster　通过</p>
+<small>V8.6 归档相对路径　回归/regression/原116项逐条复验.csv / 回归/回归汇总.json</small><p><a href="evidence/回归/regression/原116项逐条复验.csv">查看本轮证据 ↗</a></p></section></details></div><footer class="flex"><a href="evidence/本轮复验.json">复验计数</a><a href="evidence/专项实跑.txt">测试日志</a><a href="evidence/回归/回归汇总.json">旧版本回归</a><a href="evidence/精确/分层及人数界.csv">选单与人数界</a><a href="evidence/动态/动态验收.csv">在施复验</a><a href="evidence/记忆/记忆专项.csv">复用分支</a></footer></main>
+<script>
+const $=n=>document.getElementById(n),rows=[...document.querySelectorAll('details')];let focusOnly=true;
+function refresh(){
+ let term=$('q').value.trim().toLowerCase(),st=$('status').value,c=0;
+ rows.forEach(r=>{const d=r.dataset;r.hidden=!!((focusOnly&&d.focus!='1')||(st&&st!=d.status)||(term&&(/^\d+[a-z]?$/.test(term)?d.id.toLowerCase()!=term:!r.textContent.toLowerCase().includes(term))));if(!r.hidden)c++;r.open=!!term&&!r.hidden});
+ $('counter').textContent='显示 '+c+' 条';$('focus11').classList.toggle('active',focusOnly);$('all').classList.toggle('active',!focusOnly);$('openall').textContent='展开'
+}
+function show(f){focusOnly=f;$('q').value='';$('status').value='';refresh()}
+$('focus11').onclick=()=>show(true);$('all').onclick=()=>show(false);$('q').oninput=()=>{if($('q').value)focusOnly=false;refresh()};$('status').onchange=()=>{focusOnly=false;refresh()};$('openall').onclick=()=>{const v=$('openall').textContent=='展开';rows.forEach(r=>r.open=v&&!r.hidden);$('openall').textContent=v?'收起':'展开'};refresh();
+</script></html>

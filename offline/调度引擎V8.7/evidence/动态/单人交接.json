@@ -1,0 +1,473 @@
+{
+  "case": {
+    "tick": 30,
+    "min_segment": 90,
+    "workers": [
+      {
+        "id": "W1",
+        "company": "一部",
+        "main": "钳工",
+        "trades": {
+          "钳工": 2
+        },
+        "history": [],
+        "normal": [
+          [
+            420,
+            930
+          ]
+        ]
+      },
+      {
+        "id": "W2",
+        "company": "一部",
+        "main": "钳工",
+        "trades": {
+          "钳工": 2
+        },
+        "history": [],
+        "normal": [
+          [
+            420,
+            930
+          ]
+        ]
+      }
+    ],
+    "events": [],
+    "plans": [
+      {
+        "plan": "P1",
+        "plant": "热轧",
+        "unit": "精轧",
+        "begin": 480,
+        "window": 210,
+        "delivery": 0,
+        "restart": 0,
+        "orders": [
+          {
+            "id": "A",
+            "company": "一部",
+            "standard": "标准-A",
+            "equipment": "设备-A",
+            "priority": "P0",
+            "team": "一部甲班",
+            "steps": [
+              {
+                "id": "主作业",
+                "start": 1,
+                "end": 2,
+                "minutes": 180,
+                "crew": {
+                  "钳工": 1
+                },
+                "change": true,
+                "split": true
+              }
+            ]
+          }
+        ],
+        "allow_night": true
+      }
+    ],
+    "rules": {
+      "max_work": 600,
+      "rest": 480,
+      "rolling": 720,
+      "night": [
+        [
+          0,
+          360
+        ],
+        [
+          1320,
+          1440
+        ]
+      ],
+      "transfer": [
+        15,
+        30,
+        60
+      ],
+      "handover": 30
+    },
+    "stage": "executing",
+    "now": 570,
+    "published_rows": [
+      {
+        "order": "A",
+        "step": "主作业",
+        "begin": 480,
+        "finish": 660,
+        "crew": {
+          "钳工": [
+            "W1"
+          ]
+        }
+      }
+    ],
+    "published_briefings": [],
+    "actual_rows": [
+      {
+        "order": "A",
+        "step": "主作业",
+        "begin": 480,
+        "finish": 570,
+        "crew": {
+          "钳工": [
+            "W1"
+          ]
+        }
+      }
+    ],
+    "actual_briefings": []
+  },
+  "request": {
+    "assignment": [
+      {
+        "order": "R",
+        "step": "处置",
+        "plant": "热轧",
+        "unit": "精轧",
+        "equipment": "设备-A",
+        "trade": "钳工",
+        "worker": "W1",
+        "begin": 570,
+        "finish": 630
+      }
+    ],
+    "snapshot_confirmed": true
+  },
+  "result": {
+    "status": "proposal",
+    "read_only": true,
+    "write_back": false,
+    "management_confirmation": true,
+    "verified": true,
+    "source": "94407244c2c3d64a8647116946d2f713ac9f17bf42a2aa9db5934e1fa3da8bc6",
+    "request_hash": "4090c21b0f11af47003e397b81dfcf62f8e061394db1eb67791bbf1b1681d34c",
+    "external_before": {
+      "ok": true,
+      "ready": false,
+      "errors": [],
+      "plans": {},
+      "factory_status": "待厂部确认"
+    },
+    "now": 570,
+    "original": {
+      "loans": 0,
+      "borrowed": [],
+      "loanPeak": 0,
+      "loanWork": 0,
+      "people": 1,
+      "peak": 1,
+      "work": 180,
+      "count": 1,
+      "travel": 0,
+      "brief": 0,
+      "overtime": 0,
+      "stop": 180,
+      "finish": 660,
+      "resume": {
+        "P1": 660
+      },
+      "night": 0,
+      "wait": 0,
+      "splits": 0,
+      "changes": 0,
+      "handover": 0,
+      "tradePeak": {
+        "钳工": 1
+      },
+      "shifts": {
+        "W1": "normal"
+      },
+      "levels": [
+        1,
+        0,
+        0
+      ],
+      "revised": 0,
+      "postponed": []
+    },
+    "confirmed": [
+      {
+        "order": "A",
+        "step": "主作业",
+        "begin": 480,
+        "finish": 570,
+        "crew": {
+          "钳工": [
+            "W1"
+          ]
+        }
+      }
+    ],
+    "protected": [
+      "A"
+    ],
+    "attempts": 2,
+    "reason": "整份候选已重建复核，需由现场管理人员决定",
+    "strategy": "均衡",
+    "rows": [
+      {
+        "order": "A",
+        "step": "主作业",
+        "begin": 480,
+        "finish": 570,
+        "crew": {
+          "钳工": [
+            "W1"
+          ]
+        }
+      },
+      {
+        "order": "A",
+        "step": "主作业",
+        "begin": 600,
+        "finish": 690,
+        "crew": {
+          "钳工": [
+            "W2"
+          ]
+        }
+      }
+    ],
+    "briefings": [],
+    "remaining": [
+      {
+        "order": "A",
+        "step": "主作业",
+        "begin": 600,
+        "finish": 690,
+        "crew": {
+          "钳工": [
+            "W2"
+          ]
+        }
+      }
+    ],
+    "metrics": {
+      "loans": 0,
+      "borrowed": [],
+      "loanPeak": 0,
+      "loanWork": 0,
+      "people": 2,
+      "peak": 1,
+      "work": 180,
+      "count": 1,
+      "travel": 30,
+      "brief": 0,
+      "overtime": 0,
+      "stop": 210,
+      "finish": 690,
+      "resume": {
+        "P1": 690
+      },
+      "night": 0,
+      "wait": 0,
+      "splits": 1,
+      "changes": 1,
+      "handover": 30,
+      "tradePeak": {
+        "钳工": 1
+      },
+      "shifts": {
+        "W1": "normal",
+        "W2": "normal"
+      },
+      "levels": [
+        1,
+        0,
+        0
+      ],
+      "revised": 1,
+      "postponed": []
+    },
+    "extension": {
+      "P1": 0
+    },
+    "finish_delta": {
+      "P1": 30
+    },
+    "transfer": [
+      {
+        "kind": "transfer",
+        "worker": "W2",
+        "trade": "钳工",
+        "order": "A",
+        "step": "主作业",
+        "unit": "精轧",
+        "plant": "热轧",
+        "equipment": "设备-A",
+        "begin": 570,
+        "finish": 600,
+        "allow_night": true,
+        "handover": true,
+        "tier": "handover",
+        "from_order": null,
+        "minutes": 30,
+        "night_minutes": 0,
+        "normal_minutes": 30,
+        "overtime_minutes": 0
+      }
+    ],
+    "required": [
+      "A"
+    ],
+    "daily_changes": [],
+    "release": [],
+    "assignment": [
+      {
+        "order": "R",
+        "step": "处置",
+        "plant": "热轧",
+        "unit": "精轧",
+        "equipment": "设备-A",
+        "trade": "钳工",
+        "worker": "W1",
+        "begin": 570,
+        "finish": 630,
+        "kind": "work",
+        "locked": true,
+        "category": "抢修",
+        "allow_night": false
+      }
+    ],
+    "assignment_tier": null,
+    "shadow_input": {
+      "tick": 30,
+      "min_segment": 90,
+      "workers": [
+        {
+          "id": "W1",
+          "company": "一部",
+          "main": "钳工",
+          "trades": {
+            "钳工": 2
+          },
+          "history": [],
+          "normal": [
+            [
+              420,
+              930
+            ]
+          ]
+        },
+        {
+          "id": "W2",
+          "company": "一部",
+          "main": "钳工",
+          "trades": {
+            "钳工": 2
+          },
+          "history": [],
+          "normal": [
+            [
+              420,
+              930
+            ]
+          ]
+        }
+      ],
+      "events": [
+        {
+          "order": "R",
+          "step": "处置",
+          "plant": "热轧",
+          "unit": "精轧",
+          "equipment": "设备-A",
+          "trade": "钳工",
+          "worker": "W1",
+          "begin": 570,
+          "finish": 630,
+          "kind": "work",
+          "locked": true,
+          "category": "抢修",
+          "allow_night": false
+        }
+      ],
+      "plans": [
+        {
+          "plan": "P1",
+          "plant": "热轧",
+          "unit": "精轧",
+          "begin": 480,
+          "window": 210,
+          "delivery": 0,
+          "restart": 0,
+          "orders": [
+            {
+              "id": "A",
+              "company": "一部",
+              "standard": "标准-A",
+              "equipment": "设备-A",
+              "priority": "P0",
+              "team": "一部甲班",
+              "steps": [
+                {
+                  "id": "主作业",
+                  "start": 1,
+                  "end": 2,
+                  "minutes": 180,
+                  "crew": {
+                    "钳工": 1
+                  },
+                  "change": true,
+                  "split": true
+                }
+              ]
+            }
+          ],
+          "allow_night": true,
+          "mutex": []
+        }
+      ],
+      "rules": {
+        "max_work": 600,
+        "rest": 480,
+        "rolling": 720,
+        "night": [
+          [
+            0,
+            360
+          ],
+          [
+            1320,
+            1440
+          ]
+        ],
+        "transfer": [
+          15,
+          30,
+          60
+        ],
+        "handover": 30
+      },
+      "published_rows": [
+        {
+          "order": "A",
+          "step": "主作业",
+          "begin": 480,
+          "finish": 660,
+          "crew": {
+            "钳工": [
+              "W1"
+            ]
+          }
+        }
+      ],
+      "published_briefings": [],
+      "stage": "issued"
+    },
+    "edges": [],
+    "cap": 2,
+    "external_after": {
+      "ok": true,
+      "ready": false,
+      "errors": [],
+      "plans": {},
+      "factory_status": "待厂部确认"
+    }
+  }
+}
