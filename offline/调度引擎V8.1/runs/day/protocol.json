@@ -1,0 +1,1 @@
+{"runner":"54e9719c4f1ba94cbfb2e7b493b3334836d26f0c4139017d293c66d0af49a1e9","trials":{"v8":"f1e90061ea359bf0feb3118ea668b208f2a7147ace8a593a795db7011cc2d11b","v81":"da0be059460997995bd384a3f730c77cf2fd3cf4f94048952bbeab513068982d"},"tasks":[["T03","v8"],["T03","v81"],["T04","v81"],["T04","v8"]],"seed":113,"checkpoints":[60,300]}
