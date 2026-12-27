@@ -1,0 +1,32 @@
+{
+  "case": 1000,
+  "scope": "company",
+  "plans": 4,
+  "workers": 2000,
+  "steps": 5000,
+  "seed": 113,
+  "budget": 300,
+  "cpu": 10,
+  "input": "78a7ad81d584d4374d65e4743c3e54ef1ae8f84045136cdb031ffc42edf8bd89",
+  "sha256": "7a23e80ca642619d3d1269ad4e049cce9d55598029c0185f3a4cc7c799879411",
+  "engine": "V8.1/adaptive.solve",
+  "fixed": true,
+  "status": "feasible",
+  "elapsed": 299.415,
+  "first": 26.238944999990053,
+  "route": "joint",
+  "reason": "",
+  "verified": true,
+  "count": 1000,
+  "people": 1940,
+  "transfer": 51480,
+  "overtime": 93495,
+  "finish": 1710,
+  "resume": {
+    "J1": 960,
+    "J2": 1020,
+    "J3": 1110,
+    "J4": 1260
+  },
+  "witness_sha256": "3eb84f8821caf77305d6abbc7d31ec2d6af4563bd85c206aa6eaa602298dd0e4"
+}

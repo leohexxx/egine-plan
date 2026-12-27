@@ -1,0 +1,40 @@
+{
+  "case": 1000,
+  "scope": "unit",
+  "engine": "V7 dependency-first, V8.1 replay",
+  "seed": null,
+  "budget": 300,
+  "cpu": 8,
+  "input": "78a7ad81d584d4374d65e4743c3e54ef1ae8f84045136cdb031ffc42edf8bd89",
+  "sha256": "7a23e80ca642619d3d1269ad4e049cce9d55598029c0185f3a4cc7c799879411",
+  "status": "unknown",
+  "verified": false,
+  "attempts": [
+    {
+      "strategy": "critical",
+      "status": "unknown",
+      "at": 3.403482499998063
+    },
+    {
+      "strategy": "grade",
+      "status": "unknown",
+      "at": 5.954545499989763
+    },
+    {
+      "strategy": "chain",
+      "status": "unknown",
+      "at": 8.129491599975154
+    },
+    {
+      "strategy": "original_and_grade",
+      "status": "unknown",
+      "at": 10.213862999924459
+    },
+    {
+      "strategy": "plain",
+      "status": "unknown",
+      "at": 13.204144699964672
+    }
+  ],
+  "elapsed": 13.204
+}

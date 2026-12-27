@@ -1,0 +1,5 @@
+# V8.4 local engine, Python 3.13.1
+ortools==9.15.6755
+numpy==2.5.1
+pandas==3.0.5
+scipy==1.18.0

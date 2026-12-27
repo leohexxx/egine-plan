@@ -1,0 +1,45 @@
+test_extra_rest_and_tie (test_calendar_live.TestCalendar.test_extra_rest_and_tie) ... ok
+test_fixed_rest_day (test_calendar_live.TestCalendar.test_fixed_rest_day) ... ok
+test_full_window (test_calendar_live.TestCalendar.test_full_window) ... ok
+test_invalid (test_calendar_live.TestCalendar.test_invalid) ... ok
+test_move_earlier (test_calendar_live.TestCalendar.test_move_earlier) ... ok
+test_rest_only_keeps_date (test_calendar_live.TestCalendar.test_rest_only_keeps_date) ... ok
+test_undated (test_calendar_live.TestCalendar.test_undated) ... ok
+test_weekend_as_workday (test_calendar_live.TestCalendar.test_weekend_as_workday) ... ok
+test_weight_and_switch (test_calendar_live.TestCalendar.test_weight_and_switch) ... ok
+test_failures_never_return_partial_results (test_engine_live.EngineTests.test_failures_never_return_partial_results) ... ok
+test_original_witnesses (test_engine_live.EngineTests.test_original_witnesses) ... ok
+test_people_revalidates_historical_seed (test_engine_live.EngineTests.test_people_revalidates_historical_seed) ... ok
+test_removed_cross_order_arc_can_reverse (test_engine_live.EngineTests.test_removed_cross_order_arc_can_reverse) ... ok
+test_removed_local_arc_is_not_recreated (test_engine_live.EngineTests.test_removed_local_arc_is_not_recreated) ... ok
+test_repair_three_full_witnesses (test_engine_live.EngineTests.test_repair_three_full_witnesses) ... ok
+test_shorter_stop_requires_actual_schedule (test_engine_live.EngineTests.test_shorter_stop_requires_actual_schedule) ... ok
+test_time_remains_within_stop (test_engine_live.EngineTests.test_time_remains_within_stop) ... ok
+test_unverified_is_not_infeasible (test_engine_live.EngineTests.test_unverified_is_not_infeasible) ... ok
+test_bad_input_rejected_before_search (test_server.TestCalculate.test_bad_input_rejected_before_search) ... ok
+test_date_shift_cannot_override_window (test_server.TestCalculate.test_date_shift_cannot_override_window) ... ok
+test_engine_cannot_discard_link_or_modify_baseline (test_server.TestCalculate.test_engine_cannot_discard_link_or_modify_baseline) ... ok
+test_engine_cannot_discard_work (test_server.TestCalculate.test_engine_cannot_discard_work) ... ok
+test_missing_predecessor_cycle_and_duplicate_rejected_before_search (test_server.TestCalculate.test_missing_predecessor_cycle_and_duplicate_rejected_before_search) ... ok
+test_one_new_link_moves_real_work (test_server.TestCalculate.test_one_new_link_moves_real_work) ... ok
+test_people_can_reuse_only_compatible_history (test_server.TestCalculate.test_people_can_reuse_only_compatible_history) ... ok
+test_people_must_repair_incompatible_history (test_server.TestCalculate.test_people_must_repair_incompatible_history) ... ok
+test_rest_day_is_soft_and_fixed_date_is_hard (test_server.TestCalculate.test_rest_day_is_soft_and_fixed_date_is_hard) ... ok
+test_timeout_never_exposes_partial_schedule (test_server.TestCalculate.test_timeout_never_exposes_partial_schedule) ... ok
+test_bad_records_and_wrong_node_side (test_validate_live.TestLinks.test_bad_records_and_wrong_node_side) ... ok
+test_deferred_orders_still_checked (test_validate_live.TestLinks.test_deferred_orders_still_checked) ... ok
+test_original_and_join (test_validate_live.TestLinks.test_original_and_join) ... ok
+test_partial_duplicates (test_validate_live.TestLinks.test_partial_duplicates) ... ok
+test_crew_and_skills (test_validate_live.TestRoster.test_crew_and_skills) ... ok
+test_fixed_scope (test_validate_live.TestRoster.test_fixed_scope) ... ok
+test_mutex (test_validate_live.TestRoster.test_mutex) ... ok
+test_new_dependency_and_missing_predecessor (test_validate_live.TestRoster.test_new_dependency_and_missing_predecessor) ... ok
+test_overlapping_worker_across_orders (test_validate_live.TestRoster.test_overlapping_worker_across_orders) ... ok
+test_removed_edge_not_reinstated (test_validate_live.TestRoster.test_removed_edge_not_reinstated) ... ok
+test_three_baselines (test_validate_live.TestRoster.test_three_baselines) ... ok
+test_time (test_validate_live.TestRoster.test_time) ... ok
+
+----------------------------------------------------------------------
+Ran 40 tests in 12.489s
+
+OK
