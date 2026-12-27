@@ -9,6 +9,7 @@ from pathlib import Path
 
 from .forecast import _day, _key
 from .intake import inspect_plan
+from .link_policy import actor, check_graph
 from .source import _catalog, _link, prepare_source
 
 
@@ -51,7 +52,7 @@ def _matches(decision, approval):
 
 
 def _checked(request, release):
-    """本入口核对单条原搭接的解除或改接，其他维标内容必须保持一致。"""
+    """本入口仅核对单条搭接新增、解除或改接，其余内容必须保持一致。"""
     a, p = release.get("approval"), release.get("publication")
     if not isinstance(a, dict) or not isinstance(p, dict):
         raise ValueError("须同时提供业务侧审批和发布导出")
@@ -62,7 +63,8 @@ def _checked(request, release):
     if _key(p, "approval_id") != ref:
         raise ValueError("审批号与发布凭据不一致")
     d = request["decision"]
-    if d["action"] != "request_revision" or not _matches(d, a):
+    adding = d["action"]=="request_addition"
+    if (not adding and d["action"] != "request_revision") or not _matches(d, a):
         raise ValueError("审批未对应本计划、委托单、维标版本及原始搭接")
     old, new = p.get("previous"), p.get("current")
     if not isinstance(old, dict) or not isinstance(new, dict):
@@ -80,12 +82,15 @@ def _checked(request, release):
         raise ValueError("新版本号缺失、重复或不匹配")
     if "replacement" not in a:
         raise ValueError("审批须明确改接内容，明确解除时 replacement 填 null")
-    links = deepcopy(basis["requires"])
-    links.remove(d["link"])
+    links = deepcopy(basis.get("requires",[]))
+    if not adding:
+        links.remove(d["link"])
     revised = a["replacement"]
+    if adding:
+        _equal(d["link"],revised,"新增搭接与申请内容不符")
     if revised is not None:
         sid, _, node = _link(revised)
-        if (sid == basis["id"] or revised in links or revised == d["link"] or
+        if (sid == basis["id"] or revised in links or (not adding and revised == d["link"]) or
                 node not in {s["start"] for s in basis["steps"]}):
             raise ValueError("改接目标重复、指向自身、未变化或起点无效")
         links.append(revised)
@@ -116,9 +121,69 @@ def _check_links(current, catalog):
         pending.extend(r["order"] for r in links)
         orders[sid] = dict(id=sid, standard=sid, priority="P0",
                            steps=norms[0].get("steps"), requires=links)
-    inspected = inspect_plan(dict(tick=1, orders=list(orders.values())))
+    plan = dict(tick=1, orders=list(orders.values()))
+    inspected = inspect_plan(plan)
     if inspected["errors"]:
         raise ValueError(f"新版改接或工序有误 {inspected['errors'][0]['message']}")
+    check_graph(plan)
+
+
+def simulate_revision(raw, review, publication=None):
+    """Sandboxed one-request workflow. No write, no authorization of official records."""
+    if not isinstance(review,dict):
+        raise ValueError("模拟审批须指定申请、审核人和状态")
+    requests = _collect(raw,None)["requests"]
+    matches = [r for r in requests if _matches(r["decision"],review)]
+    if len(matches)!=1:
+        raise ValueError("找不到唯一对应的标准修订申请")
+    request, roles = matches[0], raw.get("link_roles")
+    original, d = request["basis"],request["decision"]
+    by, ref = _key(review,"approved_by"), _key(review,"approval_id")
+    source = actor(roles,"maintainers",by)
+    if _day(review.get("approved_on"))<_day(raw["as_of"]):
+        raise ValueError("审核日期不能早于申请快照")
+    status = _key(review,"status")
+    if status not in ("approved","rejected"):
+        raise ValueError("审批状态须为 approved 或 rejected")
+    output = dict(simulation_only=True,write_back=False,applied=False,request=request,
+                  authorization_source=source,review=dict(deepcopy(review),simulation_only=True),status=status,
+                  trace=["requested",status],previous_version=d["version"],new_version=None)
+    if status=="rejected":
+        _key(review,"reason")
+        if publication is not None:
+            raise ValueError("驳回的申请不可发布")
+        return output
+    version = _key(review,"new_version")
+    start = _key(review,"effective_on")
+    adding = d["action"]=="request_addition"
+    if "replacement" not in review:
+        raise ValueError("审核须明确 replacement，解除填 null")
+    links = deepcopy(original.get("requires",[]))
+    if not adding:
+        links.remove(d["link"])
+    if review["replacement"] is not None:
+        links.append(deepcopy(review["replacement"]))
+    old = dict(deepcopy(original),valid_until=start)
+    new = dict(deepcopy(original),version=version,valid_from=start,requires=links)
+    new.pop("valid_until",None)
+    published = review["approved_on"]
+    if publication is not None:
+        if (not isinstance(publication,dict) or publication.get("approval_id")!=ref
+                or publication.get("new_version")!=version):
+            raise ValueError("模拟发布须对应原审批号和新版本")
+        actor(roles,"maintainers",publication.get("published_by"))
+        published = _key(publication,"published_on")
+    release = dict(approval=dict(deepcopy(review),simulation_only=True),
+                   publication=dict(status="published",approval_id=ref,published_on=published,
+                                    previous=old,current=new,simulation_only=True))
+    _checked(request,release)
+    others = [s for s in raw["catalog"] if (s["id"],s["version"])!=(old["id"],old["version"])]
+    _check_links(new,_catalog([*others,old,new]))
+    if publication is not None:
+        output.update(status="published",publication=dict(deepcopy(publication),simulation_only=True),
+                      previous=old,current=new,new_version=version)
+        output["trace"].append("published")
+    return output
 
 
 def _confirmed(records):
@@ -177,6 +242,9 @@ def record_changes(raw, snapshot=None, *, directory=None, release=None):
     out = _collect(raw, snapshot)
     if release is not None:
         approval = release.get("approval") if isinstance(release, dict) else None
+        if any(isinstance(r,dict) and r.get("simulation_only") for r in
+               (release,approval,release.get("publication") if isinstance(release,dict) else None)):
+            raise ValueError("模拟材料不可归档为正式发布")
         if not isinstance(approval, dict):
             raise ValueError("须提供业务侧审批导出")
         matches = [r for r in out["requests"] if _matches(r["decision"], approval)]
@@ -223,6 +291,7 @@ if __name__ == "__main__":
     parser.add_argument("source", type=Path)
     parser.add_argument("--directory", type=Path, help="不指定时只预览，不保存")
     parser.add_argument("--release", type=Path, help="外部已审批并发布的导出件")
+    parser.add_argument("--simulate", type=Path, help="模拟审批与可选发布，不落库")
     args = parser.parse_args()
     try:
         if args.source.suffix.lower() == ".xlsx":
@@ -233,7 +302,13 @@ if __name__ == "__main__":
         evidence = json.loads(args.release.read_text(encoding="utf-8-sig")) if args.release else None
         if args.release and not isinstance(evidence, dict):
             raise ValueError("发布导出须含 approval 和 publication 两项")
-        print(json.dumps(record_changes(data, directory=args.directory, release=evidence),
-                         ensure_ascii=False, indent=2))
+        if args.simulate:
+            if args.directory or args.release:
+                raise ValueError("模拟审批不得与正式发布或归档混用")
+            simulation = json.loads(args.simulate.read_text(encoding="utf-8-sig"))
+            output = simulate_revision(data,simulation["review"],simulation.get("publication"))
+        else:
+            output = record_changes(data,directory=args.directory,release=evidence)
+        print(json.dumps(output,ensure_ascii=False,indent=2))
     except (OSError, ValueError, KeyError, TypeError) as exc:
         parser.error(str(exc))

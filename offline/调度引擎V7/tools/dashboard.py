@@ -141,7 +141,7 @@ def render(report,cases):
 <p class="warn">大场景从预设班组构造班表，再独立复核工序和个人时间轴。每组都故意漏排、提前开工、重复派人，检查能否报错。所列秒数是复核时间，不能用来承诺真实全约束求解速度。</p>
 <a href="results/extended/summary.json">查看三套大场景的工时、峰值和反例</a></section>
 <section id="check"><h2>逐项核查业务规则</h2>
-<p>113 个题号中，第 2、15、23 题各保留两次问答。每条展示一个代表性测试，点击结果可打开所在文件。部分覆盖仍有未验证环节。三项保留边界涉及共享设备、临时补交底和外部系统接口。</p>
+<p>113 个主编号中 2、15、23 各有两问。每行显示实际执行的代表测试和适用范围。样例通过限于软件与模拟验证，现场数据、正式接口及业务签收待复核。</p>
 <p><input id="query" placeholder="搜题号、规则或模块" aria-label="搜索业务规则"> <select id="filter" aria-label="按范围筛选"><option>全部</option><option>部分覆盖</option><option>边界保留</option><option>样例覆盖</option></select> <small id="visible"></small></p>
 <div class="tab"><table id="matrix"><thead><tr><th>题号</th><th>业务内容</th><th>范围</th><th>用例</th><th>实现</th><th>说明与限制</th></tr></thead><tbody>{matrix}</tbody></table></div>
 <div class="links"><a href="results/逐项核查.csv">用 Excel 筛选</a><a href="docs/V7逐项核查.md">含测试名称的核查表</a><a href="results/tests.txt">完整测试日志</a></div></section>

@@ -1,0 +1,17 @@
+{
+  "rescue_profile": "trial",
+  "rules": {"max_work": 600, "rolling": 840, "rest": 480, "night": [[0,360],[1320,1440]], "transfer": [10,20,30]},
+  "now": 480,
+  "request": {"begin": 540, "minutes": 60, "standard": "S1", "crew": {"焊工": 1, "钳工": 1},
+              "grades": {"焊工": [3,1], "钳工": [3,1]}, "certificates": {"焊工": ["焊接证"]}},
+  "workers": [
+    {"id": "A", "team": "甲", "trades": {"焊工": 3}, "main": "焊工", "normal": [[480,720]],
+     "history": {"S1": 3}, "certificates": {"焊接证": [[0,720]]}},
+    {"id": "B", "team": "乙", "trades": {"钳工": 4}, "main": "钳工", "normal": [[480,720]],
+     "history": {"S1": 2}},
+    {"id": "C", "team": "甲", "trades": {"钳工": 3}, "main": "钳工", "normal": [[480,720]],
+     "history": {"S1": 2}},
+    {"id": "D", "team": "乙", "trades": {"焊工": 5}, "main": "焊工", "normal": [[480,720]],
+     "history": {"S1": 20}, "certificates": {"焊接证": [[0,599]]}}
+  ]
+}

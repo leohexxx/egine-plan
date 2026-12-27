@@ -2,6 +2,7 @@
   "description": "合成示例，只有单次决定和修订申请，没有正式审批或发布凭据。",
   "as_of": "2026-06-08",
   "scope": "unit",
+  "link_roles": {"source":"合成授权清单-06","inspectors":["示例代号乙"],"releasers":["示例代号甲"],"maintainers":["示例维标员"]},
   "plan": {
     "plan": "DEMO-J06", "date": "2026-06-08", "unit": "演示机组",
     "tick": 30, "window": 120, "delivery": 0, "restart": 0,

@@ -79,6 +79,7 @@ class ShortScopeTests(unittest.TestCase):
         plan = example()
         link = dict(order="O2",node=2,at=1)
         plan["orders"][0].update(requires=[link],version="v1")
+        plan["link_roles"] = dict(source="测试名单",releasers=["点检员"])
         once = dict(target="O1",plan=plan["plan"],standard="S1",version="v1",action="exclude_once",
                     link=link,confirmed_by="点检员",reason="本次不适用")
         before = deepcopy(plan)

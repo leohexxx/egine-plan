@@ -1,0 +1,7 @@
+{
+  "recommendation_id": "81adfb23a2a1384a10792c29e6c9116c126bff941eb2adf15195c8ae4580ba0e",
+  "decisions": [
+    {"worker": "A", "trade": "焊工", "decision": "accepted"},
+    {"worker": "C", "trade": "钳工", "decision": "rejected", "reason": "现场另有临时任务"}
+  ]
+}

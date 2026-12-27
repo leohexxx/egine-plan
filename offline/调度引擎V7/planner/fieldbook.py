@@ -110,6 +110,9 @@ SCHEMA = {
         ["待核内容","文本","填写需人工确认的约束或建议"],["处理意见","文本?","只归档，不执行或写回"]]]
 }
 INFO = {"回放总览", "字段字典", "START.HERE"}
+TEAM_SHEET = "历史班组"
+TEAM_FIELDS = [["人员号","编号","对应人员档案"], ["所属班组","编号","当时的实际归属"],
+               ["生效日期","日期","含当日"], ["截止日期","日期","不含当日"]]
 ACTIONS = {"保留":"keep", "本次解除":"exclude_once", "申请修订":"request_revision"}
 EVENTS = {"开工":"start", "当日完工":"day_end", "项目完工":"project_end"}
 CLOCKS = {"可用":"available", "已有工作":"busy", "不可用":"unavailable",
@@ -162,7 +165,7 @@ def _value(v, field, spot):
 
 def _rows(sheet):
     name = sheet.title
-    fields = SCHEMA[name][1]
+    fields = TEAM_FIELDS if name == TEAM_SHEET else SCHEMA[name][1]
     n = len(fields)+1
     sheet.reset_dimensions()
     seen = False
@@ -327,6 +330,49 @@ def _assemble(t):
     return data
 
 
+def _periods(sheet):
+    entries = {}
+    for loc, (wid, team, start, end) in _rows(sheet):
+        _interval(start, end, loc)
+        entries.setdefault(wid, []).append({"from": start, "until": end, "team": team})
+    from .experience import team_spans
+    for wid, values in entries.items():
+        team_spans(wid, values)
+    return entries
+
+
+def read_team_periods(path):
+    """读取独立附表或完整回放文件中的历史班组页。"""
+    book = load_workbook(path, read_only=True, data_only=False, keep_links=False)
+    try:
+        if TEAM_SHEET not in book:
+            raise ValueError("未找到历史班组工作表")
+        entries = _periods(book[TEAM_SHEET])
+        if not entries:
+            raise ValueError("历史班组附表为空")
+        return entries
+    finally:
+        book.close()
+
+
+def attach_team_periods(data, periods):
+    """只在副本中挂接有效期，不用历史归属替换现有人员名册。"""
+    from copy import deepcopy
+    from .experience import team_spans
+    result = deepcopy(data)
+    plan = result["plan"] if isinstance(result.get("plan"), dict) else result
+    workers = {}
+    for w in plan["workers"]:
+        _put(workers, w["id"], w, "人员档案")
+    for wid, values in periods.items():
+        w = _item(workers, wid, "历史班组")
+        if "team_periods" in w or w.get("simulated"):
+            raise ValueError(f"历史班组 {wid} 已有归属明细或属于模拟人员，不可覆盖")
+        team_spans(wid, values)
+        w["team_periods"] = deepcopy(values)
+    return result
+
+
 def read_fieldbook(path) -> dict:
     """还原原始快照，随后交给 planner.source.prepare_source 绑定版本和复核搭接。"""
     try:
@@ -334,11 +380,14 @@ def read_fieldbook(path) -> dict:
     except (BadZipFile, KeyError, InvalidFileException) as exc:
         raise ValueError("请使用未加密的现场回放采集表 .xlsx") from exc
     try:
-        unknown = set(book.sheetnames)-SCHEMA.keys()-INFO
+        unknown = set(book.sheetnames)-SCHEMA.keys()-INFO-{TEAM_SHEET}
         missing = SCHEMA.keys()-set(book.sheetnames)
         if unknown or missing:
             raise ValueError(f"现场回放工作表不一致，缺少 {sorted(missing)}，未接入 {sorted(unknown)}")
-        return _assemble({name:list(_rows(book[name])) for name in SCHEMA})
+        data = _assemble({name:list(_rows(book[name])) for name in SCHEMA})
+        if TEAM_SHEET in book:
+            data = attach_team_periods(data, _periods(book[TEAM_SHEET]))
+        return data
     finally:
         book.close()
 
@@ -348,6 +397,7 @@ def review(data):
     from .source import prepare_source
     snapshot = prepare_source(data)
     notes = []
+    notes.extend(snapshot["experience"]["team_review"]["warnings"])
     p = data["plan"]
     if "allow_night" not in p:
         notes.append("停机计划未明确夜间施工许可，涉夜作业须确认。")

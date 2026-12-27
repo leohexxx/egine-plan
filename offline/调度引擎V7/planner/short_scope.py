@@ -3,6 +3,7 @@ from collections import defaultdict
 from copy import deepcopy
 
 from .intake import inspect_plan
+from .link_policy import check_graph, permission
 from .inputs import ranges
 from .protection import lock_modes
 from .calendar_policy import apply_calendars
@@ -78,36 +79,51 @@ def _decide(plan, decisions, strict):
         raise ValueError("原始搭接存在循环依赖，须修正结构后再做当次确认")
     trace,seen = [],set()
     for d in decisions:
-        if not isinstance(d,dict) or d.get("action") not in ("keep","exclude_once","request_revision"):
+        if not isinstance(d,dict) or d.get("action") not in (
+                "keep","exclude_once","request_revision","add_once","request_addition"):
             raise ValueError("搭接确认动作不合法")
         action,link = d["action"],d.get("link")
+        adding = action in ("add_once","request_addition")
         matches = [o for o in plan["orders"] if isinstance(o,dict) and o.get("id")==d.get("target")]
         if (len(matches)!=1 or not isinstance(d.get("target"),str)
                 or not isinstance(link,dict) or set(link)!={"at","order","node"}
                 or not isinstance(link["order"],str) or type(link["at"]) is not int
                 or (type(link["node"]) is not int and link["node"]!="final")
-                or not isinstance(matches[0].get("requires"),list)
-                or matches[0]["requires"].count(link)!=1):
+                or not link["order"].strip() or not isinstance(matches[0].get("requires",[]),list)
+                or (not adding and matches[0].get("requires",[]).count(link)!=1)):
             raise ValueError("需准确指定唯一原始搭接")
         order = matches[0]
+        if adding and (link["order"]==d["target"] or link in order.get("requires",[])
+                and not any(t.get("added") and t["target"]==d["target"] and t["link"]==link for t in trace)):
+            raise ValueError("新增搭接重复或指向自身")
         if order.get("plan",plan.get("plan"))!=plan.get("plan"):
             raise ValueError("搭接确认的目标委托单与本计划不符")
         expected = dict(plan=plan.get("plan"),standard=order.get("standard"),version=order.get("version"))
         for k,v in expected.items():
             if k=="version" and v is None and k not in d:
                 continue
-            if (strict or k in d or k=="version") and (not isinstance(v,str) or not v.strip() or d.get(k)!=v):
+            if (strict or adding or k in d or k=="version") and (not isinstance(v,str) or not v.strip() or d.get(k)!=v):
                 raise ValueError(f"搭接确认 {k} 与本计划、标准项目或适用版本不符")
-        for field in ("confirmed_by","reason") if strict else ("confirmed_by",):
+        for field in ("confirmed_by","reason") if strict or adding or action=="exclude_once" else ("confirmed_by",):
             if not isinstance(d.get(field),str) or not d[field].strip():
                 raise ValueError(f"搭接确认须记录 {field}")
-        token = order["id"],link["order"],link["node"],link["at"]
+        token = order["id"],link["order"],link["node"],link["at"],action in ("request_revision","request_addition")
         if token in seen:
             raise ValueError("同一搭接重复或冲突确认")
         seen.add(token)
+        source = permission(d,plan.get("link_roles"))
+        if source:
+            d = dict(d,authorization_source=source)
         if action=="exclude_once":
             order["requires"].remove(link)
+        if action=="add_once":
+            order.setdefault("requires",[]).append(deepcopy(link))
+            d = dict(d,added=True)
+        if action=="request_addition":
+            d = dict(d,applied=False,status="待标准维护确认")
         trace.append(dict(deepcopy(d),removed=action=="exclude_once"))
+    if any(t["action"]=="add_once" for t in trace):
+        check_graph(plan)
     return trace
 
 

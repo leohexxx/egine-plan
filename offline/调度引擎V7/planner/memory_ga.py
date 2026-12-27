@@ -74,7 +74,8 @@ def _short_input(data):
 
 def clean(data):
     if "experience_weights" in data:
-        raise ValueError("次数、天数权重仅适用于常规试排和抢修查询，不能按简化偏好运行记忆搜索")
+        from .experience import prepare_scoring
+        data = prepare_scoring(data)
     if not data.get("orders") or "plans" in data or data.get("required_remaining"):
         raise ValueError("记忆搜索限完整单计划，补排范围请使用原清单复核")
     pre=inspect_plan(_short_input(data))

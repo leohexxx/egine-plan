@@ -6,6 +6,7 @@ from http.client import HTTPConnection, HTTPException
 from math import isfinite
 import json
 from pathlib import Path
+from threading import RLock
 
 DEFAULT_SOURCES = ("生产", "物流", "能介")
 _CLOCK_END = 2147483647
@@ -175,6 +176,7 @@ def _combine(base, rules):
 
 
 def _prepare(case):
+    case = resolve_external(case)
     data = case.get("external")
     if data is None and "external" not in case:
         return case, dict(ok=True, ready=False, errors=[], plans={}, factory_status="待厂部确认")
@@ -228,6 +230,12 @@ def _prepare(case):
         if issues:
             windows = []
         candidate = dict(plan, allowed_windows=windows)
+        # 归并后的正式新版可以撤销旧版限制，但原计划自己的限制始终保留。
+        for key in ("offset_range","max_extend","locked"):
+            if key not in ref:
+                candidate.pop(key,None)
+            else:
+                candidate[key] = deepcopy(ref[key])
         if offsets is not None:
             candidate["offset_range"] = offsets
         if maximum is not None:
@@ -247,7 +255,10 @@ def _prepare(case):
                                       or plan.get("started") or plan.get("stage") == "executing"
                                       or plan.get("actual_rows") or min(a,ref["begin"]) < case.get("now",0)):
             issues.append("锁定或已发生窗口不得改动")
-        ready = all(i["state"] == "confirmed" for i in sources_info.values())
+        ready = not data.get("reference_only") and all(
+            i["state"] == "confirmed" for i in sources_info.values())
+        if not windows:
+            issues.append("各方许可时段或移窗范围交集为空")
         report["plans"][pid] = dict(unit=plan["unit"], sources=sources_info, ok=not issues,
             ready=ready, errors=issues, allowed_windows=windows, offset_range=offsets,
             max_extend=maximum, locked=locked, proposed=[a,a+width], offset=offset, extension=extension)
@@ -259,7 +270,7 @@ def _prepare(case):
 
 def normalize_external(case):
     """新计划字典保留原基准，外部输入与人员信息不作写回。"""
-    if "external" not in case:
+    if "external" not in case and "external_before" not in case:
         return case
     return _prepare(case)[0]
 
@@ -276,17 +287,154 @@ def _latest(payload):
     if not isinstance(payload, dict) or not isinstance(payload.get("records"), list):
         raise ValueError("外部快照缺少 records")
     sources = payload.get("sources", list(DEFAULT_SOURCES))
-    if not isinstance(sources, list) or not sources or len(set(sources)) != len(sources):
+    if (not isinstance(sources, list) or not sources or not all(isinstance(s,str) and s.strip() for s in sources)
+            or len(set(sources)) != len(sources)):
         raise ValueError("外部快照的来源无效")
     rows = defaultdict(list)
     for row in payload["records"]:
         if (not isinstance(row, dict) or not isinstance(row.get("plan"), str) or not row["plan"].strip()
                 or row.get("source") not in sources):
             raise ValueError("外部快照缺少来源或计划号")
+        if "unit" in row and (not isinstance(row["unit"],str) or not row["unit"].strip()):
+            raise ValueError("机组标识无效")
+        _rule(row)
+        _period(row, payload.get("as_of"))
         rows[row["plan"],row["source"]].append(row)
+    _units(payload["records"])
     for group in rows.values():
-        _select(group, payload.get("as_of"), group[0].get("unit"))
+        _select(group, payload.get("as_of"), next((r["unit"] for r in group if "unit" in r),None))
     return {key:max(group, key=lambda r:r["version"]) for key,group in rows.items()}
+
+
+def _units(records):
+    units = {}
+    for r in records:
+        if "unit" in r and units.setdefault(r["plan"], r["unit"]) != r["unit"]:
+            raise ValueError(f'{r["plan"]} 同一计划不能切换机组')
+    return units
+
+
+class ExternalConflict(ValueError):
+    def __init__(self, status, reason):
+        super().__init__(reason)
+        self.status = status
+
+
+def _mode(snapshot):
+    if not isinstance(snapshot,dict):
+        raise ValueError("需要外部快照对象")
+    if "update_mode" in snapshot and "mode" in snapshot and snapshot["update_mode"]!=snapshot["mode"]:
+        raise ValueError("约束更新方式相互矛盾")
+    mode = snapshot.get("update_mode", snapshot.get("mode", "full"))
+    if mode not in ("full", "delta", "incremental"):
+        raise ValueError("约束更新方式须为 full 或 delta")
+    return "delta" if mode == "incremental" else mode
+
+
+def merge_external(previous, incoming):
+    """归并不可变的来源版本。全量须覆盖旧键，增量必须有基线。"""
+    if not isinstance(incoming, dict):
+        raise ValueError("缺少外部约束对象")
+    data = deepcopy(incoming)
+    mode = _mode(data)
+    if "as_of" in data:
+        _clock(data["as_of"])
+    if previous is None:
+        if mode == "delta":
+            raise ExternalConflict("incomplete", "增量缺少基准快照")
+        _latest(data)
+        return data
+    if _mode(previous) != "full":
+        raise ExternalConflict("incomplete", "基准须为已归并的全量快照")
+    old = _latest(previous)
+    sources = previous.get("sources", list(DEFAULT_SOURCES))
+    data.setdefault("sources", deepcopy(sources))
+    if mode == "delta":
+        if previous.get("reference_only"):
+            raise ExternalConflict("incomplete", "参考快照恢复时须重新接收全量")
+        if ("as_of" in previous and "as_of" not in data and
+                not any("valid_from" in r or "valid_until" in r for r in previous["records"])):
+            data["as_of"] = previous["as_of"]
+    new = _latest(data)
+    if not set(sources).issubset(data["sources"]):
+        raise ExternalConflict("incomplete", "新快照缺少既有业务来源")
+    if "as_of" in previous:
+        if "as_of" not in data:
+            raise ExternalConflict("incomplete", "新快照缺少测算时刻")
+        if _clock(data["as_of"]) < _clock(previous["as_of"]):
+            raise ExternalConflict("stale", "测算时刻倒退")
+    for key,row in old.items():
+        if key not in new:
+            if mode == "full":
+                raise ExternalConflict("incomplete", f"{key} 新快照缺项，旧条件只供参考")
+        elif new[key]["version"] < row["version"]:
+            raise ExternalConflict("stale", f"{key} 版本倒退，须先核实")
+    versions = {}
+    for row in previous["records"] + data["records"]:
+        key = row["source"], row["plan"], row["version"]
+        if versions.setdefault(key, row) != row:
+            raise ExternalConflict("conflict", f"{key} 同版内容不同，须先核实")
+    data["records"] = deepcopy(list(versions.values()))
+    if mode == "delta":
+        data.pop("mode", None)
+        if "update_mode" in previous:
+            data["update_mode"] = "full"
+        else:
+            data.pop("update_mode",None)
+        if "mode" in previous:
+            data["mode"] = "full"
+    _latest(data)
+    return data
+
+
+def resolve_external(case):
+    """所有直接调用和命令行均在排程前物化同一份约束历史。"""
+    payload = case.get("external")
+    if "external_before" not in case and (not isinstance(payload,dict) or _mode(payload) == "full"):
+        return case
+    out = dict(case)
+    out["external"] = merge_external(out.pop("external_before", None), payload)
+    return out
+
+
+class ExternalHistory:
+    """模拟服务的内存历史，按接收序号作乐观并发检查，拒绝整批时保持原状态。"""
+    def __init__(self, payload):
+        self._lock = RLock()
+        self._payload = deepcopy(payload)
+        self._revision = 0
+        self._log = []
+
+    def snapshot(self):
+        with self._lock:
+            return dict(revision=self._revision, payload=deepcopy(self._payload))
+
+    def history(self):
+        with self._lock:
+            return dict(revision=self._revision, events=deepcopy(self._log))
+
+    def update(self, incoming, expected_revision):
+        with self._lock:
+            record = dict(sequence=len(self._log)+1, before=self._revision, accepted=False)
+            try:
+                if type(expected_revision) is not int or expected_revision != self._revision:
+                    raise ExternalConflict("concurrent", "基准序号不一致，请重新读取快照")
+                combined = merge_external(self._payload, incoming)
+                record.update(mode=_mode(incoming), as_of=combined.get("as_of"),
+                              versions=[{k:r.get(k) for k in ("source","unit","plan","version","status")}
+                                        for r in incoming["records"]])
+                if self._payload != combined:
+                    self._payload = combined
+                    self._revision += 1
+                    record["status"] = "updated"
+                else:
+                    record["status"] = "duplicate"
+                record["accepted"] = True
+            except (ValueError, TypeError, KeyError, OverflowError) as exc:
+                record.update(status=getattr(exc,"status","invalid"), reason=str(exc))
+            record["revision"] = self._revision
+            self._log.append(record)
+            return deepcopy(record)
 
 
 def fetch_external(port, *, previous=None, timeout=2.0):
@@ -295,8 +443,10 @@ def fetch_external(port, *, previous=None, timeout=2.0):
             or not isfinite(timeout) or timeout <= 0):
         raise ValueError("模拟端口或超时时长无效")
 
-    def blocked(status):
-        return dict(status=status, payload=None, reference=deepcopy(previous), reference_only=True,
+    def blocked(status, reason=None):
+        trial = dict(deepcopy(previous), reference_only=True) if isinstance(previous,dict) else None
+        return dict(status=status, reason=reason or status, payload=None, reference=deepcopy(previous),
+                    reference_only=True, reference_trial=trial,
                     note="新快照未通过接收检查。旧快照仅供参考，请重新核实后再确认。")
 
     connection = HTTPConnection("127.0.0.1", port, timeout=timeout)
@@ -311,23 +461,16 @@ def fetch_external(port, *, previous=None, timeout=2.0):
         if len(raw) > 2_000_000:
             return blocked("invalid")
         payload = json.loads(raw)
-        incoming = _latest(payload)
-        if previous is not None:
-            for key, old in _latest(previous).items():
-                if key not in incoming:
-                    return blocked("incomplete")
-                current = incoming[key]
-                if current["version"] < old["version"]:
-                    return blocked("stale")
-                if current["version"] == old["version"] and current != old:
-                    return blocked("conflict")
+        payload = merge_external(previous, payload)
         return dict(status="received", payload=payload, reference=None, reference_only=False)
+    except ExternalConflict as exc:
+        return blocked(exc.status, str(exc))
     except TimeoutError:
         return blocked("timeout")
     except (OSError, HTTPException):
         return blocked("disconnected")
-    except (ValueError, TypeError, RecursionError, KeyError, OverflowError):
-        return blocked("invalid")
+    except (ValueError, TypeError, RecursionError, KeyError, OverflowError) as exc:
+        return blocked("invalid",str(exc))
     finally:
         connection.close()
 

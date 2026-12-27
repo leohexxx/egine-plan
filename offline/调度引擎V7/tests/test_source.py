@@ -76,6 +76,7 @@ class SourceTests(unittest.TestCase):
         dep = [dict(at=1, order="O1", node=2)]
         self.assertEqual(dep, one["plan"]["orders"][1]["requires"])
         decision["action"] = "exclude_once"
+        self.data["link_roles"] = dict(source="测试名单",releasers=["点检甲"])
         two = self.prepared()
         self.assertEqual([], two["standard_requests"])
         self.assertTrue(two["temporary_decisions"][0]["removed"])
@@ -105,6 +106,7 @@ class SourceTests(unittest.TestCase):
             self.assertTrue(result["inspection"]["missing_required"])
             self.assertEqual("invalid", result["rescue"]["status"])
         decision["action"] = "exclude_once"
+        self.data["link_roles"] = dict(source="测试名单",releasers=["点检甲"])
         self.assertEqual([], self.prepared()["inspection"]["errors"])
         for key, value in (("version", "v9"), ("confirmed_by", ""), ("reason", ""),
                            ("standard", "S3"), ("link", dict(at=1, standard="S1", node=4))):

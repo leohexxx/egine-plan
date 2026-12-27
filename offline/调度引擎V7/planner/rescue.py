@@ -9,6 +9,7 @@ from .calendar_policy import apply_calendars, authorized_overtime
 from .experience import _count
 from .protection import lock_modes
 from .qualification import qualified, certificate_needs
+from .rescue_policy import policy, score_people, explain_selection
 from .timeline import audit_timeline
 
 
@@ -271,7 +272,7 @@ def _experience(worker, standard):
     return n
 
 
-def _match(slots, candidates):
+def _match(slots, candidates, *, weighted=False, focus=None, bonus=0):
     """联合匹配全部岗位。先最少缺人，再尽量少动在施、未开工的 P2，最后择优。"""
     n = len(slots)
     ids = sorted({item["worker"] for item in candidates})
@@ -290,6 +291,11 @@ def _match(slots, candidates):
                 row.append(missing + 1)
             else:
                 tie = ranks[pair] / ((len(candidates) + 1) * base)
+                if weighted:
+                    # 单人换组也会改变队友的分数，试配时允许计双边增益。
+                    # 全部软代价之和仍小于一个顺位差，实际评分按组合重算。
+                    score = item["score"] + (bonus if focus and item["team"] == focus else 0)
+                    tie = (100+bonus-score)/((101+bonus)*base) + tie * 1e-10
                 row.append((0, 1, base)[item["tier"]] + tie)
         matrix.append(row + [missing] * n)
     selected, unfilled = [], []
@@ -302,7 +308,7 @@ def _match(slots, candidates):
     return selected, unfilled
 
 
-def _cooperate(slots, candidates, selected, unfilled, weight):
+def _cooperate(slots, candidates, selected, unfilled, weight, *, weighted=False):
     """比较同组合作组合。保持岗位缺口、释放优先级和整组可用时长。"""
     def counts(rows):
         return Counter(c["team"] for c in rows if c["team"])
@@ -311,7 +317,8 @@ def _cooperate(slots, candidates, selected, unfilled, weight):
         return sum(n * (n - 1) // 2 for n in counts(rows).values())
 
     def value(rows):
-        score = sum(r["score"] for r in rows) + weight * pairs(rows)
+        pair_weight = 2 * weight / max(1,len(rows)-1) if weighted else weight
+        score = sum(r["score"] for r in rows) + pair_weight * pairs(rows)
         _check(isfinite(score), "协作评分超出可计算范围")
         return score
 
@@ -332,7 +339,7 @@ def _cooperate(slots, candidates, selected, unfilled, weight):
             continue
         # 每个有机会合作的班组产生一个试配。仍由同一岗位匹配器检查等级和一人一岗。
         ordered = sorted(candidates, key=lambda c: (c["tier"], c["team"] != name))
-        trial, missing = _match(slots, ordered)
+        trial, missing = _match(slots, ordered, weighted=weighted, focus=name, bonus=2*weight if weighted else 0)
         trials += 1
         if missing != unfilled or any(a > b for a, b in zip(limits(trial), baseline)):
             continue
@@ -349,6 +356,7 @@ def _recommend(data):
     orders = _index(data.get("orders", []))
     workers = _index(data["workers"])
     q, slots = _request(data["request"], orders, strict=data.get("strict_overtime", False))
+    settings = policy(data)
     weights = dict(grade=5, personal=4, team=1, same_team=1, main=1, crew_cohesion=0)
     for k, v in data.get("rescue_weights", {}).items():
         _check(k in weights and type(v) in (int, float) and isfinite(v) and v >= 0,
@@ -407,7 +415,9 @@ def _recommend(data):
                                   if e.get("order") in protected and e["finish"] > q["begin"]})
                 rejected.append(dict(worker=wid, trade=trade, reasons=reason, protected=blocked))
                 continue
-            if custom:
+            if settings:
+                score = 0  # 通过资格、证书、时间筛选后再按工种归一。
+            elif custom:
                 detail = explain(data, q, worker)
                 score = (weights["grade"] * skill + weights["main"] * (worker.get("main") == trade)
                          - detail["penalty"])
@@ -421,10 +431,14 @@ def _recommend(data):
             candidates.append(dict(worker=wid, trade=trade, grade=skill, score=round(score, 6),
                                    reserve=bool(worker.get("reserve")), team=worker.get("team"),
                                    personal_jobs=experience, team_jobs=team, **candidate))
+    if settings:
+        score_people(data, q, workers, candidates, settings)
+        weights = settings["weights"]
     candidates.sort(key=lambda c: (c["tier"], -c["score"], -c["minutes"], c["worker"], c["trade"]))
-    selected, unfilled = _match(slots, candidates)
+    selected, unfilled = _match(slots, candidates, weighted=bool(settings))
     if weights["crew_cohesion"]:
-        selected, cooperation = _cooperate(slots, candidates, selected, unfilled, weights["crew_cohesion"])
+        selected, cooperation = _cooperate(slots, candidates, selected, unfilled, weights["crew_cohesion"],
+                                            weighted=bool(settings))
     shortage = dict(Counter(x["trade"] for x in unfilled))
     warnings = ["只作推荐，未占用人员。请核实未补单的临时调动、当前位置及实际到岗条件。"]
     if any(c["tier"] == 2 for c in selected):
@@ -446,6 +460,13 @@ def _recommend(data):
     result["impact"] = emergency_impact(data, q, result, _certified_until)
     if weights["crew_cohesion"]:
         result["cooperation"] = cooperation
+    if settings:
+        explain_selection(result, settings)
+        if not q.get("standard"):
+            result["warnings"].append("未指定标准项目，个人和班组履历不加分。")
+        elif settings["metric"] == "days" and any(
+                "history_days" not in workers[c["worker"]] for c in candidates):
+            result["warnings"].append("部分候选缺少按天履历，缺失部分按零条证据计分。")
     if custom:
         result["experience_policy"] = dict(weights=configured, scope=SCOPE, calibrated=False,
                                             replaced_rescue_weights=["personal", "team", "same_team"])
@@ -455,7 +476,13 @@ def _recommend(data):
 def recommend_rescue(data: dict) -> dict:
     """返回抢修试算建议，缺字段或格式错误时不把未知结论记为零缺口。"""
     try:
-        result=_recommend(data)
+        clean = {k:v for k,v in data.items() if k != "feedback"}
+        result=_recommend(clean)
+        if clean.get("rescue_profile") == "trial" or "feedback" in data:
+            from .rescue_feedback import recommendation_id, summarize
+            result["recommendation_id"] = recommendation_id(clean, result)
+            if "feedback" in data:
+                result["feedback_review"] = summarize(result, data["feedback"])
         if data.get("temporary_transfers"):
             result.setdefault("warnings",[]).append("临时调入人员须现场核实转场、到岗准备及补交底，不自动登记完成。")
             result["temporary_briefing_review"]=dict(read_only=True,completion_confirmed=False,additional_minutes=0)

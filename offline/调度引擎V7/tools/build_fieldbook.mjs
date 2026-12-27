@@ -31,6 +31,13 @@ const notes={
   抢修证件:["按资格","额外要求的专项证件逐条填报。"],
   待核事项:["仅归档","此页有记录时暂停导入，现场确认后另存测算副本。"]
 };
+const historical = process.argv.includes("--history");
+if (historical) {
+  raw.历史班组=["按人员号逐段填写，生效日计入，截止日不计入。历史扫码日期需有唯一归属。",[
+    ["人员号","编号","对应人员档案中的脱敏编号"],["所属班组","编号","该时段正式归属，临时借调不改归属"],
+    ["生效日期","日期","含当日"],["截止日期","日期","不含当日，下一段可从此日生效"]]];
+  notes.历史班组=["按履历","同人各段日期不能重叠。人次归首次开工班组，人天归当日班组。"];
+}
 assert.deepEqual(Object.keys(raw), Object.keys(notes));
 const schema=Object.fromEntries(Object.entries(raw).map(([k,[note,fields]],i)=>
   [k,[String(i+1).padStart(2,"0")+"   "+k,note,fields]]));
@@ -38,7 +45,8 @@ const sample = await read("examples/source.json");
 const collect={待核事项:true};
 const out = path.resolve("outputs", process.env.V7_WORKBOOK_RUN || "01a2b0eb-be10-78a1-8be8-f5aa1b562099");
 const preview = path.join(out, "checks");
-const sampleFile = "现场回放填写示例.xlsx", blankFile = "现场回放采集表.xlsx";
+const suffix = historical ? "含历史班组.xlsx" : ".xlsx";
+const sampleFile = "现场回放填写示例"+suffix, blankFile = "现场回放采集表"+suffix;
 await fs.mkdir(preview,{recursive:true});
 await fs.mkdir("data",{recursive:true});
 const controls = new Set(["回放范围","停机计划","工时规则","抢修查询"]);
@@ -54,6 +62,8 @@ const link = l=>[l.at,l.standard,l.node==="final"?"末节点":l.node];
 function records(d){
   const t=Object.fromEntries(Object.keys(raw).map(k=>[k,[]]));
   if(!d)return t;
+  if(historical) t.历史班组=[["W2","乙",day("2026-01-01"),day("2026-05-10")],
+                           ["W2","甲",day("2026-05-10"),day("2027-01-01")]];
   const p=d.plan,r=p.rules;
   t.回放范围.push([day(d.as_of),d.scope==="company"?"公司":"机组净名单",d.description??null]);
   t.停机计划.push([p.plan,day(p.date),p.unit,p.plant,p.start_minute,p.tick,p.window,p.delivery,p.restart,yn(p.allow_night)]);
@@ -152,6 +162,8 @@ function input(s,rows,idx,example){
   base(s,title,widths,n+7);
   textLine(s,5,extra?"仅归档   有记录时暂停导入。":example?"合成示例   取自 examples/source.json。":"填写区   从第 8 行填值，编号请用文本。",color);
   textLine(s,6,note);
+  if(s.name==="历史班组" && example)
+    textLine(s,5,"合成示例　W2 于 5 月 10 日转入甲组。5 月 9 日计入乙组，5 月 10 日计入甲组。",teal);
   const r=s.getRangeByIndexes(7,1,n,cols.length);
   if(rows.length)s.getRangeByIndexes(7,1,rows.length,cols.length).values=rows;
   const labels=cols.map(c=>c[0]);
@@ -244,7 +256,8 @@ function guide(s){
     ["历史委托 B:D、扫码记录 B:F、抢修查询与定员、证件","统计履历，可附带一条抢修推荐查询。","人员代码须脱敏，扫码不推断工序或工时。"],
     ["待核事项 B:E、另存文件后运行现场回放预检","待核事项单独归档，确认未接入的约束。","检查预检错误和待确认清单，管理人员决策。"]
   ];
-  const r=s.getRange("B7:D14");
+  if(historical) rows.push(["历史班组 B:E","核对人员调组日期与扫码日。","缺少历史归属时先核实，不能用借调代替调组。"]);
+  const r=s.getRange(historical?"B7:D15":"B7:D14");
   r.values=rows;
   r.format.wrapText=true;
   r.format.rowHeight=37;
@@ -266,7 +279,7 @@ async function generate(d,file) {
   const saved=path.join(out,file);
   await (await SpreadsheetFile.exportXlsx(wb)).save(saved);
   const reopened=await SpreadsheetFile.importXlsx(await FileBlob.load(saved));
-  const inspected=await reopened.inspect({kind:"region",sheetId:"回放总览",range:"B7:E28",maxChars:1500});
+  const inspected=await reopened.inspect({kind:"region",sheetId:"回放总览",range:"B7:E29",maxChars:1500});
   const errors=await reopened.inspect({kind:"match",searchTerm:"#REF!|#DIV/0!|#VALUE!|#NAME\\?|#N/A|#NUM!|#NULL!|#SPILL!|#CALC!",options:{useRegex:true,maxResults:300}});
   const tag="field-"+(d?"example":"template");
   console.log(file,errors.ndjson);
@@ -278,14 +291,14 @@ async function generate(d,file) {
   }
   for(const name of names) {
     const area=name==="回放总览"?"A1:E31":name==="字段字典"?"A1:G19":name==="START.HERE"?"A1:D14":"A1:"+letter(schema[name][2].length-1)+(controls.has(name)?8:d?Math.max(12,rows[name].length+7):10);
-    const blob=await reopened.render({sheetName:name,range:area,format:"png",scale:name==="回放总览"?0.88:0.72});
+    const blob=await reopened.render({sheetName:name,range:historical&&name==="START.HERE"?"A1:D15":area,format:"png",scale:name==="回放总览"?0.88:0.72});
     await fs.writeFile(path.join(preview,tag+"-"+name+".png"),new Uint8Array(await blob.arrayBuffer()));
   }
   // Mutate only the verification copy. The saved files stay unchanged.
   tab("本次委托").getRange("B22").values=[["预检测试"]];
   reopened.recalculate();
   assert.equal(tab("回放总览").getRange("C12").values[0][0],rows.本次委托.length+1);
-  await fs.copyFile(saved,path.join("data",file));
+  if (!historical || process.argv.includes("--install")) await fs.copyFile(saved,path.join("data",file),fs.constants.COPYFILE_EXCL);
 }
 await generate(sample,sampleFile);
 await generate(null,blankFile);

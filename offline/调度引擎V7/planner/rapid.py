@@ -80,12 +80,19 @@ class MaskNetwork:
                 level,minimum=step.get("grades",{}).get(trade,[0,0])
                 if (std,trade) not in strata:
                     costs=defaultdict(int)
-                    for m,base in ((main[trade],0),(other[trade],penalties.get("secondary",1))):
-                        costs[base]|=m&experience[std]
-                        unfam=m&~experience[std]
-                        base+=penalties.get("unfamiliar",2)
-                        costs[base]|=unfam&(~known|team[std])
-                        costs[base+penalties.get("team",1)]|=unfam&known&~team[std]
+                    if "experience_weights" in data:
+                        # 同一标准在本次计划唯一，按标准和岗位预编译与独立复核相同的罚分。
+                        for name, person in self.workers.items():
+                            if trade in person["trades"]:
+                                cost = penalty(data,self.orders[k[0]],person,trade)
+                                costs[cost] |= self.bit[name]
+                    else:
+                        for m,base in ((main[trade],0),(other[trade],penalties.get("secondary",1))):
+                            costs[base]|=m&experience[std]
+                            unfam=m&~experience[std]
+                            base+=penalties.get("unfamiliar",2)
+                            costs[base]|=unfam&(~known|team[std])
+                            costs[base+penalties.get("team",1)]|=unfam&known&~team[std]
                     # Same deterministic tie-break as the short-shift SGS:
                     # match cost, higher grade in this trade, then worker ID.
                     by_grade=sorted(grade_masks[trade].items(),reverse=True)

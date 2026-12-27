@@ -9,6 +9,7 @@ from .forecast import _day
 from .heuristics import _match
 from .qualification import certified, qualified
 from .intake import _reach
+from .daily_network import network, check_daily
 from .service import demand
 from .movements import impact_table, scenarios
 from .protection import (changes, deferral_checks, execution_snapshot, _fixed, _executing,
@@ -67,24 +68,23 @@ def _daily_protected(case):
     return _reach(roots, needs)
 
 
-def _daily_groups(case):
-    """同单多人同时调整。多段、缺施工实绩或未经许可的在施任务不移动。"""
+def _daily_groups(case, groups, sequence):
+    """同工序多人一起调整。没有明确先后顺序的多段任务和不明实绩不动。"""
     now = case.get("now")
     protected = _daily_protected(case)
-    groups = defaultdict(list)
-    for event in case.get("events", []):
-        groups[event.get("order")].append(event)
-    for oid, records in groups.items():
+    for key in sequence:
+        oid, records = key[0], groups[key]
         # 已明确完工的先前工序留在个人实际时间轴，后续独立工序可另行协调。
         group = [e for e in records if not (
             now is not None and e["finish"] <= now and (e.get("completed") or e.get("executed")))]
         if not oid or oid in protected or len({tuple(e.get(k) for k in ("step","begin","finish","plant","unit",
                                                     "equipment","remaining")) for e in group}) != 1:
             continue
-        if any(e.get("requires") or e.get("actual_finish") is not None for e in group):
-            continue  # 日修事件缺完整工序网络时不可只改动后继。
+        if any(e.get("actual_finish") is not None or e.get("actual_begin") is not None
+               or e.get("completed") or e.get("executed") for e in group):
+            continue
         if all(_relocatable(e, now) for e in group):
-            yield group, False
+            yield key, group, False
         elif (type(now) is int and all(
                 e.get("category")=="日修" and e.get("kind","work")=="work" and e.get("trade")
                 and e.get("movable") is True and e.get("started") is True and e["begin"]<now<=e["finish"]
@@ -94,7 +94,7 @@ def _daily_groups(case):
                 and not any(e.get(k) for k in ("locked","mandatory","predecessor","completed","executed"))
                 and (e.get("split", True) is True or e.get("change", True) is True)
                 for e in group)):
-            yield group, True
+            yield key, group, True
 
 
 def _daily_crew(trial, group, started, start, minutes, result):
@@ -146,23 +146,29 @@ def _move_daily(case):
     """仅试算已授权的日修调整，锁定和已发生时段原样保留。"""
     trial = deepcopy(case)
     now = case.get("now")
-    groups = list(_daily_groups(trial))
+    try:
+        nodes, parents, sequence = network(trial.get("events",[]))
+    except ValueError:
+        return None
+    groups = list(_daily_groups(trial,nodes,sequence))
     if not groups:
         return None
-    movable = {id(e) for group,_ in groups for e in group}
+    ends = {k:max(e["finish"] for e in records) for k,records in nodes.items()}
+    movable = {id(e) for _,group,_ in groups for e in group}
     trial["events"] = [e for e in trial["events"] if id(e) not in movable]
-    for group,started in groups:
+    for _,group,started in groups:
         if started:
             trial["events"].extend(dict(e,finish=now,actual=True,movable=False) for e in group)
     result = dispatch(trial)
     if not _approved(trial, result):
         return None
     suggestions = []
-    for group,started in sorted(groups,key=lambda x:min(e["latest_finish"] for e in x[0])):
+    for key,group,started in groups:
         first = group[0]
         minutes = first["remaining"] if started else first["finish"]-first["begin"]
         latest = min(e["latest_finish"] for e in group)-minutes
         earliest = max(e.get("earliest",e["begin"]) for e in group)
+        earliest = max(earliest,max((ends[p] for p in parents[key]),default=earliest))
         if now is not None:
             earliest = max(now,earliest)
         if started and (now-first["begin"]<case["min_segment"]
@@ -177,6 +183,7 @@ def _move_daily(case):
             proposed = _daily_crew(trial,group,started,start,minutes,result)
             if proposed:
                 trial["events"].extend(proposed)
+                ends[key] = start+minutes
                 for before,after in zip(group,proposed):
                     if before != after:
                         suggestions.append(dict(before=before,after=after,
@@ -184,7 +191,11 @@ def _move_daily(case):
                 break
         else:
             return None
-    result.update(daily_changes=suggestions, read_only=True,
+    try:
+        check_daily(trial["events"])
+    except ValueError:
+        return None
+    result.update(daily_changes=suggestions, read_only=True, daily_network_verified=True,
                   management_required=any(s["preserved"] is not None for s in suggestions))
     return result if _approved(trial, result) else None
 
@@ -300,6 +311,13 @@ def _choice_summary(report):
 
 def compare_units(case):
     """下发后再用相同硬约束试算一次，关闭原安排软偏好只作对照。"""
+    if not _executing(case) and any(e.get("category")=="日修" for e in case.get("events",[])):
+        try:
+            check_daily(case["events"])
+        except ValueError as exc:
+            return dict(status="review",snapshot=signature(case),unit=None,company=None,adjust_daily=None,
+                        read_only=True, alternatives=[],recommendation=None,protected_daily=[],
+                        recommendation_reason=str(exc),note="日修依赖待管理组核实，原安排未改动")
     if "external" in case and not _executing(case):
         from .external import normalize_external
         case=normalize_external(case)

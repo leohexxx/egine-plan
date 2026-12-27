@@ -1,0 +1,5 @@
+﻿单量,工序数,修改前,修改后,原耗时秒,新耗时秒,必做含前置,实用人数,峰值同停,复核错误数,缺员对照,原记录,新记录
+1000,5000,1000 单,1000 单,4.4276,7.5336,600,1430,12,0,需 48 名四级焊工，仅 47 人可用，未发布,../V7三轮整改-20261227-1413/confirmed/scale_live/q98-1000.metrics.json,confirmed/scale_live/q98-1000.metrics.json
+2000,10000,2000 单,2000 单,12.2113,24.0713,1200,1761,12,0,需 48 名四级焊工，仅 47 人可用，未发布,../V7三轮整改-20261227-1413/confirmed/scale_live/q98-2000.metrics.json,confirmed/scale_live/q98-2000.metrics.json
+3000,15000,3000 单,3000 单,6.1139,11.2838,1800,998,12,0,需 48 名四级焊工，仅 47 人可用，未发布,../V7三轮整改-20261227-1413/confirmed/scale_live/q98-3000.metrics.json,confirmed/scale_live/q98-3000.metrics.json
+5000,25000,5000 单,5000 单,12.2075,34.1668,3000,998,12,0,需 48 名四级焊工，仅 47 人可用，未发布,../V7三轮整改-20261227-1413/confirmed/scale_live/q98-5000.metrics.json,confirmed/scale_live/q98-5000.metrics.json

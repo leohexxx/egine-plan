@@ -1,10 +1,10 @@
 """本机回环模拟，只收合成约束，既不转发也不写入业务系统。"""
 import argparse
-from http.server import BaseHTTPRequestHandler, HTTPServer
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 from pathlib import Path
 
-from planner.external import audit_external, load_external
+from planner.external import ExternalHistory, audit_external, load_external
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -21,12 +21,16 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         if self.path == "/constraints":
-            self.send_json(200, self.server.fixture)
+            self.send_json(200, self.server.ledger.snapshot()["payload"])
+        elif self.path == "/snapshot":
+            self.send_json(200, self.server.ledger.snapshot())
+        elif self.path == "/history":
+            self.send_json(200, self.server.ledger.history())
         else:
             self.send_json(404, {"error":"未知路径"})
 
     def do_POST(self):
-        if self.path not in ("/audit", "/exchange"):
+        if self.path not in ("/audit", "/exchange", "/updates"):
             return self.send_json(404, {"error":"未知路径"})
         if self.headers.get_content_type() != "application/json":
             return self.send_json(415, {"error":"仅接收 JSON"})
@@ -38,10 +42,19 @@ class Handler(BaseHTTPRequestHandler):
             data = json.loads(self.rfile.read(length))
             if not isinstance(data, dict):
                 raise ValueError("缺少对象")
+            if self.path == "/updates":
+                outcome = self.server.ledger.update(data.get("payload"),data.get("expected_revision"))
+                return self.send_json(200 if outcome["accepted"] else
+                                      400 if outcome["status"]=="invalid" else 409, outcome)
             if self.path == "/audit":
                 if not isinstance(data.get("plans"), list) or not data["plans"]:
                     raise ValueError("缺计划清单")
-                data.setdefault("external", self.server.fixture)
+                current = self.server.ledger.snapshot()["payload"]
+                if "external" in data:
+                    data["external_before"] = current
+                else:
+                    data["external"] = current
+                    data.pop("external_before",None)
                 report = audit_external(data)
                 return self.send_json(200, report)
             if data.get("kind") != "maintenance_exchange" or not isinstance(data.get("plans"), list):
@@ -52,8 +65,8 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def make_server(payload):
-    server = HTTPServer(("127.0.0.1", 0), Handler)
-    server.fixture = payload
+    server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+    server.ledger = ExternalHistory(payload)
     return server
 
 

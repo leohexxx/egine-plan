@@ -114,6 +114,9 @@ class FieldbookTests(unittest.TestCase):
 
     def test_dependency_decision_is_scoped_and_optional(self):
         raw = changed("搭接确认", ("I8", "本次解除"))
+        with self.assertRaisesRegex(ValueError, "授权名单"):
+            prepare_source(raw)
+        raw["link_roles"] = dict(source="测试名单",releasers=["点检甲"])
         snap = prepare_source(raw)
         self.assertTrue(snap["temporary_decisions"][0]["removed"])
         self.assertTrue(snap["binding"]["O2"]["original_links"])

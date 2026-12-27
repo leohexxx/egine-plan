@@ -102,7 +102,7 @@ def _experience(data, as_of, plans):
             counts = table.setdefault(key, {}).setdefault(sid, dict(visits=0, days=0))
             counts["visits"] += 1
             counts["days"] += len(days)
-    from .experience import apply_team_periods
+    from .experience import apply_team_periods, team_review
     teams = apply_team_periods(workers, refs, starts, teams)
     status = {oid: dict(plan=pid, standard=sid, workers=sorted(by_order[oid]),
                         day_ends=sorted(day_ends[oid]), project_end=project_ends.get(oid))
@@ -112,6 +112,7 @@ def _experience(data, as_of, plans):
                                               if count["visits"]))
                 for wid, w in workers.items()}
     return dict(people=people, teams=teams, profiles=profiles, orders=status,
+                team_review=team_review(workers, starts),
                 plan_headcount={p: len(ids) for p, ids in by_plan.items()})
 
 
@@ -309,13 +310,14 @@ def _resolve_windows(rows, plans, history, simulate, table):
                 kept.append(r)
 
 
-def _route_orders(plans, rows, routes, starts, simulate, standards):
+def _route_orders(plans, rows, routes, starts, simulate, standards, inclusive=False):
     """保留原单快照。只有明确给出去向且原计划退出，才在承接窗口计算一次。"""
     projected = {k: dict(p, orders=list(p.get("orders", []))) for k, p in plans.items()}
     originals = {pid: {o["id"]: o for o in p["orders"] if _flag(o, "active", True)}
                  for pid, p in projected.items()}
     from .intake import _reach
     from .protection import _fixed
+    from .replacement import guard_source, check_deferral
     protected, parents = set(), {}
     for orders in originals.values():
         for oid, item in orders.items():
@@ -326,6 +328,8 @@ def _route_orders(plans, rows, routes, starts, simulate, standards):
     for pid, r in rows.items():
         if r["phase"] == "撤销" or "covered_by" in r:
             r["disposition"] = dict(unresolved=sorted(originals[pid]), decisions=[])
+        if "replacement" in r and guard_source(r,plans[pid],starts):
+            rows[r["covered_by"]]["replacement_review"] = True
     seen_routes = set()
     for route in routes:
         source = _key(route, "from_plan")
@@ -379,6 +383,12 @@ def _route_orders(plans, rows, routes, starts, simulate, standards):
                 if oid in protected:
                     raise ValueError(f"{oid} 仅允许延期且不作为受保护前置的 P2 可明确延期")
                 detail["next_date"] = route.get("next_date")
+                if "replacement" in r:
+                    check_deferral(r,detail,item,standards.get(item["standard"],{}),inclusive)
+                    trace["decisions"].append(detail)
+                    if not detail["confirmed"]:
+                        rows[r["covered_by"]]["replacement_review"] = True
+                    continue
                 following = _day(detail["next_date"]) if detail["next_date"] is not None else None
                 current = _day(r["date"])
                 if following is not None and following <= current:
@@ -394,6 +404,10 @@ def _route_orders(plans, rows, routes, starts, simulate, standards):
             if target:
                 dest = rows[target]
                 item = dict(originals[source][oid])
+                if "replacement" in r and (
+                        (item.get("earliest") and _day(dest["date"])<_day(item["earliest"]))
+                        or (item.get("latest") and _day(dest["date"])>_day(item["latest"]))):
+                    dest["errors"].append(f"{oid} 承接日期超出原单实施限制")
                 # 原计划例外和下次窗口不沿用。新计划重新检查适用类别及周期。
                 item.pop("next_window", None)
                 item["approved_exception"] = _flag(route, "approved_exception")
@@ -602,7 +616,8 @@ def _summary(r, rows, plan, standards):
     r["usable"] = _usable(r)
     r["dispatch_ready"] = r["usable"] and not r.get("replacement_review")
     if "disposition" in r:
-        r["retained_orders"] = [o for o in r["orders"] if o["id"] in r["disposition"]["unresolved"]]
+        pending = set(r["disposition"]["unresolved"]+r["disposition"].get("blocked_deferrals",[]))
+        r["retained_orders"] = [o for o in r["orders"] if o["id"] in pending]
         r["pending_count"] = len(r["retained_orders"])
     r["actual_count"] = len(r["orders"])
     forecast = r["phase"] == "预测" and "covered_by" not in r
@@ -651,13 +666,16 @@ def forecast(data: dict) -> dict:
     def snapshot(simulate):
         rows = {pid: _versions(plan, work, as_of, simulate) for pid, plan in plans.items()}
         _resolve_windows(rows, plans, history, simulate, table)
-        current = _route_orders(plans, rows, data.get("transfers", []), stats["orders"], simulate, standards)
+        current = _route_orders(plans, rows, data.get("transfers", []), stats["orders"], simulate,
+                                standards,_flag(data,"boundary_inclusive"))
         for pid, row in rows.items():
             _actuals(row, current[pid], standards)
             _scale(rows, current[pid], row, history, stats["plan_headcount"])
             _cycles(row, standards, data)
         for pid, row in rows.items():
             _summary(row, rows, current[pid], standards)
+        from .replacement import cycle_updates
+        cycle_updates(data,plans,rows,simulate,standards)
         return rows
 
     result = dict(as_of=as_of.isoformat(), plans=snapshot(False), experience=stats)

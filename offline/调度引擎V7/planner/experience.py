@@ -6,38 +6,46 @@ from datetime import date
 
 COUNTS = ("personal_visits", "personal_days", "team_visits", "team_days")
 FIELDS = (*COUNTS, "cross_team")
-SCOPE = "适用于常规试排和抢修查询。记忆遗传算法及快速位掩码解码器不支持此配置。"
+SCOPE = "适用于常规试排、记忆搜索及抢修查询。含权重的记忆搜索按同一计分规则复核。"
 
 
-def apply_team_periods(workers, refs, starts, teams):
-    """单次参与按首次开工所属班组记人次，跨组后每个扫码日按当日归属记人天。"""
-    if not any("team_periods" in w for w in workers.values()):
-        return teams
-
+def team_spans(wid, items):
     def day(value):
         if not isinstance(value, str) or date.fromisoformat(value).isoformat() != value:
             raise ValueError("班组归属日期须为 YYYY-MM-DD")
         return value
 
-    periods = {}
-    for wid, worker in workers.items():
-        if "team_periods" not in worker:
-            continue
-        items = worker["team_periods"]
-        if not isinstance(items, list) or not items:
-            raise ValueError(f"{wid} 班组归属时段须为非空列表")
-        spans = []
-        for item in items:
-            if not isinstance(item, dict) or not isinstance(item.get("team"), str) or not item["team"].strip():
-                raise ValueError(f"{wid} 班组归属缺少有效班组")
-            a, b = day(item.get("from")), day(item.get("until"))
-            if a >= b:
-                raise ValueError(f"{wid} 班组归属结束日须晚于开始日")
-            spans.append((a, b, item["team"]))
-        spans.sort()
-        if any(prev[1] > nxt[0] for prev, nxt in zip(spans, spans[1:])):
-            raise ValueError(f"{wid} 班组归属时段重叠")
-        periods[wid] = spans
+    if not isinstance(items, list) or not items:
+        raise ValueError(f"{wid} 班组归属时段须为非空列表")
+    spans = []
+    for item in items:
+        if not isinstance(item, dict) or not isinstance(item.get("team"), str) or not item["team"].strip():
+            raise ValueError(f"{wid} 班组归属缺少有效班组")
+        a, b = day(item.get("from")), day(item.get("until"))
+        if a >= b:
+            raise ValueError(f"{wid} 班组归属结束日须晚于开始日")
+        spans.append((a, b, item["team"]))
+    spans.sort()
+    if any(prev[1] > nxt[0] for prev, nxt in zip(spans, spans[1:])):
+        raise ValueError(f"{wid} 班组归属时段重叠")
+    return spans
+
+
+def team_review(workers, starts):
+    """历史归属完全缺失时保留旧版计算并明示依据，不能推定已核实。"""
+    scanned = {wid for _,wid in starts}
+    missing = sorted(wid for wid in scanned if "team_periods" not in workers[wid])
+    return dict(scanned_workers=len(scanned), dated_workers=len(scanned)-len(missing),
+                fallback_workers=missing, verified=bool(scanned) and not missing,
+                warnings=[f"{wid} 缺少历史班组，扫码按当前所属班组暂计，请核实调组记录。" for wid in missing])
+
+
+def apply_team_periods(workers, refs, starts, teams):
+    """单次参与按首次开工所属班组记人次，跨组后每个扫码日按当日归属记人天。"""
+    periods = {wid: team_spans(wid, w["team_periods"])
+               for wid,w in workers.items() if "team_periods" in w}
+    if not periods:
+        return teams
     result = {}
     for (oid, wid), dates in sorted(starts.items()):
         sid = refs[oid][1]
@@ -83,6 +91,34 @@ def _team(data, worker, field, standard):
     return sum(_count(peer.get(field, {}), standard, field)
                for peer in data.get("workers", [worker])
                if not peer.get("simulated") and peer.get("team") == team)
+
+
+def prepare_scoring(data):
+    """Validate count tables once and cache only missing roster aggregates on detached records."""
+    from collections import Counter, defaultdict
+    weights = checked(data["experience_weights"])
+    people = [dict(w) for w in data["workers"]]
+    teams = defaultdict(Counter)
+    for w in people:
+        for name in ("history", "history_days", "team_history", "team_history_days"):
+            table = w.get(name, {})
+            if name.startswith("team_") and table is None:
+                continue
+            if isinstance(table, list) and name.endswith("history"):
+                if any(not isinstance(sid, str) or not sid.strip() for sid in table):
+                    raise ValueError(f"{name} 标准项目号无效")
+                table = Counter(table)
+            if (not isinstance(table, dict) or any(not isinstance(sid, str) or not sid.strip()
+                    or type(v) is not int or v < 0 for sid, v in table.items())):
+                raise ValueError(f"{name} 需按项目号提供非负整数履历")
+            if not name.startswith("team_") and w.get("team") and not w.get("simulated"):
+                teams[w["team"],name].update(table)
+    cached = {key:dict(table) for key,table in teams.items()}
+    for w in people:
+        for name in ("history", "history_days"):
+            if w.get("team_" + name) is None:
+                w["team_" + name] = cached.get((w.get("team"),name), {})
+    return dict(data, workers=people, experience_weights=weights)
 
 
 def explain(data, order, worker):

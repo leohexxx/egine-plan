@@ -84,13 +84,14 @@ class ServiceTests(unittest.TestCase):
     def test_one_use_link(self):
         d=load()
         link=d["orders"][0]["requires"][0]
-        action=dict(action="exclude_once",target="A",link=link,confirmed_by="点检")
+        d["link_roles"]=dict(source="测试名单",releasers=["点检"])
+        action=dict(action="exclude_once",target="A",link=link,confirmed_by="点检",reason="本次不适用")
         patched,trace=resolved(d,[action])
         self.assertTrue(trace[0]["removed"])
         self.assertNotIn(link,patched["orders"][0]["requires"])
         for label in ("keep","request_revision"):
             self.assertEqual(d,resolved(d,[dict(action,action=label)])[0])
-        self.assertEqual(load(),d)
+        self.assertEqual(dict(load(),link_roles=dict(source="测试名单",releasers=["点检"])),d)
 
     def test_dedup_buffers(self):
         d=dict(load(),delivery_in_standard=True,restart_in_standard=True)

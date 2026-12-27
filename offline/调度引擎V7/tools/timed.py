@@ -12,7 +12,7 @@ from planner.scoring import metrics, rank
 from tools.scale_probe import generate, CASES
 
 
-def search(data, budgets, seed=113):
+def search(data, budgets, seed=113, *, on_verified=None):
     before = perf_counter()
     plan = normalize(data)
     check = inspect_plan(plan)
@@ -47,6 +47,11 @@ def search(data, budgets, seed=113):
         errors = check_schedule(plan,rows,required=check["required"])
         if errors:
             raise RuntimeError(errors[:3])
+        if data.get("rules"):
+            from planner.timeline import audit_rows
+            audit = audit_rows(data, rows)
+            if not audit["ok"] or audit["warnings"]:
+                continue
         elapsed = perf_counter()-before
         if elapsed>max(budgets):
             break
@@ -54,6 +59,8 @@ def search(data, budgets, seed=113):
         checked += 1
         progress.append(dict(seconds=elapsed,attempt=attempts,verified=True,
                              **{k:v for k,v in best.items() if k not in ("selected","deferred")}))
+        if on_verified is not None:
+            on_verified(elapsed, rows, score)
         print(plan["plan"],progress[-1],flush=True)
     return dict(plan=plan["plan"],seed=seed, attempts=attempts, verified_improvements=checked,
                 progress=progress, seconds=perf_counter()-before, best=best, rows=winner,

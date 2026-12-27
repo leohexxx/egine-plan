@@ -252,7 +252,7 @@ def render_detail(report):
     <a href="#pairs">记忆对照</a><a href="#long">20 分钟搜索</a><a href="#retain">保留原安排</a><a href="#company">四机组</a><a href="#field">现场验证</a></div></nav>
     <main><div class="cards">{cards}</div><section><h2>什么时候该用上次的排班</h2>
     <p>输入完全相同，先读档复核。项目或人员变化时，用上一轮作为候选，同时保留从头排的结果。30 对同预算试验中，记忆组 {ga['outcome'].get('warm',0)} 胜、{ga['outcome'].get('tie',0)} 平、{ga['outcome'].get('cold',0)} 负。两路都运行，预算约为单路的两倍。</p>
-    <p>原 22 项里仍部分覆盖的题号为 <strong>{'、'.join(x['id'] for x in data['delta']['rows'] if x['status']=='部分覆盖')}</strong>。现场接口、用户确认和真实负载验证分别列明。</p></section>
+    <p>逐条记录可复演的样例、适用条件和现场待核事项。现场接口、业务确认和真实负载需独立核验。</p></section>
     {scrutiny(data["delta"])}{bench(ga)}{long_runs(ga)}{extra_runs(data["transfer"],data["early"],data["fit"],data["example"])}{pools(data)}
     <section id="field"><h2>换现场数据复核</h2>
     <p>先对照同一机组相邻两次定修。上一次用实际版本、可用人员和完工记录建立基准，下一次只给排程当时可知的数据。用实际结果核对必做漏排、工种缺口、转场、加班、预计复机偏差与管理人员的调整原因。</p>

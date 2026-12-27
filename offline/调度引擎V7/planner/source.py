@@ -8,6 +8,7 @@ from .calendar_policy import apply_calendars, authorized_overtime
 from .forecast import _day, _experience, _index, _key
 from .inputs import net_available, normalize, ranges
 from .intake import inspect_plan
+from .link_policy import check_graph, permission
 
 
 def _catalog(records):
@@ -43,7 +44,7 @@ def _link(link):
     return _key(link, "standard"), link["node"], link["at"]
 
 
-def _bind(plan, catalog, decisions):
+def _bind(plan, catalog, decisions, roles=None):
     """将标准项目的搭接映射为当次单号，保留原始版本的标准项目关系。"""
     pid, unit = _key(plan, "plan"), _key(plan, "unit")
     _day(plan["date"])
@@ -80,6 +81,15 @@ def _bind(plan, catalog, decisions):
             o["briefing"] = deepcopy(standard["briefing"])
 
     temporary, requests, seen = [], [], set()
+    if not isinstance(decisions,list) or any(not isinstance(d,dict) for d in decisions):
+        raise ValueError("搭接确认须为记录列表")
+    if any(d.get("action")=="exclude_once" for d in decisions):
+        original = [dict(orders[oid],requires=[
+            dict(order=assigned[sid]["id"],node=node,at=at)
+            for sid,node,at in map(_link,b["original_links"]) if sid in assigned])
+            for oid,b in bindings.items()]
+        if any(e["field"]=="cycle" for e in inspect_plan(dict(plan,orders=original))["errors"]):
+            raise ValueError("原始搭接存在循环依赖，请先核实结构")
     for d in decisions:
         oid = _key(d, "target")
         binding = bindings.get(oid)
@@ -91,15 +101,24 @@ def _bind(plan, catalog, decisions):
         _key(d, "confirmed_by")
         _key(d, "reason")
         link = d.get("link")
-        token = oid, _link(link)
+        token = oid, _link(link), action in ("request_revision","request_addition")
         if token in seen:
             raise ValueError("同一搭接重复确认")
         seen.add(token)
-        if link not in binding["original_links"]:
+        source = permission(d,roles)
+        if source:
+            d = dict(d,authorization_source=source)
+        if action in ("add_once","request_addition"):
+            if link in binding["original_links"] or link["standard"]==binding["standard"]:
+                raise ValueError("新增搭接重复或指向自身")
+        elif link not in binding["original_links"]:
             raise ValueError("所确认的搭接未在该版本维标中找到")
-        if action == "request_revision":
+        if action in ("request_revision","request_addition"):
             # 待办不等于生效。只有外部正式发布新版本后，后续引用才会变。
             requests.append(dict(deepcopy(d), status="待标准维护确认", applied=False))
+        elif action=="add_once":
+            binding["current_links"].append(deepcopy(link))
+            temporary.append(dict(deepcopy(d),removed=False,added=True))
         elif action in ("keep", "exclude_once"):
             if action == "exclude_once":
                 binding["current_links"].remove(link)
@@ -119,6 +138,8 @@ def _bind(plan, catalog, decisions):
                     raise ValueError(f"单号与缺单标识冲突 {ref}")
             deps.append(dict(order=ref, node=node, at=at))
         orders[oid]["requires"] = deps
+    if any(d.get("added") for d in temporary):
+        check_graph(plan)
     return bindings, temporary, requests
 
 
@@ -172,8 +193,8 @@ def _rescue(plan, request, net):
     origin = plan.get("start_minute", 0)
     if type(origin) is not int:
         raise ValueError("start_minute 须为整数分钟")
-    if set(request) - {"request", "events", "now", "rescue_weights"}:
-        raise ValueError("抢修查询只接收 request、events、now 和 rescue_weights")
+    if set(request) - {"request", "events", "now", "rescue_weights", "rescue_profile", "rescue_metric", "feedback"}:
+        raise ValueError("抢修查询包含未接入的字段")
 
     def absolute(intervals):
         return [[a + origin, b + origin] for a, b in ranges(intervals)]
@@ -204,7 +225,7 @@ def _rescue(plan, request, net):
             for row in (order, *order.get("steps", [])):
                 if "overtime" in row:
                     row["overtime"] = absolute(row["overtime"])
-    if "experience_weights" in plan:
+    if "experience_weights" in plan and request.get("rescue_profile") != "trial":
         query["experience_weights"] = plan["experience_weights"]
     return recommend_rescue(query)
 
@@ -213,7 +234,8 @@ def prepare_source(data: dict) -> dict:
     """只读预处理。绑定错误拒收，工序与搭接异常由预检列出，受阻计划不做抢修推荐。"""
     data = apply_calendars(data)
     plan = deepcopy(apply_calendars(data["plan"]))
-    binding, temporary, requests = _bind(plan, _catalog(data["catalog"]), data.get("decisions", []))
+    binding, temporary, requests = _bind(plan, _catalog(data["catalog"]), data.get("decisions", []),
+                                          data.get("link_roles"))
     plan, net = _net(data, plan)
     checked = inspect_plan(plan)
     plan = checked.pop("data")
@@ -234,7 +256,7 @@ def prepare_source(data: dict) -> dict:
         for field, table in (("history", history["people"].get(w["id"], {})),
                              ("team_history", history["teams"].get(team, {}))):
             w[field] = {sid: row["visits"] for sid, row in table.items() if row["visits"]}
-            if "experience_weights" in plan:
+            if "experience_weights" in plan or data.get("rescue",{}).get("rescue_metric") == "days":
                 w[field + "_days"] = {sid: row["days"] for sid, row in table.items()}
     for o in plan["orders"]:
         if stats["orders"][o["id"]]["workers"]:

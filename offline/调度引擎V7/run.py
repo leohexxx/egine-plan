@@ -61,30 +61,31 @@ def compute(path, mode, *, seconds=10, patches=None, decisions=None, engine="aut
     else:
         data=read(path)
     joint_mode=mode in ("dispatch","company","unit","alternatives","defer","multistart","repair")
-    if (resource_in or external_in) and not joint_mode:
-        raise ValueError("约束附件请配合联合排程、联合重排或公司协调使用")
+    impact_mode=mode=="rescue" and isinstance(data.get("impact_case"),dict)
+    if (resource_in or external_in or external_before) and not (joint_mode or impact_mode):
+        raise ValueError("约束附件须配套联合计划，包括抢修的 impact_case")
+    if not joint_mode and ("external" in data or "external_before" in data):
+        raise ValueError("外部约束须经联合计划复核，抢修请放在 impact_case 中")
+    target=data["impact_case"] if impact_mode else data
     if resource_in:
         from planner.constraints import attach_resources
-        data=attach_resources(data,read(resource_in))
+        target=attach_resources(target,read(resource_in))
     if external_in:
-        if "external" in data:
+        if "external" in target:
             raise ValueError("输入已有外部条件，请勿重复导入")
         from planner.external import load_external
-        data=dict(data,external=load_external(external_in))
-    if "external" in data and not joint_mode:
-        raise ValueError("外部约束须经联合计划复核，其他入口请使用配套联合排程")
-    if external_before and (mode!="company" or "external" not in data):
-        raise ValueError("外部变更对照须配合 company 及本次外部约束")
+        target=dict(target,external=load_external(external_in))
+    previous=target.get("external_before")
     if external_before:
-        from planner.external import _latest, load_external
+        if "external_before" in target:
+            raise ValueError("输入已含历史约束，不能重复提供")
+        from planner.external import load_external
         previous=load_external(external_before)
-        incoming=_latest(data["external"])
-        for key,old in _latest(previous).items():
-            new=incoming.get(key)
-            if new is None:
-                raise ValueError(f"{key} 新快照缺项，旧条件只供参考")
-            if new["version"]<old["version"] or new["version"]==old["version"] and old!=new:
-                raise ValueError(f"{key} 版本倒退或同版内容不同，须先核实")
+    if "external" in target or previous is not None:
+        from planner.external import merge_external
+        target=dict(target,external=merge_external(previous,target.get("external")))
+        target.pop("external_before",None)
+    data=dict(data,impact_case=target) if impact_mode else target
     if mode not in ("multistart","forecast","source"):
         from planner.calendar_policy import apply_calendars
         data=apply_calendars(data)
@@ -158,12 +159,14 @@ def compute(path, mode, *, seconds=10, patches=None, decisions=None, engine="aut
         if "external" in data:
             from planner.external import exchange
             result["exchange"]=exchange(data,result)
-            if external_before:
+            if previous is not None and mode=="company":
                 from planner.constraints import external_changes
                 result["external_changes"]=external_changes(data,previous,result)
         if mode in ("dispatch","multistart","unit","repair"):
             from planner.constraints import annotate
             annotate(result,data)
+    if previous is not None:
+        result["external_snapshot"]=target["external"]
     result["source"]=dict(file=path.name,sha256=sha256(path.read_bytes()).hexdigest(),
                           mode=mode,write_back=False)
     for key,attachment in (("external",external_in),("resources",resource_in),("prior_external",external_before)):
@@ -234,7 +237,7 @@ def main(argv=None):
     p.add_argument("--out",type=Path)
     p.add_argument("--resource-in",type=Path,help="共享施工设备 JSON 附表，支持联合 Excel")
     p.add_argument("--external-in",type=Path,help="外部约束 JSON 或 XLSX，使用联合分钟轴")
-    p.add_argument("--external-before",type=Path,help="company 配套变更前约束，自动复算并对比")
+    p.add_argument("--external-before",type=Path,help="外部历史全量，与新快照归并。company 另做前后对比")
     p.add_argument("--exchange-format",choices=["json","xlsx","both"],default="json",help="检修约束结果单独导出格式")
     p.add_argument("--progress",action="store_true",help="联合多次试排时，及时写出已核验的较好候选")
     p.add_argument("--briefing-strategy",choices=["early","release"],help="仅调整交底候选的尝试顺序，保留交底和人员约束")
