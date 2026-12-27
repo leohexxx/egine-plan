@@ -1,0 +1,118 @@
+{'phase': '单位自排', 'limit': 0, 'status': 'unfilled', 'at': 0.021, 'why': '镀锌-18/施焊 3'}
+{'phase': '单位自排', 'limit': 0, 'status': 'unfilled', 'at': 0.024, 'why': '酸轧-16/施焊 9'}
+{'phase': '单位自排', 'limit': 0, 'status': 'unfilled', 'at': 0.024, 'why': '镀锌-18/施焊 3'}
+{'phase': '单位自排', 'limit': 0, 'status': 'unfilled', 'at': 0.025, 'why': '酸轧-16/施焊 8'}
+{'phase': '交底错峰 J2 检修三部作业组', 'limit': 0, 'status': 'unfilled', 'at': 0.028, 'why': '酸轧-16/施焊 20'}
+{'phase': '交底错峰 J2 检修三部作业组', 'limit': 0, 'status': 'unfilled', 'at': 0.028, 'why': '酸轧-16/施焊 9'}
+{'phase': '交底错峰 J1 检修三部作业组', 'limit': 0, 'status': 'unfilled', 'at': 0.029, 'why': '镀锌-18/施焊 3'}
+{'phase': '交底错峰 J1 检修三部作业组', 'limit': 0, 'status': 'unfilled', 'at': 0.03, 'why': '酸轧-16/施焊 10'}
+{'phase': '班次错峰', 'limit': 0, 'status': 'unfilled', 'at': 0.032, 'why': '酸轧-16/施焊 23'}
+{'phase': '班次错峰', 'limit': 0, 'status': 'unfilled', 'at': 0.032, 'why': '酸轧-16/施焊 9'}
+{'phase': '班次错峰', 'limit': 0, 'status': 'unfilled', 'at': 0.034, 'why': '酸轧-16/施焊 27'}
+{'phase': '单位自排 · 稀缺岗', 'limit': 0, 'status': 'verified', 'at': 0.953, 'id': 'S01', 'stop': 1860, 'people': 174, 'loans': 0}
+{'phase': '开放试排', 'limit': 180, 'status': 'unfilled', 'at': 0.96, 'why': '精轧-14/施焊 48'}
+{'phase': '开放试排', 'limit': 180, 'status': 'unfilled', 'at': 0.962, 'why': '镀锌-04/施焊 25'}
+{'phase': '开放试排', 'limit': 180, 'status': 'unfilled', 'at': 0.964, 'why': '精轧-14/施焊 49'}
+{'phase': '开放试排', 'limit': 180, 'status': 'unfilled', 'at': 0.966, 'why': '镀锌-04/施焊 24'}
+{'phase': '开放试排 · 稀缺岗', 'limit': 180, 'status': 'verified', 'at': 4.862, 'id': 'S02', 'stop': 1440, 'people': 175, 'loans': 38}
+{'phase': '自动分档', 'limit': 1, 'status': 'unfilled', 'at': 4.865, 'why': '酸轧-16/施焊 20'}
+{'phase': '自动分档', 'limit': 1, 'status': 'unfilled', 'at': 4.866, 'why': '镀锌-18/施焊 18'}
+{'phase': '自动分档 · 稀缺岗', 'limit': 1, 'status': 'verified', 'at': 14.434, 'id': 'S03', 'stop': 1770, 'people': 177, 'loans': 1}
+{'phase': '自动分档', 'limit': 2, 'status': 'unfilled', 'at': 14.437, 'why': '酸轧-12/施焊 22'}
+{'phase': '自动分档', 'limit': 2, 'status': 'unfilled', 'at': 14.439, 'why': '镀锌-18/施焊 18'}
+{'phase': '自动分档 · 稀缺岗', 'limit': 2, 'status': 'verified', 'at': 18.142, 'id': 'S04', 'stop': 1680, 'people': 175, 'loans': 2}
+{'phase': '自动分档', 'limit': 4, 'status': 'unfilled', 'at': 18.167, 'why': '精轧-14/施焊 48'}
+{'phase': '自动分档', 'limit': 4, 'status': 'unfilled', 'at': 18.172, 'why': '镀锌-04/施焊 25'}
+{'phase': '自动分档 · 稀缺岗', 'limit': 4, 'status': 'verified', 'at': 21.803, 'id': 'S05', 'stop': 1650, 'people': 176, 'loans': 4}
+{'phase': '自动分档', 'limit': 8, 'status': 'unfilled', 'at': 21.806, 'why': '精轧-14/施焊 48'}
+{'phase': '自动分档', 'limit': 8, 'status': 'unfilled', 'at': 21.807, 'why': '镀锌-04/施焊 25'}
+{'phase': '自动分档 · 稀缺岗', 'limit': 8, 'status': 'verified', 'at': 25.316, 'id': 'S06', 'stop': 1530, 'people': 177, 'loans': 8}
+{'phase': '自动分档', 'limit': 16, 'status': 'unfilled', 'at': 25.32, 'why': '精轧-14/施焊 48'}
+{'phase': '自动分档', 'limit': 16, 'status': 'unfilled', 'at': 25.321, 'why': '镀锌-04/施焊 25'}
+{'phase': '自动分档 · 稀缺岗', 'limit': 16, 'status': 'verified', 'at': 28.37, 'id': 'S07', 'stop': 1530, 'people': 174, 'loans': 16}
+{'phase': '自动分档', 'limit': 32, 'status': 'unfilled', 'at': 28.374, 'why': '精轧-14/施焊 48'}
+{'phase': '自动分档', 'limit': 32, 'status': 'unfilled', 'at': 28.375, 'why': '镀锌-04/施焊 25'}
+{'phase': '自动分档 · 稀缺岗', 'limit': 32, 'status': 'verified', 'at': 32.508, 'id': 'S08', 'stop': 1470, 'people': 173, 'loans': 32}
+{'phase': '自动分档', 'limit': 38, 'status': 'unfilled', 'at': 32.511, 'why': '精轧-14/施焊 48'}
+{'phase': '自动分档', 'limit': 38, 'status': 'unfilled', 'at': 32.512, 'why': '镀锌-04/施焊 25'}
+{'phase': '自动分档 · 稀缺岗', 'limit': 38, 'status': 'verified', 'at': 35.614, 'id': 'S09', 'stop': 1440, 'people': 175, 'loans': 38}
+{'phase': '临界细分', 'limit': 35, 'status': 'unfilled', 'at': 35.617, 'why': '精轧-14/施焊 48'}
+{'phase': '临界细分', 'limit': 35, 'status': 'unfilled', 'at': 35.618, 'why': '镀锌-04/施焊 25'}
+{'phase': '临界细分', 'limit': 35, 'status': 'unfilled', 'at': 35.62, 'why': '精轧-14/施焊 49'}
+{'phase': '临界细分', 'limit': 35, 'status': 'unfilled', 'at': 35.621, 'why': '镀锌-04/施焊 24'}
+{'phase': '临界细分 · 稀缺岗', 'limit': 35, 'status': 'verified', 'at': 38.759, 'id': 'S10', 'stop': 1470, 'people': 174, 'loans': 35}
+{'phase': '临界细分', 'limit': 36, 'status': 'unfilled', 'at': 38.763, 'why': '精轧-14/施焊 48'}
+{'phase': '临界细分', 'limit': 36, 'status': 'unfilled', 'at': 38.764, 'why': '镀锌-04/施焊 25'}
+{'phase': '临界细分', 'limit': 36, 'status': 'unfilled', 'at': 38.766, 'why': '精轧-14/施焊 49'}
+{'phase': '临界细分', 'limit': 36, 'status': 'unfilled', 'at': 38.767, 'why': '镀锌-04/施焊 24'}
+{'phase': '临界细分 · 稀缺岗', 'limit': 36, 'status': 'verified', 'at': 42.712, 'id': 'S11', 'stop': 1530, 'people': 177, 'loans': 32}
+{'phase': '临界细分', 'limit': 37, 'status': 'unfilled', 'at': 42.716, 'why': '精轧-14/施焊 48'}
+{'phase': '临界细分', 'limit': 37, 'status': 'unfilled', 'at': 42.717, 'why': '镀锌-04/施焊 25'}
+{'phase': '临界细分', 'limit': 37, 'status': 'unfilled', 'at': 42.719, 'why': '精轧-14/施焊 49'}
+{'phase': '临界细分', 'limit': 37, 'status': 'unfilled', 'at': 42.72, 'why': '镀锌-04/施焊 24'}
+{'phase': '临界细分 · 稀缺岗', 'limit': 37, 'status': 'verified', 'at': 45.884, 'id': 'S12', 'stop': 1440, 'people': 175, 'loans': 37}
+{'phase': '工期下界探测', 'limit': 18, 'status': 'unknown', 'at': 48.828}
+{'phase': '工期下界探测', 'limit': 27, 'status': 'verified', 'at': 51.066, 'id': 'S13', 'stop': 1440, 'people': 175, 'loans': 27}
+{'phase': '工期下界探测', 'limit': 22, 'status': 'unknown', 'at': 54.668}
+{'phase': '工期下界探测', 'limit': 24, 'status': 'verified', 'at': 57.892, 'id': 'S14', 'stop': 1440, 'people': 172, 'loans': 24}
+{'phase': '平衡换人', 'limit': 24, 'status': 'verified', 'at': 57.975, 'id': 'S15', 'stop': 1440, 'people': 166, 'loans': 24}
+{'phase': '平衡换人', 'limit': 0, 'status': 'verified', 'at': 58.05, 'id': 'S16', 'stop': 1860, 'people': 164, 'loans': 0}
+{'phase': '平衡换人', 'limit': 27, 'status': 'verified', 'at': 58.13, 'id': 'S17', 'stop': 1440, 'people': 167, 'loans': 27}
+{'phase': '平衡换人', 'limit': 37, 'status': 'verified', 'at': 58.217, 'id': 'S18', 'stop': 1440, 'people': 167, 'loans': 37}
+{'phase': '平衡换人', 'limit': 38, 'status': 'verified', 'at': 58.306, 'id': 'S19', 'stop': 1440, 'people': 167, 'loans': 38}
+{'phase': '平衡换人', 'limit': 38, 'status': 'verified', 'at': 58.395, 'id': 'S20', 'stop': 1440, 'people': 167, 'loans': 38}
+{'phase': '平衡换人', 'limit': 32, 'status': 'verified', 'at': 58.473, 'id': 'S21', 'stop': 1470, 'people': 166, 'loans': 32}
+{'phase': '平衡换人', 'limit': 35, 'status': 'verified', 'at': 58.581, 'id': 'S22', 'stop': 1470, 'people': 166, 'loans': 34}
+{'phase': '平衡换人', 'limit': 8, 'status': 'verified', 'at': 58.653, 'id': 'S23', 'stop': 1530, 'people': 165, 'loans': 8}
+{'phase': '平衡换人', 'limit': 16, 'status': 'verified', 'at': 58.734, 'id': 'S24', 'stop': 1530, 'people': 165, 'loans': 16}
+{'phase': '平衡换人', 'limit': 32, 'status': 'verified', 'at': 58.82, 'id': 'S25', 'stop': 1530, 'people': 169, 'loans': 32}
+{'phase': '平衡换人', 'limit': 4, 'status': 'verified', 'at': 58.899, 'id': 'S26', 'stop': 1650, 'people': 166, 'loans': 4}
+{'phase': '平衡换人', 'limit': 2, 'status': 'verified', 'at': 58.97, 'id': 'S27', 'stop': 1680, 'people': 164, 'loans': 2}
+{'phase': '平衡换人', 'limit': 1, 'status': 'verified', 'at': 59.044, 'id': 'S28', 'stop': 1770, 'people': 164, 'loans': 1}
+{'phase': '压减借调', 'limit': 24, 'status': 'verified', 'at': 59.119, 'id': 'S29', 'stop': 1440, 'people': 169, 'loans': 24}
+{'phase': '压减借调', 'limit': 27, 'status': 'verified', 'at': 59.255, 'id': 'S30', 'stop': 1440, 'people': 167, 'loans': 27}
+{'phase': '压减借调', 'limit': 37, 'status': 'verified', 'at': 59.379, 'id': 'S31', 'stop': 1440, 'people': 168, 'loans': 33}
+{'phase': '压减借调', 'limit': 38, 'status': 'verified', 'at': 59.501, 'id': 'S32', 'stop': 1440, 'people': 168, 'loans': 34}
+{'phase': '压减借调', 'limit': 38, 'status': 'verified', 'at': 59.62, 'id': 'S33', 'stop': 1440, 'people': 168, 'loans': 34}
+{'phase': '压减借调', 'limit': 32, 'status': 'verified', 'at': 59.736, 'id': 'S34', 'stop': 1470, 'people': 166, 'loans': 31}
+{'phase': '压减借调', 'limit': 35, 'status': 'verified', 'at': 59.85, 'id': 'S35', 'stop': 1470, 'people': 168, 'loans': 31}
+{'phase': '压减借调', 'limit': 8, 'status': 'verified', 'at': 59.93, 'id': 'S36', 'stop': 1530, 'people': 166, 'loans': 8}
+{'phase': '压减借调', 'limit': 16, 'status': 'duplicate', 'at': 59.969}
+{'phase': '压减借调', 'limit': 32, 'status': 'verified', 'at': 60.084, 'id': 'S37', 'stop': 1530, 'people': 169, 'loans': 31}
+{'phase': '压减借调', 'limit': 4, 'status': 'verified', 'at': 60.16, 'id': 'S38', 'stop': 1650, 'people': 169, 'loans': 4}
+{'phase': '压减借调', 'limit': 2, 'status': 'duplicate', 'at': 60.193}
+{'phase': '压减借调', 'limit': 1, 'status': 'verified', 'at': 60.283, 'id': 'S39', 'stop': 1770, 'people': 164, 'loans': 1}
+{'phase': '精简投入', 'limit': 24, 'status': 'verified', 'at': 60.358, 'id': 'S40', 'stop': 1440, 'people': 156, 'loans': 24}
+{'phase': '精简投入', 'limit': 0, 'status': 'verified', 'at': 60.434, 'id': 'S41', 'stop': 1860, 'people': 158, 'loans': 0}
+{'phase': '精简投入', 'limit': 27, 'status': 'verified', 'at': 60.511, 'id': 'S42', 'stop': 1440, 'people': 159, 'loans': 27}
+{'phase': '精简投入', 'limit': 37, 'status': 'verified', 'at': 60.596, 'id': 'S43', 'stop': 1440, 'people': 157, 'loans': 37}
+{'phase': '精简投入', 'limit': 38, 'status': 'verified', 'at': 60.689, 'id': 'S44', 'stop': 1440, 'people': 156, 'loans': 38}
+{'phase': '精简投入', 'limit': 38, 'status': 'verified', 'at': 60.797, 'id': 'S45', 'stop': 1440, 'people': 156, 'loans': 38}
+{'phase': '精简投入', 'limit': 32, 'status': 'verified', 'at': 60.895, 'id': 'S46', 'stop': 1470, 'people': 156, 'loans': 32}
+{'phase': '精简投入', 'limit': 35, 'status': 'verified', 'at': 61.016, 'id': 'S47', 'stop': 1470, 'people': 159, 'loans': 34}
+{'phase': '精简投入', 'limit': 8, 'status': 'verified', 'at': 61.158, 'id': 'S48', 'stop': 1530, 'people': 158, 'loans': 8}
+{'phase': '精简投入', 'limit': 16, 'status': 'verified', 'at': 61.243, 'id': 'S49', 'stop': 1530, 'people': 159, 'loans': 16}
+{'phase': '精简投入', 'limit': 32, 'status': 'verified', 'at': 61.341, 'id': 'S50', 'stop': 1530, 'people': 162, 'loans': 32}
+{'phase': '精简投入', 'limit': 4, 'status': 'verified', 'at': 61.422, 'id': 'S51', 'stop': 1650, 'people': 158, 'loans': 4}
+{'phase': '精简投入', 'limit': 2, 'status': 'verified', 'at': 61.499, 'id': 'S52', 'stop': 1680, 'people': 157, 'loans': 2}
+{'phase': '精简投入', 'limit': 1, 'status': 'verified', 'at': 61.573, 'id': 'S53', 'stop': 1770, 'people': 154, 'loans': 1}
+{'phase': '降低加班转场', 'limit': 24, 'status': 'verified', 'at': 61.653, 'id': 'S54', 'stop': 1440, 'people': 172, 'loans': 24}
+{'phase': '降低加班转场', 'limit': 0, 'status': 'verified', 'at': 61.729, 'id': 'S55', 'stop': 1860, 'people': 170, 'loans': 0}
+{'phase': '降低加班转场', 'limit': 27, 'status': 'verified', 'at': 61.802, 'id': 'S56', 'stop': 1440, 'people': 174, 'loans': 27}
+{'phase': '降低加班转场', 'limit': 37, 'status': 'verified', 'at': 61.883, 'id': 'S57', 'stop': 1440, 'people': 172, 'loans': 37}
+{'phase': '降低加班转场', 'limit': 38, 'status': 'verified', 'at': 61.964, 'id': 'S58', 'stop': 1440, 'people': 172, 'loans': 38}
+{'phase': '降低加班转场', 'limit': 38, 'status': 'verified', 'at': 62.045, 'id': 'S59', 'stop': 1440, 'people': 172, 'loans': 38}
+{'phase': '降低加班转场', 'limit': 32, 'status': 'verified', 'at': 62.123, 'id': 'S60', 'stop': 1470, 'people': 173, 'loans': 32}
+{'phase': '降低加班转场', 'limit': 35, 'status': 'verified', 'at': 62.204, 'id': 'S61', 'stop': 1470, 'people': 175, 'loans': 35}
+{'phase': '降低加班转场', 'limit': 8, 'status': 'verified', 'at': 62.277, 'id': 'S62', 'stop': 1530, 'people': 176, 'loans': 8}
+{'phase': '降低加班转场', 'limit': 16, 'status': 'verified', 'at': 62.356, 'id': 'S63', 'stop': 1530, 'people': 172, 'loans': 16}
+{'phase': '降低加班转场', 'limit': 32, 'status': 'verified', 'at': 62.44, 'id': 'S64', 'stop': 1530, 'people': 176, 'loans': 32}
+{'phase': '降低加班转场', 'limit': 4, 'status': 'verified', 'at': 62.521, 'id': 'S65', 'stop': 1650, 'people': 172, 'loans': 4}
+{'phase': '降低加班转场', 'limit': 2, 'status': 'verified', 'at': 62.595, 'id': 'S66', 'stop': 1680, 'people': 172, 'loans': 2}
+{'phase': '降低加班转场', 'limit': 1, 'status': 'verified', 'at': 62.75, 'id': 'S67', 'stop': 1770, 'people': 172, 'loans': 1}
+{'phase': '固定时刻组合换人 balanced', 'limit': 24, 'status': 'verified', 'at': 69.998, 'id': 'S68', 'stop': 1440, 'people': 156, 'loans': 20}
+{'phase': '固定时刻组合换人 balanced', 'limit': 27, 'status': 'verified', 'at': 79.224, 'id': 'S69', 'stop': 1440, 'people': 158, 'loans': 21}
+{'phase': '固定时刻组合换人 labor', 'limit': 24, 'status': 'verified', 'at': 86.866, 'id': 'S70', 'stop': 1440, 'people': 135, 'loans': 17}
+{'phase': '固定时刻组合换人 labor', 'limit': 27, 'status': 'verified', 'at': 94.47, 'id': 'S71', 'stop': 1440, 'people': 140, 'loans': 18}
+{'phase': '固定时刻组合换人 lean', 'limit': 24, 'status': 'verified', 'at': 100.158, 'id': 'S72', 'stop': 1440, 'people': 172, 'loans': 21}
+{'phase': '固定时刻组合换人 lean', 'limit': 27, 'status': 'verified', 'at': 106.759, 'id': 'S73', 'stop': 1440, 'people': 171, 'loans': 18}

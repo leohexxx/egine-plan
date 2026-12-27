@@ -1,0 +1,38 @@
+{
+  "500-company": {
+    "eligible_welding_options": 4790,
+    "eligible_briefing_options": 588,
+    "pairwise_order_booleans": 296749,
+    "pairwise_order_constraints": 593498,
+    "release_patterns": 4,
+    "inner_max_time_seconds": 2,
+    "max_deterministic_time": 0.36
+  },
+  "500-unit": {
+    "eligible_welding_options": 1599,
+    "eligible_briefing_options": 196,
+    "pairwise_order_booleans": 32525,
+    "pairwise_order_constraints": 65050,
+    "release_patterns": 5,
+    "inner_max_time_seconds": 2,
+    "max_deterministic_time": 0.36
+  },
+  "1000-company": {
+    "eligible_welding_options": 15280,
+    "eligible_briefing_options": 1056,
+    "pairwise_order_booleans": 1524712,
+    "pairwise_order_constraints": 3049424,
+    "release_patterns": 4,
+    "inner_max_time_seconds": 2,
+    "max_deterministic_time": 0.36
+  },
+  "1000-unit": {
+    "eligible_welding_options": 5192,
+    "eligible_briefing_options": 352,
+    "pairwise_order_booleans": 175030,
+    "pairwise_order_constraints": 350060,
+    "release_patterns": 5,
+    "inner_max_time_seconds": 2,
+    "max_deterministic_time": 0.36
+  }
+}

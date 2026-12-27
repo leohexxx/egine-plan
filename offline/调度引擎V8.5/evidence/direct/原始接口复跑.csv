@@ -1,0 +1,5 @@
+﻿单量,范围,种子,预算秒,求解秒,状态,最后阶段,完整候选数,单个预排模型成对次序约束数,交底时段方案数,样例签名,原始记录
+500,unit,113,300,14.864,unknown,UNKNOWN,0,65050,5,ea1545eda3e2f82c07510aeb551e83813d5caf6e2a44c1b1d0f3d43da69d2747,500-unit.json
+500,company,113,300,67.282,unknown,UNKNOWN,0,593498,4,ea1545eda3e2f82c07510aeb551e83813d5caf6e2a44c1b1d0f3d43da69d2747,500-company.json
+1000,unit,113,300,39.587,unknown,UNKNOWN,0,350060,5,78a7ad81d584d4374d65e4743c3e54ef1ae8f84045136cdb031ffc42edf8bd89,1000-unit.json
+1000,company,113,300,238.198,unknown,UNKNOWN,0,3049424,4,78a7ad81d584d4374d65e4743c3e54ef1ae8f84045136cdb031ffc42edf8bd89,1000-company.json

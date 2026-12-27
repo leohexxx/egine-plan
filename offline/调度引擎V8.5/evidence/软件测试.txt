@@ -1,0 +1,51 @@
+test_caps_and_preservation (test_engine85.Capacity.test_caps_and_preservation)
+借调上限不足时禁止少排单或冒报无解 ... ok
+test_concurrency (test_engine85.Capacity.test_concurrency)
+同一时刻的跨机组重复派工被拦截 ... ok
+test_dependency (test_engine85.Capacity.test_dependency)
+补充搭接改变开工顺序并按实际依赖更新下界 ... ok
+test_fake_worker (test_engine85.Capacity.test_fake_worker)
+实排禁止以模拟人员补足人数 ... ok
+test_history_limit (test_engine85.Capacity.test_history_limit)
+过时的借调班表不能绕过人员上限和资质校验 ... ok
+test_history_source (test_engine85.Capacity.test_history_source)
+输入变化不套用原有案例库 ... ok
+test_mutation (test_engine85.Capacity.test_mutation)
+不得改动输入、原委托单或原工时 ... ok
+test_no_guess (test_engine85.Capacity.test_no_guess)
+无效输入和非法借调额度不可静默修改 ... ok
+test_qualified (test_engine85.Capacity.test_qualified)
+保驾及证书到期人员不能替代合格施工人 ... ok
+test_scale_sensitivity (test_engine85.Capacity.test_scale_sensitivity)
+一个本地岗位可用，二、三、四机组分别借一、二、三人 ... ok
+test_staff_sensitivity (test_engine85.Capacity.test_staff_sensitivity)
+同四台、同四个并发岗位，本单位每加一人就少借一人 ... ok
+test_worker_unavailable (test_engine85.Capacity.test_worker_unavailable)
+扣掉局部可用时间后应重新匹配 ... ok
+test_cost (test_engine85.Economy.test_cost)
+不同计费口径应能得出三种不同推荐 ... ok
+test_invalid_price (test_engine85.Economy.test_invalid_price)
+拒绝非法单价和不存在的机组 ... ok
+test_prices_cannot_overrule_cap (test_engine85.Economy.test_prices_cannot_overrule_cap)
+费用排序严格服从上限 ... ok
+test_recommendation (test_engine85.Economy.test_recommendation)
+无单价不给虚构的金额，并且分开推荐拐点和最短工期 ... ok
+test_page_is_original_bytes_and_only_public_resources (test_service85.HttpTests.test_page_is_original_bytes_and_only_public_resources) ... ok
+test_reject_cross_origin_or_forged_request (test_service85.HttpTests.test_reject_cross_origin_or_forged_request) ... ok
+test_request_validation_and_concurrency_recovery (test_service85.HttpTests.test_request_validation_and_concurrency_recovery) ... ok
+test_solver_output_and_batch_errors (test_service85.HttpTests.test_solver_output_and_batch_errors) ... ok
+test_view_rechecks_active_edges_and_blocked_intervals (test_service85.HttpTests.test_view_rechecks_active_edges_and_blocked_intervals) ... ok
+test_view_rejects_false_counts_invalid_members_and_duplicates (test_service85.HttpTests.test_view_rejects_false_counts_invalid_members_and_duplicates) ... ok
+test_view_returns_rechecked_variants (test_service85.HttpTests.test_view_returns_rechecked_variants) ... ok
+test_bad_ranges_and_ids (test_service85.InputTests.test_bad_ranges_and_ids) ... ok
+test_donor_lock_rejection_atomic (test_service85.InputTests.test_donor_lock_rejection_atomic) ... ok
+test_edges_and_cycles (test_service85.InputTests.test_edges_and_cycles) ... ok
+test_invalid_numbers_and_schema (test_service85.InputTests.test_invalid_numbers_and_schema) ... ok
+test_multiple_availability_entries_merged_without_mutation (test_service85.InputTests.test_multiple_availability_entries_merged_without_mutation) ... ok
+test_real_engine_smoke (test_service85.InputTests.test_real_engine_smoke) ... ok
+test_three_sizes_seed_and_unmodified_response (test_service85.InputTests.test_three_sizes_seed_and_unmodified_response) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 2.456s
+
+OK

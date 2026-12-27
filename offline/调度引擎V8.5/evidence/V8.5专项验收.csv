@@ -1,0 +1,68 @@
+﻿编号,验收项,结果,依据
+L01,借调上限不足不返回残缺班表,通过,软件测试.txt / test_engine85.Capacity.test_caps_and_preservation
+L02,同一人跨机组重叠拦截,通过,软件测试.txt / test_engine85.Capacity.test_concurrency
+L03,追加搭接及循环拦截,通过,软件测试.txt / test_engine85.Capacity.test_dependency
+L04,实排拒用模拟人员,通过,软件测试.txt / test_engine85.Capacity.test_fake_worker
+L05,停用和超额历史派工拒收,通过,软件测试.txt / test_engine85.Capacity.test_history_limit
+L06,历史来源不匹配跳过,通过,软件测试.txt / test_engine85.Capacity.test_history_source
+L07,原单保护和缺单拦截,通过,软件测试.txt / test_engine85.Capacity.test_mutation
+L08,非法上限和缺失前置,通过,软件测试.txt / test_engine85.Capacity.test_no_guess
+L09,保驾、资质期限与调度范围,通过,软件测试.txt / test_engine85.Capacity.test_qualified
+L10,机组规模变化,通过,软件测试.txt / test_engine85.Capacity.test_scale_sensitivity
+L11,人员数量变化及换种子,通过,软件测试.txt / test_engine85.Capacity.test_staff_sensitivity
+L12,人员班次变化,通过,软件测试.txt / test_engine85.Capacity.test_worker_unavailable
+L13,不同计价口径改变推荐,通过,软件测试.txt / test_engine85.Economy.test_cost
+L14,非法单价和未填单价处理,通过,软件测试.txt / test_engine85.Economy.test_invalid_price
+L15,费用筛选服从人数上限,通过,软件测试.txt / test_engine85.Economy.test_prices_cannot_overrule_cap
+L16,无单价的分档、拐点和工期选择,通过,软件测试.txt / test_engine85.Economy.test_recommendation
+L17,页面完整及资源访问范围,通过,软件测试.txt / test_service85.HttpTests.test_page_is_original_bytes_and_only_public_resources
+L18,来源与请求校验,通过,软件测试.txt / test_service85.HttpTests.test_reject_cross_origin_or_forged_request
+L19,并发恢复,通过,软件测试.txt / test_service85.HttpTests.test_request_validation_and_concurrency_recovery
+L20,结果与批次异常处理,通过,软件测试.txt / test_service85.HttpTests.test_solver_output_and_batch_errors
+L21,追加搭接与不可用时段复核,通过,软件测试.txt / test_service85.HttpTests.test_view_rechecks_active_edges_and_blocked_intervals
+L22,派工成员及重复记录拦截,通过,软件测试.txt / test_service85.HttpTests.test_view_rejects_false_counts_invalid_members_and_duplicates
+L23,已复验视图回传,通过,软件测试.txt / test_service85.HttpTests.test_view_returns_rechecked_variants
+L24,人员和区间输入校验,通过,软件测试.txt / test_service85.InputTests.test_bad_ranges_and_ids
+L25,日修锁定占用冲突拦截,通过,软件测试.txt / test_service85.InputTests.test_donor_lock_rejection_atomic
+L26,追加搭接和循环请求,通过,软件测试.txt / test_service85.InputTests.test_edges_and_cycles
+L27,输入字段与数值检查,通过,软件测试.txt / test_service85.InputTests.test_invalid_numbers_and_schema
+L28,多段不可用与原数据保护,通过,软件测试.txt / test_service85.InputTests.test_multiple_availability_entries_merged_without_mutation
+L29,调用真实引擎,通过,软件测试.txt / test_service85.InputTests.test_real_engine_smoke
+L30,三种规模及复现参数,通过,软件测试.txt / test_service85.InputTests.test_three_sizes_seed_and_unmodified_response
+L31,千单离线核对 1551 人 0 借调,通过,浏览器验收.json
+L32,千单八行前后甘特图,通过,浏览器验收.json
+L33,工序派工及人员轨迹,通过,浏览器验收.json
+L34,五百单整批与候选数,通过,浏览器验收.json
+L35,导出借调分档与完整工序,通过,浏览器验收.json
+L36,费用筛选尊重借调上限,通过,浏览器验收.json
+L37,小样历史班表复核,通过,浏览器验收.json
+L38,锁定日修覆盖拦截,通过,浏览器验收.json
+L39,五百单真实重排与禁用时段,通过,浏览器验收.json
+L40,新班表经接口核对并展示,通过,浏览器验收.json
+L41,历史记忆复验后入选,通过,浏览器验收.json
+L42,反向检查 · 删除最后一段工序,通过,复核/篡改拦截.csv
+L43,反向检查 · 虚减施工人数,通过,复核/篡改拦截.csv
+L44,反向检查 · 遗漏交底人员,通过,复核/篡改拦截.csv
+L45,反向检查 · 实际借调超过上限,通过,复核/篡改拦截.csv
+L46,反向检查 · 调入不具备工种的人员,通过,复核/篡改拦截.csv
+L47,原116项逐条复验,通过,regression/原116项逐条复验.csv
+L48,原18项专项复验,通过,regression/原18项专项复验.csv
+L49,原39项联合专项复验,通过,regression/原39项联合专项复验.csv
+L50,原借调专题128条复核,通过,regression/原借调专题128条复核.csv
+L51,逐份独立核算与当前版本复验相符,通过,复核/候选逐条复核.csv / 复核/当前引擎复验.csv
+L52,100-company 校验样例、存档与工期下界,通过,V85/100-company.json.gz
+L53,100-company 实际试排形成多个不同实借人数,通过,V85/100-company.json.gz
+L54,500-company 校验样例、存档与工期下界,通过,V85/500-company.json.gz
+L55,500-company 对照输入、逻辑核、种子和预算,通过,baseline/audit.json / V85/500-company.json.gz
+L56,500-company 实际试排形成多个不同实借人数,通过,V85/500-company.json.gz
+L57,500-unit 校验样例、存档与工期下界,通过,V85/500-unit.json.gz
+L58,500-unit 对照输入、逻辑核、种子和预算,通过,baseline/audit.json / V85/500-unit.json.gz
+L59,1000-company 校验样例、存档与工期下界,通过,V85/1000-company.json.gz
+L60,1000-company 对照输入、逻辑核、种子和预算,通过,baseline/audit.json / V85/1000-company.json.gz
+L61,1000-company 实际试排形成多个不同实借人数,通过,V85/1000-company.json.gz
+L62,1000-unit 校验样例、存档与工期下界,通过,V85/1000-unit.json.gz
+L63,1000-unit 对照输入、逻辑核、种子和预算,通过,baseline/audit.json / V85/1000-unit.json.gz
+L64,500-unit 原联合入口未出解如实留空,通过,direct/原始接口复跑.csv
+L65,500-company 原联合入口未出解如实留空,通过,direct/原始接口复跑.csv
+L66,1000-unit 原联合入口未出解如实留空,通过,direct/原始接口复跑.csv
+L67,1000-company 原联合入口未出解如实留空,通过,direct/原始接口复跑.csv

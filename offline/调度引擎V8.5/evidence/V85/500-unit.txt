@@ -1,0 +1,4 @@
+{'phase': '单位自排', 'limit': 0, 'status': 'verified', 'at': 1.288, 'id': 'S01', 'stop': 1500, 'people': 826, 'loans': 0}
+{'phase': '平衡换人', 'limit': 0, 'status': 'verified', 'at': 2.446, 'id': 'S02', 'stop': 1500, 'people': 804, 'loans': 0}
+{'phase': '精简投入', 'limit': 0, 'status': 'verified', 'at': 3.677, 'id': 'S03', 'stop': 1500, 'people': 751, 'loans': 0}
+{'phase': '降低加班转场', 'limit': 0, 'status': 'verified', 'at': 4.844, 'id': 'S04', 'stop': 1500, 'people': 864, 'loans': 0}

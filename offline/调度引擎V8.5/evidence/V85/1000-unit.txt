@@ -1,0 +1,10 @@
+{'phase': '单位自排', 'limit': 0, 'status': 'unfilled', 'at': 0.482, 'why': '酸轧-72/施焊 363'}
+{'phase': '单位自排', 'limit': 0, 'status': 'unfilled', 'at': 0.511, 'why': '镀锌-91/施焊 240'}
+{'phase': '单位自排', 'limit': 0, 'status': 'unfilled', 'at': 0.534, 'why': '酸轧-29/施焊 331'}
+{'phase': '单位自排', 'limit': 0, 'status': 'unfilled', 'at': 0.55, 'why': '镀锌-120/施焊 210'}
+{'phase': '交底错峰 J1 检修一部作业组', 'limit': 0, 'status': 'unfilled', 'at': 0.582, 'why': '酸轧-83/施焊 411'}
+{'phase': '交底错峰 J1 检修一部作业组', 'limit': 0, 'status': 'unfilled', 'at': 0.603, 'why': '镀锌-120/施焊 237'}
+{'phase': '交底错峰 J2 检修一部作业组', 'limit': 0, 'status': 'verified', 'at': 2.385, 'id': 'S01', 'stop': 1710, 'people': 1586, 'loans': 0}
+{'phase': '平衡换人', 'limit': 0, 'status': 'verified', 'at': 6.419, 'id': 'S02', 'stop': 1710, 'people': 1551, 'loans': 0}
+{'phase': '精简投入', 'limit': 0, 'status': 'verified', 'at': 13.895, 'id': 'S03', 'stop': 1710, 'people': 1451, 'loans': 0}
+{'phase': '降低加班转场', 'limit': 0, 'status': 'verified', 'at': 18.632, 'id': 'S04', 'stop': 1710, 'people': 1631, 'loans': 0}
