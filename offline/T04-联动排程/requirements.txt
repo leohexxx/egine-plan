@@ -1,0 +1,5 @@
+# T04 direct solver dependencies matching the V8 benchmark environment.
+ortools==9.15.6755
+numpy==2.5.1
+pandas==3.0.5
+scipy==1.18.0
