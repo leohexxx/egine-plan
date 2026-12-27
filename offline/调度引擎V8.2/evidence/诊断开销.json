@@ -1,0 +1,1 @@
+[{"case":"T03","seconds":0.23552409990224987,"python_peak_bytes":4668176},{"case":"T04","seconds":0.8151404999662191,"python_peak_bytes":14006232},{"case":"S1000","seconds":1.4723352999426425,"python_peak_bytes":27256988},{"case":"J500","seconds":1.405007499968633,"python_peak_bytes":21592639},{"case":"J1000","seconds":3.113333399989642,"python_peak_bytes":42385303}]

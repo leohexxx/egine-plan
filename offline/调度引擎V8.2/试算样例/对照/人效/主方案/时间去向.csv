@@ -1,0 +1,6 @@
+﻿人员,起始绝对分钟,结束绝对分钟,事件,依据,委托,工序,工种,班次,日历,夜间,净施工窗,原因
+WA,480,720,直接施工,有记录,A,1,钳工,normal,normal,False,True,
+WA,720,960,未分配,待核,,,,normal,normal,False,True,
+WB,480,720,未分配,待核,,,,normal,normal,False,True,
+WB,720,930,直接施工,有记录,B,1,焊工,normal,normal,False,True,
+WB,930,960,未分配,待核,,,,normal,normal,False,True,

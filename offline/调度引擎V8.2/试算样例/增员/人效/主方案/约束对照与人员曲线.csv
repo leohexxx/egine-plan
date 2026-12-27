@@ -1,0 +1,10 @@
+﻿组别,种子,变更,本轮状态,名册,去重,峰值,实测停机,有效停机,跨度,加班人分,节约分钟,每增一人节时,目标,备注
+基准,113,原配置,verified,1,1,1,450,450,450,0,,,,measured
+基准,227,原配置,verified,1,1,1,450,450,450,0,,,,measured
+基准,409,原配置,verified,1,1,1,450,450,450,0,,,,measured
+增员,113,低等级,verified,2,1,1,450,450,450,0,0,0.0,impossible,measured
+增员,113,符合要求,verified,3,2,2,240,240,240,0,210,210.0,achieved,measured
+增员,227,低等级,verified,2,1,1,450,450,450,0,0,0.0,impossible,measured
+增员,227,符合要求,verified,3,2,2,240,240,240,0,210,210.0,achieved,measured
+增员,409,低等级,verified,2,1,1,450,450,450,0,0,0.0,impossible,measured
+增员,409,符合要求,verified,3,2,2,240,240,240,0,210,210.0,achieved,measured

@@ -1,0 +1,19 @@
+﻿编号,主题,结论,核查结果,自动化用例,现场签收
+1A,总工作量与整日班表,通过,200 项合计 400 工日，20 人至少 20 天，有完整班表,test_bounds82.BoundsTests.test_1A,合成验收，未现场签收
+1B,关键链与工种容量,通过,人力 20 天，前置链 24 天，焊工 28 天。28 天是下界,test_bounds82.BoundsTests.test_1B,合成验收，未现场签收
+1C,互斥与净施工窗,通过,450 分钟超出 420 分钟，至少缺 30 分钟，交付试车不重复扣,test_bounds82.BoundsTests.test_1C,合成验收，未现场签收
+2A,两案名册不变,通过,90 / 720 = 12.50%，90 / 600 = 15.00%，两案派工去重分别 2 和 1,test_utilization82.Utilization.test_2A,合成验收，未现场签收
+2B,双证跨月,通过,两月为 30 / 30、30 / 90，合计 60 / 120 = 50.00%,test_utilization82.Utilization.test_2B,合成验收，未现场签收
+2C,重叠不可用,通过,300 扣去并集 180，净 120。净名单不再扣，零分母待核,test_utilization82.Utilization.test_2C,合成验收，未现场签收
+3A,百天异常,通过,人力与综合均 5 倍，利用率 20%，非直接施工 1600 工日，另有 20 天班表,test_bounds82.BoundsTests.test_3A,合成验收，未现场签收
+3B,百天作业面受限,通过,人力 5 倍，综合 1 倍。两个面至少 100 天，不能承诺缩短 80 天,test_bounds82.BoundsTests.test_3B,合成验收，未现场签收
+3C,预警分档,通过,1.2、1.5、2、3 落低档，单位冲突或未排齐不作整批预警,test_bounds82.BoundsTests.test_3C,合成验收，未现场签收
+4A,待命期间穿插,通过,施工 540、转场 60、待命 60，共 660 人分钟,test_utilization82.Utilization.test_4A,合成验收，未现场签收
+4B,不重复归因,通过,施工 300、交底 30、转场 60、待命 30、未分配 60，利用率 62.50%,test_utilization82.Utilization.test_4B,合成验收，未现场签收
+4C,去向对账,通过,人分钟差为 0，无人等待、已覆盖的补交底不重复占人,test_utilization82.Utilization.test_4C,合成验收，未现场签收
+5A,增开作业面,通过,450 降至 240 分钟，缩短 210。420 分钟硬窗下基准至少缺 30,test_scenarios82.Sensitivity.test_5A,合成验收，未现场签收
+5B,双重制约,通过,只增面或只增设备均节约 0 分钟，同时增加节约 210,test_scenarios82.Sensitivity.test_5B,合成验收，未现场签收
+5C,不可比与保护,通过,换号、漏前置及冲突拒绝比较，超时未验证，源数据零写入,test_scenarios82.Sensitivity.test_5C,合成验收，未现场签收
+6A,投入阶梯,通过,10、20、30、40 人对应 40、20、20、20 天，目标 20 天最低达标档 20 人,test_scenarios82.Sensitivity.test_6A,合成验收，未现场签收
+6B,焊工资格,通过,两名焊工需 28 天，增无证者仍需 28 天，增合格者可 19 天完成,test_scenarios82.Sensitivity.test_6B,合成验收，未现场签收
+6C,追加可选人员,通过,同条件实测 3 天，旧案回放 2 天。条件改变单列，无报价不算金额,test_scenarios82.Sensitivity.test_6C,合成验收，未现场签收

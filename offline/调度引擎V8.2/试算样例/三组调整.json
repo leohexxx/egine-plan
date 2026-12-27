@@ -1,0 +1,1 @@
+{"resource_cases":{"作业面":[{"id":"作业面-2","pool":"作业面","units":["U1"],"available":[[480,960]]}],"行车":[{"id":"行车-2","pool":"行车","units":["U1"],"available":[[480,960]]}],"组合":[{"id":"作业面-2","pool":"作业面","units":["U1"],"available":[[480,960]]},{"id":"行车-2","pool":"行车","units":["U1"],"available":[[480,960]]}]},"synthetic":true,"seconds":2}
