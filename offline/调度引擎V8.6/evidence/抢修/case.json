@@ -1,0 +1,110 @@
+{
+  "tick": 30,
+  "min_segment": 90,
+  "workers": [
+    {
+      "id": "W1",
+      "company": "一部",
+      "main": "钳工",
+      "trades": {
+        "钳工": 2
+      },
+      "history": [],
+      "normal": [
+        [
+          420,
+          1200
+        ]
+      ]
+    },
+    {
+      "id": "W2",
+      "company": "一部",
+      "main": "钳工",
+      "trades": {
+        "钳工": 2
+      },
+      "history": [],
+      "normal": [
+        [
+          420,
+          1200
+        ]
+      ]
+    }
+  ],
+  "events": [],
+  "plans": [
+    {
+      "plan": "P1",
+      "plant": "热轧",
+      "unit": "精轧",
+      "begin": 480,
+      "window": 120,
+      "delivery": 0,
+      "restart": 0,
+      "orders": [
+        {
+          "id": "A",
+          "company": "一部",
+          "standard": "标准-A",
+          "equipment": "设备-A",
+          "priority": "P2",
+          "team": "一部甲班",
+          "steps": [
+            {
+              "id": "主作业",
+              "start": 1,
+              "end": 2,
+              "minutes": 120,
+              "crew": {
+                "钳工": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "B",
+          "company": "一部",
+          "standard": "标准-B",
+          "equipment": "设备-B",
+          "priority": "P2",
+          "team": "一部甲班",
+          "steps": [
+            {
+              "id": "主作业",
+              "start": 1,
+              "end": 2,
+              "minutes": 120,
+              "crew": {
+                "钳工": 1
+              }
+            }
+          ]
+        }
+      ],
+      "allow_night": true
+    }
+  ],
+  "rules": {
+    "max_work": 600,
+    "rest": 480,
+    "rolling": 720,
+    "night": [
+      [
+        0,
+        360
+      ],
+      [
+        1320,
+        1440
+      ]
+    ],
+    "transfer": [
+      15,
+      30,
+      60
+    ],
+    "handover": 30
+  }
+}

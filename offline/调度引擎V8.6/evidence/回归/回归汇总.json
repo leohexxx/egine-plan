@@ -1,0 +1,118 @@
+{
+  "when": "2026-12-28T00:32:49+08:00",
+  "frozen_files": 3560,
+  "sha256": "2de67a6ae832f9af15ed8d12ade50bf674e01806868e0f3a672ccc2765163ee2",
+  "unchanged": true,
+  "legacy_modules": {
+    "V7": 565,
+    "V8": 69,
+    "V8.1": 30,
+    "V8.2": 63,
+    "V8.3": 40,
+    "V8.4": 34
+  },
+  "legacy_evidence": {
+    "原116项逐条复验": 116,
+    "原18项专项复验": 18,
+    "原39项联合专项复验": 39,
+    "原借调专题128条复核": 128
+  },
+  "V85": {
+    "tests": [
+      "test_engine85.Capacity.test_caps_and_preservation",
+      "test_engine85.Capacity.test_concurrency",
+      "test_engine85.Capacity.test_dependency",
+      "test_engine85.Capacity.test_fake_worker",
+      "test_engine85.Capacity.test_history_limit",
+      "test_engine85.Capacity.test_history_source",
+      "test_engine85.Capacity.test_mutation",
+      "test_engine85.Capacity.test_no_guess",
+      "test_engine85.Capacity.test_qualified",
+      "test_engine85.Capacity.test_scale_sensitivity",
+      "test_engine85.Capacity.test_staff_sensitivity",
+      "test_engine85.Capacity.test_worker_unavailable",
+      "test_engine85.Economy.test_cost",
+      "test_engine85.Economy.test_invalid_price",
+      "test_engine85.Economy.test_prices_cannot_overrule_cap",
+      "test_engine85.Economy.test_recommendation",
+      "test_service85.HttpTests.test_page_is_original_bytes_and_only_public_resources",
+      "test_service85.HttpTests.test_reject_cross_origin_or_forged_request",
+      "test_service85.HttpTests.test_request_validation_and_concurrency_recovery",
+      "test_service85.HttpTests.test_solver_output_and_batch_errors",
+      "test_service85.HttpTests.test_view_rechecks_active_edges_and_blocked_intervals",
+      "test_service85.HttpTests.test_view_rejects_false_counts_invalid_members_and_duplicates",
+      "test_service85.HttpTests.test_view_returns_rechecked_variants",
+      "test_service85.InputTests.test_bad_ranges_and_ids",
+      "test_service85.InputTests.test_donor_lock_rejection_atomic",
+      "test_service85.InputTests.test_edges_and_cycles",
+      "test_service85.InputTests.test_invalid_numbers_and_schema",
+      "test_service85.InputTests.test_multiple_availability_entries_merged_without_mutation",
+      "test_service85.InputTests.test_real_engine_smoke",
+      "test_service85.InputTests.test_three_sizes_seed_and_unmodified_response"
+    ],
+    "records": 154,
+    "counterexamples": 5,
+    "samples": [
+      {
+        "样本": "100-company",
+        "候选数": "73",
+        "单量": "100",
+        "工序数": "500",
+        "锁定日修": "50",
+        "直接施工人分": "23640",
+        "工期下界台分": "1440",
+        "结果压缩文件SHA256": "1e400d8b45a792eb9f4b4853b4564ab324a86bfd2094e9c56282c2095c429c96",
+        "原输入内容SHA256": "4d08f1f69cf85ed34a0be38b9698c7be29767e9b8c2b0858779e6100f7d3eba9",
+        "结论": "通过"
+      },
+      {
+        "样本": "500-unit",
+        "候选数": "4",
+        "单量": "500",
+        "工序数": "2500",
+        "锁定日修": "259",
+        "直接施工人分": "119580",
+        "工期下界台分": "1500",
+        "结果压缩文件SHA256": "efb3d42f21d2937e1862bd3e06f22ea78c96d3787c820ee11771944c1a8b89cf",
+        "原输入内容SHA256": "ea1545eda3e2f82c07510aeb551e83813d5caf6e2a44c1b1d0f3d43da69d2747",
+        "结论": "通过"
+      },
+      {
+        "样本": "500-company",
+        "候选数": "34",
+        "单量": "500",
+        "工序数": "2500",
+        "锁定日修": "259",
+        "直接施工人分": "119580",
+        "工期下界台分": "1500",
+        "结果压缩文件SHA256": "18d6644d551f57da239b5ea1f96767b9b5159e304252d1747352584222278fa9",
+        "原输入内容SHA256": "ea1545eda3e2f82c07510aeb551e83813d5caf6e2a44c1b1d0f3d43da69d2747",
+        "结论": "通过"
+      },
+      {
+        "样本": "1000-unit",
+        "候选数": "4",
+        "单量": "1000",
+        "工序数": "5000",
+        "锁定日修": "523",
+        "直接施工人分": "237480",
+        "工期下界台分": "1710",
+        "结果压缩文件SHA256": "4a5b34b90d885920e431d73cc3eeeabfaf190e86c3ba6ae3e1753b2253e8ab55",
+        "原输入内容SHA256": "78a7ad81d584d4374d65e4743c3e54ef1ae8f84045136cdb031ffc42edf8bd89",
+        "结论": "通过"
+      },
+      {
+        "样本": "1000-company",
+        "候选数": "39",
+        "单量": "1000",
+        "工序数": "5000",
+        "锁定日修": "523",
+        "直接施工人分": "237480",
+        "工期下界台分": "1710",
+        "结果压缩文件SHA256": "ef5395de927831e457d16347110c5f7db9136c722a8af1add44e09a041f7ca56",
+        "原输入内容SHA256": "78a7ad81d584d4374d65e4743c3e54ef1ae8f84045136cdb031ffc42edf8bd89",
+        "结论": "通过"
+      }
+    ]
+  }
+}

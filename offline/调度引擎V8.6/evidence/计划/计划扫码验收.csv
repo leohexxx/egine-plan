@@ -1,0 +1,21 @@
+﻿题号,结果,证据,限制
+3,通过 · 版本与设备校验,test_workflow86.Bridge.test_review / 切换前.json,版本错误拒收，维标具体工序仍须业务方提供
+12,通过 · 同计划同标准重复拒绝,test_workflow86.Bridge.test_review / 计划测试.txt,入口只读，无委托开具或写回
+19,通过 · 项目履历参与候选比较,test_workflow86.Bridge.test_scans / 切换前.json,扫码只到项目，不推断工序及岗位
+71,通过 · 按人开工并区分两种完工,test_workflow86.Bridge.test_scans / 切换前.json,不由完工扫码推算个人工时，未对接扫码设备
+72,通过 · 同日多单与重复开工去重,test_workflow86.Bridge.test_scans / 切换前.json,按人、单、日去重，未补造中途状态
+73,通过 · 按维标岗位时长计算人分,test_workflow86.Bridge.test_scans / 切换前.json,预测样例两道60分钟、各1人，合计120人分
+78,通过 · 个人经历优先，同档班组补充,test_workflow86.Bridge.test_scans / 切换前.json,同停机、复机、实借和人数下择优，未校准权重
+79,通过 · 甲班同项目两人参与记2人次,test_workflow86.Bridge.test_scans / 切换前.json,同人同单多日只算1次参与
+80,通过 · 个人与班组人次人天分别入表,test_workflow86.Bridge.test_scans / 切换前.json,履历使用开工扫码确认参与日
+84,通过 · 开单节点与类别校验,test_workflow86.Bridge.test_annual_daily / test_advisory_category / 计划测试.txt,年修提前两月提示，切实单以原业务标志为准
+85,通过 · 周期只按实际实施日滚动,test_workflow86.Bridge.test_cycle / test_annual_daily / 计划测试.txt,日修核对上周四，未接日计划下发
+86,通过 · 年修次数与规模参考,test_workflow86.Bridge.test_annual_daily / test_history_soft_limits_hard / 切换前.json,参考规模不作为派工上限
+87,通过 · 长修覆盖短修且保留原单,test_workflow86.Bridge.test_overlap / 计划测试.txt,未确认去向时停止试排，不自动迁单
+88,通过 · 历史区间软提示，明示限制硬拦截,test_workflow86.Bridge.test_history_soft_limits_hard / 切换前.json,沿用原预测模块区间口径
+89,通过 · 调整日期后重新生成预测工序,test_workflow86.Bridge.test_early_move_recomputes / 计划测试.txt,模拟草案不改正式窗口
+90,通过 · 切换前实单加周期预测，切换后仅实单,test_workflow86.Bridge.test_cutover / 切换前.json / 实单排程.json,无标准号的恢复均值只展示数量，不生成虚假派工
+91,通过 · 实际改期后计划与单号保留,test_workflow86.Bridge.test_move / 跨月试排.json,只排指定计划，人员日历须覆盖新窗口
+92,通过 · 模拟跨月、正式改期与正式撤销分流,test_workflow86.Bridge.test_move / 跨月试排.json,撤销不排，释放区间仅用于提示，不修改资源台账
+105,通过 · 可能超周期返回提示,test_workflow86.Bridge.test_cutover / 实单排程.json,仅提示，不改优先级或发送通知
+110,通过 · 切实单后跨月不恢复预测,test_workflow86.Bridge.test_move / 跨月试排.json,依赖已生效的变更时间与开单阶段

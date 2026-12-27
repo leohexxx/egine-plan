@@ -1,0 +1,100 @@
+{
+  "status": "recommended",
+  "kind": "rescue",
+  "read_only": true,
+  "write_back": false,
+  "management_required": true,
+  "delay_measured": false,
+  "source": "06e1c8d1e684d71a2e0ca163162c16b1004011c4985a92ea9ebe7d88688e06a8",
+  "choice": "M01",
+  "begin": 480,
+  "finish": 540,
+  "selected": [
+    {
+      "worker": "W2",
+      "trade": "钳工",
+      "grade": 2,
+      "score": 11.0,
+      "reserve": false,
+      "team": null,
+      "personal_jobs": 0,
+      "team_jobs": 0,
+      "depart": 480,
+      "available_until": 540,
+      "minutes": 60,
+      "next_task": null,
+      "warnings": [],
+      "shift": "normal",
+      "tier": 1,
+      "release": [
+        "B"
+      ],
+      "needs_confirmation": true,
+      "min_grade": 0
+    }
+  ],
+  "candidates": [
+    {
+      "worker": "W2",
+      "trade": "钳工",
+      "grade": 2,
+      "score": 11.0,
+      "reserve": false,
+      "team": null,
+      "personal_jobs": 0,
+      "team_jobs": 0,
+      "depart": 480,
+      "available_until": 540,
+      "minutes": 60,
+      "next_task": null,
+      "warnings": [],
+      "shift": "normal",
+      "tier": 1,
+      "release": [
+        "B"
+      ],
+      "needs_confirmation": true
+    },
+    {
+      "worker": "W1",
+      "trade": "钳工",
+      "grade": 2,
+      "score": 11.0,
+      "reserve": false,
+      "team": null,
+      "personal_jobs": 0,
+      "team_jobs": 0,
+      "depart": 480,
+      "available_until": 540,
+      "minutes": 60,
+      "next_task": null,
+      "warnings": [],
+      "shift": "normal",
+      "tier": 2,
+      "release": [
+        "A"
+      ],
+      "needs_confirmation": true
+    }
+  ],
+  "shortage": {},
+  "unfilled": [],
+  "release": [
+    "B"
+  ],
+  "impacted": [],
+  "protected": {},
+  "common_until": 540,
+  "warnings": [
+    "只读试算，未占用人员或变更委托。现场需确认当前位置及未登记任务。",
+    "暂缓及受影响的后续委托须管理人员确认。"
+  ],
+  "cooperation": {
+    "weight": 1,
+    "teams": {},
+    "same_team_pairs": 0,
+    "baseline_pairs": 0,
+    "alternatives": 0,
+    "optimality_proven": false
+  }
+}

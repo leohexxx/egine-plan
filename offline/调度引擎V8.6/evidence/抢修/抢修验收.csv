@@ -1,0 +1,14 @@
+﻿题号,验收范围,测试,结果,限制
+67,日修仅用常规空闲人员，锁定任务不可抽走。,test_lock_and_roster / test_release,通过,不自动移动原日修。
+68,抢修只读建议，保护必做，缺口提交管理人员。,test_predecessor / test_release,通过,未估算停机延长分钟。
+69,返回暂缓名单且不修改正式输入。,test_release,通过,范围限抢修抽调建议。
+74,已有抢修单按指定工序和证书，未开单按人员需求。,test_ticket_cert / test_cutoff,通过,由调用方提供工单，不对接开单系统。
+75,定长按整段检查，不定长显示截止、后续责任和回程。,test_cutoff / test_ticket_cert,通过,截止以给定日历、任务和证书为准。
+76,班表只读、建议不预占。,test_release,通过,不登记临时调动或补开委托。
+77,技能等级、资格、可用时段先行，再比个人和班组履历。,test_experience / test_ticket_cert,通过,使用已提供履历，无位置追踪。
+78,同等技能下个人记录优先，个人无记录时按班组补分。,test_experience,通过,沿用既有软权重，未用现场反馈校准。
+94,保驾和常规空闲同层，停用人不派，日修排除保驾。,test_reserve,通过,需正确维护保驾例外。
+102,先无冲突人，再未扫码 P2，再可换人可停工的已扫码 P2。,test_release / test_shift_guard,通过,缺扫码状态按受保护处理，实际开工由现场确认。
+103,仅 P2 可抽调，锁定、P1、P0 和受保护必要前置不抽调。,test_predecessor / test_extra_edge_and_p1,通过,不擅自更改原项目。
+104,递归保护必做两层前置及新增搭接。,test_predecessor / test_extra_edge_and_p1,通过,本表核抢修范围，施工先后由引擎复验。
+37,接班到场时间不能再推荐去抢修，含跨日。,test_annual_and_arrival,通过,仅基于输入时轴。

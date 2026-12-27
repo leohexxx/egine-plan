@@ -1,0 +1,16 @@
+test_advisory_category (__main__.Bridge.test_advisory_category) ... ok
+test_annual_daily (__main__.Bridge.test_annual_daily) ... ok
+test_cutover (__main__.Bridge.test_cutover) ... ok
+test_cycle (__main__.Bridge.test_cycle) ... ok
+test_early_move_recomputes (__main__.Bridge.test_early_move_recomputes) ... ok
+test_empty_calendar (__main__.Bridge.test_empty_calendar) ... ok
+test_history_soft_limits_hard (__main__.Bridge.test_history_soft_limits_hard) ... ok
+test_move (__main__.Bridge.test_move) ... ok
+test_overlap (__main__.Bridge.test_overlap) ... ok
+test_review (__main__.Bridge.test_review) ... ok
+test_scans (__main__.Bridge.test_scans) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.099s
+
+OK

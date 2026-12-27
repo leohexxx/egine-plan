@@ -1,0 +1,14 @@
+{
+  "begin": 480,
+  "minutes": 60,
+  "plant": "热轧",
+  "unit": "精轧",
+  "equipment": "抢修位",
+  "crew": {
+    "钳工": 1
+  },
+  "scanned": {
+    "A": true,
+    "B": false
+  }
+}
