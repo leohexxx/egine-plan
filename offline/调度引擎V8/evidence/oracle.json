@@ -1,0 +1,7346 @@
+{
+  "schema": 1,
+  "samples": "../调度引擎V7/results/ga/oracle/",
+  "logical_core": 4,
+  "seconds_per_branch": 0.3,
+  "objective": "time",
+  "tolerance": 0,
+  "summary": {
+    "pairs": 39,
+    "feasible": 33,
+    "infeasible": 6,
+    "legal_schedules": 50431,
+    "v7_archived_optimal_hits": 29,
+    "v7_archived_priority_hits": 30,
+    "hard_violations": 0,
+    "incorrect_ranks": 0,
+    "false_proofs": 0,
+    "runs": {
+      "cold": {
+        "verified": 33,
+        "no_result_on_feasible": 0,
+        "optimal_hits": 33,
+        "priority_hits": 33,
+        "globally_proven": 33,
+        "higher_than_archive": [
+          "case-07-122.json",
+          "case-13-71.json",
+          "case-13-122.json",
+          "case-13-183.json"
+        ],
+        "lower_than_archive": [],
+        "nonoptimal": [],
+        "accepted_candidates": 39,
+        "with_reuse": 0,
+        "improved_by_exact": 1,
+        "infeasible_emitted": 0,
+        "infeasible_internally_proved": 6,
+        "infeasible_public_proven": 6,
+        "infeasible_public_unknown": 0
+      },
+      "warm": {
+        "verified": 33,
+        "no_result_on_feasible": 0,
+        "optimal_hits": 33,
+        "priority_hits": 33,
+        "globally_proven": 33,
+        "higher_than_archive": [
+          "case-07-122.json",
+          "case-13-71.json",
+          "case-13-122.json",
+          "case-13-183.json"
+        ],
+        "lower_than_archive": [],
+        "nonoptimal": [],
+        "accepted_candidates": 43,
+        "with_reuse": 33,
+        "improved_by_exact": 1,
+        "infeasible_emitted": 0,
+        "infeasible_internally_proved": 6,
+        "infeasible_public_proven": 6,
+        "infeasible_public_unknown": 0
+      }
+    }
+  },
+  "cases": [
+    {
+      "name": "case-01-71.json",
+      "digest": "caf638e7eed8f331438c4d59943f17efc434828be9032c16ab52bbe9ed995606",
+      "scenario": "离开人员库",
+      "seed": 71,
+      "legal": 291,
+      "optimum": [
+        -1,
+        -2,
+        150,
+        6
+      ],
+      "ties": 6,
+      "v7_recorded": [
+        -1,
+        -2,
+        150,
+        6
+      ],
+      "runs": {
+        "cold": {
+          "status": "feasible",
+          "verified": true,
+          "business_verified": true,
+          "history": "cold",
+          "reused": 0,
+          "preserved": 0,
+          "proof": true,
+          "solver_status": "optimal",
+          "infeasibility_proven": false,
+          "rank": [
+            -1,
+            -2,
+            150,
+            6
+          ],
+          "source": "paired_neutral",
+          "primary_at": 0.0016238999087363482,
+          "exact_calls": 1,
+          "exact_improved": 0,
+          "elapsed": 0.0970635999692604,
+          "accepted": [
+            {
+              "at": 0.0016238999087363482,
+              "phase": "paired_neutral",
+              "rank": [
+                -1,
+                -2,
+                150,
+                6
+              ],
+              "rows": [
+                {
+                  "order": "NA",
+                  "step": "a",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "NC",
+                  "step": "c",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "NB",
+                  "step": "b",
+                  "begin": 60,
+                  "finish": 120,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "ND",
+                  "step": "d",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "warm": {
+          "status": "feasible",
+          "verified": true,
+          "business_verified": true,
+          "history": "changed",
+          "reused": 2,
+          "preserved": 2,
+          "proof": true,
+          "solver_status": "optimal",
+          "infeasibility_proven": false,
+          "rank": [
+            -1,
+            -2,
+            150,
+            6
+          ],
+          "source": "memory_repair",
+          "primary_at": 0.0029136999510228634,
+          "exact_calls": 1,
+          "exact_improved": 0,
+          "elapsed": 0.09416269999928772,
+          "accepted": [
+            {
+              "at": 0.0029136999510228634,
+              "phase": "memory_repair",
+              "rank": [
+                -1,
+                -2,
+                150,
+                6
+              ],
+              "rows": [
+                {
+                  "order": "NA",
+                  "step": "a",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "NC",
+                  "step": "c",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "NB",
+                  "step": "b",
+                  "begin": 60,
+                  "finish": 120,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "ND",
+                  "step": "d",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "case-01-122.json",
+      "digest": "140470f261c6729e0851b6eddf1461104ddeb79ebe121db069c8522bada7c171",
+      "scenario": "离开人员库",
+      "seed": 122,
+      "legal": 206,
+      "optimum": [
+        -1,
+        -2,
+        90,
+        10
+      ],
+      "ties": 6,
+      "v7_recorded": [
+        -1,
+        -2,
+        90,
+        10
+      ],
+      "runs": {
+        "warm": {
+          "status": "feasible",
+          "verified": true,
+          "business_verified": true,
+          "history": "changed",
+          "reused": 2,
+          "preserved": 2,
+          "proof": true,
+          "solver_status": "optimal",
+          "infeasibility_proven": false,
+          "rank": [
+            -1,
+            -2,
+            90,
+            10
+          ],
+          "source": "memory_repair",
+          "primary_at": 0.0024832000490278006,
+          "exact_calls": 1,
+          "exact_improved": 0,
+          "elapsed": 0.09403769997879863,
+          "accepted": [
+            {
+              "at": 0.0024832000490278006,
+              "phase": "memory_repair",
+              "rank": [
+                -1,
+                -2,
+                90,
+                10
+              ],
+              "rows": [
+                {
+                  "order": "ND",
+                  "step": "d",
+                  "begin": 0,
+                  "finish": 30,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "NA",
+                  "step": "a",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "NC",
+                  "step": "c",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "NB",
+                  "step": "b",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "cold": {
+          "status": "feasible",
+          "verified": true,
+          "business_verified": true,
+          "history": "cold",
+          "reused": 0,
+          "preserved": 0,
+          "proof": true,
+          "solver_status": "optimal",
+          "infeasibility_proven": false,
+          "rank": [
+            -1,
+            -2,
+            90,
+            10
+          ],
+          "source": "paired_neutral",
+          "primary_at": 0.0013550999574363232,
+          "exact_calls": 1,
+          "exact_improved": 0,
+          "elapsed": 0.09316089993808419,
+          "accepted": [
+            {
+              "at": 0.0013550999574363232,
+              "phase": "paired_neutral",
+              "rank": [
+                -1,
+                -2,
+                90,
+                10
+              ],
+              "rows": [
+                {
+                  "order": "NA",
+                  "step": "a",
+                  "begin": 0,
+                  "finish": 30,
+                  "crew": {
+                    "钳": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "NC",
+                  "step": "c",
+                  "begin": 0,
+                  "finish": 30,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "NB",
+                  "step": "b",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "ND",
+                  "step": "d",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "case-01-183.json",
+      "digest": "6e3d764355ca1adc00e9b3fca715cd3036f51b282fe27abf036e4f927684f685",
+      "scenario": "离开人员库",
+      "seed": 183,
+      "legal": 438,
+      "optimum": [
+        -1,
+        -2,
+        120,
+        6
+      ],
+      "ties": 2,
+      "v7_recorded": [
+        -1,
+        -2,
+        120,
+        6
+      ],
+      "runs": {
+        "cold": {
+          "status": "feasible",
+          "verified": true,
+          "business_verified": true,
+          "history": "cold",
+          "reused": 0,
+          "preserved": 0,
+          "proof": true,
+          "solver_status": "optimal",
+          "infeasibility_proven": false,
+          "rank": [
+            -1,
+            -2,
+            120,
+            6
+          ],
+          "source": "paired_neutral",
+          "primary_at": 0.0012849998893216252,
+          "exact_calls": 1,
+          "exact_improved": 0,
+          "elapsed": 0.09319439996033907,
+          "accepted": [
+            {
+              "at": 0.0012849998893216252,
+              "phase": "paired_neutral",
+              "rank": [
+                -1,
+                -2,
+                120,
+                6
+              ],
+              "rows": [
+                {
+                  "order": "NA",
+                  "step": "a",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "ND",
+                  "step": "d",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "NB",
+                  "step": "b",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "NC",
+                  "step": "c",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "warm": {
+          "status": "feasible",
+          "verified": true,
+          "business_verified": true,
+          "history": "changed",
+          "reused": 2,
+          "preserved": 2,
+          "proof": true,
+          "solver_status": "optimal",
+          "infeasibility_proven": false,
+          "rank": [
+            -1,
+            -2,
+            120,
+            6
+          ],
+          "source": "memory_repair",
+          "primary_at": 0.00266100000590086,
+          "exact_calls": 1,
+          "exact_improved": 0,
+          "elapsed": 0.09454099996946752,
+          "accepted": [
+            {
+              "at": 0.00266100000590086,
+              "phase": "memory_repair",
+              "rank": [
+                -1,
+                -2,
+                120,
+                6
+              ],
+              "rows": [
+                {
+                  "order": "NA",
+                  "step": "a",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "NC",
+                  "step": "c",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "NB",
+                  "step": "b",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "ND",
+                  "step": "d",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "case-02-71.json",
+      "digest": "5b74b0fd83105b20046a44c43af7d82028ff8bba8c52a7d7d05f8a90316bacaa",
+      "scenario": "请假覆盖旧班段",
+      "seed": 71,
+      "legal": 723,
+      "optimum": [
+        -1,
+        -2,
+        150,
+        6
+      ],
+      "ties": 6,
+      "v7_recorded": [
+        -1,
+        -2,
+        150,
+        6
+      ],
+      "runs": {
+        "warm": {
+          "status": "feasible",
+          "verified": true,
+          "business_verified": true,
+          "history": "changed",
+          "reused": 2,
+          "preserved": 2,
+          "proof": true,
+          "solver_status": "optimal",
+          "infeasibility_proven": false,
+          "rank": [
+            -1,
+            -2,
+            150,
+            6
+          ],
+          "source": "memory_repair",
+          "primary_at": 0.0026987999444827437,
+          "exact_calls": 1,
+          "exact_improved": 0,
+          "elapsed": 0.09466579998843372,
+          "accepted": [
+            {
+              "at": 0.0026987999444827437,
+              "phase": "memory_repair",
+              "rank": [
+                -1,
+                -2,
+                150,
+                6
+              ],
+              "rows": [
+                {
+                  "order": "NA",
+                  "step": "a",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "NC",
+                  "step": "c",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "NB",
+                  "step": "b",
+                  "begin": 60,
+                  "finish": 120,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "ND",
+                  "step": "d",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "cold": {
+          "status": "feasible",
+          "verified": true,
+          "business_verified": true,
+          "history": "cold",
+          "reused": 0,
+          "preserved": 0,
+          "proof": true,
+          "solver_status": "optimal",
+          "infeasibility_proven": false,
+          "rank": [
+            -1,
+            -2,
+            150,
+            6
+          ],
+          "source": "paired_neutral",
+          "primary_at": 0.0014986000023782253,
+          "exact_calls": 1,
+          "exact_improved": 0,
+          "elapsed": 0.0942401000065729,
+          "accepted": [
+            {
+              "at": 0.0014986000023782253,
+              "phase": "paired_neutral",
+              "rank": [
+                -1,
+                -2,
+                150,
+                6
+              ],
+              "rows": [
+                {
+                  "order": "NA",
+                  "step": "a",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "ND",
+                  "step": "d",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "NB",
+                  "step": "b",
+                  "begin": 60,
+                  "finish": 120,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "NC",
+                  "step": "c",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "case-02-122.json",
+      "digest": "c75e7eaeb61c8445d68698cdececf8d5d2e32070d24b9907e4d33ffb91cb4fde",
+      "scenario": "请假覆盖旧班段",
+      "seed": 122,
+      "legal": 745,
+      "optimum": [
+        -1,
+        -2,
+        90,
+        10
+      ],
+      "ties": 6,
+      "v7_recorded": [
+        -1,
+        -2,
+        90,
+        10
+      ],
+      "runs": {
+        "cold": {
+          "status": "feasible",
+          "verified": true,
+          "business_verified": true,
+          "history": "cold",
+          "reused": 0,
+          "preserved": 0,
+          "proof": true,
+          "solver_status": "optimal",
+          "infeasibility_proven": false,
+          "rank": [
+            -1,
+            -2,
+            90,
+            10
+          ],
+          "source": "paired_neutral",
+          "primary_at": 0.0014735000440850854,
+          "exact_calls": 1,
+          "exact_improved": 0,
+          "elapsed": 0.09383570007048547,
+          "accepted": [
+            {
+              "at": 0.0014735000440850854,
+              "phase": "paired_neutral",
+              "rank": [
+                -1,
+                -2,
+                90,
+                10
+              ],
+              "rows": [
+                {
+                  "order": "NA",
+                  "step": "a",
+                  "begin": 0,
+                  "finish": 30,
+                  "crew": {
+                    "钳": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "NC",
+                  "step": "c",
+                  "begin": 0,
+                  "finish": 30,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "NB",
+                  "step": "b",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "ND",
+                  "step": "d",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "warm": {
+          "status": "feasible",
+          "verified": true,
+          "business_verified": true,
+          "history": "changed",
+          "reused": 2,
+          "preserved": 2,
+          "proof": true,
+          "solver_status": "optimal",
+          "infeasibility_proven": false,
+          "rank": [
+            -1,
+            -2,
+            90,
+            10
+          ],
+          "source": "memory_repair",
+          "primary_at": 0.0026184000307694077,
+          "exact_calls": 1,
+          "exact_improved": 0,
+          "elapsed": 0.09446220006793737,
+          "accepted": [
+            {
+              "at": 0.0026184000307694077,
+              "phase": "memory_repair",
+              "rank": [
+                -1,
+                -2,
+                90,
+                10
+              ],
+              "rows": [
+                {
+                  "order": "ND",
+                  "step": "d",
+                  "begin": 0,
+                  "finish": 30,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "NA",
+                  "step": "a",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "NC",
+                  "step": "c",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "NB",
+                  "step": "b",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "case-02-183.json",
+      "digest": "92ad8bf990395cd61475399529e74e3e60ffa4cbba9c375886556030885b8cb5",
+      "scenario": "请假覆盖旧班段",
+      "seed": 183,
+      "legal": 1295,
+      "optimum": [
+        -1,
+        -2,
+        120,
+        6
+      ],
+      "ties": 2,
+      "v7_recorded": [
+        -1,
+        -2,
+        120,
+        6
+      ],
+      "runs": {
+        "warm": {
+          "status": "feasible",
+          "verified": true,
+          "business_verified": true,
+          "history": "changed",
+          "reused": 2,
+          "preserved": 2,
+          "proof": true,
+          "solver_status": "optimal",
+          "infeasibility_proven": false,
+          "rank": [
+            -1,
+            -2,
+            120,
+            6
+          ],
+          "source": "memory_repair",
+          "primary_at": 0.0026117999805137515,
+          "exact_calls": 1,
+          "exact_improved": 0,
+          "elapsed": 0.09479969996027648,
+          "accepted": [
+            {
+              "at": 0.0026117999805137515,
+              "phase": "memory_repair",
+              "rank": [
+                -1,
+                -2,
+                120,
+                6
+              ],
+              "rows": [
+                {
+                  "order": "NA",
+                  "step": "a",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "NC",
+                  "step": "c",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "NB",
+                  "step": "b",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "ND",
+                  "step": "d",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "cold": {
+          "status": "feasible",
+          "verified": true,
+          "business_verified": true,
+          "history": "cold",
+          "reused": 0,
+          "preserved": 0,
+          "proof": true,
+          "solver_status": "optimal",
+          "infeasibility_proven": false,
+          "rank": [
+            -1,
+            -2,
+            120,
+            6
+          ],
+          "source": "paired_neutral",
+          "primary_at": 0.0015049000503495336,
+          "exact_calls": 1,
+          "exact_improved": 0,
+          "elapsed": 0.09454269998241216,
+          "accepted": [
+            {
+              "at": 0.0015049000503495336,
+              "phase": "paired_neutral",
+              "rank": [
+                -1,
+                -2,
+                120,
+                6
+              ],
+              "rows": [
+                {
+                  "order": "NA",
+                  "step": "a",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "ND",
+                  "step": "d",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "NB",
+                  "step": "b",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "NC",
+                  "step": "c",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "case-03-71.json",
+      "digest": "89f817c25459d506cdfab6720391e9a8e4e71d04ce5d898b5a0d3c13d222fc47",
+      "scenario": "资格提前失效",
+      "seed": 71,
+      "legal": 444,
+      "optimum": [
+        -1,
+        -2,
+        150,
+        6
+      ],
+      "ties": 6,
+      "v7_recorded": [
+        -1,
+        -2,
+        150,
+        6
+      ],
+      "runs": {
+        "cold": {
+          "status": "feasible",
+          "verified": true,
+          "business_verified": true,
+          "history": "cold",
+          "reused": 0,
+          "preserved": 0,
+          "proof": true,
+          "solver_status": "optimal",
+          "infeasibility_proven": false,
+          "rank": [
+            -1,
+            -2,
+            150,
+            6
+          ],
+          "source": "paired_neutral",
+          "primary_at": 0.0014929999597370625,
+          "exact_calls": 1,
+          "exact_improved": 0,
+          "elapsed": 0.09347530000377446,
+          "accepted": [
+            {
+              "at": 0.0014929999597370625,
+              "phase": "paired_neutral",
+              "rank": [
+                -1,
+                -2,
+                150,
+                6
+              ],
+              "rows": [
+                {
+                  "order": "NA",
+                  "step": "a",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "ND",
+                  "step": "d",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "NB",
+                  "step": "b",
+                  "begin": 60,
+                  "finish": 120,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "NC",
+                  "step": "c",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "warm": {
+          "status": "feasible",
+          "verified": true,
+          "business_verified": true,
+          "history": "changed",
+          "reused": 2,
+          "preserved": 2,
+          "proof": true,
+          "solver_status": "optimal",
+          "infeasibility_proven": false,
+          "rank": [
+            -1,
+            -2,
+            150,
+            6
+          ],
+          "source": "memory_repair",
+          "primary_at": 0.002698300057090819,
+          "exact_calls": 1,
+          "exact_improved": 0,
+          "elapsed": 0.09404550003819168,
+          "accepted": [
+            {
+              "at": 0.002698300057090819,
+              "phase": "memory_repair",
+              "rank": [
+                -1,
+                -2,
+                150,
+                6
+              ],
+              "rows": [
+                {
+                  "order": "NA",
+                  "step": "a",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "NC",
+                  "step": "c",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "NB",
+                  "step": "b",
+                  "begin": 60,
+                  "finish": 120,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "ND",
+                  "step": "d",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "case-03-122.json",
+      "digest": "fc86179dec8aa5d76f419b5a7a951ba281ad43d723c8edd4a955d67145e7fa17",
+      "scenario": "资格提前失效",
+      "seed": 122,
+      "legal": 708,
+      "optimum": [
+        -1,
+        -2,
+        60,
+        12
+      ],
+      "ties": 2,
+      "v7_recorded": [
+        -1,
+        -2,
+        60,
+        12
+      ],
+      "runs": {
+        "warm": {
+          "status": "feasible",
+          "verified": true,
+          "business_verified": true,
+          "history": "changed",
+          "reused": 2,
+          "preserved": 0,
+          "proof": true,
+          "solver_status": "optimal",
+          "infeasibility_proven": false,
+          "rank": [
+            -1,
+            -2,
+            60,
+            12
+          ],
+          "source": "paired_neutral",
+          "primary_at": 0.0032357999589294195,
+          "exact_calls": 1,
+          "exact_improved": 0,
+          "elapsed": 0.0942205999745056,
+          "accepted": [
+            {
+              "at": 0.00265039992518723,
+              "phase": "memory_repair",
+              "rank": [
+                -1,
+                -2,
+                90,
+                10
+              ],
+              "rows": [
+                {
+                  "order": "ND",
+                  "step": "d",
+                  "begin": 0,
+                  "finish": 30,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "NA",
+                  "step": "a",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "NC",
+                  "step": "c",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "NB",
+                  "step": "b",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "at": 0.0032357999589294195,
+              "phase": "paired_neutral",
+              "rank": [
+                -1,
+                -2,
+                60,
+                12
+              ],
+              "rows": [
+                {
+                  "order": "NA",
+                  "step": "a",
+                  "begin": 0,
+                  "finish": 30,
+                  "crew": {
+                    "钳": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "NC",
+                  "step": "c",
+                  "begin": 0,
+                  "finish": 30,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "NB",
+                  "step": "b",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "ND",
+                  "step": "d",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "焊": [
+                      "X"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "cold": {
+          "status": "feasible",
+          "verified": true,
+          "business_verified": true,
+          "history": "cold",
+          "reused": 0,
+          "preserved": 0,
+          "proof": true,
+          "solver_status": "optimal",
+          "infeasibility_proven": false,
+          "rank": [
+            -1,
+            -2,
+            60,
+            12
+          ],
+          "source": "paired_neutral",
+          "primary_at": 0.0018178999889642,
+          "exact_calls": 1,
+          "exact_improved": 0,
+          "elapsed": 0.09364960005041212,
+          "accepted": [
+            {
+              "at": 0.0018178999889642,
+              "phase": "paired_neutral",
+              "rank": [
+                -1,
+                -2,
+                60,
+                12
+              ],
+              "rows": [
+                {
+                  "order": "NA",
+                  "step": "a",
+                  "begin": 0,
+                  "finish": 30,
+                  "crew": {
+                    "钳": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "NC",
+                  "step": "c",
+                  "begin": 0,
+                  "finish": 30,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "NB",
+                  "step": "b",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "ND",
+                  "step": "d",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "焊": [
+                      "X"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "case-03-183.json",
+      "digest": "1e3bbf00675e2fa79d1bde3e916cc9a29e0c69035ac652c3c20d53c0a5b4fa30",
+      "scenario": "资格提前失效",
+      "seed": 183,
+      "legal": 744,
+      "optimum": [
+        -1,
+        -2,
+        120,
+        6
+      ],
+      "ties": 2,
+      "v7_recorded": [
+        -1,
+        -2,
+        120,
+        6
+      ],
+      "runs": {
+        "cold": {
+          "status": "feasible",
+          "verified": true,
+          "business_verified": true,
+          "history": "cold",
+          "reused": 0,
+          "preserved": 0,
+          "proof": true,
+          "solver_status": "optimal",
+          "infeasibility_proven": false,
+          "rank": [
+            -1,
+            -2,
+            120,
+            6
+          ],
+          "source": "paired_neutral",
+          "primary_at": 0.0014498000964522362,
+          "exact_calls": 1,
+          "exact_improved": 0,
+          "elapsed": 0.09360310004558414,
+          "accepted": [
+            {
+              "at": 0.0014498000964522362,
+              "phase": "paired_neutral",
+              "rank": [
+                -1,
+                -2,
+                120,
+                6
+              ],
+              "rows": [
+                {
+                  "order": "NA",
+                  "step": "a",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "ND",
+                  "step": "d",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "NB",
+                  "step": "b",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "NC",
+                  "step": "c",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "warm": {
+          "status": "feasible",
+          "verified": true,
+          "business_verified": true,
+          "history": "changed",
+          "reused": 2,
+          "preserved": 2,
+          "proof": true,
+          "solver_status": "optimal",
+          "infeasibility_proven": false,
+          "rank": [
+            -1,
+            -2,
+            120,
+            6
+          ],
+          "source": "memory_repair",
+          "primary_at": 0.0026316000148653984,
+          "exact_calls": 1,
+          "exact_improved": 0,
+          "elapsed": 0.09422249998897314,
+          "accepted": [
+            {
+              "at": 0.0026316000148653984,
+              "phase": "memory_repair",
+              "rank": [
+                -1,
+                -2,
+                120,
+                6
+              ],
+              "rows": [
+                {
+                  "order": "NA",
+                  "step": "a",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "NC",
+                  "step": "c",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "NB",
+                  "step": "b",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "ND",
+                  "step": "d",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "case-04-71.json",
+      "digest": "4131f504c125ae60fe5b4ac1cdc47a2fee68865c8c95468a16e10c15f763e94d",
+      "scenario": "技能等级下降",
+      "seed": 71,
+      "legal": 926,
+      "optimum": [
+        -1,
+        -2,
+        150,
+        6
+      ],
+      "ties": 6,
+      "v7_recorded": [
+        -1,
+        -2,
+        150,
+        6
+      ],
+      "runs": {
+        "warm": {
+          "status": "feasible",
+          "verified": true,
+          "business_verified": true,
+          "history": "changed",
+          "reused": 2,
+          "preserved": 2,
+          "proof": true,
+          "solver_status": "optimal",
+          "infeasibility_proven": false,
+          "rank": [
+            -1,
+            -2,
+            150,
+            6
+          ],
+          "source": "memory_repair",
+          "primary_at": 0.0026003000093623996,
+          "exact_calls": 1,
+          "exact_improved": 0,
+          "elapsed": 0.09453150001354516,
+          "accepted": [
+            {
+              "at": 0.0026003000093623996,
+              "phase": "memory_repair",
+              "rank": [
+                -1,
+                -2,
+                150,
+                6
+              ],
+              "rows": [
+                {
+                  "order": "NA",
+                  "step": "a",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "NC",
+                  "step": "c",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "NB",
+                  "step": "b",
+                  "begin": 60,
+                  "finish": 120,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "ND",
+                  "step": "d",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "cold": {
+          "status": "feasible",
+          "verified": true,
+          "business_verified": true,
+          "history": "cold",
+          "reused": 0,
+          "preserved": 0,
+          "proof": true,
+          "solver_status": "optimal",
+          "infeasibility_proven": false,
+          "rank": [
+            -1,
+            -2,
+            150,
+            6
+          ],
+          "source": "paired_neutral",
+          "primary_at": 0.0014479000819846988,
+          "exact_calls": 1,
+          "exact_improved": 0,
+          "elapsed": 0.09377390006557107,
+          "accepted": [
+            {
+              "at": 0.0014479000819846988,
+              "phase": "paired_neutral",
+              "rank": [
+                -1,
+                -2,
+                150,
+                6
+              ],
+              "rows": [
+                {
+                  "order": "NA",
+                  "step": "a",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "ND",
+                  "step": "d",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "NB",
+                  "step": "b",
+                  "begin": 60,
+                  "finish": 120,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "NC",
+                  "step": "c",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "case-04-122.json",
+      "digest": "3c372eee87ca67a5039af92f45d22d395df3bdcdce6846cd8a68b1124819aea7",
+      "scenario": "技能等级下降",
+      "seed": 122,
+      "legal": 1036,
+      "optimum": [
+        -1,
+        -2,
+        60,
+        12
+      ],
+      "ties": 2,
+      "v7_recorded": [
+        -1,
+        -2,
+        60,
+        12
+      ],
+      "runs": {
+        "cold": {
+          "status": "feasible",
+          "verified": true,
+          "business_verified": true,
+          "history": "cold",
+          "reused": 0,
+          "preserved": 0,
+          "proof": true,
+          "solver_status": "optimal",
+          "infeasibility_proven": false,
+          "rank": [
+            -1,
+            -2,
+            60,
+            12
+          ],
+          "source": "paired_neutral",
+          "primary_at": 0.0014081000117585063,
+          "exact_calls": 1,
+          "exact_improved": 0,
+          "elapsed": 0.09408940002322197,
+          "accepted": [
+            {
+              "at": 0.0014081000117585063,
+              "phase": "paired_neutral",
+              "rank": [
+                -1,
+                -2,
+                60,
+                12
+              ],
+              "rows": [
+                {
+                  "order": "NA",
+                  "step": "a",
+                  "begin": 0,
+                  "finish": 30,
+                  "crew": {
+                    "钳": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "NC",
+                  "step": "c",
+                  "begin": 0,
+                  "finish": 30,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "NB",
+                  "step": "b",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "ND",
+                  "step": "d",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "焊": [
+                      "X"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "warm": {
+          "status": "feasible",
+          "verified": true,
+          "business_verified": true,
+          "history": "changed",
+          "reused": 2,
+          "preserved": 0,
+          "proof": true,
+          "solver_status": "optimal",
+          "infeasibility_proven": false,
+          "rank": [
+            -1,
+            -2,
+            60,
+            12
+          ],
+          "source": "paired_neutral",
+          "primary_at": 0.0031748999608680606,
+          "exact_calls": 1,
+          "exact_improved": 0,
+          "elapsed": 0.09409799997229129,
+          "accepted": [
+            {
+              "at": 0.0026409999700263143,
+              "phase": "memory_repair",
+              "rank": [
+                -1,
+                -2,
+                90,
+                10
+              ],
+              "rows": [
+                {
+                  "order": "ND",
+                  "step": "d",
+                  "begin": 0,
+                  "finish": 30,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "NA",
+                  "step": "a",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "NC",
+                  "step": "c",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "NB",
+                  "step": "b",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "at": 0.0031748999608680606,
+              "phase": "paired_neutral",
+              "rank": [
+                -1,
+                -2,
+                60,
+                12
+              ],
+              "rows": [
+                {
+                  "order": "NA",
+                  "step": "a",
+                  "begin": 0,
+                  "finish": 30,
+                  "crew": {
+                    "钳": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "NC",
+                  "step": "c",
+                  "begin": 0,
+                  "finish": 30,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "NB",
+                  "step": "b",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "ND",
+                  "step": "d",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "焊": [
+                      "X"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "case-04-183.json",
+      "digest": "f66a176d562b6255870cfe3197034763618328d40ccc1926d64317ce841d5767",
+      "scenario": "技能等级下降",
+      "seed": 183,
+      "legal": 1592,
+      "optimum": [
+        -1,
+        -2,
+        120,
+        6
+      ],
+      "ties": 2,
+      "v7_recorded": [
+        -1,
+        -2,
+        120,
+        6
+      ],
+      "runs": {
+        "warm": {
+          "status": "feasible",
+          "verified": true,
+          "business_verified": true,
+          "history": "changed",
+          "reused": 2,
+          "preserved": 2,
+          "proof": true,
+          "solver_status": "optimal",
+          "infeasibility_proven": false,
+          "rank": [
+            -1,
+            -2,
+            120,
+            6
+          ],
+          "source": "memory_repair",
+          "primary_at": 0.002724100020714104,
+          "exact_calls": 1,
+          "exact_improved": 0,
+          "elapsed": 0.09417309996206313,
+          "accepted": [
+            {
+              "at": 0.002724100020714104,
+              "phase": "memory_repair",
+              "rank": [
+                -1,
+                -2,
+                120,
+                6
+              ],
+              "rows": [
+                {
+                  "order": "NA",
+                  "step": "a",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "NC",
+                  "step": "c",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "NB",
+                  "step": "b",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "ND",
+                  "step": "d",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "cold": {
+          "status": "feasible",
+          "verified": true,
+          "business_verified": true,
+          "history": "cold",
+          "reused": 0,
+          "preserved": 0,
+          "proof": true,
+          "solver_status": "optimal",
+          "infeasibility_proven": false,
+          "rank": [
+            -1,
+            -2,
+            120,
+            6
+          ],
+          "source": "paired_neutral",
+          "primary_at": 0.0014269000384956598,
+          "exact_calls": 1,
+          "exact_improved": 0,
+          "elapsed": 0.09356570011004806,
+          "accepted": [
+            {
+              "at": 0.0014269000384956598,
+              "phase": "paired_neutral",
+              "rank": [
+                -1,
+                -2,
+                120,
+                6
+              ],
+              "rows": [
+                {
+                  "order": "NA",
+                  "step": "a",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "ND",
+                  "step": "d",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "NB",
+                  "step": "b",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "NC",
+                  "step": "c",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "case-05-71.json",
+      "digest": "e86accf70619d0993062f672a86e6fa905d250d5e1cdb251d4cffc7e6f8b4247",
+      "scenario": "转为专门保驾",
+      "seed": 71,
+      "legal": 291,
+      "optimum": [
+        -1,
+        -2,
+        150,
+        6
+      ],
+      "ties": 6,
+      "v7_recorded": [
+        -1,
+        -2,
+        150,
+        6
+      ],
+      "runs": {
+        "cold": {
+          "status": "feasible",
+          "verified": true,
+          "business_verified": true,
+          "history": "cold",
+          "reused": 0,
+          "preserved": 0,
+          "proof": true,
+          "solver_status": "optimal",
+          "infeasibility_proven": false,
+          "rank": [
+            -1,
+            -2,
+            150,
+            6
+          ],
+          "source": "paired_neutral",
+          "primary_at": 0.001482799998484552,
+          "exact_calls": 1,
+          "exact_improved": 0,
+          "elapsed": 0.09332600003108382,
+          "accepted": [
+            {
+              "at": 0.001482799998484552,
+              "phase": "paired_neutral",
+              "rank": [
+                -1,
+                -2,
+                150,
+                6
+              ],
+              "rows": [
+                {
+                  "order": "NA",
+                  "step": "a",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "ND",
+                  "step": "d",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "NB",
+                  "step": "b",
+                  "begin": 60,
+                  "finish": 120,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "NC",
+                  "step": "c",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "warm": {
+          "status": "feasible",
+          "verified": true,
+          "business_verified": true,
+          "history": "changed",
+          "reused": 2,
+          "preserved": 2,
+          "proof": true,
+          "solver_status": "optimal",
+          "infeasibility_proven": false,
+          "rank": [
+            -1,
+            -2,
+            150,
+            6
+          ],
+          "source": "memory_repair",
+          "primary_at": 0.002571200020611286,
+          "exact_calls": 1,
+          "exact_improved": 0,
+          "elapsed": 0.09407800005283207,
+          "accepted": [
+            {
+              "at": 0.002571200020611286,
+              "phase": "memory_repair",
+              "rank": [
+                -1,
+                -2,
+                150,
+                6
+              ],
+              "rows": [
+                {
+                  "order": "NA",
+                  "step": "a",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "NC",
+                  "step": "c",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "NB",
+                  "step": "b",
+                  "begin": 60,
+                  "finish": 120,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "ND",
+                  "step": "d",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "case-05-122.json",
+      "digest": "68491161850beb19db1091c96c69be7eaeb23c80d5615a32f1f346bf5b949a9c",
+      "scenario": "转为专门保驾",
+      "seed": 122,
+      "legal": 206,
+      "optimum": [
+        -1,
+        -2,
+        90,
+        10
+      ],
+      "ties": 6,
+      "v7_recorded": [
+        -1,
+        -2,
+        90,
+        10
+      ],
+      "runs": {
+        "warm": {
+          "status": "feasible",
+          "verified": true,
+          "business_verified": true,
+          "history": "changed",
+          "reused": 2,
+          "preserved": 2,
+          "proof": true,
+          "solver_status": "optimal",
+          "infeasibility_proven": false,
+          "rank": [
+            -1,
+            -2,
+            90,
+            10
+          ],
+          "source": "memory_repair",
+          "primary_at": 0.0025825999910011888,
+          "exact_calls": 1,
+          "exact_improved": 0,
+          "elapsed": 0.09422699990682304,
+          "accepted": [
+            {
+              "at": 0.0025825999910011888,
+              "phase": "memory_repair",
+              "rank": [
+                -1,
+                -2,
+                90,
+                10
+              ],
+              "rows": [
+                {
+                  "order": "ND",
+                  "step": "d",
+                  "begin": 0,
+                  "finish": 30,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "NA",
+                  "step": "a",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "NC",
+                  "step": "c",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "NB",
+                  "step": "b",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "cold": {
+          "status": "feasible",
+          "verified": true,
+          "business_verified": true,
+          "history": "cold",
+          "reused": 0,
+          "preserved": 0,
+          "proof": true,
+          "solver_status": "optimal",
+          "infeasibility_proven": false,
+          "rank": [
+            -1,
+            -2,
+            90,
+            10
+          ],
+          "source": "paired_neutral",
+          "primary_at": 0.0014177999692037702,
+          "exact_calls": 1,
+          "exact_improved": 0,
+          "elapsed": 0.0935390000231564,
+          "accepted": [
+            {
+              "at": 0.0014177999692037702,
+              "phase": "paired_neutral",
+              "rank": [
+                -1,
+                -2,
+                90,
+                10
+              ],
+              "rows": [
+                {
+                  "order": "NA",
+                  "step": "a",
+                  "begin": 0,
+                  "finish": 30,
+                  "crew": {
+                    "钳": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "NC",
+                  "step": "c",
+                  "begin": 0,
+                  "finish": 30,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "NB",
+                  "step": "b",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "ND",
+                  "step": "d",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "case-05-183.json",
+      "digest": "b0f2af287a29a8e774af0e993753e8a12d7e5777a234d837f401f0015adc7cd2",
+      "scenario": "转为专门保驾",
+      "seed": 183,
+      "legal": 438,
+      "optimum": [
+        -1,
+        -2,
+        120,
+        6
+      ],
+      "ties": 2,
+      "v7_recorded": [
+        -1,
+        -2,
+        120,
+        6
+      ],
+      "runs": {
+        "cold": {
+          "status": "feasible",
+          "verified": true,
+          "business_verified": true,
+          "history": "cold",
+          "reused": 0,
+          "preserved": 0,
+          "proof": true,
+          "solver_status": "optimal",
+          "infeasibility_proven": false,
+          "rank": [
+            -1,
+            -2,
+            120,
+            6
+          ],
+          "source": "paired_neutral",
+          "primary_at": 0.0015680999495089054,
+          "exact_calls": 1,
+          "exact_improved": 0,
+          "elapsed": 0.09331809997092932,
+          "accepted": [
+            {
+              "at": 0.0015680999495089054,
+              "phase": "paired_neutral",
+              "rank": [
+                -1,
+                -2,
+                120,
+                6
+              ],
+              "rows": [
+                {
+                  "order": "NA",
+                  "step": "a",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "ND",
+                  "step": "d",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "NB",
+                  "step": "b",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "NC",
+                  "step": "c",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "warm": {
+          "status": "feasible",
+          "verified": true,
+          "business_verified": true,
+          "history": "changed",
+          "reused": 2,
+          "preserved": 2,
+          "proof": true,
+          "solver_status": "optimal",
+          "infeasibility_proven": false,
+          "rank": [
+            -1,
+            -2,
+            120,
+            6
+          ],
+          "source": "memory_repair",
+          "primary_at": 0.002656000084243715,
+          "exact_calls": 1,
+          "exact_improved": 0,
+          "elapsed": 0.09419570001773536,
+          "accepted": [
+            {
+              "at": 0.002656000084243715,
+              "phase": "memory_repair",
+              "rank": [
+                -1,
+                -2,
+                120,
+                6
+              ],
+              "rows": [
+                {
+                  "order": "NA",
+                  "step": "a",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "NC",
+                  "step": "c",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "NB",
+                  "step": "b",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "ND",
+                  "step": "d",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "case-06-71.json",
+      "digest": "cefa0179764c39bd24226388dfc684a8f4dddc9a855760999b3f4573eeec3be7",
+      "scenario": "工序换版并延长",
+      "seed": 71,
+      "legal": 1245,
+      "optimum": [
+        -1,
+        -2,
+        180,
+        0
+      ],
+      "ties": 12,
+      "v7_recorded": [
+        -1,
+        -2,
+        180,
+        0
+      ],
+      "runs": {
+        "warm": {
+          "status": "feasible",
+          "verified": true,
+          "business_verified": true,
+          "history": "changed",
+          "reused": 2,
+          "preserved": 2,
+          "proof": true,
+          "solver_status": "optimal",
+          "infeasibility_proven": false,
+          "rank": [
+            -1,
+            -2,
+            180,
+            0
+          ],
+          "source": "memory_repair",
+          "primary_at": 0.0028068000683560967,
+          "exact_calls": 1,
+          "exact_improved": 0,
+          "elapsed": 0.09464720007963479,
+          "accepted": [
+            {
+              "at": 0.0028068000683560967,
+              "phase": "memory_repair",
+              "rank": [
+                -1,
+                -2,
+                180,
+                0
+              ],
+              "rows": [
+                {
+                  "order": "NA",
+                  "step": "a-new",
+                  "begin": 30,
+                  "finish": 90,
+                  "crew": {
+                    "钳": [
+                      "X"
+                    ]
+                  }
+                },
+                {
+                  "order": "NC",
+                  "step": "c",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "ND",
+                  "step": "d",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "NB",
+                  "step": "b",
+                  "begin": 90,
+                  "finish": 150,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "cold": {
+          "status": "feasible",
+          "verified": true,
+          "business_verified": true,
+          "history": "cold",
+          "reused": 0,
+          "preserved": 0,
+          "proof": true,
+          "solver_status": "optimal",
+          "infeasibility_proven": false,
+          "rank": [
+            -1,
+            -2,
+            180,
+            0
+          ],
+          "source": "paired_neutral",
+          "primary_at": 0.001461300067603588,
+          "exact_calls": 1,
+          "exact_improved": 0,
+          "elapsed": 0.09393119998276234,
+          "accepted": [
+            {
+              "at": 0.001461300067603588,
+              "phase": "paired_neutral",
+              "rank": [
+                -1,
+                -2,
+                180,
+                0
+              ],
+              "rows": [
+                {
+                  "order": "NA",
+                  "step": "a-new",
+                  "begin": 30,
+                  "finish": 90,
+                  "crew": {
+                    "钳": [
+                      "X"
+                    ]
+                  }
+                },
+                {
+                  "order": "ND",
+                  "step": "d",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "NC",
+                  "step": "c",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "NB",
+                  "step": "b",
+                  "begin": 90,
+                  "finish": 150,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "case-06-122.json",
+      "digest": "0e8c64f884d62082dce828c47e924e11549a0b3ea0728f26971281d40964c325",
+      "scenario": "工序换版并延长",
+      "seed": 122,
+      "legal": 1563,
+      "optimum": [
+        -1,
+        -2,
+        90,
+        4
+      ],
+      "ties": 4,
+      "v7_recorded": [
+        -1,
+        -2,
+        90,
+        4
+      ],
+      "runs": {
+        "cold": {
+          "status": "feasible",
+          "verified": true,
+          "business_verified": true,
+          "history": "cold",
+          "reused": 0,
+          "preserved": 0,
+          "proof": true,
+          "solver_status": "optimal",
+          "infeasibility_proven": false,
+          "rank": [
+            -1,
+            -2,
+            90,
+            4
+          ],
+          "source": "paired_neutral",
+          "primary_at": 0.001515100011602044,
+          "exact_calls": 1,
+          "exact_improved": 0,
+          "elapsed": 0.09391519997734576,
+          "accepted": [
+            {
+              "at": 0.001515100011602044,
+              "phase": "paired_neutral",
+              "rank": [
+                -1,
+                -2,
+                90,
+                4
+              ],
+              "rows": [
+                {
+                  "order": "NA",
+                  "step": "a-new",
+                  "begin": 0,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "X"
+                    ]
+                  }
+                },
+                {
+                  "order": "NC",
+                  "step": "c",
+                  "begin": 0,
+                  "finish": 30,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "ND",
+                  "step": "d",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "NB",
+                  "step": "b",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "warm": {
+          "status": "feasible",
+          "verified": true,
+          "business_verified": true,
+          "history": "changed",
+          "reused": 2,
+          "preserved": 2,
+          "proof": true,
+          "solver_status": "optimal",
+          "infeasibility_proven": false,
+          "rank": [
+            -1,
+            -2,
+            90,
+            4
+          ],
+          "source": "memory_repair",
+          "primary_at": 0.0027522000018507242,
+          "exact_calls": 1,
+          "exact_improved": 0,
+          "elapsed": 0.0945271000964567,
+          "accepted": [
+            {
+              "at": 0.0027522000018507242,
+              "phase": "memory_repair",
+              "rank": [
+                -1,
+                -2,
+                90,
+                4
+              ],
+              "rows": [
+                {
+                  "order": "NA",
+                  "step": "a-new",
+                  "begin": 0,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "X"
+                    ]
+                  }
+                },
+                {
+                  "order": "ND",
+                  "step": "d",
+                  "begin": 0,
+                  "finish": 30,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "NC",
+                  "step": "c",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "NB",
+                  "step": "b",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "case-06-183.json",
+      "digest": "9db5bb231defcc06fdfb89385708c7ce06910ea9461b6fd9b63737d310dbed01",
+      "scenario": "工序换版并延长",
+      "seed": 183,
+      "legal": 2277,
+      "optimum": [
+        -1,
+        -2,
+        150,
+        0
+      ],
+      "ties": 6,
+      "v7_recorded": [
+        -1,
+        -2,
+        150,
+        0
+      ],
+      "runs": {
+        "warm": {
+          "status": "feasible",
+          "verified": true,
+          "business_verified": true,
+          "history": "changed",
+          "reused": 2,
+          "preserved": 2,
+          "proof": true,
+          "solver_status": "optimal",
+          "infeasibility_proven": false,
+          "rank": [
+            -1,
+            -2,
+            150,
+            0
+          ],
+          "source": "memory_repair",
+          "primary_at": 0.002899999963119626,
+          "exact_calls": 1,
+          "exact_improved": 0,
+          "elapsed": 0.09471299999859184,
+          "accepted": [
+            {
+              "at": 0.002899999963119626,
+              "phase": "memory_repair",
+              "rank": [
+                -1,
+                -2,
+                150,
+                0
+              ],
+              "rows": [
+                {
+                  "order": "NA",
+                  "step": "a-new",
+                  "begin": 30,
+                  "finish": 90,
+                  "crew": {
+                    "钳": [
+                      "X"
+                    ]
+                  }
+                },
+                {
+                  "order": "NC",
+                  "step": "c",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "ND",
+                  "step": "d",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "NB",
+                  "step": "b",
+                  "begin": 90,
+                  "finish": 120,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "cold": {
+          "status": "feasible",
+          "verified": true,
+          "business_verified": true,
+          "history": "cold",
+          "reused": 0,
+          "preserved": 0,
+          "proof": true,
+          "solver_status": "optimal",
+          "infeasibility_proven": false,
+          "rank": [
+            -1,
+            -2,
+            150,
+            0
+          ],
+          "source": "paired_neutral",
+          "primary_at": 0.0013901999918743968,
+          "exact_calls": 1,
+          "exact_improved": 0,
+          "elapsed": 0.09398579993285239,
+          "accepted": [
+            {
+              "at": 0.0013901999918743968,
+              "phase": "paired_neutral",
+              "rank": [
+                -1,
+                -2,
+                150,
+                0
+              ],
+              "rows": [
+                {
+                  "order": "NA",
+                  "step": "a-new",
+                  "begin": 30,
+                  "finish": 90,
+                  "crew": {
+                    "钳": [
+                      "X"
+                    ]
+                  }
+                },
+                {
+                  "order": "ND",
+                  "step": "d",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "NC",
+                  "step": "c",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "NB",
+                  "step": "b",
+                  "begin": 90,
+                  "finish": 120,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "case-07-71.json",
+      "digest": "c92f53670e3176b2853acd779326ab96f898248ac9b8338b49ed952705e3db3f",
+      "scenario": "新增双分支汇合",
+      "seed": 71,
+      "legal": 6876,
+      "optimum": [
+        0,
+        -2,
+        150,
+        4
+      ],
+      "ties": 12,
+      "v7_recorded": [
+        0,
+        -2,
+        150,
+        4
+      ],
+      "runs": {
+        "cold": {
+          "status": "feasible",
+          "verified": true,
+          "business_verified": true,
+          "history": "cold",
+          "reused": 0,
+          "preserved": 0,
+          "proof": true,
+          "solver_status": "optimal",
+          "infeasibility_proven": false,
+          "rank": [
+            0,
+            -2,
+            150,
+            4
+          ],
+          "source": "cold_sgs",
+          "primary_at": 0.002408499945886433,
+          "exact_calls": 1,
+          "exact_improved": 0,
+          "elapsed": 0.09529860003385693,
+          "accepted": [
+            {
+              "at": 0.001717100036330521,
+              "phase": "paired_neutral",
+              "rank": [
+                0,
+                -2,
+                150,
+                11
+              ],
+              "rows": [
+                {
+                  "order": "NA",
+                  "step": "a1",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "NA",
+                  "step": "a2",
+                  "begin": 30,
+                  "finish": 90,
+                  "crew": {
+                    "焊": [
+                      "X"
+                    ]
+                  }
+                },
+                {
+                  "order": "NC",
+                  "step": "c",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "ND",
+                  "step": "d",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "NA",
+                  "step": "a3",
+                  "begin": 90,
+                  "finish": 120,
+                  "crew": {
+                    "钳": [
+                      "X"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "at": 0.002408499945886433,
+              "phase": "cold_sgs",
+              "rank": [
+                0,
+                -2,
+                150,
+                4
+              ],
+              "rows": [
+                {
+                  "order": "NA",
+                  "step": "a1",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "X"
+                    ]
+                  }
+                },
+                {
+                  "order": "NA",
+                  "step": "a2",
+                  "begin": 30,
+                  "finish": 90,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "NC",
+                  "step": "c",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "ND",
+                  "step": "d",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "NA",
+                  "step": "a3",
+                  "begin": 90,
+                  "finish": 120,
+                  "crew": {
+                    "钳": [
+                      "X"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "warm": {
+          "status": "feasible",
+          "verified": true,
+          "business_verified": true,
+          "history": "changed",
+          "reused": 2,
+          "preserved": 2,
+          "proof": true,
+          "solver_status": "optimal",
+          "infeasibility_proven": false,
+          "rank": [
+            0,
+            -2,
+            150,
+            4
+          ],
+          "source": "memory_repair",
+          "primary_at": 0.0029445000691339374,
+          "exact_calls": 1,
+          "exact_improved": 0,
+          "elapsed": 0.0957437000470236,
+          "accepted": [
+            {
+              "at": 0.0029445000691339374,
+              "phase": "memory_repair",
+              "rank": [
+                0,
+                -2,
+                150,
+                4
+              ],
+              "rows": [
+                {
+                  "order": "NA",
+                  "step": "a1",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "X"
+                    ]
+                  }
+                },
+                {
+                  "order": "NA",
+                  "step": "a2",
+                  "begin": 30,
+                  "finish": 90,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "NC",
+                  "step": "c",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "ND",
+                  "step": "d",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "NA",
+                  "step": "a3",
+                  "begin": 90,
+                  "finish": 120,
+                  "crew": {
+                    "钳": [
+                      "X"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "case-07-122.json",
+      "digest": "3211ce7403697a88748c057c13cac86b8be3e70bb7fe8427691cebdedb5ba549",
+      "scenario": "新增双分支汇合",
+      "seed": 122,
+      "legal": 5988,
+      "optimum": [
+        -1,
+        -2,
+        120,
+        8
+      ],
+      "ties": 6,
+      "v7_recorded": [
+        -1,
+        -2,
+        120,
+        10
+      ],
+      "runs": {
+        "warm": {
+          "status": "feasible",
+          "verified": true,
+          "business_verified": true,
+          "history": "changed",
+          "reused": 2,
+          "preserved": 1,
+          "proof": true,
+          "solver_status": "optimal",
+          "infeasibility_proven": false,
+          "rank": [
+            -1,
+            -2,
+            120,
+            8
+          ],
+          "source": "exact_cp",
+          "primary_at": 0.09675350005272776,
+          "exact_calls": 1,
+          "exact_improved": 1,
+          "elapsed": 0.09710630006156862,
+          "accepted": [
+            {
+              "at": 0.0028466000221669674,
+              "phase": "memory_repair",
+              "rank": [
+                0,
+                -2,
+                120,
+                6
+              ],
+              "rows": [
+                {
+                  "order": "NA",
+                  "step": "a1",
+                  "begin": 0,
+                  "finish": 30,
+                  "crew": {
+                    "钳": [
+                      "X"
+                    ]
+                  }
+                },
+                {
+                  "order": "ND",
+                  "step": "d",
+                  "begin": 0,
+                  "finish": 30,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "NA",
+                  "step": "a2",
+                  "begin": 30,
+                  "finish": 90,
+                  "crew": {
+                    "焊": [
+                      "X"
+                    ]
+                  }
+                },
+                {
+                  "order": "NC",
+                  "step": "c",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "NA",
+                  "step": "a3",
+                  "begin": 90,
+                  "finish": 120,
+                  "crew": {
+                    "钳": [
+                      "X"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "at": 0.0035289000952616334,
+              "phase": "paired_neutral",
+              "rank": [
+                -1,
+                -2,
+                120,
+                10
+              ],
+              "rows": [
+                {
+                  "order": "NA",
+                  "step": "a1",
+                  "begin": 0,
+                  "finish": 30,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "NA",
+                  "step": "a2",
+                  "begin": 0,
+                  "finish": 60,
+                  "crew": {
+                    "焊": [
+                      "X"
+                    ]
+                  }
+                },
+                {
+                  "order": "ND",
+                  "step": "d",
+                  "begin": 0,
+                  "finish": 30,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "NC",
+                  "step": "c",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "NA",
+                  "step": "a3",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {
+                    "钳": [
+                      "X"
+                    ]
+                  }
+                },
+                {
+                  "order": "NB",
+                  "step": "b",
+                  "begin": 90,
+                  "finish": 120,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "at": 0.09675350005272776,
+              "phase": "exact_cp",
+              "rank": [
+                -1,
+                -2,
+                120,
+                8
+              ],
+              "rows": [
+                {
+                  "order": "NA",
+                  "step": "a1",
+                  "begin": 0,
+                  "finish": 30,
+                  "crew": {
+                    "钳": [
+                      "X"
+                    ]
+                  }
+                },
+                {
+                  "order": "NA",
+                  "step": "a2",
+                  "begin": 0,
+                  "finish": 60,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "NC",
+                  "step": "c",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "NA",
+                  "step": "a3",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {
+                    "钳": [
+                      "X"
+                    ]
+                  }
+                },
+                {
+                  "order": "ND",
+                  "step": "d",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "NB",
+                  "step": "b",
+                  "begin": 90,
+                  "finish": 120,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "cold": {
+          "status": "feasible",
+          "verified": true,
+          "business_verified": true,
+          "history": "cold",
+          "reused": 0,
+          "preserved": 0,
+          "proof": true,
+          "solver_status": "optimal",
+          "infeasibility_proven": false,
+          "rank": [
+            -1,
+            -2,
+            120,
+            8
+          ],
+          "source": "exact_cp",
+          "primary_at": 0.0963628999888897,
+          "exact_calls": 1,
+          "exact_improved": 1,
+          "elapsed": 0.09669859998393804,
+          "accepted": [
+            {
+              "at": 0.0019237999804317951,
+              "phase": "paired_neutral",
+              "rank": [
+                -1,
+                -2,
+                120,
+                10
+              ],
+              "rows": [
+                {
+                  "order": "NA",
+                  "step": "a1",
+                  "begin": 0,
+                  "finish": 30,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "NA",
+                  "step": "a2",
+                  "begin": 0,
+                  "finish": 60,
+                  "crew": {
+                    "焊": [
+                      "X"
+                    ]
+                  }
+                },
+                {
+                  "order": "ND",
+                  "step": "d",
+                  "begin": 0,
+                  "finish": 30,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "NC",
+                  "step": "c",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "NA",
+                  "step": "a3",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {
+                    "钳": [
+                      "X"
+                    ]
+                  }
+                },
+                {
+                  "order": "NB",
+                  "step": "b",
+                  "begin": 90,
+                  "finish": 120,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "at": 0.0963628999888897,
+              "phase": "exact_cp",
+              "rank": [
+                -1,
+                -2,
+                120,
+                8
+              ],
+              "rows": [
+                {
+                  "order": "NA",
+                  "step": "a1",
+                  "begin": 0,
+                  "finish": 30,
+                  "crew": {
+                    "钳": [
+                      "X"
+                    ]
+                  }
+                },
+                {
+                  "order": "NA",
+                  "step": "a2",
+                  "begin": 0,
+                  "finish": 60,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "NC",
+                  "step": "c",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "NA",
+                  "step": "a3",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {
+                    "钳": [
+                      "X"
+                    ]
+                  }
+                },
+                {
+                  "order": "ND",
+                  "step": "d",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "NB",
+                  "step": "b",
+                  "begin": 90,
+                  "finish": 120,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "case-07-183.json",
+      "digest": "226dd5d4faa53d368a121c243449be01ec5b4d4476e36186097693b93df34c08",
+      "scenario": "新增双分支汇合",
+      "seed": 183,
+      "legal": 9324,
+      "optimum": [
+        -1,
+        -2,
+        180,
+        4
+      ],
+      "ties": 24,
+      "v7_recorded": [
+        -1,
+        -2,
+        180,
+        4
+      ],
+      "runs": {
+        "cold": {
+          "status": "feasible",
+          "verified": true,
+          "business_verified": true,
+          "history": "cold",
+          "reused": 0,
+          "preserved": 0,
+          "proof": true,
+          "solver_status": "optimal",
+          "infeasibility_proven": false,
+          "rank": [
+            -1,
+            -2,
+            180,
+            4
+          ],
+          "source": "cold_sgs",
+          "primary_at": 0.0030834999633952975,
+          "exact_calls": 1,
+          "exact_improved": 0,
+          "elapsed": 0.09506790002342314,
+          "accepted": [
+            {
+              "at": 0.001652900013141334,
+              "phase": "paired_neutral",
+              "rank": [
+                -1,
+                -2,
+                180,
+                12
+              ],
+              "rows": [
+                {
+                  "order": "NA",
+                  "step": "a1",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "NA",
+                  "step": "a2",
+                  "begin": 30,
+                  "finish": 90,
+                  "crew": {
+                    "焊": [
+                      "X"
+                    ]
+                  }
+                },
+                {
+                  "order": "ND",
+                  "step": "d",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "NC",
+                  "step": "c",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "NA",
+                  "step": "a3",
+                  "begin": 90,
+                  "finish": 120,
+                  "crew": {
+                    "钳": [
+                      "X"
+                    ]
+                  }
+                },
+                {
+                  "order": "NB",
+                  "step": "b",
+                  "begin": 120,
+                  "finish": 150,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "at": 0.0030834999633952975,
+              "phase": "cold_sgs",
+              "rank": [
+                -1,
+                -2,
+                180,
+                4
+              ],
+              "rows": [
+                {
+                  "order": "NA",
+                  "step": "a1",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "X"
+                    ]
+                  }
+                },
+                {
+                  "order": "NA",
+                  "step": "a2",
+                  "begin": 30,
+                  "finish": 90,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "ND",
+                  "step": "d",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "NC",
+                  "step": "c",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "NA",
+                  "step": "a3",
+                  "begin": 90,
+                  "finish": 120,
+                  "crew": {
+                    "钳": [
+                      "X"
+                    ]
+                  }
+                },
+                {
+                  "order": "NB",
+                  "step": "b",
+                  "begin": 120,
+                  "finish": 150,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "warm": {
+          "status": "feasible",
+          "verified": true,
+          "business_verified": true,
+          "history": "changed",
+          "reused": 2,
+          "preserved": 2,
+          "proof": true,
+          "solver_status": "optimal",
+          "infeasibility_proven": false,
+          "rank": [
+            -1,
+            -2,
+            180,
+            4
+          ],
+          "source": "memory_repair",
+          "primary_at": 0.002949699992313981,
+          "exact_calls": 1,
+          "exact_improved": 0,
+          "elapsed": 0.09613610000815243,
+          "accepted": [
+            {
+              "at": 0.002949699992313981,
+              "phase": "memory_repair",
+              "rank": [
+                -1,
+                -2,
+                180,
+                4
+              ],
+              "rows": [
+                {
+                  "order": "NA",
+                  "step": "a1",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "X"
+                    ]
+                  }
+                },
+                {
+                  "order": "NA",
+                  "step": "a2",
+                  "begin": 30,
+                  "finish": 90,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "NC",
+                  "step": "c",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "ND",
+                  "step": "d",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "NA",
+                  "step": "a3",
+                  "begin": 90,
+                  "finish": 120,
+                  "crew": {
+                    "钳": [
+                      "X"
+                    ]
+                  }
+                },
+                {
+                  "order": "NB",
+                  "step": "b",
+                  "begin": 120,
+                  "finish": 150,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "case-08-71.json",
+      "digest": "5ee4ae1c8e2ac9254ad152f526d64e29fbee92f19c0135e15d2d69305702be16",
+      "scenario": "增加跨单搭接与互斥",
+      "seed": 71,
+      "legal": 252,
+      "optimum": [
+        0,
+        -2,
+        150,
+        0
+      ],
+      "ties": 3,
+      "v7_recorded": [
+        0,
+        -2,
+        150,
+        0
+      ],
+      "runs": {
+        "warm": {
+          "status": "feasible",
+          "verified": true,
+          "business_verified": true,
+          "history": "changed",
+          "reused": 1,
+          "preserved": 1,
+          "proof": true,
+          "solver_status": "optimal",
+          "infeasibility_proven": false,
+          "rank": [
+            0,
+            -2,
+            150,
+            0
+          ],
+          "source": "memory_repair",
+          "primary_at": 0.002790299942716956,
+          "exact_calls": 1,
+          "exact_improved": 0,
+          "elapsed": 0.09419129998423159,
+          "accepted": [
+            {
+              "at": 0.002790299942716956,
+              "phase": "memory_repair",
+              "rank": [
+                0,
+                -2,
+                150,
+                0
+              ],
+              "rows": [
+                {
+                  "order": "NC",
+                  "step": "c",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "NA",
+                  "step": "a",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {
+                    "钳": [
+                      "X"
+                    ]
+                  }
+                },
+                {
+                  "order": "ND",
+                  "step": "d",
+                  "begin": 90,
+                  "finish": 120,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "cold": {
+          "status": "feasible",
+          "verified": true,
+          "business_verified": true,
+          "history": "cold",
+          "reused": 0,
+          "preserved": 0,
+          "proof": true,
+          "solver_status": "optimal",
+          "infeasibility_proven": false,
+          "rank": [
+            0,
+            -2,
+            150,
+            0
+          ],
+          "source": "paired_neutral",
+          "primary_at": 0.0014208999928086996,
+          "exact_calls": 1,
+          "exact_improved": 0,
+          "elapsed": 0.09358889993745834,
+          "accepted": [
+            {
+              "at": 0.0014208999928086996,
+              "phase": "paired_neutral",
+              "rank": [
+                0,
+                -2,
+                150,
+                0
+              ],
+              "rows": [
+                {
+                  "order": "NC",
+                  "step": "c",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "NA",
+                  "step": "a",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {
+                    "钳": [
+                      "X"
+                    ]
+                  }
+                },
+                {
+                  "order": "ND",
+                  "step": "d",
+                  "begin": 90,
+                  "finish": 120,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "case-08-122.json",
+      "digest": "4ee3c5c8a7407f87d2119007fd241f2691b3caada7c64ec96d697f8c479edb89",
+      "scenario": "增加跨单搭接与互斥",
+      "seed": 122,
+      "legal": 252,
+      "optimum": [
+        -1,
+        -2,
+        120,
+        4
+      ],
+      "ties": 3,
+      "v7_recorded": [
+        -1,
+        -2,
+        120,
+        4
+      ],
+      "runs": {
+        "cold": {
+          "status": "feasible",
+          "verified": true,
+          "business_verified": true,
+          "history": "cold",
+          "reused": 0,
+          "preserved": 0,
+          "proof": true,
+          "solver_status": "optimal",
+          "infeasibility_proven": false,
+          "rank": [
+            -1,
+            -2,
+            120,
+            4
+          ],
+          "source": "paired_neutral",
+          "primary_at": 0.0015215000603348017,
+          "exact_calls": 1,
+          "exact_improved": 0,
+          "elapsed": 0.09411679999902844,
+          "accepted": [
+            {
+              "at": 0.0015215000603348017,
+              "phase": "paired_neutral",
+              "rank": [
+                -1,
+                -2,
+                120,
+                4
+              ],
+              "rows": [
+                {
+                  "order": "NC",
+                  "step": "c",
+                  "begin": 0,
+                  "finish": 30,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "NA",
+                  "step": "a",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "X"
+                    ]
+                  }
+                },
+                {
+                  "order": "ND",
+                  "step": "d",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "NB",
+                  "step": "b",
+                  "begin": 90,
+                  "finish": 120,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "warm": {
+          "status": "feasible",
+          "verified": true,
+          "business_verified": true,
+          "history": "changed",
+          "reused": 1,
+          "preserved": 1,
+          "proof": true,
+          "solver_status": "optimal",
+          "infeasibility_proven": false,
+          "rank": [
+            -1,
+            -2,
+            120,
+            4
+          ],
+          "source": "memory_repair",
+          "primary_at": 0.0030845999717712402,
+          "exact_calls": 1,
+          "exact_improved": 0,
+          "elapsed": 0.09448339999653399,
+          "accepted": [
+            {
+              "at": 0.0030845999717712402,
+              "phase": "memory_repair",
+              "rank": [
+                -1,
+                -2,
+                120,
+                4
+              ],
+              "rows": [
+                {
+                  "order": "ND",
+                  "step": "d",
+                  "begin": 0,
+                  "finish": 30,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "NC",
+                  "step": "c",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "NA",
+                  "step": "a",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {
+                    "钳": [
+                      "X"
+                    ]
+                  }
+                },
+                {
+                  "order": "NB",
+                  "step": "b",
+                  "begin": 90,
+                  "finish": 120,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "case-08-183.json",
+      "digest": "e1337f670df5a983e812eb88d15c0ec61fa19ff50109b07736c83b5e1044f9e4",
+      "scenario": "增加跨单搭接与互斥",
+      "seed": 183,
+      "legal": 360,
+      "optimum": [
+        -1,
+        -2,
+        180,
+        0
+      ],
+      "ties": 3,
+      "v7_recorded": [
+        -1,
+        -2,
+        180,
+        0
+      ],
+      "runs": {
+        "warm": {
+          "status": "feasible",
+          "verified": true,
+          "business_verified": true,
+          "history": "changed",
+          "reused": 1,
+          "preserved": 1,
+          "proof": true,
+          "solver_status": "optimal",
+          "infeasibility_proven": false,
+          "rank": [
+            -1,
+            -2,
+            180,
+            0
+          ],
+          "source": "memory_repair",
+          "primary_at": 0.002810100093483925,
+          "exact_calls": 1,
+          "exact_improved": 0,
+          "elapsed": 0.09494650003034621,
+          "accepted": [
+            {
+              "at": 0.002810100093483925,
+              "phase": "memory_repair",
+              "rank": [
+                -1,
+                -2,
+                180,
+                0
+              ],
+              "rows": [
+                {
+                  "order": "NC",
+                  "step": "c",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "NA",
+                  "step": "a",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {
+                    "钳": [
+                      "X"
+                    ]
+                  }
+                },
+                {
+                  "order": "ND",
+                  "step": "d",
+                  "begin": 90,
+                  "finish": 120,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "NB",
+                  "step": "b",
+                  "begin": 120,
+                  "finish": 150,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "cold": {
+          "status": "feasible",
+          "verified": true,
+          "business_verified": true,
+          "history": "cold",
+          "reused": 0,
+          "preserved": 0,
+          "proof": true,
+          "solver_status": "optimal",
+          "infeasibility_proven": false,
+          "rank": [
+            -1,
+            -2,
+            180,
+            0
+          ],
+          "source": "paired_neutral",
+          "primary_at": 0.0022076000459492207,
+          "exact_calls": 1,
+          "exact_improved": 0,
+          "elapsed": 0.09405470010824502,
+          "accepted": [
+            {
+              "at": 0.0022076000459492207,
+              "phase": "paired_neutral",
+              "rank": [
+                -1,
+                -2,
+                180,
+                0
+              ],
+              "rows": [
+                {
+                  "order": "NC",
+                  "step": "c",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "NA",
+                  "step": "a",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {
+                    "钳": [
+                      "X"
+                    ]
+                  }
+                },
+                {
+                  "order": "ND",
+                  "step": "d",
+                  "begin": 90,
+                  "finish": 120,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "NB",
+                  "step": "b",
+                  "begin": 120,
+                  "finish": 150,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "case-09-71.json",
+      "digest": "ebc16f8533bfdcace4eb21aa536fe44c8a4256cdd8d265e36f2d63993d0b0742",
+      "scenario": "混合工种同场",
+      "seed": 71,
+      "legal": 1148,
+      "optimum": [
+        -1,
+        -2,
+        150,
+        8
+      ],
+      "ties": 2,
+      "v7_recorded": [
+        -1,
+        -2,
+        150,
+        8
+      ],
+      "runs": {
+        "cold": {
+          "status": "feasible",
+          "verified": true,
+          "business_verified": true,
+          "history": "cold",
+          "reused": 0,
+          "preserved": 0,
+          "proof": true,
+          "solver_status": "optimal",
+          "infeasibility_proven": false,
+          "rank": [
+            -1,
+            -2,
+            150,
+            8
+          ],
+          "source": "paired_neutral",
+          "primary_at": 0.0016362000023946166,
+          "exact_calls": 1,
+          "exact_improved": 0,
+          "elapsed": 0.0941821999149397,
+          "accepted": [
+            {
+              "at": 0.0016362000023946166,
+              "phase": "paired_neutral",
+              "rank": [
+                -1,
+                -2,
+                150,
+                8
+              ],
+              "rows": [
+                {
+                  "order": "NA",
+                  "step": "a-mixed",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "X",
+                      "Z"
+                    ],
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "NB",
+                  "step": "b",
+                  "begin": 60,
+                  "finish": 120,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "ND",
+                  "step": "d",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "NC",
+                  "step": "c",
+                  "begin": 90,
+                  "finish": 120,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "warm": {
+          "status": "feasible",
+          "verified": true,
+          "business_verified": true,
+          "history": "changed",
+          "reused": 2,
+          "preserved": 1,
+          "proof": true,
+          "solver_status": "optimal",
+          "infeasibility_proven": false,
+          "rank": [
+            -1,
+            -2,
+            150,
+            8
+          ],
+          "source": "paired_neutral",
+          "primary_at": 0.0039823999395594,
+          "exact_calls": 1,
+          "exact_improved": 0,
+          "elapsed": 0.0947848999639973,
+          "accepted": [
+            {
+              "at": 0.0028808999340981245,
+              "phase": "memory_repair",
+              "rank": [
+                0,
+                -2,
+                150,
+                8
+              ],
+              "rows": [
+                {
+                  "order": "NC",
+                  "step": "c",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "ND",
+                  "step": "d",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "NA",
+                  "step": "a-mixed",
+                  "begin": 90,
+                  "finish": 120,
+                  "crew": {
+                    "钳": [
+                      "X",
+                      "Z"
+                    ],
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "at": 0.0039823999395594,
+              "phase": "paired_neutral",
+              "rank": [
+                -1,
+                -2,
+                150,
+                8
+              ],
+              "rows": [
+                {
+                  "order": "NA",
+                  "step": "a-mixed",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "X",
+                      "Z"
+                    ],
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "NB",
+                  "step": "b",
+                  "begin": 60,
+                  "finish": 120,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "ND",
+                  "step": "d",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "NC",
+                  "step": "c",
+                  "begin": 90,
+                  "finish": 120,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "case-09-122.json",
+      "digest": "f51efd75ad8b921546b8621e3105d2e6033fabbf427749fff3839233eb2fe8d8",
+      "scenario": "混合工种同场",
+      "seed": 122,
+      "legal": 1376,
+      "optimum": [
+        -1,
+        -2,
+        90,
+        12
+      ],
+      "ties": 3,
+      "v7_recorded": [
+        -1,
+        -2,
+        90,
+        12
+      ],
+      "runs": {
+        "warm": {
+          "status": "feasible",
+          "verified": true,
+          "business_verified": true,
+          "history": "changed",
+          "reused": 2,
+          "preserved": 1,
+          "proof": true,
+          "solver_status": "optimal",
+          "infeasibility_proven": false,
+          "rank": [
+            -1,
+            -2,
+            90,
+            12
+          ],
+          "source": "paired_neutral",
+          "primary_at": 0.00323269993532449,
+          "exact_calls": 1,
+          "exact_improved": 0,
+          "elapsed": 0.09487070003524423,
+          "accepted": [
+            {
+              "at": 0.00264920003246516,
+              "phase": "memory_repair",
+              "rank": [
+                -1,
+                -2,
+                120,
+                12
+              ],
+              "rows": [
+                {
+                  "order": "ND",
+                  "step": "d",
+                  "begin": 0,
+                  "finish": 30,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "NC",
+                  "step": "c",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "NA",
+                  "step": "a-mixed",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {
+                    "钳": [
+                      "X",
+                      "Z"
+                    ],
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "NB",
+                  "step": "b",
+                  "begin": 90,
+                  "finish": 120,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "at": 0.00323269993532449,
+              "phase": "paired_neutral",
+              "rank": [
+                -1,
+                -2,
+                90,
+                12
+              ],
+              "rows": [
+                {
+                  "order": "NA",
+                  "step": "a-mixed",
+                  "begin": 0,
+                  "finish": 30,
+                  "crew": {
+                    "钳": [
+                      "X",
+                      "Z"
+                    ],
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "NB",
+                  "step": "b",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "NC",
+                  "step": "c",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "ND",
+                  "step": "d",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "cold": {
+          "status": "feasible",
+          "verified": true,
+          "business_verified": true,
+          "history": "cold",
+          "reused": 0,
+          "preserved": 0,
+          "proof": true,
+          "solver_status": "optimal",
+          "infeasibility_proven": false,
+          "rank": [
+            -1,
+            -2,
+            90,
+            12
+          ],
+          "source": "paired_neutral",
+          "primary_at": 0.0020499000092968345,
+          "exact_calls": 1,
+          "exact_improved": 0,
+          "elapsed": 0.09416540001984686,
+          "accepted": [
+            {
+              "at": 0.0020499000092968345,
+              "phase": "paired_neutral",
+              "rank": [
+                -1,
+                -2,
+                90,
+                12
+              ],
+              "rows": [
+                {
+                  "order": "NA",
+                  "step": "a-mixed",
+                  "begin": 0,
+                  "finish": 30,
+                  "crew": {
+                    "钳": [
+                      "X",
+                      "Z"
+                    ],
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "NB",
+                  "step": "b",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "NC",
+                  "step": "c",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "ND",
+                  "step": "d",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "case-09-183.json",
+      "digest": "80e44ca46ed4725d2d91188bfcc2252a90ef6c521a413583350e0650a7519bd7",
+      "scenario": "混合工种同场",
+      "seed": 183,
+      "legal": 2000,
+      "optimum": [
+        -1,
+        -2,
+        150,
+        8
+      ],
+      "ties": 6,
+      "v7_recorded": [
+        -1,
+        -2,
+        150,
+        8
+      ],
+      "runs": {
+        "cold": {
+          "status": "feasible",
+          "verified": true,
+          "business_verified": true,
+          "history": "cold",
+          "reused": 0,
+          "preserved": 0,
+          "proof": true,
+          "solver_status": "optimal",
+          "infeasibility_proven": false,
+          "rank": [
+            -1,
+            -2,
+            150,
+            8
+          ],
+          "source": "paired_neutral",
+          "primary_at": 0.001465699984692037,
+          "exact_calls": 1,
+          "exact_improved": 0,
+          "elapsed": 0.09472100005950779,
+          "accepted": [
+            {
+              "at": 0.001465699984692037,
+              "phase": "paired_neutral",
+              "rank": [
+                -1,
+                -2,
+                150,
+                8
+              ],
+              "rows": [
+                {
+                  "order": "NA",
+                  "step": "a-mixed",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "X",
+                      "Z"
+                    ],
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "NB",
+                  "step": "b",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "ND",
+                  "step": "d",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "NC",
+                  "step": "c",
+                  "begin": 90,
+                  "finish": 120,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "warm": {
+          "status": "feasible",
+          "verified": true,
+          "business_verified": true,
+          "history": "changed",
+          "reused": 2,
+          "preserved": 1,
+          "proof": true,
+          "solver_status": "optimal",
+          "infeasibility_proven": false,
+          "rank": [
+            -1,
+            -2,
+            150,
+            8
+          ],
+          "source": "paired_neutral",
+          "primary_at": 0.003526699962094426,
+          "exact_calls": 1,
+          "exact_improved": 0,
+          "elapsed": 0.09502949996385723,
+          "accepted": [
+            {
+              "at": 0.002798600005917251,
+              "phase": "memory_repair",
+              "rank": [
+                -1,
+                -2,
+                180,
+                8
+              ],
+              "rows": [
+                {
+                  "order": "NC",
+                  "step": "c",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "ND",
+                  "step": "d",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "NA",
+                  "step": "a-mixed",
+                  "begin": 90,
+                  "finish": 120,
+                  "crew": {
+                    "钳": [
+                      "X",
+                      "Z"
+                    ],
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "NB",
+                  "step": "b",
+                  "begin": 120,
+                  "finish": 150,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "at": 0.003526699962094426,
+              "phase": "paired_neutral",
+              "rank": [
+                -1,
+                -2,
+                150,
+                8
+              ],
+              "rows": [
+                {
+                  "order": "NA",
+                  "step": "a-mixed",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "X",
+                      "Z"
+                    ],
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "NB",
+                  "step": "b",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "ND",
+                  "step": "d",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "NC",
+                  "step": "c",
+                  "begin": 90,
+                  "finish": 120,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "case-10-71.json",
+      "digest": "19edfdeaf829346e50caa71cea6857986f7cc9b85743d95b5e76d78168fd2786",
+      "scenario": "无人等待后续接",
+      "seed": 71,
+      "legal": 2280,
+      "optimum": [
+        0,
+        -2,
+        150,
+        2
+      ],
+      "ties": 6,
+      "v7_recorded": [
+        0,
+        -2,
+        150,
+        2
+      ],
+      "runs": {
+        "warm": {
+          "status": "feasible",
+          "verified": true,
+          "business_verified": true,
+          "history": "changed",
+          "reused": 2,
+          "preserved": 2,
+          "proof": true,
+          "solver_status": "optimal",
+          "infeasibility_proven": false,
+          "rank": [
+            0,
+            -2,
+            150,
+            2
+          ],
+          "source": "memory_repair",
+          "primary_at": 0.002740000025369227,
+          "exact_calls": 1,
+          "exact_improved": 0,
+          "elapsed": 0.09410250000655651,
+          "accepted": [
+            {
+              "at": 0.002740000025369227,
+              "phase": "memory_repair",
+              "rank": [
+                0,
+                -2,
+                150,
+                2
+              ],
+              "rows": [
+                {
+                  "order": "NA",
+                  "step": "a-pre",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "X"
+                    ]
+                  }
+                },
+                {
+                  "order": "NC",
+                  "step": "c",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "NA",
+                  "step": "a-wait",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {}
+                },
+                {
+                  "order": "ND",
+                  "step": "d",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "NA",
+                  "step": "a-post",
+                  "begin": 90,
+                  "finish": 120,
+                  "crew": {
+                    "焊": [
+                      "X"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "cold": {
+          "status": "feasible",
+          "verified": true,
+          "business_verified": true,
+          "history": "cold",
+          "reused": 0,
+          "preserved": 0,
+          "proof": true,
+          "solver_status": "optimal",
+          "infeasibility_proven": false,
+          "rank": [
+            0,
+            -2,
+            150,
+            2
+          ],
+          "source": "paired_neutral",
+          "primary_at": 0.0014619999565184116,
+          "exact_calls": 1,
+          "exact_improved": 0,
+          "elapsed": 0.0934784000273794,
+          "accepted": [
+            {
+              "at": 0.0014619999565184116,
+              "phase": "paired_neutral",
+              "rank": [
+                0,
+                -2,
+                150,
+                2
+              ],
+              "rows": [
+                {
+                  "order": "NA",
+                  "step": "a-pre",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "X"
+                    ]
+                  }
+                },
+                {
+                  "order": "NC",
+                  "step": "c",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "NA",
+                  "step": "a-wait",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {}
+                },
+                {
+                  "order": "ND",
+                  "step": "d",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "NA",
+                  "step": "a-post",
+                  "begin": 90,
+                  "finish": 120,
+                  "crew": {
+                    "焊": [
+                      "X"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "case-10-122.json",
+      "digest": "e4c100b24f4734c9845739f30a9455ae6e5be9dd54b71c89ebf4711c9728e1be",
+      "scenario": "无人等待后续接",
+      "seed": 122,
+      "legal": 2144,
+      "optimum": [
+        -1,
+        -2,
+        120,
+        6
+      ],
+      "ties": 9,
+      "v7_recorded": [
+        -1,
+        -2,
+        120,
+        6
+      ],
+      "runs": {
+        "cold": {
+          "status": "feasible",
+          "verified": true,
+          "business_verified": true,
+          "history": "cold",
+          "reused": 0,
+          "preserved": 0,
+          "proof": true,
+          "solver_status": "optimal",
+          "infeasibility_proven": false,
+          "rank": [
+            -1,
+            -2,
+            120,
+            6
+          ],
+          "source": "paired_neutral",
+          "primary_at": 0.0015141000039875507,
+          "exact_calls": 1,
+          "exact_improved": 0,
+          "elapsed": 0.09413059998769313,
+          "accepted": [
+            {
+              "at": 0.0015141000039875507,
+              "phase": "paired_neutral",
+              "rank": [
+                -1,
+                -2,
+                120,
+                6
+              ],
+              "rows": [
+                {
+                  "order": "NA",
+                  "step": "a-pre",
+                  "begin": 0,
+                  "finish": 30,
+                  "crew": {
+                    "钳": [
+                      "X"
+                    ]
+                  }
+                },
+                {
+                  "order": "ND",
+                  "step": "d",
+                  "begin": 0,
+                  "finish": 30,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "NA",
+                  "step": "a-wait",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {}
+                },
+                {
+                  "order": "NC",
+                  "step": "c",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "NA",
+                  "step": "a-post",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {
+                    "焊": [
+                      "X"
+                    ]
+                  }
+                },
+                {
+                  "order": "NB",
+                  "step": "b",
+                  "begin": 90,
+                  "finish": 120,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "warm": {
+          "status": "feasible",
+          "verified": true,
+          "business_verified": true,
+          "history": "changed",
+          "reused": 2,
+          "preserved": 2,
+          "proof": true,
+          "solver_status": "optimal",
+          "infeasibility_proven": false,
+          "rank": [
+            -1,
+            -2,
+            120,
+            6
+          ],
+          "source": "memory_repair",
+          "primary_at": 0.0027464000741019845,
+          "exact_calls": 1,
+          "exact_improved": 0,
+          "elapsed": 0.09490960009861737,
+          "accepted": [
+            {
+              "at": 0.0027464000741019845,
+              "phase": "memory_repair",
+              "rank": [
+                -1,
+                -2,
+                120,
+                6
+              ],
+              "rows": [
+                {
+                  "order": "NA",
+                  "step": "a-pre",
+                  "begin": 0,
+                  "finish": 30,
+                  "crew": {
+                    "钳": [
+                      "X"
+                    ]
+                  }
+                },
+                {
+                  "order": "ND",
+                  "step": "d",
+                  "begin": 0,
+                  "finish": 30,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "NA",
+                  "step": "a-wait",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {}
+                },
+                {
+                  "order": "NC",
+                  "step": "c",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "NA",
+                  "step": "a-post",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {
+                    "焊": [
+                      "X"
+                    ]
+                  }
+                },
+                {
+                  "order": "NB",
+                  "step": "b",
+                  "begin": 90,
+                  "finish": 120,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "case-10-183.json",
+      "digest": "823d00a14e42f69edace4ac0a699f462e695bb846f996e5e9425e89bd16f564a",
+      "scenario": "无人等待后续接",
+      "seed": 183,
+      "legal": 3228,
+      "optimum": [
+        -1,
+        -2,
+        180,
+        2
+      ],
+      "ties": 12,
+      "v7_recorded": [
+        -1,
+        -2,
+        180,
+        2
+      ],
+      "runs": {
+        "warm": {
+          "status": "feasible",
+          "verified": true,
+          "business_verified": true,
+          "history": "changed",
+          "reused": 2,
+          "preserved": 2,
+          "proof": true,
+          "solver_status": "optimal",
+          "infeasibility_proven": false,
+          "rank": [
+            -1,
+            -2,
+            180,
+            2
+          ],
+          "source": "memory_repair",
+          "primary_at": 0.0028614000184461474,
+          "exact_calls": 1,
+          "exact_improved": 0,
+          "elapsed": 0.09514780004974455,
+          "accepted": [
+            {
+              "at": 0.0028614000184461474,
+              "phase": "memory_repair",
+              "rank": [
+                -1,
+                -2,
+                180,
+                2
+              ],
+              "rows": [
+                {
+                  "order": "NA",
+                  "step": "a-pre",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "X"
+                    ]
+                  }
+                },
+                {
+                  "order": "NC",
+                  "step": "c",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "NA",
+                  "step": "a-wait",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {}
+                },
+                {
+                  "order": "ND",
+                  "step": "d",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "NA",
+                  "step": "a-post",
+                  "begin": 90,
+                  "finish": 120,
+                  "crew": {
+                    "焊": [
+                      "X"
+                    ]
+                  }
+                },
+                {
+                  "order": "NB",
+                  "step": "b",
+                  "begin": 120,
+                  "finish": 150,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "cold": {
+          "status": "feasible",
+          "verified": true,
+          "business_verified": true,
+          "history": "cold",
+          "reused": 0,
+          "preserved": 0,
+          "proof": true,
+          "solver_status": "optimal",
+          "infeasibility_proven": false,
+          "rank": [
+            -1,
+            -2,
+            180,
+            2
+          ],
+          "source": "paired_neutral",
+          "primary_at": 0.0017164000310003757,
+          "exact_calls": 1,
+          "exact_improved": 0,
+          "elapsed": 0.09442209999542683,
+          "accepted": [
+            {
+              "at": 0.0017164000310003757,
+              "phase": "paired_neutral",
+              "rank": [
+                -1,
+                -2,
+                180,
+                2
+              ],
+              "rows": [
+                {
+                  "order": "NA",
+                  "step": "a-pre",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "X"
+                    ]
+                  }
+                },
+                {
+                  "order": "ND",
+                  "step": "d",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "NA",
+                  "step": "a-wait",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {}
+                },
+                {
+                  "order": "NC",
+                  "step": "c",
+                  "begin": 60,
+                  "finish": 90,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                },
+                {
+                  "order": "NA",
+                  "step": "a-post",
+                  "begin": 90,
+                  "finish": 120,
+                  "crew": {
+                    "焊": [
+                      "X"
+                    ]
+                  }
+                },
+                {
+                  "order": "NB",
+                  "step": "b",
+                  "begin": 120,
+                  "finish": 150,
+                  "crew": {
+                    "焊": [
+                      "Y"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "case-11-71.json",
+      "digest": "e044edda962daa303e064660cd116ffd13bc2556b12ef0ca8de0d191ef4ee60c",
+      "scenario": "必做无人合格",
+      "seed": 71,
+      "legal": 0,
+      "optimum": null,
+      "ties": 0,
+      "v7_recorded": null,
+      "runs": {
+        "cold": {
+          "status": "infeasible",
+          "verified": false,
+          "business_verified": false,
+          "history": "cold",
+          "reused": 0,
+          "preserved": 0,
+          "proof": false,
+          "solver_status": "infeasible",
+          "infeasibility_proven": true,
+          "rank": null,
+          "source": null,
+          "primary_at": null,
+          "exact_calls": 1,
+          "exact_improved": 0,
+          "elapsed": 0.09174289996735752,
+          "accepted": []
+        },
+        "warm": {
+          "status": "infeasible",
+          "verified": false,
+          "business_verified": false,
+          "history": "changed",
+          "reused": 0,
+          "preserved": 0,
+          "proof": false,
+          "solver_status": "infeasible",
+          "infeasibility_proven": true,
+          "rank": null,
+          "source": null,
+          "primary_at": null,
+          "exact_calls": 1,
+          "exact_improved": 0,
+          "elapsed": 0.0920646000886336,
+          "accepted": []
+        }
+      }
+    },
+    {
+      "name": "case-11-122.json",
+      "digest": "c63d899c0072ef306b1bc77491df2f4e31cd393844500ccc9112c93613a35e16",
+      "scenario": "必做无人合格",
+      "seed": 122,
+      "legal": 0,
+      "optimum": null,
+      "ties": 0,
+      "v7_recorded": null,
+      "runs": {
+        "warm": {
+          "status": "infeasible",
+          "verified": false,
+          "business_verified": false,
+          "history": "changed",
+          "reused": 0,
+          "preserved": 0,
+          "proof": false,
+          "solver_status": "infeasible",
+          "infeasibility_proven": true,
+          "rank": null,
+          "source": null,
+          "primary_at": null,
+          "exact_calls": 1,
+          "exact_improved": 0,
+          "elapsed": 0.09200040006544441,
+          "accepted": []
+        },
+        "cold": {
+          "status": "infeasible",
+          "verified": false,
+          "business_verified": false,
+          "history": "cold",
+          "reused": 0,
+          "preserved": 0,
+          "proof": false,
+          "solver_status": "infeasible",
+          "infeasibility_proven": true,
+          "rank": null,
+          "source": null,
+          "primary_at": null,
+          "exact_calls": 1,
+          "exact_improved": 0,
+          "elapsed": 0.09142520010937005,
+          "accepted": []
+        }
+      }
+    },
+    {
+      "name": "case-11-183.json",
+      "digest": "8ea43fee3a6819532a31c32c7ac095b6f083a138199790c60f6d8a7928c3a222",
+      "scenario": "必做无人合格",
+      "seed": 183,
+      "legal": 0,
+      "optimum": null,
+      "ties": 0,
+      "v7_recorded": null,
+      "runs": {
+        "cold": {
+          "status": "infeasible",
+          "verified": false,
+          "business_verified": false,
+          "history": "cold",
+          "reused": 0,
+          "preserved": 0,
+          "proof": false,
+          "solver_status": "infeasible",
+          "infeasibility_proven": true,
+          "rank": null,
+          "source": null,
+          "primary_at": null,
+          "exact_calls": 1,
+          "exact_improved": 0,
+          "elapsed": 0.09144170000217855,
+          "accepted": []
+        },
+        "warm": {
+          "status": "infeasible",
+          "verified": false,
+          "business_verified": false,
+          "history": "changed",
+          "reused": 0,
+          "preserved": 0,
+          "proof": false,
+          "solver_status": "infeasible",
+          "infeasibility_proven": true,
+          "rank": null,
+          "source": null,
+          "primary_at": null,
+          "exact_calls": 1,
+          "exact_improved": 0,
+          "elapsed": 0.09208420000504702,
+          "accepted": []
+        }
+      }
+    },
+    {
+      "name": "case-12-71.json",
+      "digest": "206258073ea4feadb81c4e65b2f14079d7c389040ae61d16f74216db8d0802a0",
+      "scenario": "窗口短于必要路径",
+      "seed": 71,
+      "legal": 0,
+      "optimum": null,
+      "ties": 0,
+      "v7_recorded": null,
+      "runs": {
+        "warm": {
+          "status": "infeasible",
+          "verified": false,
+          "business_verified": false,
+          "history": "changed",
+          "reused": 0,
+          "preserved": 0,
+          "proof": false,
+          "solver_status": "infeasible",
+          "infeasibility_proven": true,
+          "rank": null,
+          "source": null,
+          "primary_at": null,
+          "exact_calls": 1,
+          "exact_improved": 0,
+          "elapsed": 0.09210639994125813,
+          "accepted": []
+        },
+        "cold": {
+          "status": "infeasible",
+          "verified": false,
+          "business_verified": false,
+          "history": "cold",
+          "reused": 0,
+          "preserved": 0,
+          "proof": false,
+          "solver_status": "infeasible",
+          "infeasibility_proven": true,
+          "rank": null,
+          "source": null,
+          "primary_at": null,
+          "exact_calls": 1,
+          "exact_improved": 0,
+          "elapsed": 0.09140599996317178,
+          "accepted": []
+        }
+      }
+    },
+    {
+      "name": "case-12-122.json",
+      "digest": "d8a60a170f632f19de1fc2d717add9a47703d9ba908c8dad9c1c3d398ae614ee",
+      "scenario": "窗口短于必要路径",
+      "seed": 122,
+      "legal": 0,
+      "optimum": null,
+      "ties": 0,
+      "v7_recorded": null,
+      "runs": {
+        "cold": {
+          "status": "infeasible",
+          "verified": false,
+          "business_verified": false,
+          "history": "cold",
+          "reused": 0,
+          "preserved": 0,
+          "proof": false,
+          "solver_status": "infeasible",
+          "infeasibility_proven": true,
+          "rank": null,
+          "source": null,
+          "primary_at": null,
+          "exact_calls": 1,
+          "exact_improved": 0,
+          "elapsed": 0.09133429999928921,
+          "accepted": []
+        },
+        "warm": {
+          "status": "infeasible",
+          "verified": false,
+          "business_verified": false,
+          "history": "changed",
+          "reused": 0,
+          "preserved": 0,
+          "proof": false,
+          "solver_status": "infeasible",
+          "infeasibility_proven": true,
+          "rank": null,
+          "source": null,
+          "primary_at": null,
+          "exact_calls": 1,
+          "exact_improved": 0,
+          "elapsed": 0.09192829998210073,
+          "accepted": []
+        }
+      }
+    },
+    {
+      "name": "case-12-183.json",
+      "digest": "ab29a712d3be712e3aac500d96e4ad3e752e0f1891291f66222710dd2d46f27d",
+      "scenario": "窗口短于必要路径",
+      "seed": 183,
+      "legal": 0,
+      "optimum": null,
+      "ties": 0,
+      "v7_recorded": null,
+      "runs": {
+        "warm": {
+          "status": "infeasible",
+          "verified": false,
+          "business_verified": false,
+          "history": "changed",
+          "reused": 0,
+          "preserved": 0,
+          "proof": false,
+          "solver_status": "infeasible",
+          "infeasibility_proven": true,
+          "rank": null,
+          "source": null,
+          "primary_at": null,
+          "exact_calls": 1,
+          "exact_improved": 0,
+          "elapsed": 0.09192179993260652,
+          "accepted": []
+        },
+        "cold": {
+          "status": "infeasible",
+          "verified": false,
+          "business_verified": false,
+          "history": "cold",
+          "reused": 0,
+          "preserved": 0,
+          "proof": false,
+          "solver_status": "infeasible",
+          "infeasibility_proven": true,
+          "rank": null,
+          "source": null,
+          "primary_at": null,
+          "exact_calls": 1,
+          "exact_improved": 0,
+          "elapsed": 0.09137809998355806,
+          "accepted": []
+        }
+      }
+    },
+    {
+      "name": "case-13-71.json",
+      "digest": "7200ca8ba5d8944c67fca11c3aa11050768cf3e1f11de7b6580352c9b02f5719",
+      "scenario": "多能工占岗反例",
+      "seed": 71,
+      "legal": 13,
+      "optimum": [
+        -1,
+        -1,
+        90,
+        10
+      ],
+      "ties": 2,
+      "v7_recorded": [
+        0,
+        -1,
+        90,
+        0
+      ],
+      "runs": {
+        "cold": {
+          "status": "feasible",
+          "verified": true,
+          "business_verified": true,
+          "history": "cold",
+          "reused": 0,
+          "preserved": 0,
+          "proof": true,
+          "solver_status": "optimal",
+          "infeasibility_proven": false,
+          "rank": [
+            -1,
+            -1,
+            90,
+            10
+          ],
+          "source": "specialist",
+          "primary_at": 0.0017839999636635184,
+          "exact_calls": 1,
+          "exact_improved": 0,
+          "elapsed": 0.09319469996262342,
+          "accepted": [
+            {
+              "at": 0.0012447000481188297,
+              "phase": "paired_neutral",
+              "rank": [
+                0,
+                -1,
+                90,
+                0
+              ],
+              "rows": [
+                {
+                  "order": "NA",
+                  "step": "a",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "X"
+                    ]
+                  }
+                },
+                {
+                  "order": "ND",
+                  "step": "d",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "at": 0.0017839999636635184,
+              "phase": "specialist",
+              "rank": [
+                -1,
+                -1,
+                90,
+                10
+              ],
+              "rows": [
+                {
+                  "order": "NA",
+                  "step": "a",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "NB",
+                  "step": "b",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "焊": [
+                      "X"
+                    ]
+                  }
+                },
+                {
+                  "order": "NC",
+                  "step": "c",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "warm": {
+          "status": "feasible",
+          "verified": true,
+          "business_verified": true,
+          "history": "changed",
+          "reused": 2,
+          "preserved": 1,
+          "proof": true,
+          "solver_status": "optimal",
+          "infeasibility_proven": false,
+          "rank": [
+            -1,
+            -1,
+            90,
+            10
+          ],
+          "source": "specialist",
+          "primary_at": 0.0030803000554442406,
+          "exact_calls": 1,
+          "exact_improved": 0,
+          "elapsed": 0.09386470005847514,
+          "accepted": [
+            {
+              "at": 0.002206800039857626,
+              "phase": "memory_seed",
+              "rank": [
+                0,
+                -1,
+                90,
+                0
+              ],
+              "rows": [
+                {
+                  "order": "NA",
+                  "step": "a",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "X"
+                    ]
+                  }
+                },
+                {
+                  "order": "NC",
+                  "step": "c",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "at": 0.0030803000554442406,
+              "phase": "specialist",
+              "rank": [
+                -1,
+                -1,
+                90,
+                10
+              ],
+              "rows": [
+                {
+                  "order": "NA",
+                  "step": "a",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "NB",
+                  "step": "b",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "焊": [
+                      "X"
+                    ]
+                  }
+                },
+                {
+                  "order": "NC",
+                  "step": "c",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "case-13-122.json",
+      "digest": "7923026db50524cb5d8087782a4bfb4e244e7369dade1b2d2381dbd79101e586",
+      "scenario": "多能工占岗反例",
+      "seed": 122,
+      "legal": 9,
+      "optimum": [
+        -1,
+        -1,
+        30,
+        10
+      ],
+      "ties": 1,
+      "v7_recorded": [
+        0,
+        -1,
+        30,
+        0
+      ],
+      "runs": {
+        "warm": {
+          "status": "feasible",
+          "verified": true,
+          "business_verified": true,
+          "history": "changed",
+          "reused": 2,
+          "preserved": 1,
+          "proof": true,
+          "solver_status": "optimal",
+          "infeasibility_proven": false,
+          "rank": [
+            -1,
+            -1,
+            30,
+            10
+          ],
+          "source": "specialist",
+          "primary_at": 0.0030598000157624483,
+          "exact_calls": 1,
+          "exact_improved": 0,
+          "elapsed": 0.09331100003328174,
+          "accepted": [
+            {
+              "at": 0.0022052000276744366,
+              "phase": "memory_seed",
+              "rank": [
+                0,
+                -1,
+                30,
+                0
+              ],
+              "rows": [
+                {
+                  "order": "NA",
+                  "step": "a",
+                  "begin": 0,
+                  "finish": 30,
+                  "crew": {
+                    "钳": [
+                      "X"
+                    ]
+                  }
+                },
+                {
+                  "order": "NC",
+                  "step": "c",
+                  "begin": 0,
+                  "finish": 30,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "at": 0.0030598000157624483,
+              "phase": "specialist",
+              "rank": [
+                -1,
+                -1,
+                30,
+                10
+              ],
+              "rows": [
+                {
+                  "order": "NA",
+                  "step": "a",
+                  "begin": 0,
+                  "finish": 30,
+                  "crew": {
+                    "钳": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "NB",
+                  "step": "b",
+                  "begin": 0,
+                  "finish": 30,
+                  "crew": {
+                    "焊": [
+                      "X"
+                    ]
+                  }
+                },
+                {
+                  "order": "NC",
+                  "step": "c",
+                  "begin": 0,
+                  "finish": 30,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "cold": {
+          "status": "feasible",
+          "verified": true,
+          "business_verified": true,
+          "history": "cold",
+          "reused": 0,
+          "preserved": 0,
+          "proof": true,
+          "solver_status": "optimal",
+          "infeasibility_proven": false,
+          "rank": [
+            -1,
+            -1,
+            30,
+            10
+          ],
+          "source": "specialist",
+          "primary_at": 0.0017372999573126435,
+          "exact_calls": 1,
+          "exact_improved": 0,
+          "elapsed": 0.09290889999829233,
+          "accepted": [
+            {
+              "at": 0.0012123000342398882,
+              "phase": "paired_neutral",
+              "rank": [
+                0,
+                -1,
+                30,
+                0
+              ],
+              "rows": [
+                {
+                  "order": "NA",
+                  "step": "a",
+                  "begin": 0,
+                  "finish": 30,
+                  "crew": {
+                    "钳": [
+                      "X"
+                    ]
+                  }
+                },
+                {
+                  "order": "NC",
+                  "step": "c",
+                  "begin": 0,
+                  "finish": 30,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "at": 0.0017372999573126435,
+              "phase": "specialist",
+              "rank": [
+                -1,
+                -1,
+                30,
+                10
+              ],
+              "rows": [
+                {
+                  "order": "NA",
+                  "step": "a",
+                  "begin": 0,
+                  "finish": 30,
+                  "crew": {
+                    "钳": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "NB",
+                  "step": "b",
+                  "begin": 0,
+                  "finish": 30,
+                  "crew": {
+                    "焊": [
+                      "X"
+                    ]
+                  }
+                },
+                {
+                  "order": "NC",
+                  "step": "c",
+                  "begin": 0,
+                  "finish": 30,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "case-13-183.json",
+      "digest": "e848c846a01d9223705f830ee1fe10fd64359c7d263beaf20ad00a69beba003f",
+      "scenario": "多能工占岗反例",
+      "seed": 183,
+      "legal": 13,
+      "optimum": [
+        -1,
+        -1,
+        90,
+        10
+      ],
+      "ties": 2,
+      "v7_recorded": [
+        0,
+        -1,
+        90,
+        0
+      ],
+      "runs": {
+        "cold": {
+          "status": "feasible",
+          "verified": true,
+          "business_verified": true,
+          "history": "cold",
+          "reused": 0,
+          "preserved": 0,
+          "proof": true,
+          "solver_status": "optimal",
+          "infeasibility_proven": false,
+          "rank": [
+            -1,
+            -1,
+            90,
+            10
+          ],
+          "source": "specialist",
+          "primary_at": 0.0017812000587582588,
+          "exact_calls": 1,
+          "exact_improved": 0,
+          "elapsed": 0.09324539999943227,
+          "accepted": [
+            {
+              "at": 0.001255100010894239,
+              "phase": "paired_neutral",
+              "rank": [
+                0,
+                -1,
+                90,
+                0
+              ],
+              "rows": [
+                {
+                  "order": "NA",
+                  "step": "a",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "X"
+                    ]
+                  }
+                },
+                {
+                  "order": "ND",
+                  "step": "d",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "at": 0.0017812000587582588,
+              "phase": "specialist",
+              "rank": [
+                -1,
+                -1,
+                90,
+                10
+              ],
+              "rows": [
+                {
+                  "order": "NA",
+                  "step": "a",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "NB",
+                  "step": "b",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "焊": [
+                      "X"
+                    ]
+                  }
+                },
+                {
+                  "order": "ND",
+                  "step": "d",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "warm": {
+          "status": "feasible",
+          "verified": true,
+          "business_verified": true,
+          "history": "changed",
+          "reused": 2,
+          "preserved": 0,
+          "proof": true,
+          "solver_status": "optimal",
+          "infeasibility_proven": false,
+          "rank": [
+            -1,
+            -1,
+            90,
+            10
+          ],
+          "source": "specialist",
+          "primary_at": 0.0032469999277964234,
+          "exact_calls": 1,
+          "exact_improved": 0,
+          "elapsed": 0.0938435000134632,
+          "accepted": [
+            {
+              "at": 0.002344599924981594,
+              "phase": "memory_seed",
+              "rank": [
+                0,
+                -1,
+                90,
+                0
+              ],
+              "rows": [
+                {
+                  "order": "NA",
+                  "step": "a",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "X"
+                    ]
+                  }
+                },
+                {
+                  "order": "NC",
+                  "step": "c",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "at": 0.0032469999277964234,
+              "phase": "specialist",
+              "rank": [
+                -1,
+                -1,
+                90,
+                10
+              ],
+              "rows": [
+                {
+                  "order": "NA",
+                  "step": "a",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Y"
+                    ]
+                  }
+                },
+                {
+                  "order": "NB",
+                  "step": "b",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "焊": [
+                      "X"
+                    ]
+                  }
+                },
+                {
+                  "order": "ND",
+                  "step": "d",
+                  "begin": 30,
+                  "finish": 60,
+                  "crew": {
+                    "钳": [
+                      "Z"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

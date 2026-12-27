@@ -1,0 +1,712 @@
+{
+    "1": [
+        "test_q91_order_identity_retained_during_move",
+        "test_q92_trial_cross_month_vs_cancellation",
+        "test_q91_unconfirmed_proposal_does_not_release_official_slot"
+    ],
+    "2a": [
+        "test_q23b_exchange_long_p1_recheck_and_opt_out",
+        "test_q23_t03_maximum_selected_and_dependency",
+        "test_larger_window"
+    ],
+    "2b": [
+        "test_q03_versioned_standard_and_duplicate_rejection",
+        "test_q03_ambiguous_catalog_and_forecast_mismatch"
+    ],
+    "3": [
+        "test_q03_versioned_standard_and_duplicate_rejection",
+        "test_q03_ambiguous_catalog_and_forecast_mismatch",
+        "test_dependency_decision_is_scoped_and_optional"
+    ],
+    "4": [
+        "test_non_grid_duration_is_never_silently_shortened",
+        "test_fill_one_missing_count_without_overwriting_other_trades",
+        "test_window_tick_and_duration"
+    ],
+    "5": [
+        "test_all_outgoing_steps_wait_for_last_incoming",
+        "test_local_dependency"
+    ],
+    "6": [
+        "test_q09_t02_join_and_two_orders",
+        "test_join_and_multiple_required_predecessors"
+    ],
+    "7": [
+        "test_precedence_omission_is_not_a_free_start",
+        "test_invalid_predecessor",
+        "test_mutual_order_links_can_be_acyclic"
+    ],
+    "8": [
+        "test_final_predecessor_with_two_completed_terminals",
+        "test_missing_branches_or_whole_predecessor"
+    ],
+    "9": [
+        "test_join_and_multiple_required_predecessors",
+        "test_final_predecessor_with_two_completed_terminals",
+        "test_q09_t02_join_and_two_orders"
+    ],
+    "10": [
+        "test_join_does_not_require_whole_predecessor_finished",
+        "test_local_dependency",
+        "test_missing_branches_or_whole_predecessor"
+    ],
+    "11": [
+        "test_preview_and_plan_scope",
+        "test_snapshot_mismatch_is_rejected_before_writing",
+        "test_separate_idempotent_pending_files_do_not_publish",
+        "test_external_export_requires_matching_approval_and_exact_revision",
+        "test_confirmed_release_exact_version_and_future_plan",
+        "test_conflicting_export_cannot_replace_an_existing_version",
+        "test_new_dependency_cannot_use_a_temporary_exception_to_mask_a_cycle",
+        "test_later_release_closes_previous_without_overwriting_original",
+        "test_changed_archive_is_not_overwritten_or_reused",
+        "test_q11_separate_change_records",
+        "test_q11_missing_prerequisite_never_auto_removed",
+        "test_decisions_are_scoped_unique_and_do_not_modify_input"
+    ],
+    "12": [
+        "test_q03_versioned_standard_and_duplicate_rejection",
+        "test_q03_version_equipment_binding"
+    ],
+    "13": [
+        "test_q11_missing_prerequisite_never_auto_removed",
+        "test_missing_predecessor_is_not_removed",
+        "test_precedence_omission_is_not_a_free_start"
+    ],
+    "14": [
+        "test_completed_work_is_archived_instead_of_redispatched",
+        "test_already_finished_only_counts_in_trace",
+        "test_q14_q15b_keep_unfinished_steps_and_original_input"
+    ],
+    "15a": [
+        "test_q14_q15b_keep_unfinished_steps_and_original_input",
+        "test_q15b_completed_preparation_and_explicit_briefing_share_one_order",
+        "test_completed_work_is_archived_instead_of_redispatched"
+    ],
+    "15b": [
+        "test_q15b_completed_preparation_and_explicit_briefing_share_one_order",
+        "test_q15b_explicit_brief_after_completed_preparation",
+        "test_already_finished_only_counts_in_trace"
+    ],
+    "16": [
+        "test_q16_occupation_requires_clock_and_identity",
+        "test_bad_occupancy_never_assumes_leave_or_free_transfer",
+        "test_overlapping_absences_once"
+    ],
+    "17": [
+        "test_certificates_must_cover_whole_step_and_order",
+        "test_malformed_crew_not_counted_as_qualified",
+        "test_worker_unavailable_or_reserve"
+    ],
+    "18": [
+        "test_q18_q77_default_unchanged",
+        "test_q18_q77_sensitivity_by_dimension",
+        "test_q18_cross_team_soft_and_skill_hard",
+        "test_q18_score_components_and_no_group_guess",
+        "test_q18_q77_self_scans_not_history",
+        "test_q77_direct_team_days_with_no_duplicate_credit",
+        "test_q18_q77_invalid_weights_and_history",
+        "test_q18_q77_compare_without_mutation",
+        "test_q18_reassignment_tracks_first_visit_and_daily_affiliation",
+        "test_q18_ambiguous_dates_fail_closed"
+    ],
+    "19": [
+        "test_q18_scan_to_team_and_dispatch",
+        "test_q73_no_hours_from_scan_or_future_entries",
+        "test_simulated_peer_cannot_improve_actual_team_score_or_supply_scans"
+    ],
+    "20": [
+        "test_grades_and_multi_trade",
+        "test_q108_grade_shortfall_and_duplicate_leg",
+        "test_certificates_must_cover_whole_step_and_order"
+    ],
+    "21": [
+        "test_q21_only_welder_is_protected_across_roles",
+        "test_q21_qualification_before_preference_then_main_trade",
+        "test_rare_skill_reservation_and_shorter_optional_orders"
+    ],
+    "22": [
+        "test_q23b_exchange_long_p1_recheck_and_opt_out",
+        "test_rollback_failed_p1_keeps_other_work",
+        "test_focus_changes_tradeoff_without_changing_input_constraints"
+    ],
+    "23a": [
+        "test_fixed_preserves_reported_priority",
+        "test_preserve_p0",
+        "test_partial_then_patch"
+    ],
+    "23b": [
+        "test_q23b_exchange_long_p1_recheck_and_opt_out",
+        "test_q23_t03_maximum_selected_and_dependency",
+        "test_join_and_p0_ancestor_never_deferred"
+    ],
+    "24": [
+        "test_q24_separate_lunch_and_personal_override",
+        "test_q24_q34_licensed_shift_preserves_length_and_break",
+        "test_fixed_and_auto_shifts_use_one_calendar_for_all_tasks"
+    ],
+    "25": [
+        "test_missing_rules_never_authorize_full_day_or_ignore_night_ban",
+        "test_block_invalid_hours",
+        "test_changed_rules_invalidate_pinned_rows_and_exact_replay"
+    ],
+    "26": [
+        "test_short_breaks_never_pool",
+        "test_fully_occupied_standby_does_not_reset_rest",
+        "test_standby_across_midnight_is_not_rest"
+    ],
+    "27": [
+        "test_rest_must_be_effective",
+        "test_incomplete_rest_handover_or_same_day_still_requires_travel",
+        "test_standby_across_midnight_is_not_rest"
+    ],
+    "28": [
+        "test_q28_rolling_cap_includes_travel",
+        "test_q28_historical_work_raises_rolling_peak",
+        "test_q28_t03_consecutive_rolling_and_overtime"
+    ],
+    "29": [
+        "test_q29_no_implicit_grants_or_limit_relaxation",
+        "test_q29_relative_calendar_prunes_and_rechecks",
+        "test_q29_rescue_cross_checks_both_permissions",
+        "test_q24_q29_independent_emergency_uses_its_own_permission",
+        "test_q29_joint_step_cannot_extend_plan_grant",
+        "test_missing_rules_preserve_explicit_overtime_authorization"
+    ],
+    "30": [
+        "test_q30_overtime_on_transfer_and_plan_permission",
+        "test_q30_same_roster_either_objective",
+        "test_q65_t03_earliest_finish_by_shift"
+    ],
+    "31": [
+        "test_ban_without_night_windows_cannot_be_bypassed_by_omitting_normal",
+        "test_balanced_cannot_publish_person_who_would_work_at_night",
+        "test_transfer_uses_calendar_including_night"
+    ],
+    "32": [
+        "test_eligible_shift_with_least_overtime",
+        "test_transfer_uses_calendar_including_night",
+        "test_q34_night_normal_and_day_relief"
+    ],
+    "33": [
+        "test_fixed_and_auto_shifts_use_one_calendar_for_all_tasks",
+        "test_q24_q34_licensed_shift_preserves_length_and_break",
+        "test_q34_night_normal_and_day_relief"
+    ],
+    "34": [
+        "test_q34_shift_translation_with_lunch",
+        "test_q24_q34_licensed_shift_preserves_length_and_break",
+        "test_q34_night_normal_and_day_relief"
+    ],
+    "35": [
+        "test_q36_default_split_and_replace",
+        "test_q35_split_and_handover_cannot_be_revoked_after_solving",
+        "test_split_short_tail"
+    ],
+    "36": [
+        "test_q36_default_split_and_replace",
+        "test_wait_needs_explicit_marker_and_crew_must_be_nonempty_for_work",
+        "test_empty_wait_crew_is_optional"
+    ],
+    "37": [
+        "test_relief_after_briefing_even_if_same_order",
+        "test_relief_uses_one_known_route",
+        "test_incomplete_rest_handover_or_same_day_still_requires_travel"
+    ],
+    "38": [
+        "test_confirm_history_location",
+        "test_known_other_unit_cannot_travel_during_absence",
+        "test_partial_site_rejected"
+    ],
+    "39": [
+        "test_q28_rolling_cap_includes_travel",
+        "test_standby_trip_not_charged_twice_with_adjacent_jobs",
+        "test_three_travel_tiers_and_order_exemption"
+    ],
+    "40": [
+        "test_relief_after_briefing_even_if_same_order",
+        "test_relief_uses_one_known_route",
+        "test_location_conflict_no_double_count"
+    ],
+    "41": [
+        "test_first_arrival_after_full_rest_keeps_history",
+        "test_incomplete_rest_handover_or_same_day_still_requires_travel",
+        "test_relief_uses_one_known_route"
+    ],
+    "42": [
+        "test_round_trip_inside_standby_without_bookend_jobs",
+        "test_cannot_depart_before_standby_or_miss_return",
+        "test_fully_occupied_standby_does_not_reset_rest",
+        "test_wait_location_warning_and_duplicate_standby"
+    ],
+    "43": [
+        "test_q43_round_trip_and_hard_window",
+        "test_dispatch_reserves_both_directions",
+        "test_wait_replaced_by_outbound_work_and_return"
+    ],
+    "44": [
+        "test_reject_fragment",
+        "test_split_short_tail"
+    ],
+    "45": [
+        "test_reject_fragment",
+        "test_q36_wait_is_continuous_and_unmanned"
+    ],
+    "46": [
+        "test_no_split_individual_relief",
+        "test_q108_grade_shortfall_and_duplicate_leg",
+        "test_q67_continuous_handover_checks_location_and_skill"
+    ],
+    "47": [
+        "test_shared_pool_compares_continuity_and_balance_on_original_objective",
+        "test_q47_same_order_continuity",
+        "test_no_split_individual_relief"
+    ],
+    "48": [
+        "test_q48_same_cohort_keeps_zero_load_and_excludes_disparate_staff",
+        "test_q48_versioned_scoring_and_independent_replay",
+        "test_q48_dispatch_uses_lower_load_unless_minimizing_people",
+        "test_shared_pool_compares_continuity_and_balance_on_original_objective"
+    ],
+    "49": [
+        "test_q49_off_is_personnel_only",
+        "test_q49_incomplete_data_does_not_pass",
+        "test_q49_real_overlap_and_endpoints",
+        "test_q49_blank_plan_partial_declaration_and_completed_work",
+        "test_q49_partial_booking_collision_is_not_a_whole_booking",
+        "test_q49_same_asset_cannot_fill_both_specific_and_generic_demand",
+        "test_q49_check_only_retains_personnel_and_joint_reports_shortage",
+        "test_q49_original_three_lifts_and_distinct_shortages",
+        "test_q49_calendar_scope_and_transfer_both_directions",
+        "test_q49_existing_booking_and_future_transfer",
+        "test_q49_split_and_explicit_release",
+        "test_q49_group_capacity_and_atomic_rollback",
+        "test_q49_joint_dispatch_staggers_two_units",
+        "test_q49_replay_cannot_hide_a_conflicting_equipment_assignment",
+        "test_q49_attachment_collision_and_unused_record",
+        "test_q49_short_shift_rebases_calendar_and_bookings_exactly_once"
+    ],
+    "50": [
+        "test_q50_t03_people_lower_bound",
+        "test_q48_dispatch_uses_lower_load_unless_minimizing_people",
+        "test_fixed"
+    ],
+    "51": [
+        "test_curve_and_details",
+        "test_real_movements_and_peak_consistency",
+        "test_q62_t03_support_periods"
+    ],
+    "52": [
+        "test_q52_q55_real_minutes_post_stop_and_relative_clock",
+        "test_invalid_briefing_and_completed_input",
+        "test_marked_step_merged_once"
+    ],
+    "53": [
+        "test_shared_briefing",
+        "test_q55_members_attend_once_before_their_first_job",
+        "test_split_sessions_require_explicit_authorization"
+    ],
+    "54": [
+        "test_q55_members_attend_once_before_their_first_job",
+        "test_briefing_malformed_roster",
+        "test_rollback_only_removes_new_assignments_and_briefing_participants"
+    ],
+    "55": [
+        "test_q52_q55_real_minutes_post_stop_and_relative_clock",
+        "test_q55_members_attend_once_before_their_first_job",
+        "test_broken_briefing_and_expired_worker_cannot_pass"
+    ],
+    "56": [
+        "test_regrouping_does_not_rebill_preparation",
+        "test_real_transfers_use_only_the_configured_path",
+        "test_no_proof_proposes_only_and_invalidates_stale_verified_result",
+        "test_published_workers_and_company_loans_never_become_temporary_implicitly",
+        "test_preparation_needs_unique_real_record_for_this_person_and_site",
+        "test_temporary_exception_cannot_rewrite_formal_coverage",
+        "test_locked_and_executed_assignments_are_not_rewritten",
+        "test_when_no_order_has_a_formal_briefing_none_is_synthesized",
+        "test_preparation_never_entitles_an_earlier_start_or_overwork",
+        "test_q56_temporary_with_shared_resource_and_three_sources"
+    ],
+    "57": [
+        "test_early_group_retries_late_but_respects_explicit_strategy",
+        "test_q53_t02_briefings",
+        "test_split_sessions_require_explicit_authorization"
+    ],
+    "58": [
+        "test_briefing_node_is_not_work_completion",
+        "test_q15b_explicit_brief_after_completed_preparation",
+        "test_default_marked_briefing"
+    ],
+    "59": [
+        "test_q59_q65_replay_each_tier_including_the_simulated_roster",
+        "test_q59_structural_impossibility_is_distinct_from_unknown",
+        "test_q59_continuous_twenty_one_hours_across_three_shifts",
+        "test_q59_t03_remove_worker_or_shorten_window"
+    ],
+    "60": [
+        "test_all_nine_gap_scenarios_verified",
+        "test_q60_t03_scopes_include_lower_priority_prerequisites",
+        "test_q59_q65_replay_each_tier_including_the_simulated_roster"
+    ],
+    "61": [
+        "test_simulated_pool_is_disjoint_single_trade_and_planning_only",
+        "test_simulated_worker_not_in_ordinary_schedule_even_if_qualified",
+        "test_support_limit_rejects_negative_count"
+    ],
+    "62": [
+        "test_q63_three_people_two_orders_twelve_person_hours",
+        "test_one_support_id_for_two_orders_and_absolute_timeline",
+        "test_rejects_changed_support_and_missing_piece"
+    ],
+    "63": [
+        "test_q63_three_people_two_orders_twelve_person_hours",
+        "test_q63_factory_transfer_and_failed_return_block_reuse",
+        "test_q63_rolling_and_continuous_hours_change_the_number_needed",
+        "test_q63_briefing_union_once_and_occupied",
+        "test_rejected_simulated_schedule_cannot_imply_no_solution_or_zero_shortage"
+    ],
+    "64": [
+        "test_q64_headcount_precedes_minutes",
+        "test_q64_minimum_occupied_hours_includes_only_explicit_standby",
+        "test_q64_tampered_minutes_or_missing_project_fails_replay",
+        "test_no_support_cannot_be_reported_as_zero"
+    ],
+    "65": [
+        "test_q59_q65_replay_each_tier_including_the_simulated_roster",
+        "test_q65_natural_elapsed_time_crosses_midnight",
+        "test_q65_t03_earliest_finish_by_shift"
+    ],
+    "66": [
+        "test_q28_historical_work_raises_rolling_peak",
+        "test_prior_job_and_shared_briefing_cannot_be_ignored",
+        "test_unknown_duration_checks_future_and_rest"
+    ],
+    "67": [
+        "test_q67_grouped_daily_no_double_assignment",
+        "test_q67_started_pause_only_after_confirmation",
+        "test_q67_continuous_handover_checks_location_and_skill",
+        "test_q67_keep_completed_daily_history",
+        "test_q67_adjust_pending_without_permission_to_change_locked_work",
+        "test_q67_protect_daily_chain",
+        "test_q67_daily_replacement_needs_certificate_for_remaining_minutes"
+    ],
+    "68": [
+        "test_q68_protected_delay_measured_on_copy",
+        "test_q68_do_not_fabricate_delay",
+        "test_q68_unqualified_assumptions_rejected",
+        "test_q68_stale_commitment_or_lock_stops_measurement",
+        "test_q68_available_backup_does_not_delay_restart",
+        "test_q68_unknown_time_only_discloses_limits_and_commitments",
+        "test_q68_active_and_locked_do_not_report_zero_delay"
+    ],
+    "69": [
+        "test_unselected_priority_is_not_a_deferral",
+        "test_q81_p1_unselected_separate_from_eligible_p2",
+        "test_dependency_protected_from_manual_deferral"
+    ],
+    "70": [
+        "test_q70_locks_cover_prerequisites_across_entry_points",
+        "test_q70_p1_and_elapsed_rows_protect_their_prerequisites",
+        "test_q70_locked_briefing_protects_necessary_orders_only",
+        "test_dependency_protected_from_manual_deferral"
+    ],
+    "71": [
+        "test_q72_two_orders_same_day_no_double_credit",
+        "test_q73_no_hours_from_scan_or_future_entries"
+    ],
+    "72": [
+        "test_q80_visits_and_days_across_orders",
+        "test_q19_phone_lookup_and_unknown_order",
+        "test_q18_scan_to_team_and_dispatch"
+    ],
+    "73": [
+        "test_q18_q77_self_scans_not_history",
+        "test_q71_separate_day_and_project_completion",
+        "test_exact_source_round_trip"
+    ],
+    "74": [
+        "test_null_single_step_preserves_known_order_duration",
+        "test_order_duration_controls_full_window",
+        "test_actual_people_only_and_grade_required"
+    ],
+    "75": [
+        "test_travel_and_now",
+        "test_unknown_duration_checks_future_and_rest",
+        "test_q68_unknown_time_only_discloses_limits_and_commitments"
+    ],
+    "76": [
+        "test_actual_people_only_and_grade_required",
+        "test_unneeded_orders_restored_and_impact_listed",
+        "test_invalid_input_never_zero_gap"
+    ],
+    "77": [
+        "test_q77_cooperation_never_relaxes_hard_checks_or_releases_p2",
+        "test_q77_lock_modes_protect_orders_steps_and_events",
+        "test_q18_q77_default_unchanged",
+        "test_q18_q77_sensitivity_by_dimension",
+        "test_q18_cross_team_soft_and_skill_hard",
+        "test_q18_score_components_and_no_group_guess",
+        "test_q18_q77_self_scans_not_history",
+        "test_q77_direct_team_days_with_no_duplicate_credit",
+        "test_q18_q77_invalid_weights_and_history",
+        "test_q18_q77_compare_without_mutation",
+        "test_q77_scan_to_rescue",
+        "test_q77_scan_gates_rescue_release"
+    ],
+    "78": [
+        "test_q18_q77_self_scans_not_history",
+        "test_q77_direct_team_days_with_no_duplicate_credit",
+        "test_q77_q78_no_invented_personal_history"
+    ],
+    "79": [
+        "test_q18_reassignment_tracks_first_visit_and_daily_affiliation",
+        "test_q18_ambiguous_dates_fail_closed",
+        "test_simulated_peer_cannot_improve_actual_team_score_or_supply_scans",
+        "test_q18_scan_to_team_and_dispatch"
+    ],
+    "80": [
+        "test_q72_two_orders_same_day_no_double_credit",
+        "test_q77_direct_team_days_with_no_duplicate_credit",
+        "test_q18_reassignment_tracks_first_visit_and_daily_affiliation"
+    ],
+    "81": [
+        "test_q81_original_window_then_defer_then_move",
+        "test_q81_shift_plus_extend_and_declared_bounds",
+        "test_q81_forbidden_original_window_never_recommended",
+        "test_q81_p1_unselected_separate_from_eligible_p2"
+    ],
+    "82": [
+        "test_q81_shift_plus_extend_and_declared_bounds",
+        "test_q81_forbidden_original_window_never_recommended",
+        "test_q83_forbidden_periods_and_non_joinable_original_windows",
+        "test_q83_locks_active_records_and_elapsed_windows"
+    ],
+    "83": [
+        "test_q83_reject_original_then_check_5_to_6_hour_overlap",
+        "test_q83_minimum_offset_not_bypassed_by_legal_base_window",
+        "test_q83_no_intersection_and_empty_approval",
+        "test_q83_forbidden_periods_and_non_joinable_original_windows",
+        "test_q83_locks_active_records_and_elapsed_windows",
+        "test_q83_expired_missing_and_suggestions_do_not_certify_or_bind",
+        "test_q83_out_of_order_duplicate_and_superseding_updates",
+        "test_q83_malformed_data_cannot_erase_hard_constraints",
+        "test_q83_no_person_identifiers_or_internal_comments",
+        "test_q83_shortening_requires_joint_verification",
+        "test_q83_old_loan_measurements_not_reused_after_window_move",
+        "test_q83_json_and_excel_exchange_round_trip",
+        "test_q83_local_api_rejects_a_stale_snapshot",
+        "test_q83_recompute_prior_and_changed_window_uses_original_anchor",
+        "test_q83_mandatory_moves_do_not_exhaust_all_subsets",
+        "test_q83_shorten_only_rechecked_unlocked_windows"
+    ],
+    "84": [
+        "test_q85_day_plan_weekly_snapshot_and_adjustment",
+        "test_q86_annual_frequency",
+        "test_q90_calendar_holiday_and_weekend_makeup"
+    ],
+    "85": [
+        "test_q85_day_plan_weekly_snapshot_and_adjustment",
+        "test_q85_carry_near_and_early_cutoff",
+        "test_q85_only_last_actual_resets_cycle"
+    ],
+    "86": [
+        "test_q86_annual_frequency",
+        "test_q86_machine_calendar_separate_from_project",
+        "test_q88_history_range_advisory_explicit_limits_binding"
+    ],
+    "87": [
+        "test_q87_exact_containment_and_approval_required_before_transfer",
+        "test_q87_per_order_move_defer_and_await_decision_preserve_history",
+        "test_q87_configured_replacement",
+        "test_q87_ambiguous_short_or_invalid_rule"
+    ],
+    "88": [
+        "test_q86_scale_is_advisory_and_history_is_grouped",
+        "test_q86_machine_calendar_separate_from_project",
+        "test_q105_late_or_unknown_following_window_flags_risk"
+    ],
+    "89": [
+        "test_q90_exact_cutover_and_rolling_substitution",
+        "test_q91_order_identity_retained_during_move",
+        "test_q110_cutover_sticks_when_retimed_then_orders_change"
+    ],
+    "90": [
+        "test_q90_calendar_holiday_and_weekend_makeup",
+        "test_q110_cutover_sticks_when_retimed_then_orders_change",
+        "test_q84_opening_and_classification"
+    ],
+    "91": [
+        "test_q91_date_shift_changes_window_not_named_calendar",
+        "test_q91_mismatches_and_started_plans_require_review",
+        "test_q91_unconfirmed_proposal_does_not_release_official_slot"
+    ],
+    "92": [
+        "test_q92_trial_cross_month_vs_cancellation",
+        "test_q92_release_only_future_interval",
+        "test_q92_reject_unsafe_transfer",
+        "test_q92_incompatible_simulation_keeps_official_destination"
+    ],
+    "93": [
+        "test_worker_unavailable_or_reserve",
+        "test_simulated_worker_not_in_ordinary_schedule_even_if_qualified",
+        "test_default_available"
+    ],
+    "94": [
+        "test_tiers_and_no_write",
+        "test_actual_people_only_and_grade_required",
+        "test_wait_not_automatically_idle"
+    ],
+    "95": [
+        "test_raw_default_schedule_checks_without_explicit_availability",
+        "test_raw_absence_and_busy_are_not_available",
+        "test_defaults_and_availability",
+        "test_overlapping_absences_once"
+    ],
+    "96": [
+        "test_q96_original_unit_solution_beats_move",
+        "test_q96_independently_recheck_unit_when_company_search_misses",
+        "test_unit_scope_cannot_fall_back_to_company",
+        "test_joint_roundtrip_and_two_scopes"
+    ],
+    "97": [
+        "test_q97_direct_two_adjusted_four",
+        "test_q97_locked_people_and_predecessors_protected",
+        "test_q97_no_double_loan_and_reusable_after_travel",
+        "test_q97_travel_back_and_search_limit",
+        "test_q97_direct_cannot_change_shift_or_use_standby",
+        "test_q97_no_hypothetical_donor_replacement"
+    ],
+    "98": [
+        "test_q98_t05_eight_day_headcounts",
+        "test_q98_t06_four_simultaneous_units",
+        "test_q98_t07_twelve_simultaneous_units",
+        "test_release_first_and_best_verified_with_all_original_rules",
+        "test_500_and_1000_unpartitioned_inputs"
+    ],
+    "99": [
+        "test_same_snapshot_revalidates_without_decoding",
+        "test_q99_renumber_partial_and_genetic_search",
+        "test_stale_role_and_changed_staff",
+        "test_changed_version_and_dependency",
+        "test_corrupt_and_different_scope_cold_fallback",
+        "test_exact_reuse_rejects_malformed_but_resigned_assignments",
+        "test_hours_rejection_and_invalid_data",
+        "test_temporary_not_inherited",
+        "test_timeout_does_not_prove_infeasible",
+        "test_bitset_decoding_against_original",
+        "test_determinism_and_best_so_far",
+        "test_sample_files_real_restart",
+        "test_ban_without_night_windows_cannot_be_bypassed_by_omitting_normal",
+        "test_changed_rules_invalidate_pinned_rows_and_exact_replay",
+        "test_model_only_never_claims_hours_verified_even_on_exact_replay",
+        "test_replay_does_not_drop_new_execution_markers_or_change_source",
+        "test_refuse_multi_plan_even_when_equipment_codes_match",
+        "test_no_foreign_assignment_under_same_root",
+        "test_reject_issued_active_and_completed_work",
+        "test_refuse_additional_certificates_outside_trade_qualification",
+        "test_no_false_empty_success_for_pending_required_work",
+        "test_temporary_scope_neither_inherits_nor_produces_memory",
+        "test_inherited_equipment_change_prevents_transfer",
+        "test_replay_missing_score_recomputes",
+        "test_legacy_record_without_equipment_requires_identical_input",
+        "test_replay_must_fit_wall_budget",
+        "test_late_improvement_cannot_replace_prior_verified_result",
+        "test_paired_budget_seed_and_common_random_tail",
+        "test_changed_worker_cap_and_changed_longest_prerequisite",
+        "test_q99_repair_history_mapping_changed_version_and_recheck",
+        "test_q99_crew_absent_and_temporary_history",
+        "test_q99_reopen_joint_briefing_and_mutex"
+    ],
+    "100": [
+        "test_execution_is_read_only_everywhere",
+        "test_q100_prepared_issued_executing",
+        "test_q100_execution_requires_known_facts",
+        "test_q100_actuals_override_missing_stage",
+        "test_q100_actual_crew_swapping_is_a_change",
+        "test_q100_keep_locked_crew_when_new_order_can_wait",
+        "test_q100_worker_or_time_lock_retains_only_the_specified_dimension",
+        "test_q100_whole_order_lock_propagates_and_combined_lock_keeps_both",
+        "test_q100_stable_and_reoptimized_use_same_hard_rules",
+        "test_q100_missing_baseline_and_unknown_scopes"
+    ],
+    "101": [
+        "test_window_tick_and_duration",
+        "test_interpreting_flags_and_briefings",
+        "test_dedup_buffers",
+        "test_tolerance_cannot_extend_outage"
+    ],
+    "102": [
+        "test_q77_scan_gates_rescue_release",
+        "test_conflicting_started_and_scan_protects_predecessors",
+        "test_started_task_must_allow_interruption_and_change"
+    ],
+    "103": [
+        "test_started_task_must_allow_interruption_and_change",
+        "test_unneeded_orders_restored_and_impact_listed",
+        "test_q77_lock_modes_protect_orders_steps_and_events"
+    ],
+    "104": [
+        "test_join_and_p0_ancestor_never_deferred",
+        "test_join_does_not_require_whole_predecessor_finished",
+        "test_missing_branches_or_whole_predecessor",
+        "test_completed_milestone_keeps_whole_remaining_predecessor"
+    ],
+    "105": [
+        "test_q105_company_recommendation_warns_before_manual_defer",
+        "test_q105_trial_dates_follow_midnight_crossings",
+        "test_q105_defer_checks_all_dependent_orders_and_unknown_windows",
+        "test_q105_read_forecast_result_and_reject_explicit_limit"
+    ],
+    "106": [
+        "test_mutex_allows_interleaving_but_forbids_wait_overlap",
+        "test_dependency_and_mutex",
+        "test_cross_order_interleaving_and_mutex"
+    ],
+    "107": [
+        "test_fully_occupied_standby_does_not_reset_rest",
+        "test_standby_across_midnight_is_not_rest",
+        "test_wait_replaced_by_outbound_work_and_return"
+    ],
+    "108": [
+        "test_q108_grade_shortfall_and_duplicate_leg",
+        "test_grades_and_multi_trade",
+        "test_grade_only_breaks_ties_without_weakening_other_requirements",
+        "test_concurrent_crew_and_grade"
+    ],
+    "109": [
+        "test_q109_key_unit_or_least_change",
+        "test_protected_unit",
+        "test_q81_multi_window_and_budget"
+    ],
+    "110": [
+        "test_q90_exact_cutover_and_rolling_substitution",
+        "test_q91_order_identity_retained_during_move",
+        "test_q91_date_shift_changes_window_not_named_calendar"
+    ],
+    "111": [
+        "test_patch_does_not_change_source_or_erase_other_faults",
+        "test_patches_cannot_replace_or_weaken_hard_constraints",
+        "test_fill_one_missing_count_without_overwriting_other_trades",
+        "test_150_orders_six_direct_exceptions",
+        "test_patch_precedes_completed_filter_and_independent_errors_are_isolated"
+    ],
+    "112": [
+        "test_bounded_tolerance",
+        "test_soft_weights",
+        "test_tolerance_cannot_extend_outage",
+        "test_balanced_cannot_publish_person_who_would_work_at_night"
+    ],
+    "113": [
+        "test_q113_disk_snapshots_pass_dispatch_verifier",
+        "test_q113_missing_precedence_and_global_double_booking",
+        "test_q113_outside_template",
+        "test_q113_t02_joint",
+        "test_q113_replay_saved_500_and_1000_globally",
+        "test_q113_all_requested_including_optional_and_group_membership",
+        "test_q113_t03_replay_all_ten_witnesses",
+        "test_500_and_1000_unpartitioned_inputs",
+        "test_stale_input_rejected_even_if_counts_match",
+        "test_broken_briefing_and_expired_worker_cannot_pass"
+    ]
+}

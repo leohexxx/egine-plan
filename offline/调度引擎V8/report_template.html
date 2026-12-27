@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>定年修排程 · V8 验收与对照</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--ink:#152b3c;--text:#354c5c;--sub:#51677a;--line:#d7e1e5;--teal:#056c64;--green:#0c8778;--pale:#e4f5ef;--red:#a73a1a;--ash:#92a5b1}
+*{box-sizing:border-box}body{margin:0;background:#f1f5f6;color:var(--ink);font:15px/1.64 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}main,.wide{width:min(1420px,94%);margin:auto}header{background:#102d40;color:white;border-top:5px solid #27b496;padding:25px 0 34px}.over{display:flex;justify-content:space-between;align-items:center;font-size:13px;letter-spacing:.1em;color:#afe8d9}h1{margin:15px 0 4px;font-size:clamp(26px,3vw,44px);letter-spacing:.02em}header p{margin:3px 0 16px;color:#deeaef}.lead{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#44606f;border:1px solid #44606f}article{background:#16374b;padding:16px 18px}article strong{display:block;font-size:clamp(23px,2.35vw,36px);color:#f8fffe;line-height:1.4}article small{color:#c0d7df}article label{font-size:13px;color:#94e0c9}main{padding:22px 0 70px}nav,.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center}nav{padding-bottom:16px}nav button{background:none;border:none;font-size:16px;padding:8px 13px;border-bottom:3px solid transparent}nav button.on{border-bottom-color:var(--teal);color:var(--teal);font-weight:700}button,input,select{background:white;color:var(--ink);font:inherit;border:1px solid #b8c9d1;border-radius:4px;padding:6px 11px;max-width:100%}button,select{cursor:pointer}button:hover{color:#008778;background:#e4f5ef}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #218e90;outline-offset:3px}a{color:var(--teal);text-underline-offset:4px}a:hover{text-decoration-thickness:2px}nav a{margin-left:auto}.panel{background:white;padding:clamp(15px,2vw,28px);border:1px solid var(--line);margin-bottom:18px}h2{font-size:22px;margin:0 0 5px}h3{margin:23px 0 7px;font-size:17px}p{color:var(--text);margin:6px 0 12px}.note{border-left:4px solid #ce9136;background:#fff7e8;padding:12px 15px;margin:14px 0 0;color:#714b16}.filters{margin:16px 0 10px}.badge{display:inline-block;min-width:32px;text-align:center;border-radius:3px;padding:1px 6px;font-weight:600}.pos{color:#006052;background:#d9f3e9}.neg{color:#943412;background:#ffebe0}.even{color:#465c70;background:#eaf0f3}.scroller{overflow:auto;border:1px solid var(--line);max-height:67vh}table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}td,th{border-bottom:1px solid #e4eaed;padding:10px 12px;vertical-align:middle;white-space:nowrap;text-align:right}th{background:#eaf0f3;color:#334e61;font-size:13px;position:sticky;top:0;z-index:2}td:first-child,th:first-child{text-align:left;font-weight:600;position:sticky;left:0;background:#f3f8f9;z-index:1}th:first-child{z-index:3;background:#eaf0f3}tr:last-child td{border-bottom:0}tbody tr:hover td{background:#eef8f6}td.wrap{white-space:normal;text-align:left;min-width:230px;overflow-wrap:anywhere}td small{display:block;color:var(--sub)}.summary{font-size:14px;margin-left:auto;color:var(--teal);font-weight:600}.bar{display:flex;height:10px;margin-bottom:12px;gap:2px}.bar i{display:block;background:var(--green)}.bar i+i{background:var(--ash)}.bar i+i+i{background:#cb6743}.legend{font-size:13px;color:var(--sub);margin:6px 0 14px}.rating{font-weight:600;color:#113f50}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.grid .panel{margin:0}.files{display:flex;gap:20px;flex-wrap:wrap;margin-top:14px}.foot{font-size:13px;color:var(--sub);margin-top:16px}aside p{margin-bottom:0}.compare{height:8px;display:block;background:#d5e6e4;margin:5px auto 0 0}.compare b{display:block;background:#178978;height:100%}code{font-size:13px;color:#365e68;white-space:normal}section[hidden]{display:none}
+@media(max-width:760px){.grid,.lead{grid-template-columns:1fr 1fr}.grid{display:block}.grid .panel{margin-bottom:12px}article{padding:10px}article strong{font-size:22px}.over{font-size:11px;letter-spacing:0}header{padding:16px 0 22px}nav a,.summary{margin-left:0}nav button{padding:5px 6px;font-size:14px}nav{gap:5px}nav a{font-size:13px}.panel{padding:12px}.summary{width:100%}body{font-size:14px}td,th{padding:8px 10px}h2{font-size:19px}}
+@media print{nav,.filters,.files{display:none}section[hidden]{display:block}.scroller{overflow:visible;max-height:none}*{position:static!important}table,th,td,td small{font-size:8pt;white-space:normal;padding:3px}tr{break-inside:avoid}.panel{padding:6px}main,.wide{width:100%}header,article small,article strong,article label,.over,header p{color:#132535}.lead,header,article{background:white}.grid{display:block}@page{size:A3 landscape;margin:12mm}}
+</style></head>
+<body><header><div class="wide"><div class="over"><span>钢铁检修　/　排程验证</span><span id="day"></span></div>
+<h1>定年修混合排程引擎 V8</h1><p>同一份委托清单、同一个逻辑核、同一时间上限。先保必做，再逐级比较优先实施、允许延期、工期与软约束。</p>
+<div class="lead" id="cards"></div></div></header>
+<main>
+<nav aria-label="选择报告章节"><button class="on" data-panel="main">算法对照</button><button data-panel="reuse">历史复用</button><button data-panel="rules">业务验收</button><button data-panel="details">复核方法</button><a href="验收与选型.md">阅读结论与建议 ↗</a></nav>
+<section id="main">
+<div class="panel"><h2>冷启动与各场景优胜算法</h2>
+<p>每行是一组场景、种子和时限。默认对照在第四轮业务规则下复跑的优胜算法。同一场景曾有多个优胜算法时，选本次复跑成绩最好的一项。切换参照可查看原始 306 次试验的最高分。</p>
+<div class="filters"><select id="source" aria-label="对照来源"><option value="reference">第四轮同条件复跑</option><option value="old">原始历史最高分</option></select><select id="group" aria-label="场景范围"><option value="">全部场景</option><option value="short">短班</option><option value="joint">联合或长时</option><option value="big">至少 500 单</option><option value="hours">含个人工时规则</option></select><select id="won" aria-label="对比结果"><option value="">全部结果</option><option>胜</option><option>平</option><option>负</option></select><span id="counts" class="summary" aria-live="polite"></span></div><div id="bar" class="bar"></div>
+<p class="legend">成绩从左到右为 P1 单数、P2 单数、停机分钟、软代价。优先比较前两项，越大越好。后两项越小越好。联合排程计各计划停机分钟之和。胜负以 V8 为准。点击场景可定位相应压缩证据。</p>
+<div class="scroller" id="rank"></div>
+<div class="note">T02 未给个人工时规则，仅能比较模型成绩。单个种子的胜负不足以说明长期稳定性。限时内取到的最佳成绩不代表已证明全局最优。主方案与平衡方案可以相同。</div>
+<div class="files"><a href="evidence/同条件对照.csv">同条件对照表</a><a href="evidence/逐次试验.csv">查看每次耗时和结果</a><a href="evidence/comparison.json">原始分析数据</a></div></div>
+<div class="panel"><h2>原验收样本再测一次</h2><p>T03 有 150 张委托单、150 人，T04 有 400 张委托单、700 人。另用 8 小时日班的工时规则，在第 60 秒与第 300 秒分别截取有效成绩，不计入上面的 30 组。</p><div id="hours" class="scroller"></div></div>
+</section>
+<section id="reuse" hidden><div class="panel"><h2>历史班表能节省多少时间</h2>
+<p>完全相同的输入读取上次主方案与平衡方案，复核后直接返回。变更输入只尝试保留历史中仍有效的部分，继续利用可用时间搜索。V7 档案迁移单独统计，避免与 V8 自身记忆混在一起。</p>
+<div class="scroller" id="variants"></div><p class="legend">倍数是每对试验的冷启动用时除以复用用时，再取中位数。大于 1 表示复用更快。追平列计达到冷启动最终成绩的次数，未达到的记录不会被当作节省时间。</p>
+<div class="filters"><select id="change" aria-label="变更类型"><option value="">全部复用试验</option></select><select id="outcome" aria-label="复用效果"><option value="">全部结果</option><option>胜</option><option>平</option><option>负</option></select><span class="summary" id="pairn" aria-live="polite"></span></div>
+<div class="scroller" id="pairs"></div>
+<div class="note">同档用时取双方首次达到两份最终成绩中较低者的时刻。首案可能质量不同。整次返回包含搜索和校验收尾，不含首次建档和导出报表。重排任务即使更早出首案也可能继续搜索到限时。</div>
+<div class="files"><a href="evidence/记忆复用.csv">复用明细</a><a href="短班混合.md">短班保留条件</a><a href="联合混合.md">联合释放规则</a></div></div></section>
+<section id="rules" hidden><div class="panel"><h2>113 个问题，116 条业务规则</h2><p id="scope"></p><div class="filters"><input type="search" id="query" placeholder="搜索题号、规则、模块、边界" aria-label="检索业务条件"><select id="coverage" aria-label="测试依据"><option value="">全部证据</option><option value="extra">另有 V8 相关测试</option><option value="inherited">仅继承模块复验</option><option value="edge">独立边界组</option></select><span id="matched" class="summary" aria-live="polite"></span></div><div id="rulesTable" class="scroller"></div><div class="files"><a href="evidence/业务约束逐条验收.csv">完整验收矩阵</a><a href="audit/README.md">回归断言和边界说明</a><a href="穷举核验.md">穷举核验</a></div></div></section>
+<section id="details" hidden><div class="grid"><div class="panel"><h2>如何保证可比</h2><p id="env"></p><p>先运行复跑参照，再串行执行 V8。样例加载、解释器启动和写文件不计入求解时限。历史文件读取和可行性复核计入复用用时。参照算法在时限内提交，再由原始数据复核。V8 还须在时限内完成候选复核。</p><p>使用同一时限上限。部分算法提前收敛，部分算法结束当前操作会有收尾耗时。超过时限才完成的候选不计分。</p><p class="files"><a href="trials/protocol.json">试验协议</a><a href="README.md">复现命令</a></p></div><div class="panel"><h2>哪些输入可以复用</h2><p>主键、校验值、范围、目标与输入均一致才允许直接复验。人员、时间、工艺或依赖改变后只能作为参考，不能跳过复核。已执行、临时变更、缺关键资料等按场景转人工检查或专用模型。</p><p>排程只给建议。现场使用前还需核对可用人员、实际工时、专项授权、签发口径、生产、物流和能介条件。未开启设备容量检查的结果不能作为设备可用证明。</p><p class="files"><a href="../调度引擎V7/data/现场回放采集表含历史班组.xlsx">现场回放底表</a><a href="班表示例/J1000/主方案委托单.csv">千单示例</a></p></div></div></section>
+<div class="foot">本页数据已嵌入，可在本地断网查看。仅合成样例和只读试算，不含实际生产放行或人工排班对照。原始明细与代码链接需保留验收包目录结构。</div></main>
+<script id="evidence" type="application/json">__DATA__</script>
+<script>
+const D=JSON.parse(document.getElementById('evidence').textContent), $=id=>document.getElementById(id);
+const esc=x=>String(x??'—').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const f=(x,n=2)=>x==null?'—':x.toFixed(n), sec=x=>x==null?'—':f(x,x<.01?4:x<1?3:2), times=x=>x==null?'—':f(x)+'×';
+const rank=x=>x?[-x[0],-x[1],x[2],x[3]].join(' · '):'未判定';
+const label=(x)=>'<span class="badge '+({胜:'pos',负:'neg'}[x]||'even')+'">'+esc(x)+'</span>';
+const wrap=x=>'<td class="wrap">'+x+'</td>';
+const table=(id,head,rows)=>{$(id).innerHTML='<table><thead><tr>'+head.map(z=>'<th>'+z+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>String(x).startsWith('<td ')?x:'<td>'+(x??'—')+'</td>').join('')+'</tr>').join('')+'</tbody></table>'};
+const link=(tag,c,s)=>'<a href="trials/'+tag+'/'+c+'/'+s+'.json.gz">'+c+' '+s+'</a>';
+const card=(title,value,more)=>'<article><label>'+title+'</label><strong>'+value+'</strong><small>'+more+'</small></article>';
+const [w,e,l]=D.result,rep=D.stats.repeat,alt=D.stats.change;
+$('day').textContent=D.date+'　合成样本';
+$('cards').innerHTML=card('同条件复跑 · V8 冷启动',w+' 胜 '+e+' 平 '+l+' 负','30 组，含 3 组缺个人工时参数')+card('原输入重放 · 整次返回',times(rep.runtime_ratio),'中位提速，'+rep.identical+'/'+rep.n+' 组主案工序和人员一致')+card('输入变化 · 首案用时',times(alt.initial_ratio),'中位倍数，'+alt.matched+'/'+alt.n+' 组追平冷启最终成绩')+card('业务规则 · 样例覆盖',D.rules.length+' / 116','含继承复验，现场签收待完成');
+$('scope').textContent='第 2、15、23 题各保留两条规则。第四轮模块重跑 '+D.inherited+' 项回归。V8 另跑 '+D.tests+' 项入口与求解测试。关联用例用于定位相关场景，每条业务规则的独立断言和现场限制见明细。';
+$('env').textContent=[D.machine.cpu,'单逻辑核 '+D.machine.core,'Python '+D.machine.python,'OR-Tools '+D.machine.ortools,'SciPy '+D.machine.scipy].join('，')+'。';
+function update(){
+ let ref=$('source').value==='reference',mode=$('group').value,k=ref?'result':'old_result';
+ const a=D.groups.filter(g=>(!$('won').value||g[k]===$('won').value)&&(!mode||({short:/^[TS]/.test(g.case),joint:/^[JF]/.test(g.case),big:g.orders>=500,hours:g.business})[mode]));
+ const v=['胜','平','负'].map(t=>a.filter(g=>g[k]===t).length);
+ $('counts').textContent=a.length+' 组　'+v[0]+' 胜　'+v[1]+' 平　'+v[2]+' 负';
+ $('bar').innerHTML=v.map(n=>'<i style="width:'+100*n/(a.length||1)+'%"></i>').join('');
+ table('rank',['场景 · 种子','单 / 人','时限秒','领先参照','参照成绩','V8 成绩','胜负','V8 首案秒','V8 主案秒','V8 去重人','来源'],a.map(g=>{
+ const methods=ref?g.leaders:g.previous;
+ return [link('cold',g.case,g.seed)+'<small>'+(g.business?'已核工时':'仅模型')+'</small>',g.orders+' / '+g.workers,g.budget,'<span title="'+esc(methods.join('、'))+'">'+esc(methods[0])+(methods.length>1?' 等 '+methods.length+' 项':'')+'</span>',rank(ref?g.reference.rank:g.old),'<b class="rating">'+rank(g.v8.rank)+'</b>',label(g[k]),sec(g.v8.first),sec(g.v8.best),g.v8.people,esc(g.source)]}))
+}
+function memory(){
+ const a=D.pairs.filter(x=>(!$('change').value||x.variant===$('change').value)&&(!$('outcome').value||x.result===$('outcome').value));
+ $('pairn').textContent=a.length+' 组　其中 '+a.filter(x=>x.cold_final_hit!=null).length+' 组追平或超过冷启';
+ table('pairs',['场景 · 种子','类型','初始保留单','冷启成绩','复用成绩','胜负','冷启首案秒','复用首案秒','首案倍数','同档倍数','返回倍数'],a.map(x=>[link(x.tag,x.case,x.seed),x.variant,x.reused,rank(x.base),rank(x.warm),label(x.result),sec(x.cold_first),sec(x.warm_first),times(x.initial_ratio),times(x.ratio),times(x.runtime_ratio)]))
+}
+const variants=Array.from(new Set(D.pairs.map(x=>x.variant)));
+for(const x of variants)$('change').add(new Option(x,x));
+table('variants',['试验类别','组数','胜 / 平 / 负','首案倍数','同档倍数','返回倍数','追平次数'],variants.map(k=>{const x=D.stats[k];return [k,x.n,x.tally.slice(0,3).join(' / '),times(x.initial_ratio),times(x.ratio),times(x.runtime_ratio),x.matched+' / '+x.n]}));
+table('hours',['样本','引擎','截点秒','排入单数','必做含前置','成绩','首案秒','命中秒'],D.hours.map(x=>[x.case,x.engine,x.budget,x.count,x.required,rank(x.rank),sec(x.first),sec(x.seconds)]));
+function filterRules(){
+ const v=$('coverage').value,q=$('query').value.trim().toLowerCase(),a=D.rules.filter(x=>(!q||(/^\d+[ab]?$/.test(q)?x[0]===q:x.join(' ').toLowerCase().includes(q)))&&(!v||(v==='edge'?x[9]:v==='extra'?x[12]:!x[12])));
+ $('matched').textContent='显示 '+a.length+' / '+D.rules.length+' 条';
+ table('rulesTable',['题号','核验内容','样例','代表用例','复验依据','适用范围和限制'],a.map(x=>[esc(x[0]),wrap(esc(x[1])),'<span class="badge pos">通过</span>',wrap('<code>'+esc(x[5])+'</code>'),wrap(esc(x[11])+(x[9]?'<small>'+esc(x[9])+'</small>':'')),wrap(esc(x[10]))]))
+}
+for(const b of document.querySelectorAll('nav button'))b.onclick=()=>{for(const s of document.querySelectorAll('section'))s.hidden=s.id!==b.dataset.panel;for(const x of document.querySelectorAll('nav button'))x.classList.toggle('on',x===b)};
+for(const x of ['source','group','won'])$(x).onchange=update;
+for(const x of ['change','outcome'])$(x).onchange=memory;
+$('query').oninput=filterRules;$('coverage').onchange=filterRules;
+update();memory();filterRules();
+</script></body></html>

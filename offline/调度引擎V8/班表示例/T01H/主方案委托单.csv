@@ -1,0 +1,7 @@
+﻿计划号,机组,委托单,标准项目,原优先级,本次必做含前置,已排入,可建议延期,计划复机分钟
+T01-冷轧减速机,冷轧1,A,SA,P0,True,True,False,720
+T01-冷轧减速机,冷轧1,B,SB,P2,True,True,False,720
+T01-冷轧减速机,冷轧1,C,SC,P1,False,True,False,720
+T01-冷轧减速机,冷轧1,D,SD,P1,True,True,False,720
+T01-冷轧减速机,冷轧1,E,SE,P2,False,True,False,720
+T01-冷轧减速机,冷轧1,F,SF,P2,False,True,False,720
