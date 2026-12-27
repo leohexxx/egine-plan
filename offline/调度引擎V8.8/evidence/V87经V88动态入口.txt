@@ -1,0 +1,26 @@
+test_briefing (test_live87.Live.test_briefing) ... ok
+test_daily (test_live87.Live.test_daily) ... ok
+test_delayed_maintenance (test_live87.Live.test_delayed_maintenance) ... ok
+test_earlier_daily (test_live87.Live.test_earlier_daily) ... ok
+test_early_maintenance (test_live87.Live.test_early_maintenance) ... ok
+test_external_anchor (test_live87.Live.test_external_anchor) ... ok
+test_external_limits (test_live87.Live.test_external_limits) ... ok
+test_external_version (test_live87.Live.test_external_version) ... ok
+test_handover (test_live87.Live.test_handover) ... ok
+test_hours (test_live87.Live.test_hours) ... ok
+test_in_progress_daily (test_live87.Live.test_in_progress_daily) ... ok
+test_joint_daily (test_live87.Live.test_joint_daily) ... ok
+test_locked (test_live87.Live.test_locked) ... ok
+test_no_change (test_live87.Live.test_no_change) ... ok
+test_parallel (test_live87.Live.test_parallel) ... ok
+test_preferred (test_live87.Live.test_preferred) ... ok
+test_protected (test_live87.Live.test_protected) ... ok
+test_qualification (test_live87.Live.test_qualification) ... ok
+test_real_progress (test_live87.Live.test_real_progress) ... ok
+test_same_unit_extension (test_live87.Live.test_same_unit_extension) ... ok
+test_snapshot (test_live87.Live.test_snapshot) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.206s
+
+OK

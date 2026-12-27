@@ -1,0 +1,49 @@
+test_corruption (test_gap88.Interval.test_corruption) ... ok
+test_live_api (test_gap88.Interval.test_live_api) ... ok
+test_scope (test_gap88.Interval.test_scope) ... ok
+test_small_match (test_gap88.Interval.test_small_match) ... ok
+test_attacks (test_live88.Multi.test_attacks) ... ok
+test_bad_graph (test_live88.Multi.test_bad_graph) ... ok
+test_cross_plant (test_live88.Multi.test_cross_plant) ... ok
+test_delayed_shutdown (test_live88.Multi.test_delayed_shutdown) ... ok
+test_demand (test_live88.Multi.test_demand) ... ok
+test_existing_conflict (test_live88.Multi.test_existing_conflict) ... ok
+test_fork_join (test_live88.Multi.test_fork_join) ... ok
+test_free_first (test_live88.Multi.test_free_first) ... ok
+test_incomplete (test_live88.Multi.test_incomplete) ... ok
+test_lag (test_live88.Multi.test_lag) ... ok
+test_legacy (test_live88.Multi.test_legacy) ... ok
+test_locked (test_live88.Multi.test_locked) ... ok
+test_min_and_hours (test_live88.Multi.test_min_and_hours) ... ok
+test_no_urgency (test_live88.Multi.test_no_urgency) ... ok
+test_nonstop (test_live88.Multi.test_nonstop) ... ok
+test_qualification (test_live88.Multi.test_qualification) ... ok
+test_unverified (test_live88.Multi.test_unverified) ... ok
+test_whole (test_live88.Multi.test_whole) ... ok
+test_enum (test_lower88.Bounds.test_enum) ... ok
+test_frozen_not_global (test_lower88.Bounds.test_frozen_not_global) ... ok
+test_grade_and_tight_bound (test_lower88.Bounds.test_grade_and_tight_bound) ... ok
+test_reject (test_lower88.Bounds.test_reject) ... ok
+test_replay (test_lower88.Bounds.test_replay) ... ok
+test_two_plants (test_lower88.Bounds.test_two_plants) ... ok
+test_conditional (test_priority88.Priority.test_conditional) ... ok
+test_conflict (test_priority88.Priority.test_conflict) ... ok
+test_inadequate (test_priority88.Priority.test_inadequate) ... ok
+test_missing_p0 (test_priority88.Priority.test_missing_p0) ... ok
+test_proof_corruption (test_priority88.Priority.test_proof_corruption) ... ok
+test_really_optional (test_priority88.Priority.test_really_optional) ... ok
+test_relaxation_is_not_dispatch (test_priority88.Priority.test_relaxation_is_not_dispatch) ... ok
+test_request (test_priority88.Priority.test_request) ... ok
+test_balance (test_upper88.Upper.test_balance) ... ok
+test_borrow (test_upper88.Upper.test_borrow) ... ok
+test_displacement_time (test_upper88.Upper.test_displacement_time) ... ok
+test_flexible (test_upper88.Upper.test_flexible) ... ok
+test_meeting (test_upper88.Upper.test_meeting) ... ok
+test_no_forgery (test_upper88.Upper.test_no_forgery) ... ok
+test_qualification_and_calendar (test_upper88.Upper.test_qualification_and_calendar) ... ok
+test_small_optimum (test_upper88.Upper.test_small_optimum) ... ok
+
+----------------------------------------------------------------------
+Ran 44 tests in 2.670s
+
+OK

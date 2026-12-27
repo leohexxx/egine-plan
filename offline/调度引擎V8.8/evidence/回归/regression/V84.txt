@@ -1,0 +1,39 @@
+test_history_must_be_rechecked (test_joint84.JointTests.test_history_must_be_rechecked) ... ok
+test_new_constraint_and_cycle (test_joint84.JointTests.test_new_constraint_and_cycle) ... ok
+test_new_unavailability (test_joint84.JointTests.test_new_unavailability) ... ok
+test_rare_grade_and_shared_briefing (test_joint84.JointTests.test_rare_grade_and_shared_briefing) ... ok
+test_same_orders_windows_and_crews (test_joint84.JointTests.test_same_orders_windows_and_crews) ... ok
+test_scope_cannot_be_relabeled (test_joint84.JointTests.test_scope_cannot_be_relabeled) ... ok
+test_timeout_is_not_proof_of_infeasibility (test_joint84.JointTests.test_timeout_is_not_proof_of_infeasibility) ... ok
+test_extra_edges_and_unknown_do_not_publish_partial_solution (test_serve84.ServiceTests.test_extra_edges_and_unknown_do_not_publish_partial_solution) ... ok
+test_history_replayed_and_scope_rechecked (test_serve84.ServiceTests.test_history_replayed_and_scope_rechecked) ... ok
+test_http_origin_host_limit_and_schema (test_serve84.ServiceTests.test_http_origin_host_limit_and_schema) ... ok
+test_invalid_no_bypass_or_baseline_mutation (test_serve84.ServiceTests.test_invalid_no_bypass_or_baseline_mutation) ... ok
+test_local_over_two_rejected (test_serve84.ServiceTests.test_local_over_two_rejected) ... ok
+test_rejected_history_cannot_reuse_now_blocked_employee (test_serve84.ServiceTests.test_rejected_history_cannot_reuse_now_blocked_employee) ... ok
+test_static_switch_only (test_serve84.ServiceTests.test_static_switch_only) ... ok
+test_support_fixed_and_historical (test_serve84.ServiceTests.test_support_fixed_and_historical) ... ok
+test_certificate_unavailability_and_grade (test_support84.DirectSupportTests.test_certificate_unavailability_and_grade) ... ok
+test_explicit_daily_bookings_are_not_available (test_support84.DirectSupportTests.test_explicit_daily_bookings_are_not_available) ... ok
+test_invalid_inputs (test_support84.DirectSupportTests.test_invalid_inputs) ... ok
+test_pin_donor_day_jobs_and_verify_both_travel_legs (test_support84.DirectSupportTests.test_pin_donor_day_jobs_and_verify_both_travel_legs) ... ok
+test_query_has_no_side_effects (test_support84.DirectSupportTests.test_query_has_no_side_effects) ... ok
+test_source_and_net_minutes (test_support84.DirectSupportTests.test_source_and_net_minutes) ... ok
+test_w105_already_travelling_and_then_briefing (test_support84.DirectSupportTests.test_w105_already_travelling_and_then_briefing) ... ok
+test_all_transfer_levels (test_tri84.RouteTests.test_all_transfer_levels) ... ok
+test_round_trip_exact_fit_overtime_and_one_minute_too_short (test_tri84.RouteTests.test_round_trip_exact_fit_overtime_and_one_minute_too_short) ... ok
+test_short_gap_is_not_effective_rest (test_tri84.RouteTests.test_short_gap_is_not_effective_rest) ... ok
+test_transit_counts_towards_both_hour_limits (test_tri84.RouteTests.test_transit_counts_towards_both_hour_limits) ... ok
+test_donor_hard_lock_and_no_double_count (test_tri84.TriScenarioTests.test_donor_hard_lock_and_no_double_count) ... ok
+test_explicit_deficits_and_all_eight_orders (test_tri84.TriScenarioTests.test_explicit_deficits_and_all_eight_orders) ... ok
+test_isolated_is_diagnostic (test_tri84.TriScenarioTests.test_isolated_is_diagnostic) ... ok
+test_optional_slot_never_silently_removed (test_tri84.TriScenarioTests.test_optional_slot_never_silently_removed) ... ok
+test_required_predecessor_is_protected (test_tri84.TriScenarioTests.test_required_predecessor_is_protected) ... ok
+test_restore_transfer_changes_donor_and_actual_capacity (test_tri84.TriScenarioTests.test_restore_transfer_changes_donor_and_actual_capacity) ... ok
+test_two_more_workers_locked (test_tri84.TriScenarioTests.test_two_more_workers_locked) ... ok
+test_unavailable_and_credentials (test_tri84.TriScenarioTests.test_unavailable_and_credentials) ... ok
+
+----------------------------------------------------------------------
+Ran 34 tests in 32.687s
+
+OK

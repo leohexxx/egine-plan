@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>定年修 V8.8 · 逐条验收</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f8;color:#173448;font:15px/1.65 "Microsoft YaHei",system-ui}main,nav{max-width:1060px;margin:auto;padding:0 18px}nav,.flex,.filters,summary{display:flex;align-items:center;gap:12px}header{background:#102e40;color:#fff}nav{height:59px}nav a{color:#fff;margin-left:auto}a{color:#116960;text-underline-offset:4px}h1{font-size:25px;margin:24px 0 4px}p{margin:6px 0 10px}.flex{flex-wrap:wrap}aside{border-left:4px solid #de902d;padding:9px 14px;background:#fff4df;color:#76490e;margin:14px 0}input,select,button{color:inherit;border:1px solid #bed0d8;background:#fff;border-radius:6px;font:inherit;padding:7px 10px}button,select,summary{cursor:pointer}button.active{background:#116960;color:white}input{width:205px}.filters{flex-wrap:wrap;background:#f3f6f8;position:sticky;top:0;padding:15px 0 13px}#counter{margin-left:auto;font-size:14px}details{border-radius:7px;background:white;border:1px solid #dce5eb;margin-bottom:7px}summary{padding:11px 17px}summary:hover,details[open] summary{background:#edf5f8}summary b{width:42px;flex:none;color:#276287}summary span{flex:1}summary:after{content:'＋';color:#598095}details[open] summary:after{content:'−'}i{font:13px/1.8 "Microsoft YaHei",sans-serif;white-space:nowrap;background:#eef2f5;color:#455a6b;padding:2px 8px;border-radius:5px}.pending{color:#8e4e00;background:#fff0d3}.seen{background:#d5f4ec;color:#0b604c}section{padding:11px 26px;overflow-wrap:anywhere}small{color:#536475}footer{padding:22px 0}.flex{font-size:14px}
+@media(max-width:690px){.filters{position:static;gap:6px}nav,.flex{font-size:13px}main{padding:0 9px}summary{padding:8px;gap:4px;font-size:13px}summary b{width:29px}summary i{font-size:11px;padding:2px 4px}input{width:100%}h1{font-size:21px}section{padding:10px}#counter{margin-left:0}}</style>
+<header><nav><b>定年修　/　业务验收</b> V8.8<a href="V8.8人数与调度.html">人数与动态调度 ↗</a></nav></header>
+<main><h1>3 条遗留要求，逐项核查</h1>
+<p>本轮新增 @@COUNT@@ 个软件测试。原 116 条的代表用例、补充用例与旧模块复验分别留档。点击条目查看验证范围和限制。</p>
+<aside>本轮核查 3 条。第 23b 条在四组大样例证明各级完成数量，第 67 条在 7 个动态场景验证，第 50 条的最少人数仍有区间。另有第 11、83 条待外部联调。全部为合成样例。</aside>
+<div class="flex"><a href="evidence/3条逐项处置.csv">3 条处置表</a><a href="evidence/116条合并复核.csv">116 条明细</a><a href="evidence/V8.8专项验收.csv">V8.8 专项</a><a href="evidence/回归/regression/原18项专项复验.csv">18 项人效</a><a href="evidence/回归/regression/原39项联合专项复验.csv">39 项联合</a><a href="evidence/回归/regression/原借调专题128条复核.csv">128 条借调</a></div>
+<div class="filters"><button id="focus11" class="active">聚焦 3 条</button><button id="all">全部 116 条</button><input id="q" placeholder="输入题号或关键词" aria-label="搜索"><select id="status" aria-label="按结论筛选"><option value="">所有结论</option>@@OPTIONS@@</select><button id="openall">展开</button><span id="counter"></span></div>
+<div id="box">@@ROWS@@</div><footer class="flex"><a href="evidence/本轮复验.json">复验计数</a><a href="evidence/V88测试.txt">测试日志</a><a href="evidence/回归/回归汇总.json">旧版本回归</a><a href="evidence/对照/最优人数区间.csv">人数区间</a><a href="evidence/动态/动态验收.csv">在施复验</a><a href="evidence/分层/逐级选单.csv">分层选单</a></footer></main>
+<script>
+const $=n=>document.getElementById(n),rows=[...document.querySelectorAll('details')];let focusOnly=true;
+function refresh(){
+ let term=$('q').value.trim().toLowerCase(),st=$('status').value,c=0;
+ rows.forEach(r=>{const d=r.dataset;r.hidden=!!((focusOnly&&d.focus!='1')||(st&&st!=d.status)||(term&&(/^\d+[a-z]?$/.test(term)?d.id.toLowerCase()!=term:!r.textContent.toLowerCase().includes(term))));if(!r.hidden)c++;r.open=!!term&&!r.hidden});
+ $('counter').textContent='显示 '+c+' 条';$('focus11').classList.toggle('active',focusOnly);$('all').classList.toggle('active',!focusOnly);$('openall').textContent='展开'
+}
+function show(f){focusOnly=f;$('q').value='';$('status').value='';refresh()}
+$('focus11').onclick=()=>show(true);$('all').onclick=()=>show(false);$('q').oninput=()=>{if($('q').value)focusOnly=false;refresh()};$('status').onchange=()=>{focusOnly=false;refresh()};$('openall').onclick=()=>{const v=$('openall').textContent=='展开';rows.forEach(r=>r.open=v&&!r.hidden);$('openall').textContent=v?'收起':'展开'};refresh();
+</script></html>

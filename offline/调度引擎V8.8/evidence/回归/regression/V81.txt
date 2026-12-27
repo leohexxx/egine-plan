@@ -1,0 +1,35 @@
+test_bypass_high_risk_and_other_goals (test_adaptive.Adaptive.test_bypass_high_risk_and_other_goals) ... ok
+test_cannot_use_expired_archive (test_adaptive.Adaptive.test_cannot_use_expired_archive) ... ok
+test_dual_and_sidecar (test_adaptive.Adaptive.test_dual_and_sidecar) ... ok
+test_joint_envelope_and_mutex (test_adaptive.Adaptive.test_joint_envelope_and_mutex) ... ok
+test_no_double_reserve (test_adaptive.Adaptive.test_no_double_reserve) ... ok
+test_no_grade_relaxation (test_adaptive.Adaptive.test_no_grade_relaxation) ... ok
+test_rejected_capacity_plan_and_time_limit (test_adaptive.Adaptive.test_rejected_capacity_plan_and_time_limit) ... ok
+test_replay_then_edit (test_adaptive.Adaptive.test_replay_then_edit) ... ok
+test_routes (test_adaptive.Adaptive.test_routes) ... ok
+test_schedule_under_relabel_and_input_permutation (test_adaptive.Adaptive.test_schedule_under_relabel_and_input_permutation) ... ok
+test_small_changes_different_consequences (test_adaptive.Adaptive.test_small_changes_different_consequences) ... ok
+test_special_status_stays_special (test_adaptive.Adaptive.test_special_status_stays_special) ... ok
+test_staff_mutation_and_changed_rules (test_adaptive.Adaptive.test_staff_mutation_and_changed_rules) ... ok
+test_wrong_scope_and_bad_history (test_adaptive.Adaptive.test_wrong_scope_and_bad_history) ... ok
+test_move_coupled_jobs_and_leave_real_travel_time (test_compact.CompactTest.test_move_coupled_jobs_and_leave_real_travel_time) ... ok
+test_multiple_initialisations_and_joint_validation (test_compact.CompactTest.test_multiple_initialisations_and_joint_validation) ... ok
+test_no_candidate_after_deadline_or_with_synthetic_worker (test_compact.CompactTest.test_no_candidate_after_deadline_or_with_synthetic_worker) ... ok
+test_protected_records_and_unsupported_modes_use_v8 (test_compact.CompactTest.test_protected_records_and_unsupported_modes_use_v8) ... ok
+test_rejected_callbacks_are_not_counted (test_compact.CompactTest.test_rejected_callbacks_are_not_counted) ... ok
+test_relaxed_retiming_cannot_override_original_calendar (test_compact.CompactTest.test_relaxed_retiming_cannot_override_original_calendar) ... ok
+test_closure_and_unchanged_priority (test_focus.FocusTests.test_closure_and_unchanged_priority) ... ok
+test_focus_repair_after_renumbering (test_focus.FocusTests.test_focus_repair_after_renumbering) ... ok
+test_no_admission_if_predecessor_blocks_required (test_focus.FocusTests.test_no_admission_if_predecessor_blocks_required) ... ok
+test_no_work_on_expired_budget (test_focus.FocusTests.test_no_work_on_expired_budget) ... ok
+test_scope_or_special_routes_are_not_projected (test_focus.FocusTests.test_scope_or_special_routes_are_not_projected) ... ok
+test_binding_predecessor_moves_with_successor (test_tail81.TailTests.test_binding_predecessor_moves_with_successor) ... ok
+test_deadline_lock_and_callback_veto (test_tail81.TailTests.test_deadline_lock_and_callback_veto) ... ok
+test_not_available_before_start (test_tail81.TailTests.test_not_available_before_start) ... ok
+test_split_segments_move_by_exactly_same_amount (test_tail81.TailTests.test_split_segments_move_by_exactly_same_amount) ... ok
+test_tied_orders_are_advanced_together (test_tail81.TailTests.test_tied_orders_are_advanced_together) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 18.296s
+
+OK

@@ -1,0 +1,5 @@
+large 405 103 20 600
+annual 5 3 20 600
+pause 1 2 0 0
+relief 3 1 1 30
+['large', 'annual', 'pause', 'relief']
