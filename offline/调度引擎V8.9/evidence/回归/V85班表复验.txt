@@ -1,0 +1,5 @@
+100-company 73 {'fast': 'S70', 'staff': 'S70', 'hours': 'S72', 'unit': 'S16', 'bend': 'S36'}
+1000-company 39 {'fast': 'S09', 'staff': 'S27', 'hours': 'S36', 'unit': 'S09', 'bend': 'S09'}
+1000-unit 4 {'fast': 'S02', 'staff': 'S03', 'hours': 'S04', 'unit': 'S02', 'bend': 'S02'}
+500-company 34 {'fast': 'S28', 'staff': 'S27', 'hours': 'S28', 'unit': 'S28', 'bend': 'S28'}
+500-unit 4 {'fast': 'S04', 'staff': 'S03', 'hours': 'S04', 'unit': 'S04', 'bend': 'S04'}

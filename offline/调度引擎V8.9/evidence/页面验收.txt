@@ -1,0 +1,1 @@
+PASS Chromium 500/1000, 42 price/scope combinations, 84 price endpoints, links 24, 116 rows, export, missing prices, narrow screen

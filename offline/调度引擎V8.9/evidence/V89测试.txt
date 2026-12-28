@@ -1,0 +1,43 @@
+test_coverage (test_bands89.Bands.test_coverage) ... ok
+test_equal_steps (test_bands89.Bands.test_equal_steps) ... ok
+test_incomplete (test_bands89.Bands.test_incomplete) ... ok
+test_original_less_people (test_bands89.Bands.test_original_less_people) ... ok
+test_overtime_sensitivity (test_bands89.Bands.test_overtime_sensitivity) ... ok
+test_reject_bad_parameters (test_bands89.Bands.test_reject_bad_parameters) ... ok
+test_shifted_seed (test_bands89.Bands.test_shifted_seed) ... ok
+test_tamper (test_bands89.Bands.test_tamper) ... ok
+test_cap (test_improve89.Improving.test_cap) ... ok
+test_invalid_seed (test_improve89.Improving.test_invalid_seed) ... ok
+test_limits (test_improve89.Improving.test_limits) ... ok
+test_multiworker_push (test_improve89.Improving.test_multiworker_push) ... ok
+test_recheck (test_improve89.Improving.test_recheck) ... ok
+test_release (test_improve89.Improving.test_release) ... ok
+test_rollback (test_improve89.Improving.test_rollback) ... ok
+test_validity (test_improve89.Improving.test_validity) ... ok
+test_no_quote (test_plan89.Entry.test_no_quote) ... ok
+test_pricing_changes_assignment (test_plan89.Entry.test_pricing_changes_assignment) ... ok
+test_reject_extra_transfer (test_plan89.Entry.test_reject_extra_transfer) ... ok
+test_selection_is_a_roster (test_plan89.Entry.test_selection_is_a_roster) ... ok
+test_all_zero_tie (test_prices89.Pricing.test_all_zero_tie) ... ok
+test_budget_not_qualification (test_prices89.Pricing.test_budget_not_qualification) ... ok
+test_crossover_exact_cent (test_prices89.Pricing.test_crossover_exact_cent) ... ok
+test_exhaustive_prices (test_prices89.Pricing.test_exhaustive_prices) ... ok
+test_four_parts (test_prices89.Pricing.test_four_parts) ... ok
+test_loan_ceiling (test_prices89.Pricing.test_loan_ceiling) ... ok
+test_missing_is_not_zero (test_prices89.Pricing.test_missing_is_not_zero) ... ok
+test_one_borrower_two_jobs (test_prices89.Pricing.test_one_borrower_two_jobs) ... ok
+test_overlap_and_locked_work (test_prices89.Pricing.test_overlap_and_locked_work) ... ok
+test_reassign (test_prices89.Pricing.test_reassign) ... ok
+test_reject_late_or_wrong (test_prices89.Pricing.test_reject_late_or_wrong) ... ok
+test_unpriced (test_prices89.Pricing.test_unpriced) ... ok
+test_exhaustive_sanity (test_tighter89.Tighter.test_exhaustive_sanity) ... ok
+test_mobility (test_tighter89.Tighter.test_mobility) ... ok
+test_pinned_conflict (test_tighter89.Tighter.test_pinned_conflict) ... ok
+test_restrict (test_tighter89.Tighter.test_restrict) ... ok
+test_sensitivity (test_tighter89.Tighter.test_sensitivity) ... ok
+test_witness (test_tighter89.Tighter.test_witness) ... ok
+
+----------------------------------------------------------------------
+Ran 38 tests in 0.208s
+
+OK

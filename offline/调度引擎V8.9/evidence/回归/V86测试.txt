@@ -1,0 +1,110 @@
+test_09_join (test_daily86.SingleDay85.test_09_join) ... ok
+test_100_issued (test_daily86.SingleDay85.test_100_issued) ... ok
+test_104_predecessor (test_daily86.SingleDay85.test_104_predecessor) ... ok
+test_106_mutex (test_daily86.SingleDay85.test_106_mutex) ... ok
+test_108_grade (test_daily86.SingleDay85.test_108_grade) ... ok
+test_11_overlay (test_daily86.SingleDay85.test_11_overlay) ... ok
+test_12_repeat (test_daily86.SingleDay85.test_12_repeat) ... ok
+test_13_missing (test_daily86.SingleDay85.test_13_missing) ... ok
+test_14_previous (test_daily86.SingleDay85.test_14_previous) ... ok
+test_18_history (test_daily86.SingleDay85.test_18_history) ... ok
+test_21_scarce (test_daily86.SingleDay85.test_21_scarce) ... ok
+test_24_calendars (test_daily86.SingleDay85.test_24_calendars) ... ok
+test_31_night (test_daily86.SingleDay85.test_31_night) ... ok
+test_33_shift (test_daily86.SingleDay85.test_33_shift) ... ok
+test_40_travel (test_daily86.SingleDay85.test_40_travel) ... ok
+test_42_standby (test_daily86.SingleDay85.test_42_standby) ... ok
+test_47_continuity (test_daily86.SingleDay85.test_47_continuity) ... ok
+test_52_briefing (test_daily86.SingleDay85.test_52_briefing) ... ok
+test_66_locked (test_daily86.SingleDay85.test_66_locked) ... ok
+test_83_external (test_daily86.SingleDay85.test_83_external) ... ok
+test_97_donor (test_daily86.SingleDay85.test_97_donor) ... ok
+test_99_memory (test_daily86.SingleDay85.test_99_memory) ... ok
+test_after_rest_arrival (test_engine86.Shift86.test_after_rest_arrival)
+回来接班的人缺半小时提前位，不能沿用旧班表 ... ok
+test_annual (test_engine86.Shift86.test_annual)
+七个完整班日，连续换班二十次，返场者也计时 ... ok
+test_brief (test_engine86.Shift86.test_brief)
+有交底标志时默认半小时，同组实际参与人员只合并一次 ... ok
+test_choices (test_engine86.Shift86.test_choices)
+历史复验、主目标容差、单价排序与借调上限 ... ok
+test_donor (test_engine86.Shift86.test_donor)
+同一调出方先锁原安排，再比较内部调整，原项目仍按时 ... ok
+test_early (test_engine86.Shift86.test_early)
+提前完成整体和局部工序不占窗口 ... ok
+test_emergency (test_engine86.Shift86.test_emergency)
+指定抢修占用先测算延期，再试停机延长，不动实单 ... ok
+test_flex (test_engine86.Shift86.test_flex)
+两班模板、三班模板和授权平移，个人指定优先 ... ok
+test_mutex (test_engine86.Shift86.test_mutex)
+同设备默认并行，配置干涉后自动错开 ... ok
+test_night (test_engine86.Shift86.test_night)
+禁夜自动顺延，允许时按夜间与加班分别记账 ... ok
+test_pause (test_engine86.Shift86.test_pause)
+工艺等待允许穿插别单，实际净施工守恒 ... ok
+test_priority (test_engine86.Shift86.test_priority)
+保留必做和前置，允许管理组调整其他项目再测 ... ok
+test_priority_pressure (test_engine86.Shift86.test_priority_pressure)
+同类人员之间优先低负荷，输出实际占用曲线 ... ok
+test_repair (test_engine86.Shift86.test_repair)
+改动一张只重排该单，旧工人不可用时自动脱离历史 ... ok
+test_return (test_engine86.Shift86.test_return)
+不修改锁定日修，另行计入回程费时 ... ok
+test_rolling (test_engine86.Shift86.test_rolling)
+午夜不能清零，足休息重置本轮，滚动上限继续独立生效 ... ok
+test_segments (test_engine86.Shift86.test_segments)
+末段允许不足最短时长，首段不可过短，原本短工序完整执行 ... ok
+test_single_relief (test_engine86.Shift86.test_single_relief)
+一人不变，另一人交替，工序全程两名合格钳工 ... ok
+test_split_penalty (test_engine86.Shift86.test_split_penalty)
+在允许的30分钟容差内，采用拆分罚分可换取完整施工 ... ok
+test_support_again (test_engine86.Shift86.test_support_again)
+单一工种模拟人不得并发兼岗，可连续参与两单 ... ok
+test_switches (test_engine86.Shift86.test_switches)
+中断与替换开关互相独立 ... ok
+test_temporary (test_engine86.Shift86.test_temporary)
+跨班组临时补交底只复用已确认准备段，不重复扣时 ... ok
+test_thresholds (test_engine86.Shift86.test_thresholds)
+三个优先级范围、人员增援、两档工期缺口 ... ok
+test_tolerance (test_engine86.Shift86.test_tolerance)
+给定容差可选少借调，容差为零时只能保留最短工期 ... ok
+test_travel_once (test_engine86.Shift86.test_travel_once)
+接班人从其他厂部赶来，按跨厂转场仅记一次 ... ok
+test_units (test_engine86.Shift86.test_units)
+机组优先保障、禁移、限移和转场，移动建议不写回 ... ok
+test_wait (test_engine86.Shift86.test_wait)
+允许插入待命，净待命与施工各记一次 ... ok
+test_annual_and_arrival (test_rescue86.RescueTests.test_annual_and_arrival) ... ok
+test_cutoff (test_rescue86.RescueTests.test_cutoff) ... ok
+test_experience (test_rescue86.RescueTests.test_experience) ... ok
+test_extra_edge_and_p1 (test_rescue86.RescueTests.test_extra_edge_and_p1) ... ok
+test_lock_and_roster (test_rescue86.RescueTests.test_lock_and_roster) ... ok
+test_predecessor (test_rescue86.RescueTests.test_predecessor) ... ok
+test_release (test_rescue86.RescueTests.test_release) ... ok
+test_reserve (test_rescue86.RescueTests.test_reserve) ... ok
+test_shift_guard (test_rescue86.RescueTests.test_shift_guard) ... ok
+test_ticket_cert (test_rescue86.RescueTests.test_ticket_cert) ... ok
+test_11 (test_review86.Review.test_11) ... ok
+test_111 (test_review86.Review.test_111) ... ok
+test_12 (test_review86.Review.test_12) ... ok
+test_13 (test_review86.Review.test_13) ... ok
+test_14 (test_review86.Review.test_14) ... ok
+test_15 (test_review86.Review.test_15) ... ok
+test_cycle (test_review86.Review.test_cycle) ... ok
+test_no_ready (test_review86.Review.test_no_ready) ... ok
+test_advisory_category (test_workflow86.Bridge.test_advisory_category) ... ok
+test_annual_daily (test_workflow86.Bridge.test_annual_daily) ... ok
+test_cutover (test_workflow86.Bridge.test_cutover) ... ok
+test_cycle (test_workflow86.Bridge.test_cycle) ... ok
+test_early_move_recomputes (test_workflow86.Bridge.test_early_move_recomputes) ... ok
+test_empty_calendar (test_workflow86.Bridge.test_empty_calendar) ... ok
+test_history_soft_limits_hard (test_workflow86.Bridge.test_history_soft_limits_hard) ... ok
+test_move (test_workflow86.Bridge.test_move) ... ok
+test_overlap (test_workflow86.Bridge.test_overlap) ... ok
+test_review (test_workflow86.Bridge.test_review) ... ok
+test_scans (test_workflow86.Bridge.test_scans) ... ok
+
+----------------------------------------------------------------------
+Ran 78 tests in 2.452s
+
+OK
